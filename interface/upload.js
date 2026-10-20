@@ -1,4 +1,4 @@
-// VideoShareVOD.com Multi Drag & Drop File Upload Script
+// Multi Drag & Drop File Upload Script
 // Developed by VideoWhisper.com
 
 (function () {
@@ -62,6 +62,10 @@
 			};
 
 			xhr.open( "POST", vwEBI( "upload" ).action, true );
+			
+			// Add security nonce to request
+			xhr.setRequestHeader( "X-SECURITY-NONCE", vwEBI('security_nonce') ? vwEBI('security_nonce').value : '' );
+			
 			xhr.setRequestHeader( "X-FILENAME", file.name.replace( /(<([^>]+)>)/ig,"" ) );
 			xhr.setRequestHeader( "X-CATEGORY", vwEBI( 'category' ).value.replace( /(<([^>]+)>)/ig,"" ) );
 			xhr.setRequestHeader( "X-OWNER", vwEBI( 'owner' ).value.replace( /(<([^>]+)>)/ig,"" ) );
@@ -70,7 +74,9 @@
 			xhr.setRequestHeader( "X-PICTURE", vwEBI( 'picture' ).value.replace( /(<([^>]+)>)/ig,"" ) );
 			xhr.setRequestHeader( "X-TAG", vwEBI( 'tag' ).value.replace( /(<([^>]+)>)/ig,"" ) );
 			xhr.setRequestHeader( "X-DESCRIPTION", vwEBI( 'description' ).value.replace( /(<([^>]+)>)/ig,"" ) );
-			xhr.send( file );
+			
+			// Send the file as binary data
+			xhr.send(file);
 		}
 
 	}

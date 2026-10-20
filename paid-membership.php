@@ -1,13 +1,17 @@
 <?php
 /*
-Plugin Name: MicroPayments - Paid Author Subscriptions, Content, Downloads, Membership
-Plugin URI: https://ppvscript.com/micropayments/
-Description: <strong>MicroPayments - Paid Author Subscriptions, Content, Downloads, Membership</strong>: Sell subscription to author content, membership, content access or downloads with micropayments. Reduce billing fees, processing time and friction with micropayments using virtual wallet credits/tokens. Authors can accept donations, setup donation goals, crowdfunding for each content item. Credits/tokens can be purchased with real money using TeraWallet for WooCommerce or MyCred - multiple billing gateways supported. Control access to content (including custom posts) by site membership, author subscription. Sell digital assets (videos, pictures, documents, custom posts) as WooCommerce products. Upload files for membership/paid downloads from dedicated frontend pages. Micropayments allows users to do low value transactions from site wallet, without using a billing site each time. Increase user spending with easy instant payments, low friction, low billing fees, deposits on site. Leave a review if you find this free plugin idea useful and would like more updates!  <a href='https://wordpress.org/support/plugin/paid-membership/reviews/#new-post'>Review Plugin</a> |  <a href='https://ppvscript.com/micropayments/'>Plugin Homepage</a> | <a href='https://videowhisper.com/tickets_submit.php?topic=paid-membership'>Contact Developers</a>
-Version: 2.3.19
+Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
+Plugin URI: https://fanspaysite.com/
+Description: <strong>MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet</strong>: Sell subscription to author content, membership, content access or downloads with micropayments. Reduce billing fees, processing time and friction with micropayments using virtual wallet credits/tokens. Authors can accept donations, setup donation goals, crowdfunding for each content item. Credits/tokens can be purchased with real money using TeraWallet for WooCommerce or MyCred - multiple billing gateways supported. Control access to content (including custom posts) by site membership, author subscription. Sell digital assets (videos, pictures, documents, custom posts) as WooCommerce products. Upload files for membership/paid downloads from dedicated frontend pages. Micropayments allows users to do low value transactions from site wallet, without using a billing site each time. Increase user spending with easy instant payments, low friction, low billing fees, deposits on site. Leave a review if you find this free plugin idea useful and would like more updates!  <a href='https://wordpress.org/support/plugin/paid-membership/reviews/#new-post'>Review Plugin</a> |  <a href='https://fanspaysite.com/'>FansPaysite Homepage</a> | <a href='https://consult.videowhisper.com'>Consult Developers</a>
+Version: 3.2.11
+Requires at least: 5.7
+Requires PHP: 7.4
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com
 Domain Path: /languages/
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,12 +20,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once plugin_dir_path( __FILE__ ) . '/inc/shortcodes.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/options.php';
-
-const VW_PM_DEVMODE = 0;
-if ( VW_PM_DEVMODE ) {
-	ini_set( 'display_errors', 1 );
-}
-
 
 use VideoWhisper\PaidContent;
 
@@ -35,7 +33,7 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 		public function __construct() {
 		}
 
-		function VWpaidMembership() {
+		 function VWpaidMembership() {
 			// old constructor
 				self::__construct();
 		}
@@ -46,37 +44,325 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 			self::download_post();
 		}
 
+		/**
+		 * Return WordPress' configured filesystem implementation.
+		 *
+		 * @return WP_Filesystem_Base|false
+		 */
+		static function filesystem() {
+			if ( ! function_exists( 'WP_Filesystem' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
 
-		function activation() {
+			global $wp_filesystem;
+			if ( ! $wp_filesystem && ! WP_Filesystem() ) {
+				return false;
+			}
+
+			return $wp_filesystem;
+		}
+
+		/**
+		 * Move a file through the active WordPress filesystem transport.
+		 *
+		 * @param string $source Source path.
+		 * @param string $destination Destination path.
+		 * @return bool
+		 */
+		static function filesystem_move( $source, $destination ) {
+			$filesystem = self::filesystem();
+			return $filesystem ? $filesystem->move( $source, $destination, true ) : false;
+		}
+
+		/**
+		 * Delete a file through WordPress' filesystem API.
+		 *
+		 * @param string $file File path.
+		 * @return bool
+		 */
+		static function delete_file( $file ) {
+			if ( ! function_exists( 'wp_delete_file' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+			}
+
+			return wp_delete_file( $file );
+		}
+
+		/**
+		 * Return the version used to namespace cached transaction-table reads.
+		 *
+		 * A versioned cache makes invalidation safe for all list-table pages without
+		 * relying on a persistent-cache implementation supporting group flushes.
+		 *
+		 * @return string
+		 */
+		public static function transaction_cache_version() {
+			$group   = 'paid_membership_transactions';
+			$version = wp_cache_get( 'version', $group );
+
+			if ( false === $version ) {
+				$version = (string) microtime( true );
+				wp_cache_add( 'version', $version, $group );
+			}
+
+			return (string) $version;
+		}
+
+		/**
+		 * Invalidate cached transaction-table reads after a wallet transaction.
+		 *
+		 * @return void
+		 */
+		public static function invalidate_transaction_cache() {
+			wp_cache_set( 'version', (string) microtime( true ), 'paid_membership_transactions' );
+		}
+
+
+		static function activation() {
 			wp_schedule_event( time(), 'daily', 'cron_membership_update' );
 			wp_schedule_event( time(), 'daily', 'cron_subscriptions_process' );
 			wp_schedule_event( time(), 'daily', 'cron_packages_process' );
 		}
 
 
-		function deactivation() {
+		static function deactivation() {
 			wp_clear_scheduled_hook( 'cron_membership_update' );
 			wp_clear_scheduled_hook( 'cron_subscriptions_process' );
 			wp_clear_scheduled_hook( 'cron_packages_process' );
 		}
+		
+
+//BuddyPress
+
+static function bp_after_activity_post_form()
+{
+	$options = self::getOptions();
+	$current_user = wp_get_current_user();
+	
+	if ($options['buddypressPost'] ?? false ) if (self::rolesUser( $options['rolesSeller'], $current_user ) ) 
+	{
+	
+	 self::enqueueUI();
+	
+		 if ( $options['p_videowhisper_content_upload'] ) {
+			 echo ' <a class="ui ' . esc_attr( $options['interfaceClass'] ) . ' small button" href="' . esc_url( get_permalink( $options['p_videowhisper_content_upload'] ) ) . '"><i class="upload icon"></i>' . esc_html__( 'Upload New Content', 'paid-membership' ) . '</a>';
+		 }
+
+		 if ( $options['p_videowhisper_content_seller'] ) {
+			 echo '<a class="ui ' . esc_attr( $options['interfaceClass'] ) . ' small button" data-tooltip="' . esc_attr__( 'Share available content to activity feed', 'paid-membership' ) . '" href="' . esc_url( add_query_arg( 'bpID', -1, get_permalink( $options['p_videowhisper_content_seller'] ) ) ) . '"><i class="bullhorn icon"></i> ' . esc_html__( 'Share Content', 'paid-membership' ) . '</a>';
+		 }
+		 
+ }
+	 
+	 
+}
+
+	static function bp_setup_nav() {
+			 global $bp; // Keep global for domain access
+			 
+			 // Use BuddyPress function to get displayed user ID if available
+			 if ( function_exists( 'bp_displayed_user_id' ) ) {
+				$userID = bp_displayed_user_id();
+			 } else {
+				// Fallback to global variable access
+				if ( !isset( $bp->displayed_user ) ) return;
+				if ( !isset( $bp->displayed_user->id ) ) return;
+				$userID = $bp->displayed_user->id;
+			 }
+			 
+			 // Only proceed if we have a valid user ID
+			 if ( !$userID ) return;
+			 
+			 // Ensure we have the displayed_user object for domain access
+			 if ( !isset( $bp->displayed_user ) ) return;
+			 
+			 $user = get_userdata( $userID );
+			 $options = self::getOptions();
+	
+			if ($options['buddypressProfile'] ?? false ) if (self::rolesUser( $options['rolesSeller'], $user ) )
+			{
+					
+			bp_core_new_nav_item(
+				array(
+					'name'                    => 'Content',
+					'slug'                    => 'content',
+					'screen_function'         => array( 'VWpaidMembership', 'bp_content_screen' ),
+					'position'                => 40,
+					'show_for_displayed_user' => true,
+					'parent_url'              => $bp->displayed_user->domain,
+					'parent_slug'             => $bp->profile->slug,
+					'default_subnav_slug'     => 'content',
+				)
+			);
+			
+			bp_core_new_nav_item(
+				array(
+					'name'                    => 'Subscribe',
+					'slug'                    => 'subscribe',
+					'screen_function'         => array( 'VWpaidMembership', 'bp_subscribe_screen' ),
+					'position'                => 40,
+					'show_for_displayed_user' => true,
+					'parent_url'              => $bp->displayed_user->domain,
+					'parent_slug'             => $bp->profile->slug,
+					'default_subnav_slug'     => 'subscribe',
+				)
+			);
+			
+			}
+
+			if ($options['buddypressStats'] ?? false ) if (self::rolesUser( $options['rolesSeller'], $user ) )
+			{
+			bp_core_new_nav_item(
+				array(
+					'name'                    => 'Stats',
+					'slug'                    => 'stats',
+					'screen_function'         => array( 'VWpaidMembership', 'bp_stats_screen' ),
+					'position'                => 40,
+					'show_for_displayed_user' => true,
+					'parent_url'              => $bp->displayed_user->domain,
+					'parent_slug'             => $bp->profile->slug,
+					'default_subnav_slug'     => 'stats',
+				)
+			);
+
+			}
+
+			
+		}
+
+		static function bp_stats_screen() {
+			add_action( 'bp_template_title', array( 'VWpaidMembership', 'bp_stats_title' ) );
+			add_action( 'bp_template_content', array( 'VWpaidMembership', 'bp_stats_content' ) );
+			bp_core_load_template( 'buddypress/members/single/plugins' );
+		}
+
+		static function bp_stats_title() {
+				echo esc_html__( 'Creator Stats', 'paid-membership' );
+		}
+
+		static function bp_stats_content() {
+			// Use BuddyPress function to get displayed user ID if available
+			if ( function_exists( 'bp_displayed_user_id' ) ) {
+				$userID = bp_displayed_user_id();
+			} else {
+				// Fallback to global variable access
+				global $bp;
+				if ( !isset( $bp->displayed_user ) ) return;
+				if ( !isset( $bp->displayed_user->id ) ) return;
+				$userID = $bp->displayed_user->id;
+			}
+			
+			// Only proceed if we have a valid user ID
+			if ( !$userID ) return;
+			
+			echo do_shortcode( '[videowhisper_creator_stats creator_id="' . intval( $userID ) . '"]' );
+		}
+
+		static function bp_content_screen() {
+
+			// Add title and content here - last is to call the members plugin.php template.
+
+			add_action( 'bp_template_title', array( 'VWpaidMembership', 'bp_content_title' ) );
+			add_action( 'bp_template_content', array( 'VWpaidMembership', 'bp_content_content' ) );
+			bp_core_load_template( 'buddypress/members/single/plugins' );			
+		}
 
 
-		function plugins_loaded() {
-			// translations
-			load_plugin_textdomain( 'paid-membership', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		static function bp_subscribe_screen() {
 
+			// Add title and content here - last is to call the members plugin.php template.
+			
+			add_action( 'bp_template_title', array( 'VWpaidMembership', 'bp_subscribe_title' ) );
+			add_action( 'bp_template_content', array( 'VWpaidMembership', 'bp_subscribe_content' ) );
+			bp_core_load_template( 'buddypress/members/single/plugins' );
+		}
+
+
+		static function bp_content_title() {
+				echo esc_html__( 'Author Content', 'paid-membership' );
+		}
+
+		static function bp_subscribe_title() {
+				echo esc_html__( 'Subscribe to Author', 'paid-membership' );
+		}
+
+
+		static function bp_content_content() {
+
+			// Use BuddyPress function to get displayed user ID if available
+			if ( function_exists( 'bp_displayed_user_id' ) ) {
+				$userID = bp_displayed_user_id();
+			} else {
+				// Fallback to global variable access
+				global $bp;
+				if ( !isset( $bp->displayed_user ) ) return;
+				if ( !isset( $bp->displayed_user->id ) ) return;
+				$userID = $bp->displayed_user->id;
+			}
+			
+			// Only proceed if we have a valid user ID
+			if ( !$userID ) return;
+
+			echo do_shortcode( '[videowhisper_content_list menu="0" author_id="' . intval( $userID ) . '"]' ); //select_order="0" select_category="0" select_tags="0" select_name="0"
+
+		}
+
+
+		static function bp_subscribe_content() {
+
+			// Use BuddyPress function to get displayed user ID if available
+			if ( function_exists( 'bp_displayed_user_id' ) ) {
+				$userID = bp_displayed_user_id();
+			} else {
+				// Fallback to global variable access
+				global $bp;
+				if ( !isset( $bp->displayed_user ) ) return;
+				if ( !isset( $bp->displayed_user->id ) ) return;
+				$userID = $bp->displayed_user->id;
+			}
+			
+			// Only proceed if we have a valid user ID
+			if ( !$userID ) return;
+
+			echo do_shortcode( '[videowhisper_client_subscribe author_id="' . intval( $userID ) . '"]' );
+
+		}
+
+
+		static function plugins_loaded() {
+			// New network sites have not run this plugin's activation hook.
+			if ( ! is_array( get_option( 'VWpaidMembershipOptions' ) ) || ! get_option( 'VWpaidMembershipOptions' ) ) {
+				self::getAdminOptions();
+			}
+				
+			// admin users
+			add_filter( 'manage_users_columns', array( 'VWpaidMembership', 'manage_users_columns' ) );
+			add_action( 'manage_users_custom_column', array( 'VWpaidMembership', 'manage_users_custom_column' ), 10, 3 );
+			add_filter( 'manage_users_sortable_columns', array( 'VWpaidMembership', 'manage_users_sortable_columns' ) );
+			add_action( 'pre_user_query', array( 'VWpaidMembership', 'pre_user_query' ) );
+	
 			// settings link in plugins view
 			$plugin = plugin_basename( __FILE__ );
 			add_filter( "plugin_action_links_$plugin", array( 'VWpaidMembership', 'settings_link' ) );
 
-			$options = get_option( 'VWpaidMembershipOptions' );
-
+			$options = self::getOptions();
+			
 			add_filter( 'next_posts_link_attributes', array( 'VWpaidMembership', 'posts_link_attributes' ) );
 			add_filter( 'previous_posts_link_attributes', array( 'VWpaidMembership', 'posts_link_attributes' ) );
 
 			// shortcodes
-			add_shortcode( 'videowhisper_client_subscribe', array( $this, 'videowhisper_client_subscribe' ) );
-			add_shortcode( 'videowhisper_provider_subscriptions', array( $this, 'videowhisper_provider_subscriptions' ) );
+			add_shortcode( 'videowhisper_packages_process', array( 'VWpaidMembership', 'videowhisper_packages_process' ) );
+
+			add_shortcode( 'videowhisper_content_upload_guest', array( 'VWpaidMembership', 'videowhisper_content_upload_guest' ) );
+
+			add_shortcode( 'videowhisper_transactions', array( 'VWpaidMembership', 'videowhisper_transactions' ) );
+
+			add_shortcode( 'videowhisper_creator_stats', array( 'VWpaidMembership', 'videowhisper_creator_stats' ) );
+
+			add_shortcode( 'videowhisper_client_subscribe', array( 'VWpaidMembership', 'videowhisper_client_subscribe' ) );
+			add_shortcode( 'videowhisper_client_subscriptions', array( 'VWpaidMembership', 'videowhisper_client_subscriptions' ) );
+				
+			add_shortcode( 'videowhisper_provider_subscriptions', array( 'VWpaidMembership', 'videowhisper_provider_subscriptions' ) );
 
 			add_shortcode( 'videowhisper_content_upload', array( 'VWpaidMembership', 'videowhisper_content_upload' ) );
 			add_shortcode( 'videowhisper_content_list', array( 'VWpaidMembership', 'videowhisper_content_list' ) );
@@ -88,13 +374,20 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 			add_shortcode( 'videowhisper_content_edit', array( 'VWpaidMembership', 'videowhisper_content_edit' ) );
 			add_shortcode( 'videowhisper_my_wallet', array( 'VWpaidMembership', 'videowhisper_my_wallet' ) );
 
-			add_shortcode( 'videowhisper_wallet', array( $this, 'videowhisper_wallet' ) );
-			add_shortcode( 'videowhisper_donate', array( $this, 'videowhisper_donate' ) );
-			add_shortcode( 'videowhisper_donate_progress', array( $this, 'videowhisper_donate_progress' ) );
+			add_shortcode( 'videowhisper_wallet', array( 'VWpaidMembership', 'videowhisper_wallet' ) );
+			add_shortcode( 'videowhisper_donate', array( 'VWpaidMembership', 'videowhisper_donate' ) );
+			add_shortcode( 'videowhisper_donate_progress', array( 'VWpaidMembership', 'videowhisper_donate_progress' ) );
 
+			//buddypress / BuddyBoss
 			if ( function_exists( 'bp_is_active' ) ) {
+				
+				//bp_activity_post_form_options - in form
+				add_action ( "bp_after_activity_post_form", array( 'VWpaidMembership', 'bp_after_activity_post_form' ) ); //after form
+
+				add_action( 'bp_setup_nav', array( 'VWpaidMembership', 'bp_setup_nav' ) );
+
 				if ( bp_is_active( 'activity' ) ) {
-					add_action( 'bp_register_activity_actions', array( $this, 'bp_register_activity_actions' ) );
+					add_action( 'bp_register_activity_actions', array( 'VWpaidMembership', 'bp_register_activity_actions' ) );
 				}
 			}
 
@@ -102,9 +395,12 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 			add_action( 'woocommerce_before_add_to_cart_form', array( 'VWpaidMembership', 'product_info' ) );
 
 			// membership content
+			if ( $options['hidePostThumbnail'] ?? false ) add_filter( 'post_thumbnail_html', array( 'VWpaidMembership', 'post_thumbnail_html' ), 10, 3);
+
 			add_action( 'add_meta_boxes', array( 'VWpaidMembership', 'add_meta_boxes' ) );
 			add_action( 'save_post', array( 'VWpaidMembership', 'save_post' ) );
-			add_filter( 'the_content', array( 'VWpaidMembership', 'the_content' ), 100 ); // high priority to run at end
+
+			add_filter( 'the_content', array( 'VWpaidMembership', 'the_content' ), 1000 ); // high priority to run at end
 
 			// downloads
 			add_action( 'before_delete_post', array( 'VWpaidMembership', 'download_delete' ) );
@@ -126,16 +422,16 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 			add_shortcode( 'videowhisper_postdownloads_process', array( 'VWpaidMembership', 'videowhisper_postdownloads_process' ) );
 
 			// ! widgets
-			wp_register_sidebar_widget( 'videowhisper_downloads', 'downloads', array( 'VWpaidMembership', 'widget_downloads' ), array( 'description' => 'List downloads and updates using AJAX.' ) );
-			wp_register_widget_control( 'videowhisper_downloads', 'videowhisper_downloads', array( 'VWpaidMembership', 'widget_downloads_options' ) );
+			//wp_register_sidebar_widget( 'videowhisper_downloads', 'downloads', array( 'VWpaidMembership', 'widget_downloads' ), array( 'description' => 'List downloads and updates using AJAX.' ) );
+			//wp_register_widget_control( 'videowhisper_downloads', 'videowhisper_downloads', array( 'VWpaidMembership', 'widget_downloads_options' ) );
 
 			// plupload
-			add_action( 'wp_ajax_vwpm_plupload', array( $this, 'vwpm_plupload' ) );
-			add_action( 'wp_ajax_nopriv_vwpm_plupload', array( $this, 'vwpm_plupload' ) );
+			add_action( 'wp_ajax_vwpm_plupload', array( 'VWpaidMembership', 'vwpm_plupload' ) );
+			add_action( 'wp_ajax_nopriv_vwpm_plupload', array( 'VWpaidMembership', 'vwpm_plupload' ) );
 
 			// donate ajax
-			add_action( 'wp_ajax_vwpm_donate', array( $this, 'vwpm_donate' ) );
-			add_action( 'wp_ajax_nopriv_vwpm_donate', array( $this, 'vwpm_donate' ) );
+			add_action( 'wp_ajax_vwpm_donate', array( 'VWpaidMembership', 'vwpm_donate' ) );
+			add_action( 'wp_ajax_nopriv_vwpm_donate', array( 'VWpaidMembership', 'vwpm_donate' ) );
 
 			// content ajax
 			add_action( 'wp_ajax_vwpm_content', array( 'VWpaidMembership', 'vwpm_content' ) );
@@ -149,9 +445,63 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 
 			// upload downloads
 			add_action( 'wp_ajax_vwpm_upload', array( 'VWpaidMembership', 'vwpm_upload' ) );
+			
+			// check db
+				$db_current_version = '2.4.8';
+
+			$db_installed_ver = get_option( 'vw_micropayments_db' );
+
+			if ( $db_installed_ver != $db_current_version ) {
+				global $wpdb;
+
+				$table_transactions = $wpdb->prefix . 'vw_micropay_transactions';
+				
+				$wpdb->flush();
+
+				$sql = "
+CREATE TABLE `$table_transactions` (
+  `transaction_id` bigint(20) UNSIGNED NOT NULL auto_increment,
+  `blog_id` bigint(20) UNSIGNED NOT NULL DEFAULT 1,
+  `user_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0,
+  `type` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `balance` decimal(10,2) NOT NULL,
+  `currency` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `details` longtext COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `post_id` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `initiator_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0,
+  `date` timestamp NOT NULL DEFAULT current_timestamp(),
+	   PRIMARY KEY (`transaction_id`),
+	   KEY `user_id` (`user_id`),
+	   KEY `blog_id` (`blog_id`),
+	   KEY `date` (`date`),
+	   KEY `user_date` (`user_id`,`date`),
+	   KEY `user_type_date` (`user_id`,`type`,`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='MicroPayments Transactions 2021@videowhisper.com' AUTO_INCREMENT=1;
+";
+				require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+				dbDelta( $sql );
+
+				if ( ! $db_installed_ver ) {
+					add_option( 'vw_micropayments_db', $db_current_version );
+				} else {
+					update_option( 'vw_micropayments_db', $db_current_version );
+				}
+
+				$wpdb->flush();
+				
+				//end updating db
+				}
+
+			
+		}
+		
+		static function post_thumbnail_html( $html, $post_id, $post_image_id ) 
+		{
+			return is_single() ? '' : $html;
 		}
 
-		public function bp_register_activity_actions() {
+		static function bp_register_activity_actions() {
 			bp_activity_set_action(
 				/*
 				 your component's id : same value as the "component" field you will use in
@@ -167,25 +517,25 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 				 your component's caption :
 				- it will be displayed to the user in the activity selectbox
 				*/
-				__( 'Made a Donation', 'paid-membership' )
+				esc_html__( 'Made a Donation', 'paid-membership' )
 			);
 
 				bp_activity_set_action(
 					'micropayments',
 					'product_new',
-					__( 'Added a product', 'paid-membership' )
+					esc_html__( 'Added a product', 'paid-membership' )
 				);
 
 				bp_activity_set_action(
 					'micropayments',
 					'content_new',
-					__( 'Added content', 'paid-membership' )
+					esc_html__( 'Added content', 'paid-membership' )
 				);
 
 				bp_activity_set_action(
 					'micropayments',
 					'subscription_new',
-					__( 'Subscribed to author ', 'paid-membership' )
+					esc_html__( 'Subscribed to author ', 'paid-membership' )
 				);
 		}
 
@@ -197,18 +547,18 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 			}
 
 			// delete source & thumb files
-			$filePath = get_post_meta( $post_id, 'download-source-file', true );
+			$filePath = get_post_meta( $download_id, 'download-source-file', true );
 			if ( file_exists( $filePath ) ) {
-				unlink( $filePath );
+				self::delete_file( $filePath );
 			}
-			$filePath = get_post_meta( $post_id, 'download-thumbnail', true );
+			$filePath = get_post_meta( $download_id, 'download-thumbnail', true );
 			if ( file_exists( $filePath ) ) {
-				unlink( $filePath );
+				self::delete_file( $filePath );
 			}
 		}
 
 
-		function archive_template( $archive_template ) {
+		static function archive_template( $archive_template ) {
 			global $post;
 
 			$options = get_option( 'VWpaidMembershipOptions' );
@@ -233,13 +583,13 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 		}
 
 
-		function posts_link_attributes() {
+		static function posts_link_attributes() {
 				  return 'class="ui button small"';
 		}
 
 		// ! Widgets
 
-		function widgetSetupOptions() {
+		static function widgetSetupOptions() {
 			$widgetOptions = array(
 				'title'           => '',
 				'perpage'         => '8',
@@ -270,78 +620,79 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 		}
 
 
-		function widget_downloads_options( $args = array(), $params = array() ) {
+		static function widget_downloads_options( $args = array(), $params = array() ) {
 
 			$options = self::widgetSetupOptions();
 
-			if ( isset( $_POST ) ) {
+			if ( isset( $_POST['vwpm_widget_options_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['vwpm_widget_options_nonce'] ) ), 'vwpm_widget_options' ) ) {
 				foreach ( $options as $key => $value ) {
 					if ( isset( $_POST[ $key ] ) ) {
-						$options[ sanitize_text_field( $key ) ] = trim( $_POST[ sanitize_text_field( $key ) ] );
+						$options[ sanitize_key( $key ) ] = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
 					}
 				}
 					update_option( 'VWpaidMembershipWidgetOptions', $options );
 			}
 			?>
+			<?php wp_nonce_field( 'vwpm_widget_options', 'vwpm_widget_options_nonce' ); ?>
 
-			<?php _e( 'Title', 'paid-membership' ); ?>:<br />
-	<input type="text" class="widefat" name="title" value="<?php echo stripslashes( esc_attr( $options['title'] ) ); ?>" />
+			<?php esc_html_e( 'Title', 'paid-membership' ); ?>:<br />
+	<input type="text" class="widefat" name="title" value="<?php echo esc_attr( stripslashes( $options['title'] ) ); ?>" />
 	<br /><br />
 
-			<?php _e( 'Collection', 'paid-membership' ); ?>:<br />
-	<input type="text" class="widefat" name="collection" value="<?php echo stripslashes( esc_attr( $options['collection'] ) ); ?>" />
+			<?php esc_html_e( 'Collection', 'paid-membership' ); ?>:<br />
+	<input type="text" class="widefat" name="collection" value="<?php echo esc_attr( stripslashes( $options['collection'] ) ); ?>" />
 	<br /><br />
 
-			<?php _e( 'Category ID', 'paid-membership' ); ?>:<br />
-	<input type="text" class="widefat" name="category_id" value="<?php echo stripslashes( esc_attr( $options['category_id'] ) ); ?>" />
+			<?php esc_html_e( 'Category ID', 'paid-membership' ); ?>:<br />
+	<input type="text" class="widefat" name="category_id" value="<?php echo esc_attr( stripslashes( $options['category_id'] ) ); ?>" />
 	<br /><br />
 
-			<?php _e( 'Order By', 'paid-membership' ); ?>:<br />
+			<?php esc_html_e( 'Order By', 'paid-membership' ); ?>:<br />
 	<select name="order_by" id="order_by">
-  <option value="post_date" <?php echo $options['order_by'] == 'post_date' ? 'selected' : ''; ?>><?php _e( 'Date', 'paid-membership' ); ?></option>
-	<option value="download-views" <?php echo $options['order_by'] == 'download-views' ? 'selected' : ''; ?>><?php _e( 'Views', 'paid-membership' ); ?></option>
-	<option value="download-lastview" <?php echo $options['order_by'] == 'download-lastview' ? 'selected' : ''; ?>><?php _e( 'Recently Watched', 'paid-membership' ); ?></option>
+	  <option value="post_date" <?php selected( $options['order_by'], 'post_date' ); ?>><?php esc_html_e( 'Date', 'paid-membership' ); ?></option>
+		<option value="download-views" <?php selected( $options['order_by'], 'download-views' ); ?>><?php esc_html_e( 'Views', 'paid-membership' ); ?></option>
+		<option value="download-lastview" <?php selected( $options['order_by'], 'download-lastview' ); ?>><?php esc_html_e( 'Recently Watched', 'paid-membership' ); ?></option>
 </select><br /><br />
 
-			<?php _e( 'Downloads per Page', 'paid-membership' ); ?>:<br />
-	<input type="text" class="widefat" name="perpage" value="<?php echo stripslashes( esc_attr( $options['perpage'] ) ); ?>" />
+			<?php esc_html_e( 'Downloads per Page', 'paid-membership' ); ?>:<br />
+	<input type="text" class="widefat" name="perpage" value="<?php echo esc_attr( stripslashes( $options['perpage'] ) ); ?>" />
 	<br /><br />
 
-			<?php _e( 'Downloads per Row', 'paid-membership' ); ?>:<br />
-	<input type="text" class="widefat" name="perrow" value="<?php echo stripslashes( esc_attr( $options['perrow'] ) ); ?>" />
+			<?php esc_html_e( 'Downloads per Row', 'paid-membership' ); ?>:<br />
+	<input type="text" class="widefat" name="perrow" value="<?php echo esc_attr( stripslashes( $options['perrow'] ) ); ?>" />
 	<br /><br />
 
-			<?php _e( 'Category Selector', 'paid-membership' ); ?>:<br />
+			<?php esc_html_e( 'Category Selector', 'paid-membership' ); ?>:<br />
 	<select name="select_category" id="select_category">
   <option value="1" <?php echo $options['select_category'] ? 'selected' : ''; ?>>Yes</option>
   <option value="0" <?php echo $options['select_category'] ? '' : 'selected'; ?>>No</option>
 </select><br /><br />
 
-			<?php _e( 'Tags Selector', 'paid-membership' ); ?>:<br />
+			<?php esc_html_e( 'Tags Selector', 'paid-membership' ); ?>:<br />
 	<select name="select_tags" id="select_order">
   <option value="1" <?php echo $options['select_tags'] ? 'selected' : ''; ?>>Yes</option>
   <option value="0" <?php echo $options['select_tags'] ? '' : 'selected'; ?>>No</option>
 </select><br /><br />
 
-			<?php _e( 'Name Selector', 'paid-membership' ); ?>:<br />
+			<?php esc_html_e( 'Name Selector', 'paid-membership' ); ?>:<br />
 	<select name="select_name" id="select_name">
   <option value="1" <?php echo $options['select_name'] ? 'selected' : ''; ?>>Yes</option>
   <option value="0" <?php echo $options['select_name'] ? '' : 'selected'; ?>>No</option>
 </select><br /><br />
 
-			<?php _e( 'Order Selector', 'paid-membership' ); ?>:<br />
+			<?php esc_html_e( 'Order Selector', 'paid-membership' ); ?>:<br />
 	<select name="select_order" id="select_order">
   <option value="1" <?php echo $options['select_order'] ? 'selected' : ''; ?>>Yes</option>
   <option value="0" <?php echo $options['select_order'] ? '' : 'selected'; ?>>No</option>
 </select><br /><br />
 
-			<?php _e( 'Page Selector', 'paid-membership' ); ?>:<br />
+			<?php esc_html_e( 'Page Selector', 'paid-membership' ); ?>:<br />
 	<select name="select_page" id="select_page">
   <option value="1" <?php echo $options['select_page'] ? 'selected' : ''; ?>>Yes</option>
   <option value="0" <?php echo $options['select_page'] ? '' : 'selected'; ?>>No</option>
 </select><br /><br />
 
-			<?php _e( 'Include CSS', 'paid-membership' ); ?>:<br />
+			<?php esc_html_e( 'Include CSS', 'paid-membership' ); ?>:<br />
 	<select name="include_css" id="include_css">
   <option value="1" <?php echo $options['include_css'] ? 'selected' : ''; ?>>Yes</option>
   <option value="0" <?php echo $options['include_css'] ? '' : 'selected'; ?>>No</option>
@@ -350,7 +701,7 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 		}
 
 
-		function widget_downloads( $args = array(), $params = array() ) {
+		static function widget_downloads( $args = array(), $params = array() ) {
 
 			$options = get_option( 'VWpaidMembershipWidgetOptions' );
 
@@ -370,47 +721,52 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 
 
 		// ! AJAX implementation
-		function scripts() {
+		static function scripts() {
 			wp_enqueue_script( 'jquery' );
 		}
 
 
-		function vwpm_downloads() {
+		static function vwpm_downloads() {
 			$options = get_option( 'VWpaidMembershipOptions' );
 
-			$perPage = (int) $_GET['pp'];
+			// This public AJAX endpoint only reads published download data.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- A nonce is not required for read-only public filters.
+			$perPage = isset( $_GET['pp'] ) ? absint( wp_unslash( $_GET['pp'] ) ) : 0;
 			if ( ! $perPage ) {
-				$perPage = intval( $options['perPage'] );
+				$perPage = absint( $options['perPage'] );
 			}
+			$perPage = min( $perPage, 100 );
 
-			$collection = sanitize_file_name( $_GET['collection'] );
+			$collection = isset( $_GET['collection'] ) ? sanitize_file_name( wp_unslash( $_GET['collection'] ) ) : '';
 
-			$id = sanitize_file_name( $_GET['id'] );
+			$id = isset( $_GET['id'] ) ? sanitize_key( wp_unslash( $_GET['id'] ) ) : '';
 
-			$category = (int) $_GET['cat'];
+			$category = isset( $_GET['cat'] ) ? absint( wp_unslash( $_GET['cat'] ) ) : 0;
 
-			$page   = (int) $_GET['p'];
+			$page   = isset( $_GET['p'] ) ? absint( wp_unslash( $_GET['p'] ) ) : 0;
 			$offset = $page * $perPage;
 
-			$perRow = (int) $_GET['pr'];
+			$perRow = isset( $_GET['pr'] ) ? min( absint( wp_unslash( $_GET['pr'] ) ), 12 ) : 0;
 
 			// order
-			$order_by = sanitize_file_name( $_GET['ob'] );
-			if ( ! $order_by ) {
+			$allowed_orderby = array( 'post_date', 'download-views', 'download-lastview', 'rateStarReview_rating', 'rateStarReview_ratingNumber', 'rateStarReview_ratingPoints', 'rand' );
+			$order_by = isset( $_GET['ob'] ) ? sanitize_key( wp_unslash( $_GET['ob'] ) ) : '';
+			if ( ! in_array( $order_by, $allowed_orderby, true ) ) {
 				$order_by = 'post_date';
 			}
 
 			// options
-			$selectCategory = (int) $_GET['sc'];
-			$selectOrder    = (int) $_GET['so'];
-			$selectPage     = (int) $_GET['sp'];
+			$selectCategory = isset( $_GET['sc'] ) ? absint( wp_unslash( $_GET['sc'] ) ) : 0;
+			$selectOrder    = isset( $_GET['so'] ) ? absint( wp_unslash( $_GET['so'] ) ) : 0;
+			$selectPage     = isset( $_GET['sp'] ) ? absint( wp_unslash( $_GET['sp'] ) ) : 0;
 
-			$selectName = (int) $_GET['sn'];
-			$selectTags = (int) $_GET['sg'];
+			$selectName = isset( $_GET['sn'] ) ? absint( wp_unslash( $_GET['sn'] ) ) : 0;
+			$selectTags = isset( $_GET['sg'] ) ? absint( wp_unslash( $_GET['sg'] ) ) : 0;
 
 			// tags,name search
-			$tags = sanitize_text_field( $_GET['tags'] );
-			$name = sanitize_file_name( $_GET['name'] );
+			$tags = isset( $_GET['tags'] ) ? sanitize_text_field( wp_unslash( $_GET['tags'] ) ) : '';
+			$name = isset( $_GET['name'] ) ? sanitize_text_field( wp_unslash( $_GET['name'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 			if ( $name == 'undefined' ) {
 				$name = '';
 			}
@@ -418,7 +774,10 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 				$tags = '';
 			}
 
-			// query
+				// The public browser caps results at 100. Its explicit metadata and tag
+				// filters are user-selected content-discovery controls.
+				// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Intentional, bounded public filters over registered metadata and taxonomies.
+				// query
 			$args = array(
 				'post_type'      => $options['custom_post'],
 				'post_status'    => 'publish',
@@ -436,9 +795,13 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 					$args['orderby'] = 'rand';
 					break;
 
-				default:
-					$args['orderby']  = 'meta_value_num';
-					$args['meta_key'] = $order_by;
+					case 'download-views':
+					case 'download-lastview':
+					case 'rateStarReview_rating':
+					case 'rateStarReview_ratingNumber':
+					case 'rateStarReview_ratingPoints':
+						$args['orderby']  = 'meta_value_num';
+						$args['meta_key'] = $order_by;
 					break;
 			}
 
@@ -485,7 +848,8 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 
 			// get items
 
-			$postslist = get_posts( $args );
+				$postslist = get_posts( $args );
+				// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 
 			ob_clean();
 			// output
@@ -507,25 +871,25 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 			echo '<div class="ui ' . esc_attr( $options['interfaceClass'] ) . ' tiny equal width form"><div class="inline fields">';
 
 			if ( $selectCategory ) {
-				echo '<div class="field">' . wp_dropdown_categories( 'show_count=0&echo=0&name=category' . esc_attr( $id ) . '&hide_empty=1&class=ui+dropdown+fluid&show_option_all=' . __( 'All', 'paid-membership' ) . '&selected=' . esc_attr( $category ) ) . '</div>';
-				echo '<script>var category' . esc_attr( $id ) . ' = document.getElementById("category' . esc_attr( $id ) . '"); 			category' . esc_attr( $id ) . '.onchange = function(){aurl' . esc_attr( $id ) . '=\'' . esc_url( $ajaxurlO ) . '&cat=\'+ this.value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading category...</div>\')}
+				echo '<div class="field">' . wp_dropdown_categories( 'show_count=0&echo=0&name=category' . esc_attr( $id ) . '&hide_empty=1&class=ui+dropdown+fluid&show_option_all=' . esc_html__( 'All', 'paid-membership' ) . '&selected=' . esc_attr( $category ) ) . '</div>';
+				echo '<script>var category' . esc_attr( $id ) . ' = document.getElementById("category' . esc_attr( $id ) . '"); 			category' . esc_attr( $id ) . '.onchange = function(){aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlO ) . '&cat=\'+ this.value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading category...</div>\')}
 			</script>';
 			}
 
 			if ( $selectOrder ) {
-				echo '<div class="field"><select class="ui dropdown v-select fluid" id="order_by' . esc_attr( $id ) . '" name="order_by' . esc_attr( $id ) . '" onchange="aurl' . esc_attr( $id ) . '=\'' . esc_url( $ajaxurlC ) . '&ob=\'+ this.value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Ordering downloads...</div>\')">';
-				echo '<option value="">' . __( 'Order By', 'paid-membership' ) . ':</option>';
-				echo '<option value="post_date"' . ( $order_by == 'post_date' ? ' selected' : '' ) . '>' . __( 'Date Added', 'paid-membership' ) . '</option>';
-				echo '<option value="download-views"' . ( $order_by == 'download-views' ? ' selected' : '' ) . '>' . __( 'Views', 'paid-membership' ) . '</option>';
-				echo '<option value="download-lastview"' . ( $order_by == 'download-lastview' ? ' selected' : '' ) . '>' . __( 'Viewed Recently', 'paid-membership' ) . '</option>';
+				echo '<div class="field"><select class="ui dropdown v-select fluid" id="order_by' . esc_attr( $id ) . '" name="order_by' . esc_attr( $id ) . '" onchange="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlC ) . '&ob=\'+ this.value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Ordering downloads...</div>\')">';
+				echo '<option value="">' . esc_html__( 'Order By', 'paid-membership' ) . ':</option>';
+				echo '<option value="post_date"' . ( $order_by == 'post_date' ? ' selected' : '' ) . '>' . esc_html__( 'Date Added', 'paid-membership' ) . '</option>';
+				echo '<option value="download-views"' . ( $order_by == 'download-views' ? ' selected' : '' ) . '>' . esc_html__( 'Views', 'paid-membership' ) . '</option>';
+				echo '<option value="download-lastview"' . ( $order_by == 'download-lastview' ? ' selected' : '' ) . '>' . esc_html__( 'Viewed Recently', 'paid-membership' ) . '</option>';
 
 				if ( $options['rateStarReview'] ) {
-					echo '<option value="rateStarReview_rating"' . ( $order_by == 'rateStarReview_rating' ? ' selected' : '' ) . '>' . __( 'Rating', 'paid-membership' ) . '</option>';
-					echo '<option value="rateStarReview_ratingNumber"' . ( $order_by == 'rateStarReview_ratingNumber' ? ' selected' : '' ) . '>' . __( 'Ratings Number', 'paid-membership' ) . '</option>';
-					echo '<option value="rateStarReview_ratingPoints"' . ( $order_by == 'rateStarReview_ratingPoints' ? ' selected' : '' ) . '>' . __( 'Rate Popularity', 'paid-membership' ) . '</option>';
+					echo '<option value="rateStarReview_rating"' . ( $order_by == 'rateStarReview_rating' ? ' selected' : '' ) . '>' . esc_html__( 'Rating', 'paid-membership' ) . '</option>';
+					echo '<option value="rateStarReview_ratingNumber"' . ( $order_by == 'rateStarReview_ratingNumber' ? ' selected' : '' ) . '>' . esc_html__( 'Ratings Number', 'paid-membership' ) . '</option>';
+					echo '<option value="rateStarReview_ratingPoints"' . ( $order_by == 'rateStarReview_ratingPoints' ? ' selected' : '' ) . '>' . esc_html__( 'Rate Popularity', 'paid-membership' ) . '</option>';
 				}
 
-				echo '<option value="rand"' . ( $order_by == 'rand' ? ' selected' : '' ) . '>' . __( 'Random', 'paid-membership' ) . '</option>';
+				echo '<option value="rand"' . ( $order_by == 'rand' ? ' selected' : '' ) . '>' . esc_html__( 'Random', 'paid-membership' ) . '</option>';
 
 				echo '</select></div>';
 			}
@@ -534,12 +898,12 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 				echo '<div class="field"></div>'; // separator
 
 				if ( $selectTags ) {
-					echo '<div class="field" data-tooltip="Tags, Comma Separated"><div class="ui left icon input fluid"><i class="tags icon"></i><INPUT class="videowhisperInput" type="text" size="12" name="tags" id="tags" placeholder="' . __( 'Tags', 'paid-membership' ) . '" value="' . esc_attr( htmlspecialchars( $tags ) ) . '">
+					echo '<div class="field" data-tooltip="Tags, Comma Separated"><div class="ui left icon input fluid"><i class="tags icon"></i><INPUT class="videowhisperInput" type="text" size="12" name="tags" id="tags" placeholder="' . esc_html__( 'Tags', 'paid-membership' ) . '" value="' . esc_attr( htmlspecialchars( $tags ) ) . '">
 					</div></div>';
 				}
 
 				if ( $selectName ) {
-					echo '<div class="field"><div class="ui left corner labeled input fluid"><INPUT class="videowhisperInput" type="text" size="12" name="name" id="name" placeholder="' . __( 'Name', 'paid-membership' ) . '" value="' . esc_attr( htmlspecialchars( $name ) ) . '">
+					echo '<div class="field"><div class="ui left corner labeled input fluid"><INPUT class="videowhisperInput" type="text" size="12" name="name" id="name" placeholder="' . esc_html__( 'Name', 'paid-membership' ) . '" value="' . esc_attr( htmlspecialchars( $name ) ) . '">
   <div class="ui left corner label">
     <i class="asterisk icon"></i>
   </div>
@@ -547,12 +911,12 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 				}
 
 				// search button
-				echo '<div class="field" data-tooltip="Search by Tags and/or Name"><button class="ui icon button" type="submit" name="submit" id="submit" value="' . __( 'Search', 'paid-membership' ) . '" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url( $ajaxurlCO ) . '&tags=\' + document.getElementById(\'tags\').value +\'&name=\' + document.getElementById(\'name\').value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Searching downloads...</div>\')"><i class="search icon"></i></button></div>';
+				echo '<div class="field" data-tooltip="Search by Tags and/or Name"><button class="ui icon button" type="submit" name="submit" id="submit" value="' . esc_html__( 'Search', 'paid-membership' ) . '" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlCO ) . '&tags=\' + document.getElementById(\'tags\').value +\'&name=\' + document.getElementById(\'name\').value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Searching downloads...</div>\')"><i class="search icon"></i></button></div>';
 			}
 
 			// reload button
 			if ( $selectCategory || $selectOrder || $selectTags || $selectName ) {
-				echo '<div class="field"></div> <div class="field" data-tooltip="Reload"><button class="ui icon button" type="submit" name="reload" id="reload" value="' . __( 'Reload', 'paid-membership' ) . '" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url( $ajaxurlA ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Reloading downloads...</div>\')"><i class="sync icon"></i></button></div>';
+				echo '<div class="field"></div> <div class="field" data-tooltip="Reload"><button class="ui icon button" type="submit" name="reload" id="reload" value="' . esc_html__( 'Reload', 'paid-membership' ) . '" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlA ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Reloading downloads...</div>\')"><i class="sync icon"></i></button></div>';
 			}
 
 			echo '</div></div>';
@@ -576,8 +940,8 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 
 					$age = self::humanAge( time() - strtotime( $item->post_date ) );
 
-					$info   = '' . __( 'Title', 'paid-membership' ) . ': ' . sanitize_text_field( $item->post_title ) . "\r\n" . __( 'Age', 'paid-membership' ) . ': ' . sanitize_text_field( $age ) . "\r\n" . __( 'Views', 'paid-membership' ) . ': ' . sanitize_text_field( $views );
-					$views .= ' ' . __( 'views', 'paid-membership' );
+					$info   = '' . esc_html__( 'Title', 'paid-membership' ) . ': ' . esc_attr( $item->post_title ) . "\r\n" . esc_html__( 'Age', 'paid-membership' ) . ': ' . esc_attr( $age ) . "\r\n" . esc_html__( 'Views', 'paid-membership' ) . ': ' . esc_attr( $views );
+					$views .= ' ' . esc_html__( 'views', 'paid-membership' );
 
 					$canEdit = 0;
 					if ( $options['editContent'] ) {
@@ -587,7 +951,7 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 					}
 
 						echo '<div class="videowhisperDownload">';
-					echo '<a href="' . get_permalink( $item->ID ) . '" title="' . esc_attr( $info ) . '"><div class="videowhisperDownloadTitle">' . esc_html( $item->post_title ) . '</div></a>';
+						echo '<a href="' . esc_url( get_permalink( $item->ID ) ) . '" title="' . esc_attr( $info ) . '"><div class="videowhisperDownloadTitle">' . esc_html( $item->post_title ) . '</div></a>';
 					echo '<div class="videowhisperDownloadDate">' . esc_html( $age ) . '</div>';
 					echo '<div class="videowhisperDownloadViews">' . esc_html( $views ) . '</div>';
 
@@ -597,13 +961,16 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 						$max    = 5;
 
 						if ( $rating > 0 ) {
-							echo '<div class="videowhisperDownloadRating"><div class="ui star rating readonly" data-rating="' . round( $rating * $max ) . '" data-max-rating="' . esc_attr( $max ) . '"></div></div>';
+							echo '<div class="videowhisperDownloadRating"><div class="ui star rating readonly" data-rating="' . esc_attr( round( $rating * $max ) ) . '" data-max-rating="' . esc_attr( $max ) . '"></div></div>';
 						}
 					}
 
 					if ( $pmEnabled && $canEdit ) {
-						echo '<a href="' . add_query_arg( 'editID', $item->ID, get_permalink( $options['p_videowhisper_content_edit'] ) ) . '"><div class="videowhisperDownloadEdit">' . __( 'EDIT', 'paid-membership' ) . '</div></a>';
+						echo '<a href="' . esc_url( add_query_arg( 'editID', $item->ID, get_permalink( $options['p_videowhisper_content_edit'] ) ) ) . '"><div class="videowhisperDownloadEdit">' . esc_html__( 'EDIT', 'paid-membership' ) . '</div></a>';
 					}
+
+					$post_featured_image = '';
+					$noCache = '?nocache=' . time();
 
 					$imagePath = get_post_meta( $item->ID, 'download-thumbnail', true );
 					if ( ! $imagePath || ! file_exists( $imagePath ) ) { // video thumbnail?
@@ -621,7 +988,7 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 						}
 					}
 
-					echo '<a href="' . get_permalink( $item->ID ) . '" title="' . esc_attr( $info ) . '"><IMG src="' . esc_url( self::path2url( $imagePath ) . $noCache ) . '" width="' . esc_attr( $options['thumbWidth'] ) . 'px" height="' . esc_attr( $options['thumbHeight'] ) . 'px" ALT="' . esc_attr( $info ) . '"></a>';
+						echo '<a href="' . esc_url( get_permalink( $item->ID ) ) . '" title="' . esc_attr( $info ) . '"><IMG src="' . esc_url( self::path2url( $imagePath ) . $noCache ) . '" width="' . esc_attr( $options['thumbWidth'] ) . 'px" height="' . esc_attr( $options['thumbHeight'] ) . 'px" ALT="' . esc_attr( $info ) . '"></a>';
 
 					echo '</div>
 					';
@@ -629,7 +996,7 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 					$k++;
 				}
 			} else {
-				echo __( 'No downloads.', 'paid-membership' );
+				echo esc_html__( 'No downloads.', 'paid-membership' );
 			}
 
 			// pagination
@@ -637,13 +1004,13 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 				echo '<BR style="clear:both"><div class="ui form"><div class="inline fields">';
 
 				if ( $page > 0 ) {
-					echo ' <a class="ui labeled icon button" href="JavaScript: void()" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url( $ajaxurlA ) . '&p=' . inval( $page - 1 ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading previous page...</div>\');"><i class="left arrow icon"></i> ' . __( 'Previous', 'paid-membership' ) . '</a> ';
+					echo ' <a class="ui labeled icon button" href="JavaScript: void()" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlA ) . '&p=' . intval( $page - 1 ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading previous page...</div>\');"><i class="left arrow icon"></i> ' . esc_html__( 'Previous', 'paid-membership' ) . '</a> ';
 				}
 
-				echo '<a class="ui labeled button" href="#"> ' . __( 'Page', 'paid-membership' ) . ' ' . inval( $page + 1 ) . ' </a>';
+				echo '<a class="ui labeled button" href="#"> ' . esc_html__( 'Page', 'paid-membership' ) . ' ' . intval( $page + 1 ) . ' </a>';
 
 				if ( count( $postslist ) >= $perPage ) {
-					echo ' <a class="ui right labeled icon button" href="JavaScript: void()" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url( $ajaxurlA ) . '&p=' . inval( $page + 1 ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading next page...</div>\');">' . __( 'Next', 'paid-membership' ) . ' <i class="right arrow icon"></i></a> ';
+					echo ' <a class="ui right labeled icon button" href="JavaScript: void()" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlA ) . '&p=' . intval( $page + 1 ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading next page...</div>\');">' . esc_html__( 'Next', 'paid-membership' ) . ' <i class="right arrow icon"></i></a> ';
 				}
 			}
 
@@ -655,680 +1022,31 @@ if ( ! class_exists( 'VWpaidMembership' ) ) {
 		// ajax:end
 
 
-		// ! Download Shortcodes
+	
 
-		function videowhisper_downloads( $atts ) {
 
-			$options = get_option( 'VWpaidMembershipOptions' );
+			static function generateName( $fn ) {
+				$ext = strtolower( pathinfo( $fn, PATHINFO_EXTENSION ) );
 
-			$atts = shortcode_atts(
-				array(
-					'perpage'         => $options['perPage'],
-					'perrow'          => '',
-					'collection'      => '',
-					'order_by'        => '',
-					'category_id'     => '',
-					'select_category' => '1',
-					'select_order'    => '1',
-					'select_page'     => '1', // pagination
-					'select_tags'     => '1',
-					'select_name'     => '1',
-					'include_css'     => '1',
-					'tags'            => '',
-					'name'            => '',
-					'id'              => '',
-				),
-				$atts,
-				'videowhisper_downloads'
-			);
-
-			$id = $atts['id'];
-			if ( ! $id ) {
-				$id = uniqid();
+				// unpredictable name
+				return md5( uniqid( $fn, true ) ) . '.' . $ext;
 			}
-
-			self::enqueueUI();
-
-			$ajaxurl = admin_url() . 'admin-ajax.php?action=vwpm_downloads&pp=' . $atts['perpage'] . '&pr=' . $atts['perrow'] . '&collection=' . urlencode( $atts['collection'] ) . '&ob=' . $atts['order_by'] . '&cat=' . $atts['category_id'] . '&sc=' . $atts['select_category'] . '&so=' . $atts['select_order'] . '&sp=' . $atts['select_page'] . '&sn=' . $atts['select_name'] . '&sg=' . $atts['select_tags'] . '&id=' . $id . '&tags=' . urlencode( $atts['tags'] ) . '&name=' . urlencode( $atts['name'] );
-
-			$htmlCode = <<<HTMLCODE
-<script type="text/javascript">
-var aurl$id = '$ajaxurl';
-var \$j = jQuery.noConflict();
-var loader$id;
-
-	function loadDownloads$id(message){
-
-	if (message)
-	if (message.length > 0)
-	{
-	  \$j("#videowhisperDownloads$id").html(message);
-	}
-
-		if (loader$id) loader$id.abort();
-
-		loader$id = \$j.ajax({
-			url: aurl$id,
-			success: function(data) {
-				\$j("#videowhisperDownloads$id").html(data);
-				jQuery(".ui.dropdown").dropdown();
-				jQuery(".ui.rating.readonly").rating("disable");
-			}
-		});
-	}
-
-
-	\$j(function(){
-		loadDownloads$id();
-		setInterval("loadDownloads$id('')", 60000);
-	});
-
-</script>
-
-<div id="videowhisperDownloads$id">
-    Loading downloads...
-</div>
-
-HTMLCODE;
-
-			if ( $atts['include_css'] ) {
-				$htmlCode .= html_entity_decode( stripslashes( $options['downloadsCSS'] ) );
-			}
-
-			return $htmlCode;
-		}
-
-
-		function videowhisper_download( $atts ) {
-			$atts = shortcode_atts( array( 'download' => '0' ), $atts, 'videowhisper_download' );
-
-			$download_id = intval( $atts['download'] );
-			if ( ! $download_id ) {
-				return 'shortcode_preview: Missing download id!';
-			}
-
-			$download = get_post( $download_id );
-			if ( ! $download ) {
-				return 'shortcode_preview: download #' . $download_id . ' not found!';
-			}
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
-			// Access Control
-			$deny = '';
-
-			// global
-			if ( ! self::hasPriviledge( $options['watchList'] ) ) {
-				$deny = 'Your current membership does not allow accessing downloads.';
-			}
-
-			// by collections
-			$lists = wp_get_post_terms( $download_id, $options['custom_taxonomy'], array( 'fields' => 'names' ) );
-
-			if ( ! is_array( $lists ) ) {
-				if ( is_wp_error( $lists ) ) {
-					echo 'Error: Can not retrieve "' . esc_html( $options['custom_taxonomy'] ) . '" terms for video post: ' . esc_html( $lists->get_error_message() );
-				}
-
-				$lists = array();
-			}
-
-			// collection role required?
-			if ( $options['role_collection'] ) {
-				foreach ( $lists as $key => $collection ) {
-					$lists[ $key ] = $collection = strtolower( trim( $collection ) );
-
-					// is role
-					if ( get_role( $collection ) ) { // video defines access roles
-						$deny = 'This download requires special membership. Your current membership: ' . self::getRoles() . '.';
-						if ( self::hasRole( $collection ) ) { // has required role
-							$deny = '';
-							break;
-						}
-					}
-				}
-			}
-
-			// exceptions
-			if ( in_array( 'free', $lists ) ) {
-				$deny = '';
-			}
-
-			if ( in_array( 'registered', $lists ) ) {
-				if ( is_user_logged_in() ) {
-					$deny = '';
-				} else {
-					$deny = 'Only registered users can watch this download. Please login first.' . '<BR><a class="ui button primary qbutton" href="' . wp_login_url() . '">' . __( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . wp_registration_url() . '">' . __( 'Register', 'paid-membership' ) . '</a>';
-				}
-			};
-
-			if ( in_array( 'unpublished', $lists ) ) {
-				$deny = 'This download has been unpublished.';
-			}
-
-			if ( $deny ) {
-				$htmlCode .= str_replace( '#info#', $deny, html_entity_decode( stripslashes( $options['accessDenied'] ) ) );
-				$htmlCode .= '<br>';
-				$htmlCode .= do_shortcode( '[videowhisper_download_preview download="' . $download_id . '"]' ) . self::poweredBy();
-				return $htmlCode;
-			}
-
-			// update stats
-			$views = get_post_meta( $download_id, 'download-views', true );
-			if ( ! $views ) {
-				$views = 0;
-			}
-			$views++;
-			update_post_meta( $download_id, 'download-views', $views );
-			update_post_meta( $download_id, 'download-lastview', time() );
-
-			// display download:
-			$thumbPath = get_post_meta( $download_id, 'download-thumbnail', true );
-
-			// download
-			$downloadPath = get_post_meta( $download_id, 'download-source-file', true );
-			if ( $downloadPath ) {
-				if ( file_exists( $downloadPath ) ) {
-					$downloadURL = self::path2url( $downloadPath );
-				}
-			}
-
-				$htmlCode .= '<div class="ui ' . $options['interfaceClass'] . ' segment">';
-
-			$htmlCode .= '<IMG SRC="' . self::path2url( $thumbPath ) . '" width="' . $options['thumbWidth'] . 'px" height="' . $options['thumbHeight'] . 'px" /><br>';
-
-			$htmlCode .= '<div class="ui divider"></div> <A class="ui button primary" HREF="' . $downloadURL . '"> <i class="cloud download icon"></i>' . __( 'Download', 'paid-membership' ) . '</A>';
-
-			$htmlCode .= '</div>';
-
-			return $htmlCode;
-		}
-
-
-		// ! update this
-		function videowhisper_download_preview( $atts ) {
-			$atts = shortcode_atts( array( 'download' => '0' ), $atts, 'videowhisper_download_preview' );
-
-			$download_id = intval( $atts['download'] );
-			if ( ! $download_id ) {
-				return 'shortcode_preview: Missing download id!';
-			}
-
-			$download = get_post( $download_id );
-			if ( ! $download ) {
-				return 'shortcode_preview: download #' . $download_id . ' not found!';
-			}
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
-			// res
-			$vWidth  = $options['thumbWidth'];
-			$vHeight = $options['thumbHeight'];
-
-			// snap
-			$imagePath = get_post_meta( $download_id, 'download-snapshot', true );
-			if ( $imagePath ) {
-				if ( file_exists( $imagePath ) ) {
-					$imageURL = self::path2url( $imagePath );
-				} else {
-					self::updatePostThumbnail( $update_id );
-				}
-			}
-
-			if ( ! $imagePath ) {
-				$imageURL = self::path2url( plugin_dir_path( __FILE__ ) . 'default_picture.png' );
-			}
-				$download_url = get_permalink( $download_id );
-
-			$htmlCode = "<a href='$download_url'><IMG SRC='$imageURL' width='$vWidth' height='$vHeight'></a>";
-
-			return $htmlCode;
-		}
-
-
-
-		function videowhisper_download_import( $atts ) {
-
-			if ( ! is_user_logged_in() ) {
-				return __( 'Login is required to import downloads!', 'paid-membership' );
-			}
-
-			$current_user = wp_get_current_user();
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
-			if ( ! $options['downloads'] ) {
-				return __( 'Downloads are disabled from plugin settings!', 'paid-membership' );
-			}
-
-			if ( ! self::hasPriviledge( $options['shareList'] ) ) {
-				return __( 'You do not have permissions to share downloads!', 'paid-membership' );
-			}
-
-			$atts = shortcode_atts(
-				array(
-					'category'    => '',
-					'collection'  => '',
-					'owner'       => '',
-					'path'        => '',
-					'prefix'      => '',
-					'tag'         => '',
-					'picture'     => '',
-					'description' => '',
-				),
-				$atts,
-				'videowhisper_download_import'
-			);
-
-			if ( ! $atts['path'] ) {
-				return 'videowhisper_download_import: Path required!';
-			}
-
-			if ( ! file_exists( $atts['path'] ) ) {
-				return 'videowhisper_download_import: Path not found!';
-			}
-
-			if ( $atts['category'] ) {
-				$categories = '<input type="hidden" name="category" id="category" value="' . $atts['category'] . '"/>';
-			} else {
-				$categories = '<label for="category">' . __( 'Category', 'paid-membership' ) . ': </label><div class="">' . wp_dropdown_categories( 'show_count=0&echo=0&name=category&hide_empty=0&class=ui+dropdown' ) . '</div>';
-			}
-
-			if ( $atts['collection'] ) {
-				$collections = '<br><label for="collection">' . __( 'collection', 'paid-membership' ) . ': </label>' . $atts['collection'] . '<input type="hidden" name="collection" id="collection" value="' . $atts['collection'] . '"/>';
-			} elseif ( current_user_can( 'edit_posts' ) ) {
-				$collections = '<br><label for="collection">collection(s): </label> <br> <input size="48" maxlength="64" type="text" name="collection" id="collection" value="' . $username . '"/> ' . __( '(comma separated)', 'paid-membership' );
-			} else {
-				$collections = '<br><label for="collection">' . __( 'collection', 'paid-membership' ) . ': </label> ' . $username . ' <input type="hidden" name="collection" id="collection" value="' . $username . '"/> ';
-			}
-
-			if ( $atts['owner'] ) {
-				$owners = '<input type="hidden" name="owner" id="owner" value="' . $atts['owner'] . '"/>';
-			} else {
-				$owners = '<input type="hidden" name="owner" id="owner" value="' . $current_user->ID . '"/>';
-			}
-
-			if ( $atts['tag'] != '_none' ) {
-				if ( $atts['tag'] ) {
-					$tags = '<br><label for="collection">' . __( 'Tags', 'paid-membership' ) . ': </label>' . $atts['tag'] . '<input type="hidden" name="tag" id="tag" value="' . $atts['tag'] . '"/>';
-				} else {
-					$tags = '<br><label for="tag">' . __( 'Tag(s)', 'paid-membership' ) . ': </label> <br> <input size="48" maxlength="64" type="text" name="tag" id="tag" value=""/> (comma separated)';
-				}
-			}
-
-			if ( $atts['picture'] != '_none' ) {
-				if ( $atts['picture'] ) {
-					$pictures = '<input type="hidden" name="picture" id="picture" value="' . $atts['picture'] . '"/>';
-				} else {
-					$pictures = '<div class="field><label for="picture">' . __( 'Picture', 'paid-membership' ) . ' </label> ' . self::pictureDropdown( $current_user->ID, 0 ) . '</div>';
-				}
-			} else {
-				$pictures = '<input type="hidden" name="picture" id="picture" value="0"/>';
-			}
-
-			if ( $atts['description'] != '_none' ) {
-				if ( $atts['description'] ) {
-					$descriptions = '<br><label for="description">' . __( 'Description', 'paid-membership' ) . ': </label>' . $atts['description'] . '<input type="hidden" name="description" id="description" value="' . $atts['description'] . '"/>';
-				} else {
-					$descriptions = '<br><label for="description">' . __( 'Description', 'paid-membership' ) . ': </label> <br> <input size="48" maxlength="256" type="text" name="description" id="description" value=""/>';
-				}
-			}
-
-						$url = get_permalink();
-
-					$htmlCode .= '<h3>' . __( 'Import downloads', 'paid-membership' ) . '</h3>' . $atts['path'] . $atts['prefix'];
-
-				$htmlCode .= '<form action="' . $url . '" method="post">';
-
-				$htmlCode .= $categories;
-				$htmlCode .= $collections;
-				$htmlCode .= $tags;
-				$htmlCode .= $pictures;
-				$htmlCode .= $descriptions;
-				$htmlCode .= $owners;
-
-				$htmlCode .= '<br>' . self::importFilesSelect( $atts['prefix'], self::extensions_download(), $atts['path'] );
-
-				$htmlCode .= '<INPUT class="button button-primary" TYPE="submit" name="import" id="import" value="Import">';
-
-				$htmlCode .= '<INPUT class="button button-primary" TYPE="submit" name="delete" id="delete" value="Delete">';
-
-				$htmlCode .= '</form>';
-
-			// $htmlCode .= html_entity_decode(stripslashes($options['customCSS']));
-
-				return $htmlCode;
-		}
-
-
-		static function pictureDropdown( $userID, $default ) {
-			$htmlCode .= '<select class="ui dropdown v-select fluid" name="picture" id="picture">';
-			$htmlCode .= '<option value="0" ' . ( $default ? '' : 'selected' ) . '>' . __( 'Default', 'paid-membership' ) . '</option>';
-
-			$optionsPictures = get_option( 'VWpictureGalleryOptions' );
-
-			if ( $optionsPictures ) {
-				$args = array(
-					'post_type'      => $optionsPictures['custom_post'],
-					'post_status'    => 'publish',
-					'posts_per_page' => 100,
-					'post_author'    => $userID,
-				);
-
-				$postslist = get_posts( $args );
-
-				if ( count( $postslist ) > 0 ) {
-					$k = 0;
-					foreach ( $postslist as $item ) {
-						$htmlCode .= '<option value="' . $item->ID . '" ' . ( $default == $item->ID ? 'selected' : '' ) . '>' . esc_html( $item->post_title ) . '</option>';
-					}
-				}
-			} else {
-				$htmlCode .= '<option value="0" disabled>' . __( 'Install Picture Gallery plugin', 'paid-membership' ) . '</option>';
-			}
-
-			$htmlCode .= '</select>';
-
-			return $htmlCode;
-		}
-
-
-		function videowhisper_download_upload( $atts ) {
-
-			if ( ! is_user_logged_in() ) {
-				return __( 'Login is required to add downloads!', 'paid-membership' );
-			}
-
-			$current_user = wp_get_current_user();
-			$userName     = $options['userName'];
-			if ( ! $userName ) {
-				$userName = 'user_nicename';
-			}
-			$username = $current_user->$userName;
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
-			if ( ! $options['downloads'] ) {
-				return __( 'Downloads are disabled from plugin settings!', 'paid-membership' );
-			}
-
-			if ( ! self::hasPriviledge( $options['shareList'] ) ) {
-				return __( 'You do not have permissions to share downloads!', 'paid-membership' );
-			}
-
-			$atts = shortcode_atts(
-				array(
-					'category'    => '',
-					'collection'  => '',
-					'owner'       => '',
-					'tag'         => '',
-					'picture'     => '',
-					'description' => '',
-				),
-				$atts,
-				'videowhisper_download_upload'
-			);
-
-			self::enqueueUI();
-
-			$ajaxurl = admin_url() . 'admin-ajax.php?action=vwpm_upload';
-
-			if ( $atts['category'] ) {
-				$categories = '<input type="hidden" name="category" id="category" value="' . $atts['category'] . '"/>';
-			} else {
-				$categories = '<div class="field><label for="category">' . __( 'Category', 'paid-membership' ) . ' </label> ' . wp_dropdown_categories( 'show_count=0&echo=0&name=category&hide_empty=0&class=ui+dropdown+fluid' ) . '</div>';
-			}
-
-			if ( $atts['collection'] ) {
-				$collections = '<label for="collection">' . __( 'collection', 'paid-membership' ) . '</label>' . $atts['collection'] . '<input type="hidden" name="collection" id="collection" value="' . $atts['collection'] . '"/>';
-			} elseif ( current_user_can( 'edit_users' ) ) {
-				$collections = '<br><label for="collection">' . __( 'Collection(s)', 'paid-membership' ) . '</label> <br> <input size="48" maxlength="64" type="text" name="collection" id="collection" value="' . $username . '" class="text-input"/> (comma separated)';
-			} else {
-				$collections = '<label for="collection">' . __( 'collection', 'paid-membership' ) . '</label> ' . $username . ' <input type="hidden" name="collection" id="collection" value="' . $username . '"/> ';
-			}
-
-			if ( $atts['owner'] ) {
-				$owners = '<input type="hidden" name="owner" id="owner" value="' . $atts['owner'] . '"/>';
-			} else {
-				$owners = '<input type="hidden" name="owner" id="owner" value="' . $current_user->ID . '"/>';
-			}
-
-			if ( $atts['tag'] != '_none' ) {
-				if ( $atts['tag'] ) {
-					$tags = '<br><label for="collection">' . __( 'Tags', 'paid-membership' ) . '</label>' . $atts['tag'] . '<input type="hidden" name="tag" id="tag" value="' . $atts['tag'] . '"/>';
-				} else {
-					$tags = '<br><label for="tag">' . __( 'Tag(s)', 'paid-membership' ) . '</label> <br> <input size="48" maxlength="64" type="text" name="tag" id="tag" value="" class="text-input"/> (comma separated)';
-				}
-			}
-
-			if ( $atts['picture'] != '_none' ) {
-				if ( $atts['picture'] ) {
-					$pictures = '<input type="hidden" name="picture" id="picture" value="' . $atts['picture'] . '"/>';
-				} else {
-					$pictures = '<div class="field><label for="picture">' . __( 'Picture', 'paid-membership' ) . ' </label> ' . self::pictureDropdown( $current_user->ID, 0 ) . '</div>';
-				}
-			} else {
-				$pictures = '<input type="hidden" name="picture" id="picture" value="0"/>';
-			}
-
-			if ( $atts['description'] != '_none' ) {
-				if ( $atts['description'] ) {
-					$descriptions = '<br><label for="description">' . __( 'Description', 'paid-membership' ) . '</label>' . $atts['description'] . '<input type="hidden" name="description" id="description" value="' . $atts['description'] . '"/>';
-				} else {
-					$descriptions = '<br><label for="description">' . __( 'Description', 'paid-membership' ) . '</label> <br> <input size="48" maxlength="256" type="text" name="description" id="description" value="" class="text-input"/>';
-				}
-			}
-
-						$iPod = stripos( $_SERVER['HTTP_USER_AGENT'], 'iPod' );
-					$iPhone   = stripos( $_SERVER['HTTP_USER_AGENT'], 'iPhone' );
-				$iPad         = stripos( $_SERVER['HTTP_USER_AGENT'], 'iPad' );
-				$Android      = stripos( $_SERVER['HTTP_USER_AGENT'], 'Android' );
-
-			if ( $iPhone || $iPad || $iPod || $Android ) {
-				$mobile = true;
-			} else {
-				$mobile = false;
-			}
-
-			if ( $mobile ) {
-				// https://mobilehtml5.org/ts/?id=23
-				$mobiles = 'capture="camera"';
-				// $accepts = 'accept="image/*;capture=camera"';
-				$multiples = '';
-				$filedrags = '';
-			} else {
-				$mobiles = '';
-				// $accepts = 'accept="image/*"';
-				$multiples = 'multiple="multiple"';
-				$filedrags = '<div id="filedrag">' . __( 'or Drag & Drop files to this upload area<br>(select rest of options first)', 'paid-membership' ) . '</div>';
-			}
-
-				wp_enqueue_script( 'vwpm-upload', plugin_dir_url( __FILE__ ) . 'upload.js' );
-
-				$submits = '<div id="submitbutton">
-	<button class="ui button" type="submit" name="upload" id="upload">' . __( 'Upload Files', 'paid-membership' ) . '</button>';
-
-				$htmlCode .= <<<EOHTML
-<form class="ui form" id="upload" action="$ajaxurl" method="POST" enctype="multipart/form-data">
-
-<fieldset>
-$categories
-$collections
-$tags
-$pictures
-$descriptions
-$owners
-<input type="hidden" id="MAX_FILE_SIZE" name="MAX_FILE_SIZE" value="128000000" />
-EOHTML;
-
-				$htmlCode .= '<legend><h3>' . __( 'Add Download: File Upload', 'paid-membership' ) . '</h3></legend><div> <label for="fileselect">' . __( 'Files to upload', 'paid-membership' ) . '</label>';
-
-				$htmlCode .= <<<EOHTML
-	<br><input class="ui button" type="file" id="fileselect" name="fileselect[]" $mobiles $multiples $accepts />
-$filedrags
-$submits
-</div>
-EOHTML;
-
-				$htmlCode .= '<p>' . __( 'Supported Extensions', 'paid-membership' ) . ': ' . $options['download_extensions'] . '</p>';
-
-				$htmlCode .= <<<EOHTML
-<div id="progress"></div>
-
-</fieldset>
-</form>
-
-<script>
-jQuery(document).ready(function(){
-jQuery(".ui.dropdown").dropdown();
-});
-</script>
-
-
-<STYLE>
-
-#filedrag
-{
- height: 100px;
- border: 1px solid #AAA;
- border-radius: 9px;
- color: #333;
- background: #eee;
- padding: 5px;
- margin-top: 5px;
- text-align:center;
-}
-
-#progress
-{
-padding: 4px;
-margin: 4px;
-}
-
-#progress div {
-	position: relative;
-	background: #555;
-	-moz-border-radius: 9px;
-	-webkit-border-radius: 9px;
-	border-radius: 9px;
-
-	padding: 4px;
-	margin: 4px;
-
-	color: #DDD;
-
-}
-
-#progress div > span {
-	display: block;
-	height: 20px;
-
-	   -webkit-border-top-right-radius: 4px;
-	-webkit-border-bottom-right-radius: 4px;
-	       -moz-border-radius-topright: 4px;
-	    -moz-border-radius-bottomright: 4px;
-	           border-top-right-radius: 4px;
-	        border-bottom-right-radius: 4px;
-	    -webkit-border-top-left-radius: 4px;
-	 -webkit-border-bottom-left-radius: 4px;
-	        -moz-border-radius-topleft: 4px;
-	     -moz-border-radius-bottomleft: 4px;
-	            border-top-left-radius: 4px;
-	         border-bottom-left-radius: 4px;
-
-	background-color: rgb(43,194,83);
-
-	background-image:
-	   -webkit-gradient(linear, 0 0, 100% 100%,
-	      color-stop(.25, rgba(255, 255, 255, .2)),
-	      color-stop(.25, transparent), color-stop(.5, transparent),
-	      color-stop(.5, rgba(255, 255, 255, .2)),
-	      color-stop(.75, rgba(255, 255, 255, .2)),
-	      color-stop(.75, transparent), to(transparent)
-	   );
-
-	background-image:
-		-webkit-linear-gradient(
-		  -45deg,
-	      rgba(255, 255, 255, .2) 25%,
-	      transparent 25%,
-	      transparent 50%,
-	      rgba(255, 255, 255, .2) 50%,
-	      rgba(255, 255, 255, .2) 75%,
-	      transparent 75%,
-	      transparent
-	   );
-
-	background-image:
-		-moz-linear-gradient(
-		  -45deg,
-	      rgba(255, 255, 255, .2) 25%,
-	      transparent 25%,
-	      transparent 50%,
-	      rgba(255, 255, 255, .2) 50%,
-	      rgba(255, 255, 255, .2) 75%,
-	      transparent 75%,
-	      transparent
-	   );
-
-	background-image:
-		-ms-linear-gradient(
-		  -45deg,
-	      rgba(255, 255, 255, .2) 25%,
-	      transparent 25%,
-	      transparent 50%,
-	      rgba(255, 255, 255, .2) 50%,
-	      rgba(255, 255, 255, .2) 75%,
-	      transparent 75%,
-	      transparent
-	   );
-
-	background-image:
-		-o-linear-gradient(
-		  -45deg,
-	      rgba(255, 255, 255, .2) 25%,
-	      transparent 25%,
-	      transparent 50%,
-	      rgba(255, 255, 255, .2) 50%,
-	      rgba(255, 255, 255, .2) 75%,
-	      transparent 75%,
-	      transparent
-	   );
-
-	position: relative;
-	overflow: hidden;
-}
-
-#progress div.success
-{
-    color: #DDD;
-	background: #3C6243 none 0 0 no-repeat;
-}
-
-#progress div.failed
-{
- 	color: #DDD;
-	background: #682C38 none 0 0 no-repeat;
-}
-</STYLE>
-EOHTML;
-
-			// $htmlCode .= html_entity_decode(stripslashes($options['customCSS']));
-
-				return $htmlCode;
-		}
-
-
-		function vwpm_upload() {
+			
+		static function vwpm_upload() {
 			ob_clean();
 
 			echo 'Upload completed... ';
 
 			$options = get_option( 'VWpaidMembershipOptions' );
 			if ( ! $options['downloads'] ) {
-				return __( 'Downloads are disabled from plugin settings!', 'paid-membership' );
+				return esc_html__( 'Downloads are disabled from plugin settings!', 'paid-membership' );
 			}
 
+			$security_nonce = isset( $_SERVER['HTTP_X_SECURITY_NONCE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_SECURITY_NONCE'] ) ) : '';
+			if ( ! $security_nonce || ! wp_verify_nonce( $security_nonce, 'vwpg_upload_nonce' ) ) {
+				wp_die('Security check failed');
+			}
+			
 			$current_user = wp_get_current_user();
 
 			if ( ! is_user_logged_in() ) {
@@ -1336,7 +1054,7 @@ EOHTML;
 				exit;
 			}
 
-			$owner = $_SERVER['HTTP_X_OWNER'] ? intval( $_SERVER['HTTP_X_OWNER'] ) : intval( $_POST['owner'] );
+			$owner = isset( $_SERVER['HTTP_X_OWNER'] ) ? absint( wp_unslash( $_SERVER['HTTP_X_OWNER'] ) ) : absint( wp_unslash( $_POST['owner'] ?? 0 ) );
 
 			if ( $owner && ! current_user_can( 'edit_users' ) && $owner != $current_user->ID ) {
 				echo 'Only admin can upload for others!';
@@ -1346,7 +1064,9 @@ EOHTML;
 				$owner = $current_user->ID;
 			}
 
-			$collection = sanitize_text_field( $_SERVER['HTTP_X_COLLECTION'] ? $_SERVER['HTTP_X_COLLECTION'] : $_POST['collection'] );
+			$collection = isset( $_SERVER['HTTP_X_COLLECTION'] ) ?
+				sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_COLLECTION'] ) ) :
+				sanitize_text_field( wp_unslash( $_POST['collection'] ?? '' ) );
 
 			// if csv sanitize as array
 			if ( strpos( $collection, ',' ) !== false ) {
@@ -1362,11 +1082,11 @@ EOHTML;
 				exit;
 			}
 
-			$category = $_SERVER['HTTP_X_CATEGORY'] ? sanitize_file_name( $_SERVER['HTTP_X_CATEGORY'] ) : sanitize_file_name( $_POST['category'] );
+			$category = isset( $_SERVER['HTTP_X_CATEGORY'] ) ? sanitize_file_name( wp_unslash( $_SERVER['HTTP_X_CATEGORY'] ) ) : sanitize_file_name( wp_unslash( $_POST['category'] ?? '' ) );
 
-			$picture = $_SERVER['HTTP_X_PICTURE'] ? sanitize_file_name( $_SERVER['HTTP_X_PICTURE'] ) : sanitize_file_name( $_POST['picture'] );
+			$picture = isset( $_SERVER['HTTP_X_PICTURE'] ) ? sanitize_file_name( wp_unslash( $_SERVER['HTTP_X_PICTURE'] ) ) : sanitize_file_name( wp_unslash( $_POST['picture'] ?? '' ) );
 
-			$tag = sanitize_text_field( $_SERVER['HTTP_X_TAG'] ? $_SERVER['HTTP_X_TAG'] : $_POST['tag'] );
+			$tag = isset( $_SERVER['HTTP_X_TAG'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_TAG'] ) ) : sanitize_text_field( wp_unslash( $_POST['tag'] ?? '' ) );
 
 			// if csv sanitize as array
 			if ( strpos( $tag, ',' ) !== false ) {
@@ -1377,29 +1097,22 @@ EOHTML;
 				$tag = $tags;
 			}
 
-			$description = sanitize_text_field( $_SERVER['HTTP_X_DESCRIPTION'] ? $_SERVER['HTTP_X_DESCRIPTION'] : $_POST['description'] );
+			$description = isset( $_SERVER['HTTP_X_DESCRIPTION'] ) ? sanitize_textarea_field( wp_unslash( $_SERVER['HTTP_X_DESCRIPTION'] ) ) : sanitize_textarea_field( wp_unslash( $_POST['description'] ?? '' ) );
 
 			$dir = sanitize_text_field( $options['uploadsPath'] );
 			if ( ! file_exists( $dir ) ) {
-				mkdir( $dir );
+				wp_mkdir_p( $dir );
 			}
 
 			$dir .= '/uploads';
 			if ( ! file_exists( $dir ) ) {
-				mkdir( $dir );
+				wp_mkdir_p( $dir );
 			}
 
 			$dir .= '/';
 
 			ob_clean();
-			$fn = ( isset( $_SERVER['HTTP_X_FILENAME'] ) ? $_SERVER['HTTP_X_FILENAME'] : false );
-
-			function generateName( $fn ) {
-				$ext = strtolower( pathinfo( $fn, PATHINFO_EXTENSION ) );
-
-				// unpredictable name
-				return md5( uniqid( $fn, true ) ) . '.' . $ext;
-			}
+			$fn = isset( $_SERVER['HTTP_X_FILENAME'] ) ? sanitize_file_name( wp_unslash( $_SERVER['HTTP_X_FILENAME'] ) ) : false;
 
 			$path = '';
 
@@ -1411,7 +1124,7 @@ EOHTML;
 				}
 
 				// AJAX call
-				$rawdata = $GLOBALS['HTTP_RAW_POST_DATA'];
+				$rawdata = $GLOBALS['HTTP_RAW_POST_DATA'] ?? null;
 				if ( ! $rawdata ) {
 					$rawdata = file_get_contents( 'php://input' );
 				}
@@ -1421,7 +1134,12 @@ EOHTML;
 					exit;
 				}
 
-				file_put_contents( $path = $dir . generateName( $fn ), $rawdata );
+				$path       = $dir . self::generateName( $fn );
+				$filesystem = self::filesystem();
+				if ( ! $filesystem || ! $filesystem->put_contents( $path, $rawdata, FS_CHMOD_FILE ) ) {
+					echo esc_html__( 'The upload could not be written to the configured directory.', 'paid-membership' );
+					exit;
+				}
 
 				$el    = array_shift( explode( '.', $fn ) );
 				$title = ucwords( str_replace( '-', ' ', sanitize_file_name( $el ) ) );
@@ -1431,9 +1149,14 @@ EOHTML;
 				echo wp_kses_post( self::importFile( $path, $title, $owner, $collection, $category, $tag, $description, $picture ) );
 			} else {
 				// form submit
+				if ( ! isset( $_FILES['fileselect'] ) || ! is_array( $_FILES['fileselect'] ) ) {
+					wp_die( esc_html__( 'No files were received.', 'paid-membership' ) );
+				}
+
+				// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each uploaded file is validated with is_uploaded_file() before use.
 				$files = $_FILES['fileselect'];
 
-				if ( $files['error'] ) {
+				if ( $files['error'] ?? false ) {
 					if ( is_array( $files['error'] ) ) {
 						foreach ( $files['error'] as $id => $err ) {
 							if ( $err == UPLOAD_ERR_OK ) {
@@ -1445,8 +1168,11 @@ EOHTML;
 									exit;
 								}
 
-								$path = $dir . generateName( $fn );
-								move_uploaded_file( $files['tmp_name'][ $id ], $path );
+								$path = $dir . self::generateName( $fn );
+								if ( ! is_uploaded_file( $files['tmp_name'][ $id ] ) || ! self::filesystem_move( $files['tmp_name'][ $id ], $path ) ) {
+									$htmlCode .= esc_html__( 'The uploaded file could not be saved.', 'paid-membership' );
+									continue;
+								}
 								$title = ucwords( str_replace( '-', ' ', sanitize_file_name( array_shift( explode( '.', $fn ) ) ) ) );
 
 								echo esc_html( $title ) . ' ';
@@ -1462,26 +1188,36 @@ EOHTML;
 		}
 
 
-		public function importFile( $path, $name, $owner, $collections, $category = '', $tags = '', $description = '', $picture = '' ) {
-			if ( ! $owner ) {
-				return '<br>Missing owner!';
+		public static function importFile( $path, $name, $owner, $collections, $category = '', $tags = '', $description = '', $picture = '', &$post_id = null, $guest = false) {
+
+			if (!$guest)
+			{
+				if ( ! $owner ) {
+					return '<br>Missing owner! Specify owner id or guest mode.';
+				}
+				if ( ! $collections ) {
+					return '<br>Missing collections!';
+				}
 			}
-			if ( ! $collections ) {
-				return '<br>Missing collections!';
-			}
+
+			if (!$owner) $owner = 0;
+			if (!$collections) $collections = 'Guest';
+			$picture = intval( $picture );
+			$htmlCode = '';
 
 			$options = get_option( 'VWpaidMembershipOptions' );
 			if ( ! self::hasPriviledge( $options['shareList'] ) ) {
-				return '<br>' . __( 'You do not have permissions to share downloads!', 'paid-membership' );
+				return '<br>' . esc_html__( 'You do not have permissions to share downloads!', 'paid-membership' );
 			}
 
 			if ( ! file_exists( $path ) ) {
 				return "<br>$name: File missing: $path";
 			}
 
-			$download = intval( $download );
 
 			// handle one or many collections
+			$collection = '';
+
 			if ( is_array( $collections ) ) {
 				$collection = sanitize_file_name( current( $collections ) );
 			} else {
@@ -1497,21 +1233,21 @@ EOHTML;
 			// uploads/owner/collection/src/file
 			$dir = sanitize_text_field( $options['uploadsPath'] );
 			if ( ! file_exists( $dir ) ) {
-				mkdir( $dir );
+				wp_mkdir_p( $dir );
 			}
 
 			$dir .= '/' . $owner;
 			if ( ! file_exists( $dir ) ) {
-				mkdir( $dir );
+				wp_mkdir_p( $dir );
 			}
 
 			$dir .= '/' . $collection;
 			if ( ! file_exists( $dir ) ) {
-				mkdir( $dir );
+				wp_mkdir_p( $dir );
 			}
 
 			// $dir .= '/src';
-			// if (!file_exists($dir)) mkdir($dir);
+			// if (!file_exists($dir)) wp_mkdir_p($dir);
 
 			if ( ! $ztime = filemtime( $path ) ) {
 				$ztime = time();
@@ -1524,7 +1260,7 @@ EOHTML;
 			// $htmlCode .= "<br>Importing $name as $newFile ... ";
 
 			if ( $options['deleteOnImport'] ) {
-				if ( ! rename( $path, $newPath ) ) {
+				if ( ! self::filesystem_move( $path, $newPath ) ) {
 					$htmlCode .= 'Rename failed. Trying copy ...';
 					if ( ! copy( $path, $newPath ) ) {
 						$htmlCode .= 'Copy also failed. Import failed!';
@@ -1532,7 +1268,7 @@ EOHTML;
 					}
 					// else $htmlCode .= 'Copy success ...';
 
-					if ( ! unlink( $path ) ) {
+					if ( ! self::delete_file( $path ) ) {
 						$htmlCode .= 'Removing original file failed!';
 					}
 				}
@@ -1547,7 +1283,7 @@ EOHTML;
 			// $htmlCode .= 'Moved source file ...';
 
 			$timeZone = get_option( 'gmt_offset' ) * 3600;
-			$postdate = date( 'Y-m-d H:i:s', $ztime + $timeZone );
+			$postdate = gmdate( 'Y-m-d H:i:s', $ztime + $timeZone );
 
 			$post = array(
 				'post_name'    => $name,
@@ -1582,9 +1318,9 @@ EOHTML;
 				self::updatePostThumbnail( $post_id, true, false );
 
 				if ( $post['post_status'] == 'pending' ) {
-					$htmlCode .= __( 'Download was submitted and is pending approval.', 'paid-membership' );
+					$htmlCode .= esc_html__( 'Download was submitted and is pending approval.', 'paid-membership' );
 				} else {
-					$htmlCode .= '<br>' . __( 'Download was published', 'paid-membership' ) . ': <a href=' . get_post_permalink( $post_id ) . '> #' . $post_id . ' ' . $name . '</a>';
+					$htmlCode .= '<br>' . esc_html__( 'Download was published', 'paid-membership' ) . ': <a href=' . get_post_permalink( $post_id ) . '> #' . $post_id . ' ' . $name . '</a>';
 				}
 			} else {
 				$htmlCode .= '<br>Picture post creation failed!';
@@ -1596,7 +1332,7 @@ EOHTML;
 
 		static function imagecreatefromfile( $filename ) {
 			if ( ! file_exists( $filename ) ) {
-				throw new InvalidArgumentException( 'File "' . $filename . '" not found.' );
+				throw new InvalidArgumentException( 'File "' . esc_html( $filename ) . '" not found.' );
 			}
 
 			switch ( strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) ) ) {
@@ -1614,7 +1350,7 @@ EOHTML;
 				break;
 
 				default:
-					throw new InvalidArgumentException( 'File "' . $filename . '" is not valid jpg, png or gif image.' );
+					throw new InvalidArgumentException( 'File "' . esc_html( $filename ) . '" is not valid jpg, png or gif image.' );
 				break;
 			}
 
@@ -1669,14 +1405,14 @@ EOHTML;
 
 
 		static function updatePostThumbnail( $post_id, $overwrite = false, $verbose = false ) {
-			$options = get_option( 'VWpaidMembershipOptions' );
+			$options = self::getOptions();
 
 			// update post image
 			$picture = get_post_meta( $post_id, 'download-picture', true );
 
 			if ( $picture ) {
 				$imagePath = get_post_meta( intval( $picture ), 'picture-source-file', true );
-			}
+			} else $imagePath = '';
 
 			if ( ! $imagePath ) {
 				$imagePath = plugin_dir_path( __FILE__ ) . 'default_picture.png';
@@ -1740,135 +1476,19 @@ EOHTML;
 					$attach_data = wp_generate_attachment_metadata( $attach_id, $thumbPath );
 					wp_update_attachment_metadata( $attach_id, $attach_data );
 
-					if ( $verbose ) {
-						var_dump( $attach_data );
+					if ( $verbose ?? false ) {
+						// Attachment metadata is intentionally not rendered or logged in production.
 					}
 
-					if ( $width ) {
+					if ( $width ?? false ) {
 						update_post_meta( $post_id, 'picture-width', $width );
 					}
-					if ( $height ) {
+					if ( $height ?? false ) {
 						update_post_meta( $post_id, 'picture-height', $height );
 					}
 				}
 			}
 		}
-
-
-		function videowhisper_postdownloads( $atts ) {
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
-			$atts = shortcode_atts(
-				array(
-					'post'    => '',
-					'perpage' => '8',
-					'path'    => '',
-				),
-				$atts,
-				'videowhisper_postdownloads'
-			);
-
-			if ( ! $atts['post'] ) {
-				return 'No post id was specified, to manage post associated downloads.';
-			}
-
-			if ( $_GET['collection_upload'] ) {
-				$htmlCode .= '<A class="ui button" href="' . remove_query_arg( 'collection_upload' ) . '">Done Uploading Downloads</A>';
-			} else {
-				$htmlCode .= '<div class="w-actionbox color_alternate"><h3>Manage Downloads</h3>';
-
-				$channel = get_post( $atts['post'] );
-
-				if ( $atts['path'] ) {
-					$htmlCode .= '<p>Available ' . esc_html( $channel->post_title ) . ' downloads: ' . self::importFilesCount( sanitize_text_field( $channel->post_title ), self::extensions_download(), $atts['path'] ) . '</p>';
-				}
-
-				$link  = add_query_arg( array( 'collection_import' => sanitize_text_field( $channel->post_title ) ), get_permalink() );
-				$link2 = add_query_arg( array( 'collection_upload' => sanitize_text_field( $channel->post_title ) ), get_permalink() );
-
-				if ( $atts['path'] ) {
-					$htmlCode .= ' <a class="ui button" href="' . $link . '">Import</a> ';
-				}
-				$htmlCode .= ' <a class="ui button" href="' . $link2 . '">Upload</a> ';
-
-				$htmlCode .= '</div>';
-			}
-
-			$htmlCode .= '<h4>Downloads</h4>';
-
-			$htmlCode .= do_shortcode( '[videowhisper_downloads perpage="' . esc_attr( $atts['perpage'] ) . '" collection="' . esc_attr( $channel->post_name ) . '"]' );
-
-			return $htmlCode;
-		}
-
-
-		function videowhisper_postdownloads_process( $atts ) {
-
-			$atts = shortcode_atts(
-				array(
-					'post'      => '',
-					'post_type' => '',
-					'path'      => '',
-				),
-				$atts,
-				'videowhisper_postdownloads_process'
-			);
-
-			self::importFilesClean();
-
-			$htmlCode = '';
-
-			if ( $channel_upload = sanitize_file_name( $_GET['collection_upload'] ) ) {
-				$htmlCode .= do_shortcode( '[videowhisper_download_upload collection="' . $channel_upload . '"]' );
-			}
-
-			if ( $channel_name = sanitize_file_name( $_GET['collection_import'] ) ) {
-				$options = get_option( 'VWpaidMembershipOptions' );
-
-				$url = add_query_arg( array( 'collection_import' => $channel_name ), get_permalink() );
-
-				$htmlCode .= '<form id="videowhisperImport" name="videowhisperImport" action="' . $url . '" method="post">';
-
-				$htmlCode .= '<h3>Import <b>' . $channel_name . '</b> Downloads to Collection</h3>';
-
-				$htmlCode .= self::importFilesSelect( $channel_name, self::extensions_download(), $atts['path'] );
-
-				$htmlCode .= '<input type="hidden" name="collection" id="collection" value="' . $channel_name . '">';
-
-				// same category as post
-				if ( $atts['post'] ) {
-					$postID = $atts['post'];
-				} else { // search by name
-					global $wpdb;
-					if ( $atts['post_type'] ) {
-						$cfilter = "AND post_type='" . $atts['post_type'] . "'";
-					}
-					$postID = $wpdb->get_var( "SELECT ID FROM $wpdb->posts WHERE post_name = '" . $channel_name . "' $cfilter LIMIT 0,1" );
-				}
-
-				if ( $postID ) {
-					$cats = wp_get_post_categories( $postID );
-					if ( count( $cats ) ) {
-						$category = array_pop( $cats );
-					}
-					$htmlCode .= '<input type="hidden" name="category" id="category" value="' . $category . '">';
-				}
-
-				$htmlCode .= '<INPUT class="ui g-btn type_primary button button-primary" TYPE="submit" name="import" id="import" value="Import">';
-
-				$htmlCode .= ' <INPUT class="ui g-btn type_primary button button-primary" TYPE="submit" name="delete" id="delete" value="Delete">';
-
-				$htmlCode .= '</form>';
-			}
-
-			return $htmlCode;
-		}
-
-
-
-		// download shortcodes: end
-
 
 		// !permission functions
 
@@ -1890,7 +1510,6 @@ EOHTML;
 
 					return 0;
 		}
-
 
 		static function hasPriviledge( $csv ) {
 			// determines if user is in csv list (role, id, email)
@@ -1917,8 +1536,8 @@ EOHTML;
 			return 0;
 		}
 
-
 		static function hasRole( $role ) {
+
 			if ( ! is_user_logged_in() ) {
 				return false;
 			}
@@ -1945,23 +1564,34 @@ EOHTML;
 			return implode( ', ', $current_user->roles );
 		}
 
-
 		static function poweredBy() {
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
+			// Use static variable to track if it's been called already
+			static $already_included = false;
+			
+			if ($already_included) {
+				return '<!--poweredBy-already-included-->';
+			}
+			
+			$already_included = true;
+			$options = self::getOptions();
+			
+			$htmlCode = '';
 			$state = 'block';
-			if ( ! $options['videowhisper'] ) {
+			if (!$options['videowhisper']) {
 				$state = 'none';
 			}
-
-			return '<div id="VideoWhisper" style="display: ' . $state . ';"><div class="ui ' . esc_html( $options['interfaceClass'] ) . ' message">Managed with VideoWhisper <a href="https://ppvscript.com/micropayments/">MicroPayments - Paid Author Subscriptions, Content, Downloads, Membership</a>.</div></div>';
+			
+			$htmlCode .= '<div id="VideoWhisper" style="display: ' . esc_attr($state) . ';"><div class="ui ' . esc_attr($options['interfaceClass']) . ' message tiny"><i class="question icon"></i>This featured is powered by the free <a href="https://wordpress.org/plugins/paid-membership/">MicroPayments/FansPaysite: Wallet, Creator Subscriptions, Digital Assets, Membership</a> .</div></div>';
+			
+			$htmlCode .= self::scriptThemeMode($options);
+			
+			return $htmlCode;
 		}
 
 
 		// ! Custom Post Page
 
-		function single_template( $single_template ) {
+		static function single_template( $single_template ) {
 
 			if ( ! is_single() ) {
 				return $single_template;
@@ -1992,59 +1622,51 @@ EOHTML;
 
 
 
-		function download_page( $content ) {
+		static function download_page( $content ) {
 			if ( ! is_single() ) {
 				return $content;
 			}
 			$postID = get_the_ID();
 
-			$options = get_option( 'VWpaidMembershipOptions' );
+			$options = self::getOptions();
+			$addCode   = '';
+			$current_user = wp_get_current_user();
 
 			if ( get_post_type( $postID ) != $options['custom_post'] ) {
 				return $content;
 			}
 
 			if ( $options['pictureWidth'] ) {
-				$wCode = ' width="' . trim( $options['pictureWidth'] ) . '"';
+				$wCode = ' width="' . esc_attr( trim( $options['pictureWidth'] ) ) . '"';
 			} else {
 				$wCode = '';
 			}
 
-			$addCode .= '' . '[videowhisper_download download="' . $postID . '" embed="1"' . $wCode . ']';
+			$addCode .= '' . '[videowhisper_download download="' . intval( $postID ) . '" embed="1"' . $wCode . ']';
 
-			// collection
-			global $wpdb;
-
-			$terms = get_the_terms( $postID, $options['custom_taxonomy'] );
+				// collection
+				$terms = get_the_terms( $postID, $options['custom_taxonomy'] );
 
 			if ( $terms && ! is_wp_error( $terms ) ) {
-				$addCode .= '<div class="w-actionbox">';
-				foreach ( $terms as $term ) {
-					if ( class_exists( 'VWliveStreaming' ) ) {
-						if ( $options['vwls_channel'] ) {
-							$channelID = $wpdb->get_var( "SELECT ID FROM $wpdb->posts WHERE post_name = '" . $term->slug . "' and post_type='channel' LIMIT 0,1" );
+					$addCode .= '<div class="w-actionbox">';
+					foreach ( $terms as $term ) {
+						$channel_id = 0;
+						if ( class_exists( 'VWliveStreaming' ) && ! empty( $options['vwls_channel'] ) ) {
+							$channel = get_page_by_path( $term->slug, OBJECT, 'channel' );
+							$channel_id = $channel ? $channel->ID : 0;
+						}
 
-							if ( $channelID ) {
-								$addCode .= ' <a title="' . __( 'Channel', 'paid-membership' ) . ': ' . $term->name . '" class="ui button" href="' . get_post_permalink( $channelID ) . '">' . sanitize_text_field( $term->name ) . ' Channel</a> ';
+						if ( $channel_id ) {
+							$channel_url = get_permalink( $channel_id );
+							$addCode .= ' <a title="' . esc_attr( esc_html__( 'Channel', 'paid-membership' ) ) . ': ' . esc_attr( $term->name ) . '" class="ui button" href="' . esc_url( $channel_url ) . '">' . esc_html( sanitize_text_field( $term->name ) ) . ' ' . esc_html__( 'Channel', 'paid-membership' ) . '</a> ';
+							$addCode .= ' <a title="' . esc_attr( esc_html__( 'Channel', 'paid-membership' ) ) . ': ' . esc_attr( $term->name ) . '" class="ui videowhisper_playlist_channel button g-btn type_red size_small mk-button dark-color mk-shortcode two-dimension small" href="' . esc_url( $channel_url ) . '">' . esc_html( $term->name ) . ' ' . esc_html__( 'Channel', 'paid-membership' ) . '</a> ';
+
+							if ( ! VWliveStreaming::userPaidAccess( $current_user->ID, $channel_id ) ) {
+								return '<h4>' . esc_html__( 'Paid Channel Item', 'paid-membership' ) . '</h4><p>' . esc_html__( 'This video is only accessible after paying for channel', 'paid-membership' ) . ': <a class="button" href="' . esc_url( $channel_url ) . '">' . esc_html( sanitize_text_field( $term->slug ) ) . '</a></p>';
 							}
 						}
-					}
 
-					if ( class_exists( 'VWliveStreaming' ) ) {
-						if ( $options['vwls_channel'] ) {
-							$channelID = $wpdb->get_var( "SELECT ID FROM $wpdb->posts WHERE post_name = '" . $term->slug . "' and post_type='channel' LIMIT 0,1" );
-
-							if ( $channelID ) {
-								$addCode .= ' <a title="' . __( 'Channel', 'video-share-vod' ) . ': ' . $term->name . '" class="ui videowhisper_playlist_channel button g-btn type_red size_small mk-button dark-color  mk-shortcode two-dimension small" href="' . get_post_permalink( $channelID ) . '">' . $term->name . ' Channel</a> ';
-
-								if ( ! VWliveStreaming::userPaidAccess( $current_user->ID, $channelID ) ) {
-									return '<h4>Paid Channel Item</h4><p>This video is only accessible after paying for channel: <a class="button" href="' . get_permalink( $channelID ) . '">' . sanitize_text_field( $term->slug ) . '</a></p>';
-								}
-							}
-						}
-					}
-
-					$addCode .= ' <a title="' . __( 'Collection', 'paid-membership' ) . ': ' . $term->name . '" class="ui button" href="' . get_term_link( $term->slug, $options['custom_taxonomy'] ) . '">' . sanitize_text_field( $term->name ) . '</a> ';
+					$addCode .= ' <a title="' . esc_attr( esc_html__( 'Collection', 'paid-membership' ) ) . ': ' . esc_attr( $term->name ) . '" class="ui button" href="' . esc_url( get_term_link( $term->slug, $options['custom_taxonomy'] ) ) . '">' . esc_html( sanitize_text_field( $term->name ) ) . '</a> ';
 				}
 				$addCode .= '</div>';
 			}
@@ -2054,19 +1676,19 @@ EOHTML;
 				$views = 0;
 			}
 
-			$addCode .= '<div class="videowhisper_views">' . __( 'Download Views', 'paid-membership' ) . ': ' . $views . '</div>';
+			$addCode .= '<div class="videowhisper_views">' . esc_html__( 'Download Views', 'paid-membership' ) . ': ' . esc_html( $views ) . '</div>';
 
 			// ! show reviews
 			if ( $options['rateStarReview'] ) {
 				// tab : reviews
 				if ( shortcode_exists( 'videowhisper_review' ) ) {
-					$addCode .= '<h3>' . __( 'My Review', 'paid-membership' ) . '</h3>' . do_shortcode( '[videowhisper_review content_type="picture" post_id="' . $postID . '" content_id="' . $postID . '"]' );
+					$addCode .= '<h3>' . esc_html__( 'My Review', 'paid-membership' ) . '</h3>' . do_shortcode( '[videowhisper_review content_type="picture" post_id="' . intval( $postID ) . '" content_id="' . intval( $postID ) . '"]' );
 				} else {
-					$addCode .= 'Warning: shortcodes missing. Plugin <a target="_plugin" href="https://wordpress.org/plugins/rate-star-review/">Rate Star Review</a> should be installed and enabled or feature disabled.';
+					$addCode .= esc_html__( 'Warning: shortcodes missing. Plugin', 'paid-membership' ) . ' <a target="_plugin" href="https://wordpress.org/plugins/rate-star-review/">' . esc_html__( 'Rate Star Review', 'paid-membership' ) . '</a> ' . esc_html__( 'should be installed and enabled or feature disabled.', 'paid-membership' );
 				}
 
 				if ( shortcode_exists( 'videowhisper_reviews' ) ) {
-					$addCode .= '<h3>' . __( 'Reviews', 'paid-membership' ) . '</h3>' . do_shortcode( '[videowhisper_reviews post_id="' . $postID . '"]' );
+					$addCode .= '<h3>' . esc_html__( 'Reviews', 'paid-membership' ) . '</h3>' . do_shortcode( '[videowhisper_reviews post_id="' . intval( $postID ) . '"]' );
 				}
 			}
 
@@ -2077,43 +1699,45 @@ EOHTML;
 		// end: download page
 
 		// Register Custom Post Type
-		function download_post() {
+		static function download_post() {
 
 			$options = get_option( 'VWpaidMembershipOptions' );
 
 			// only if missing
-			if ( post_type_exists( $options['custom_post'] ) ) {
+			if ( post_type_exists( $options['custom_post'] ?? 'download' ) ) {
 				return;
 			}
 
-			if ( $options['downloads'] ) {
+			if ( $options['downloads'] ?? false ) {
 				if ( ! post_type_exists( $options['custom_post'] ) ) {
 					$labels = array(
 						'name'                     => _x( 'Downloads', 'Post Type General Name', 'paid-membership' ),
 						'singular_name'            => _x( 'Download', 'Post Type Singular Name', 'paid-membership' ),
-						'menu_name'                => __( 'Downloads', 'paid-membership' ),
-						'parent_item_colon'        => __( 'Parent Download:', 'paid-membership' ),
-						'all_items'                => __( 'All Downloads', 'paid-membership' ),
-						'view_item'                => __( 'View Download', 'paid-membership' ),
-						'add_new_item'             => __( 'Add New Download', 'paid-membership' ),
-						'add_new'                  => __( 'New Download', 'paid-membership' ),
-						'edit_item'                => __( 'Edit Download', 'paid-membership' ),
-						'update_item'              => __( 'Update Download', 'paid-membership' ),
-						'search_items'             => __( 'Search Downloads', 'paid-membership' ),
-						'not_found'                => __( 'No Downloads found', 'paid-membership' ),
-						'not_found_in_trash'       => __( 'No Downloads found in Trash', 'paid-membership' ),
+						'menu_name'                => esc_html__( 'Downloads', 'paid-membership' ),
+						'parent_item_colon'        => esc_html__( 'Parent Download:', 'paid-membership' ),
+						'all_items'                => esc_html__( 'All Downloads', 'paid-membership' ),
+						'view_item'                => esc_html__( 'View Download', 'paid-membership' ),
+						'add_new_item'             => esc_html__( 'Add New Download', 'paid-membership' ),
+						'add_new'                  => esc_html__( 'New Download', 'paid-membership' ),
+						'edit_item'                => esc_html__( 'Edit Download', 'paid-membership' ),
+						'update_item'              => esc_html__( 'Update Download', 'paid-membership' ),
+						'search_items'             => esc_html__( 'Search Downloads', 'paid-membership' ),
+						'not_found'                => esc_html__( 'No Downloads found', 'paid-membership' ),
+						'not_found_in_trash'       => esc_html__( 'No Downloads found in Trash', 'paid-membership' ),
 
 						// BuddyPress Activity
-						'bp_activity_admin_filter' => __( 'New download published', 'paid-membership' ),
-						'bp_activity_front_filter' => __( 'Downloads', 'paid-membership' ),
-						'bp_activity_new_post'     => __( '%1$s posted a new <a href="%2$s">download</a>', 'paid-membership' ),
-						'bp_activity_new_post_ms'  => __( '%1$s posted a new <a href="%2$s">download</a>, on the site %3$s', 'paid-membership' ),
+						'bp_activity_admin_filter' => esc_html__( 'New download published', 'paid-membership' ),
+						'bp_activity_front_filter' => esc_html__( 'Downloads', 'paid-membership' ),
+							/* translators: 1: Author name, 2: Download URL. */
+							'bp_activity_new_post'     => __( '%1$s posted a new <a href="%2$s">download</a>', 'paid-membership' ),
+							/* translators: 1: Author name, 2: Download URL, 3: Site name. */
+							'bp_activity_new_post_ms'  => __( '%1$s posted a new <a href="%2$s">download</a>, on the site %3$s', 'paid-membership' ),
 
 					);
 
 					$args = array(
-						'label'               => __( 'download', 'paid-membership' ),
-						'description'         => __( 'Downloads', 'paid-membership' ),
+						'label'               => esc_html__( 'download', 'paid-membership' ),
+						'description'         => esc_html__( 'Downloads', 'paid-membership' ),
 						'labels'              => $labels,
 						'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'custom-fields', 'page-attributes', 'buddypress-activity' ),
 						'taxonomies'          => array( 'category', 'post_tag' ),
@@ -2148,17 +1772,17 @@ EOHTML;
 
 					// Add new taxonomy, make it hierarchical (like categories)
 					$labels = array(
-						'name'              => _x( 'Collections', 'taxonomy general name' ),
-						'singular_name'     => _x( 'Collection', 'taxonomy singular name' ),
-						'search_items'      => __( 'Search Collections', 'paid-membership' ),
-						'all_items'         => __( 'All Collections', 'paid-membership' ),
-						'parent_item'       => __( 'Parent Collection', 'paid-membership' ),
-						'parent_item_colon' => __( 'Parent Collection:', 'paid-membership' ),
-						'edit_item'         => __( 'Edit Collection', 'paid-membership' ),
-						'update_item'       => __( 'Update Collection', 'paid-membership' ),
-						'add_new_item'      => __( 'Add New Collection', 'paid-membership' ),
-						'new_item_name'     => __( 'New Collection Name', 'paid-membership' ),
-						'menu_name'         => __( 'Collections', 'paid-membership' ),
+						'name'              => _x( 'Collections', 'taxonomy general name', 'paid-membership' ),
+						'singular_name'     => _x( 'Collection', 'taxonomy singular name', 'paid-membership' ),
+						'search_items'      => esc_html__( 'Search Collections', 'paid-membership' ),
+						'all_items'         => esc_html__( 'All Collections', 'paid-membership' ),
+						'parent_item'       => esc_html__( 'Parent Collection', 'paid-membership' ),
+						'parent_item_colon' => esc_html__( 'Parent Collection:', 'paid-membership' ),
+						'edit_item'         => esc_html__( 'Edit Collection', 'paid-membership' ),
+						'update_item'       => esc_html__( 'Update Collection', 'paid-membership' ),
+						'add_new_item'      => esc_html__( 'Add New Collection', 'paid-membership' ),
+						'new_item_name'     => esc_html__( 'New Collection Name', 'paid-membership' ),
+						'menu_name'         => esc_html__( 'Collections', 'paid-membership' ),
 					);
 
 					$args = array(
@@ -2177,7 +1801,7 @@ EOHTML;
 
 
 		// ! Content Access by Membership
-		function add_meta_boxes() {
+		static function add_meta_boxes() {
 
 			$options = get_option( 'VWpaidMembershipOptions' );
 
@@ -2187,7 +1811,7 @@ EOHTML;
 				if ( post_type_exists( trim( $postType ) ) ) {
 					add_meta_box(
 						'videowhisper_paid_membership',           // Unique ID
-						'Requires Membership / Role - Paid Membership & Content',  // Box title
+						'Requires Membership / Role by MicroPayments plugin',  // Box title
 						array( 'VWpaidMembership', 'meta_box_html' ),  // Content callback, must be of type callable
 						trim( $postType )                   // Post type
 					);
@@ -2196,7 +1820,7 @@ EOHTML;
 		}
 
 
-		function meta_box_html( $post ) {
+		static function meta_box_html( $post ) {
 
 			$postRoles = get_post_meta( $post->ID, 'vwpm_roles', true );
 
@@ -2216,6 +1840,7 @@ EOHTML;
 				$checkedCode1 = 'checked';
 			}
 
+			wp_nonce_field( 'vwpm_save_roles', 'vwpm_roles_nonce' );
 			?>
 	<div>
 	<input type="checkbox" id="vwpmRoles0" name="vwpmRoles[]" value="" class="postbox" <?php echo esc_attr( $checkedCode0 ); ?>>
@@ -2240,20 +1865,30 @@ EOHTML;
 				?>
 <div>
 <input type="checkbox" id="vwpmRoles<?php echo esc_attr( $roleName ); ?>" name="vwpmRoles[]" value="<?php echo esc_attr( $roleName ); ?>" class="postbox" <?php echo esc_attr( $checkedCode ); ?>>
-<label for="vwpmRoles<?php echo esc_attr( $roleName ); ?>"><?php echo esc_html( $roleName ); ?> (<?php echo esc_html( $roleLabel ); ?>) </label>
+<label for="vwpmRoles<?php echo esc_html( $roleName ); ?>"><?php echo esc_html( $roleName ); ?> (<?php echo esc_html( $roleLabel ); ?>) </label>
 </div>
 				<?php
 			}
 
 			?>
-	Use content Update button to save changes. Create new roles from <A href="admin.php?page=paid-membership&tab=membership">Paid Membership & Content levels</a>.
+	Use content Update button to save changes. Create new roles from <A href="admin.php?page=paid-membership&tab=membership">MicroPayments - Membership & Content : Site Membership Levels</a>.
 			<?php
 		}
 
 
-		function save_post( $post_id ) {
-			if ( array_key_exists( 'vwpmRoles', $_POST ) ) {
-				$vwpmRoles = (array) $_POST['vwpmRoles'];
+		static function save_post( $post_id ) {
+			if ( wp_is_post_revision( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+				return;
+			}
+
+			$posted_roles = wp_unslash( $_POST );
+			$nonce = isset( $posted_roles['vwpm_roles_nonce'] ) ? sanitize_text_field( $posted_roles['vwpm_roles_nonce'] ) : '';
+			if ( ! $nonce || ! wp_verify_nonce( $nonce, 'vwpm_save_roles' ) ) {
+				return;
+			}
+
+			if ( array_key_exists( 'vwpmRoles', $posted_roles ) ) {
+				$vwpmRoles = (array) $posted_roles['vwpmRoles'];
 
 				if ( ! is_array( $vwpmRoles ) ) {
 					$vwpmRoles = array();
@@ -2271,61 +1906,146 @@ EOHTML;
 		}
 
 
-		static function any_in_array( $array1, $array2 ) {
-			foreach ( $array1 as $value ) {
-				if ( in_array( $value, $array2 ) ) {
-					return true;
-				}
-			}
-				return false;
-		}
-
-		static function durationLabel( $days ) {
+		static function durationLabel( $days, $recurring = 1 ) {
+			
+			switch ( $recurring )
+			{
+				case 1:
+			
 			switch ( $days ) {
 				case 0:
-					return __( 'One time', 'paid-membership' );
+					return esc_html__( 'One time', 'paid-membership' );
+
+				case 7:
+					return esc_html__( 'Weekly', 'paid-membership' );
+
+				case 14:
+					return esc_html__( 'Biweekly', 'paid-membership' );
 
 				case 30:
-					return __( 'Monthly', 'paid-membership' );
+					return esc_html__( 'Monthly', 'paid-membership' );
 
 				case 365:
-					return __( 'Yearly', 'paid-membership' );
+					return esc_html__( 'Yearly', 'paid-membership' );
 
 				default:
 					return sprintf( ___( 'Each %s Days', 'paid-membership' ), $days );
 			}
-		}
+				case 0:
+					switch ( $days ) {
+				case 0:
+					return esc_html__( 'Lifetime', 'paid-membership' );
 
-		function humanHours( $hours ) {
-			if ( ! $hours ) {
-				return __( 'lifetime', 'video-share-vod' );
+				case 7:
+					return esc_html__( '1 Week', 'paid-membership' );
+
+				case 14:
+					return esc_html__( '2 Weeks', 'paid-membership' );
+
+				case 30:
+					return esc_html__( '1 Month', 'paid-membership' );
+
+				case 365:
+					return esc_html__( '1 Year', 'paid-membership' );
+
+				default:
+					return sprintf( ___( '%s Days', 'paid-membership' ), $days );
 			}
-			return $hours . ' ' . __( 'hours', 'video-share-vod' );
+				}
 		}
 
-		function the_content( $content ) {
+		static function humanHours( $hours ) {
+			if ( ! $hours ) {
+				return esc_html__( 'lifetime', 'paid-membership' );
+			}
+			return $hours . ' ' . esc_html__( 'hours', 'paid-membership' );
+		}
+
+		static function the_comments_hide($comments)
+		{
+			return [];
+		}
+
+		static function limitComments($postID, $options = null)
+		{
+			if ( ! $options ) {
+				$options = self::getOptions();
+			}
+
+			if ($options['commentsLimit'] ?? false) 
+			{
+
+			//get post owner id : author can add unlimited comments
+			$post = get_post($postID);
+			if (get_current_user_id() == $post->post_author ) return '<div class="ui message">' . esc_html__( 'As content owner, you can add unlimited comments.', 'paid-membership' ) . '</div>';  //author can post unlimited comments
+
+			//comments limit
+			$commentsLimit = intval($options['commentsLimit']);
+
+			//count user comments
+			$args = array(
+				'user_id' => get_current_user_id(),
+				'post_id' => $postID,
+			);
+
+			//get number of comments for $args 
+			$comments = get_comments($args);
+			$commentsCount = count($comments);
+
+			if ($commentsCount >= $commentsLimit) {
+				add_filter( 'comments_open', '__return_false' );
+				return '<div class="ui warning message" ><i class="comments icon"></i>' . esc_html__( 'You can not add more comments. Comments limit:', 'paid-membership' ) . ' ' . $commentsLimit . '</div>';
+			}
+
+			}
+
+			return; //no limit 
+		}
+
+		static function hideComments($postID, $options = null)
+		{
+			if ( ! $options ) {
+				$options = self::getOptions();
+			}
+
+			if ($options['commentsAccess'] ?? false) return '<div class="ui message"><i class="comments icon"></i>' . esc_html__( 'Comments are shown.', 'paid-membership' ) . '</div>';
+
+			add_filter( 'the_comments', array( 'VWpaidMembership', 'the_comments_hide') );
+			add_filter( 'comments_open', '__return_false' );
+
+			return '<div class="ui message"><i class="comments icon"></i>' . esc_html__( 'Comments are also hidden, with content.', 'paid-membership' ) . '</div>';
+		}
+
+		static function the_content( $content ) {
 			// ! content page
 
 			if ( ! is_single() && ! is_page() ) {
 				return $content; // listings
 			}
-			$postID = get_the_ID();
 
-			$options = get_option( 'VWpaidMembershipOptions' );
+			$postID = get_the_ID();
+			$type = get_post_type( $postID );
+
+			$options = self::getOptions();
 
 			$preContent  = '';
 			$preContent2 = '';
+			$afterContent = '';
 
 			$current_user = wp_get_current_user();
 
+
+			//if paid content type, check if premium
+			$postTypes = explode( ',', $options['postTypesPaid'] );
+			foreach ( $postTypes as $postType ) if ( $type == trim( $postType ) ) self::isPremium($postID);
+
+			//donations
 			$vw_donations = get_post_meta( $postID, 'vw_donations', true );
 
 			// donate for content
 			if ( $options['postTypesDonate'] ) {
 				if ( $vw_donations != 'disabled' ) {
 					$author = get_post_field( 'post_author', $postID );
-
-					$type = get_post_type( $postID );
 
 					$postTypes = explode( ',', $options['postTypesDonate'] );
 					foreach ( $postTypes as $postType ) {
@@ -2342,26 +2062,111 @@ EOHTML;
 				}
 			}
 
+					//subscribe to content
+		if ( $options['postTypesSubscribe'] ?? false ) {
+			$author = get_post_field( 'post_author', $postID );
+			//get author login
+			$creator = get_the_author_meta( 'user_login', $author );
+
+			//check if author has subscriptions defined
+			$subscriptions = get_user_meta( $author, 'vw_provider_subscriptions', true );
+
+			if ($subscriptions)
+			{
+			$postTypes = explode( ',', $options['postTypesDonate'] );
+			foreach ( $postTypes as $postType ) 
+				if ( $type == trim( $postType ) )
+				{
+			$preContent .= '<a class="ui ' . esc_attr($options['interfaceClass']) . ' button tiny compact pink" href="' . esc_url(add_query_arg( 'creator', urlencode($creator) , get_permalink( $options['p_videowhisper_client_subscribe'] ) )) . '"><i class="unlock icon"></i>' . esc_html__( 'Subscribe', 'paid-membership' ) .  '</a>';
+				break;
+				}
+			}
+		}
+				//authors box
+				if ( $options['postTypesAuthors'] ) {	
+	
+					$postTypes = explode( ',', $options['postTypesAuthors'] );
+					foreach ( $postTypes as $postType ) {
+						if ( $type == trim( $postType ) ) {
+
+							$afterContent .= '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment">' . esc_html__( 'Author', 'paid-membership' ) . ': <i class="user md icon"></i>';
+
+							$authorID = get_post_field( 'post_author', $postID );
+							if (function_exists('bp_core_get_userlink')) $afterContent .= bp_core_get_userlink( $authorID );
+							else $afterContent.= '<a href="' . get_author_posts_url( $authorID ) . '">' . get_the_author_meta( 'display_name', $authorID ) . '</a>';
+
+							//remove this user as coauthor, also checking wp nonce
+							if ( isset( $_GET['removeCoauthor'], $_GET['nonce'] ) && absint( wp_unslash( $_GET['removeCoauthor'] ) ) === (int) $postID ) {
+								$remove_coauthor_nonce = sanitize_text_field( wp_unslash( $_GET['nonce'] ) );
+								if ( wp_verify_nonce( $remove_coauthor_nonce, 'removeCoauthor' ) ) {
+									$coauthors = get_post_meta( $postID, 'vw_coauthors', true );
+									if (!is_array($coauthors)) $coauthors = array();
+									if (isset($coauthors[$current_user->ID])) unset($coauthors[$current_user->ID]);
+									update_post_meta( $postID, 'vw_coauthors', $coauthors );
+									$afterContent .= '<br>' . esc_html__( 'You removed yourself from coauthors.', 'paid-membership' );
+								}
+							}
+
+							$coauthors = get_post_meta( $postID, 'vw_coauthors', true );
+							if (!is_array($coauthors)) $coauthors = array();
+
+							if (count($coauthors))
+							{
+								$afterContent .= '<br>' . esc_html__( 'Coauthors', 'paid-membership' ) . ': ';
+								foreach ($coauthors as $coauthorID => $coauthorPercent)
+								{
+									$afterContent .= '<i class="user md icon"></i>';
+									if (function_exists('bp_core_get_userlink')) $afterContent .= bp_core_get_userlink( $coauthorID );
+									else $afterContent.= '<a href="' . get_author_posts_url( $coauthorID ) . '">' . get_the_author_meta( 'display_name', $coauthorID ) . '</a>';
+									$afterContent .= ' '. esc_html($coauthorPercent) . '%, ';
+								}
+								$afterContent = substr($afterContent, 0, -2);
+
+								//if current user is coauthor add a link to remove himself, from this page, also using wp nonce
+								//if (in_array($current_user->ID, array_keys($coauthors)))
+								if (self::isCoauthor($current_user->ID , $postID))
+								{
+									$nonce = wp_create_nonce('removeCoauthor');
+									$removeUrl = esc_url(add_query_arg( 
+										array( 
+											'removeCoauthor' => $postID, 
+											'coauthorID' => $current_user->ID, 
+											'nonce' => $nonce 
+										), 
+										get_permalink( $postID ) 
+									));
+									$afterContent .= '<br><a href="' . $removeUrl . '"><i class="delete icon"></i>' . esc_html__( 'Remove me as coauthor', 'paid-membership' ) . '</a>';
+								}
+							}
+
+						
+
+							$afterContent .= '</div>';
+						} 
+					}
+				}
+	
+
+
 			// edit content
-			if ( $current_user->ID && $options['postTypesEdit'] && $options['p_videowhisper_content_edit'] ) {
+			if ( $current_user->ID && $options['postTypesEdit'] && ( $options['p_videowhisper_content_edit'] ?? false )) {
 				$author = get_post_field( 'post_author', $postID );
 
 				if ( $author == $current_user->ID ) {
-					$type = get_post_type( $postID );
 
 					$postTypes = explode( ',', $options['postTypesEdit'] );
 					foreach ( $postTypes as $postType ) {
 						if ( $type == trim( $postType ) ) {
 							self::enqueueUI();
-							$preContent .= '<a class="ui ' . $options['interfaceClass'] . ' button" href="' . add_query_arg( 'editID', $postID, get_permalink( $options['p_videowhisper_content_edit'] ) ) . '"><i class="edit icon"></i> ' . __( 'Edit', 'paid-membership' ) . ' ' . ucwords( $type ) . ' </a>';
+							$preContent .= '<a class="ui ' . esc_attr($options['interfaceClass']) . ' button tiny compact" href="' . esc_url(add_query_arg( 'editID', $postID, get_permalink( $options['p_videowhisper_content_edit'] ) )) . '"><i class="edit icon"></i> ' . esc_html__( 'Edit', 'paid-membership' ) . ' ' . esc_html(ucwords( $type )) . ' </a>';
 
 							if ( $options['p_videowhisper_content_seller'] ) {
-								$preContent .= ' <a class="ui ' . $options['interfaceClass'] . ' button" href="' . get_permalink( $options['p_videowhisper_content_seller'] ) . '"><i class="boxes icon"></i>' . __( 'My Assets', 'paid-membership' ) . '</a> ';
+								$preContent .= ' <a class="ui ' . esc_attr($options['interfaceClass']) . ' button tiny compact" href="' . get_permalink( $options['p_videowhisper_content_seller'] ) . '"><i class="boxes icon"></i>' . esc_html__( 'My Assets', 'paid-membership' ) . '</a> ';
 							}
 
 							// owner gets content
 							if ( ! strstr( $content, $preContent ) ) {
-								return $preContent . $preContent2 . $content . '<div class="ui ' . $options['interfaceClass'] . ' segment">* ' . __( 'You are the owner of this content.', 'paid-membership' ) . ' ' . __( 'Access Price', 'paid-membership' ) . self::poweredBy();
+								return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small message"><i class="user md icon"></i>' . esc_html__( 'You are the owner of this content.', 'paid-membership' ). '</div>' . $afterContent . self::poweredBy();
 							} else {
 								return '<!-- VideoWhisper.com MicroPayments : Duplicate Filter Detected -->' . $content;
 							}
@@ -2370,7 +2175,13 @@ EOHTML;
 				}
 			}
 
-			// subscription to author required
+			//external manage: display content and buying options as restrictions are externally managed
+			$externalManage  = 0 ;
+			$postTypes = explode( ',', $options['postTypesExternal'] );
+			foreach ( $postTypes as $postType ) if ( $type == trim( $postType ) ) $externalManage = 1;
+
+
+			// subscription to author required 
 			$content_tier = get_post_meta( $postID, 'vw_subscription_tier', true );
 			if ( $content_tier ) {
 				$authorID = get_post_field( 'post_author', $postID );
@@ -2382,7 +2193,9 @@ EOHTML;
 				}
 
 				if ( $client_tier >= $content_tier ) { // client gets content per subscription, higher tiers include lower content
-					return $preContent . $preContent2 . $content;
+					$afterContent .= self::limitComments($postID, $options); //also limit comments
+					$afterContent = '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"><i class="unlock icon"></i>' . esc_html__( 'You have access to this content, by subscription.', 'paid-membership' ). '</div>' . $afterContent;
+					return $preContent . $preContent2 . $content . $afterContent . self::poweredBy();
 				}
 
 				// else show subscription info
@@ -2392,8 +2205,8 @@ EOHTML;
 
 				$author   = get_userdata( $authorID );
 				$userCode = $author->display_name ? $author->display_name : $author->user_login;
-				if ( function_exists( 'bp_core_get_user_domain' ) ) {
-					$userCode = '<a href="' . bp_core_get_user_domain( $author->ID ) . '"  title="' . bp_core_get_user_displayname( $author->ID ) . '"> ' . bp_core_fetch_avatar(
+				if ( function_exists( 'bp_members_get_user_url' ) ) {
+					$userCode = '<a href="' . bp_members_get_user_url( $author->ID ) . '"  title="' . bp_core_get_user_displayname( $author->ID ) . '"> ' . bp_core_fetch_avatar(
 						array(
 							'item_id' => $author->ID,
 							'type'    => 'full',
@@ -2402,88 +2215,177 @@ EOHTML;
 					) . ' ' . $author->display_name . ' </a>';
 				}
 
-				$preContent3 = '<div class="ui ' . $options['interfaceClass'] . ' orange segment"> <i class="lock icon"></i> ' . __( 'This content is available with author subscription.', 'paid-membership' ) . '<br>' . $userCode;
-				if ( array_key_exists( $content_tier, $subscriptions ) ) {
-					$preContent3 .= '<div class="header">' . $subscriptions[ $content_tier ]['name'] . ( $content_tier > 1 ? ' <div class="ui small label">(' . __( 'tier', 'paid-membership' ) . ' ' . $content_tier . ')</div>' : '' ) . ' <div class="ui green tag label"> <i class="unlock icon"></i>' . $subscriptions[ $content_tier ]['price'] . $options['currency'] . ' ' . self::durationLabel( $subscriptions[ $content_tier ]['duration'] ) . '</div></div> <div>' . htmlspecialchars( $subscriptions[ $content_tier ]['description'] ) . '</div>';
+				$preContent3 = '<div class="ui ' . esc_attr($options['interfaceClass']) . ' orange segment"> <i class="lock icon"></i> ' . esc_html__( 'This content is available with author subscription.', 'paid-membership' ) . '<br>' . $userCode;
+				if ( is_array( $subscriptions ) && array_key_exists( $content_tier, $subscriptions ) ) {
+					$preContent3 .= '<div class="header">' . esc_html($subscriptions[ $content_tier ]['name']) . ( $content_tier > 1 ? ' <div class="ui small label">(' . esc_html__( 'tier', 'paid-membership' ) . ' ' . esc_html($content_tier) . ')</div>' : '' ) . ' <div class="ui green tag label"> <i class="unlock icon"></i>' . esc_html($subscriptions[ $content_tier ]['price']) . esc_html($options['currency']) . ' ' . esc_html(self::durationLabel( $subscriptions[ $content_tier ]['duration'] )) . '</div></div> <div>' . htmlspecialchars( $subscriptions[ $content_tier ]['description'] ) . '</div>';
 				} else {
 					$preContent3 .= '</h4>';
 				}
 
 				if ( $options['p_videowhisper_client_subscribe'] ) {
-					$preContent3 .= '<br><a class="ui ' . $options['interfaceClass'] . ' button" href="' . add_query_arg( 'author', $author->user_login, get_permalink( $options['p_videowhisper_client_subscribe'] ) ) . '"><i class="unlock icon"></i>' . __( 'See Subscriptions', 'paid-membership' ) . '</a>';
+					$preContent3 .= '<br><a class="ui ' . esc_attr($options['interfaceClass']) . ' button" href="' . esc_url(add_query_arg( 'creator', urlencode($author->user_login), get_permalink( $options['p_videowhisper_client_subscribe'] ) )) . '"><i class="unlock icon"></i>' . esc_html__( 'See Subscriptions', 'paid-membership' ) . '</a>';
 				}
 
 				$preContent3 .= '</div>';
 
 				$preContent2 = $preContent3 . $preContent2;
+				
 				// do not returt yet, as content could be purchased
 			}
 
+			$requiresPurchase = 0;
+			
 			// micropayments paid content
 			$mPriceM = get_post_meta( $postID, 'micropayments_price', true );
 			if ( $mPriceM ) {
-				$mPrice = number_format( $mPriceM, 2 );
+				$mPrice = number_format( $mPriceM, 2, '.', ''  );
 			} else {
 				$mPrice = 0;
 			}
 
 			if ( $mPrice ) {
-				if ( 0 == $current_user->ID ) { // visitor gets login button
-					self::enqueueUI();
-					return $preContent . $preContent2 . '<div class="ui ' . $options['interfaceClass'] . ' segment red warning"> <i class="shopping cart icon"></i> ' . $options['paidMessage'] . '<br>' . __( 'Access Price', 'paid-membership' ) . ': ' . $mPrice . ' ' . __( 'Duration', 'paid-membership' ) . ': ' . self::humanHours( $mDuration ) . '<BR><a class="ui button primary qbutton" href="' . wp_login_url() . '">' . __( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . wp_registration_url() . '">' . __( 'Register', 'paid-membership' ) . '</a>' . '</div>' . self::poweredBy();
+				
+				self::enqueueUI();
+
+				$requiresPurchase = 1;
+
+				$mDuration = intval( get_post_meta( $postID, 'micropayments_duration', true ) ); // hours
+
+				if ( 0 == $current_user->ID ) { 
+
+					//hide comments
+					$afterContent .= self::hideComments($postID, $options);
+
+					// visitor gets login button
+					return $preContent . $preContent2 . '<div class="ui inverted segment red"> <i class="shopping cart icon"></i> &nbsp; ' . esc_html($options['paidMessage']) . '<div> ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div><a class="ui button primary qbutton" href="' . esc_url(wp_login_url()) . '">' . esc_html__( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . esc_url(wp_registration_url()) . '">' . esc_html__( 'Register', 'paid-membership' ) . '</a>' . '</div>' . $afterContent . self::poweredBy();
 				}
 
-					$mDuration = intval( get_post_meta( $postID, 'micropayments_duration', true ) ); // hours
 
-				if ( $_GET['purchaseID'] == $postID && $_GET['verifyPurchase'] ) {
-					if ( ! wp_verify_nonce( $_GET['verifyPurchase'], 'purchase' . $postID ) ) {
+				  if ( isset( $_GET['purchaseID'], $_GET['verifyPurchase'] ) && absint( wp_unslash( $_GET['purchaseID'] ) ) === (int) $postID ) {
+					//start purchase
+					$purchase_nonce = sanitize_text_field( wp_unslash( $_GET['verifyPurchase'] ) );
+					if ( ! wp_verify_nonce( $purchase_nonce, 'purchase' . $postID ) ) {
+						
+						$afterContent .= self::hideComments($postID, $options); //also hide comments
+
 						return 'Security Error: Incorrect verification nonce!';
 					}
 
+				//detect purchase, avoid duplicate
+				$clientPurchase = intval( get_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, true ) ); // get purchase expiration
+				if ( $clientPurchase > 0 ) {
+					if ( $clientPurchase < time() ) 
+					{  // expired
+						delete_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID );
+						$clientPurchase = 0;
+					}
+				}
+				
+				//already purchased: return
+					if ($clientPurchase) {
+						$afterContent .= self::limitComments($postID, $options); //also hide comments
+						return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"><i class="shopping cart icon"></i>' . esc_html__('You already purchased this content.', 'paid-membership') . ' ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div>' . $afterContent .  self::poweredBy();
+					}
+
+					//check balance
 					if ( self::balance( $current_user->ID ) < $mPrice ) {
 						self::enqueueUI();
-						return $preContent . $preContent2 . '<div class="ui ' . $options['interfaceClass'] . ' segment red warning"> <i class="shopping cart icon"></i>' . __( 'Insufficient funds!', 'paid-membership' ) . '</div>' . self::poweredBy();
+
+						$afterContent .= self::hideComments($postID, $options); //also hide comments
+						return $preContent . $preContent2 . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' segment red warning"> <i class="shopping cart icon"></i>' . esc_html__( 'Insufficient funds!', 'paid-membership' ) . '</div>' . $afterContent . self::poweredBy();
 					}
 						$authorID = get_post_field( 'post_author', $postID );
+						
+					//ratio paid to author (rest is site profit)
+					$contentRatio = round( $options['contentRatio'], 3) ;
+					if (!$contentRatio) $contentRatio = 1;
 
+					$receivable =  $mPrice * $contentRatio;
+					$remaining = $receivable; //all amount if there's no coauthors
+					
 					// transactions
-						self::transaction( 'micropayments_purchase', $current_user->ID, - $mPrice, 'Purchase of <a href="' . get_permalink( $postID ) . '">#' . $postID . '</a> ' . __( 'Duration', 'paid-membership' ) . ': ' . self::humanHours( $mDuration ) );
-						self::transaction( 'micropayments_sale', $authorID, $mPrice, ' Sale to ' . $current_user->display_name . ' of <a href="' . get_permalink( $postID ) . '">#' . $postID . '</a> ' . __( 'Duration', 'paid-membership' ) . ': ' . self::humanHours( $mDuration ) );
+						self::transaction( 'micropayments_purchase', $current_user->ID, - $mPrice, 'Purchase of <a href="' . get_permalink( $postID ) . '">#' . $postID . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) );
+
+						//coauthors
+						$coauthors = get_post_meta( $postID, 'vw_coauthors', true );
+						if (!is_array($coauthors)) $coauthors = array();
+
+						$coauthorsTotal = 0;
+						if (count($coauthors)) foreach ($coauthors as $coauthorID => $coauthorPercent)
+						{
+							$coreceivable = $receivable * $coauthorPercent / 100;
+
+							if ( $coauthorsTotal + $coreceivable < $receivable ) //double check to avoid paying more than available
+							{
+							self::transaction( 'micropayments_cosale', $authorID,  $coreceivable , ' Coauthor ' . esc_html($coauthorPercent) . '% sale to ' . esc_html($current_user->display_name) . ' of <a href="' . get_permalink( $postID ) . '">#' . esc_html($postID) . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) );
+
+							$coauthorsTotal += $coreceivable;
+							$remaining -= $coreceivable; //reduce remaining
+							}
+						}
+			
+						self::transaction( 'micropayments_sale', $authorID, $remaining , ' Sale to ' . esc_html($current_user->display_name) . ' of <a href="' . get_permalink( $postID ) . '">#' . esc_html($postID) . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . ( $coauthorsTotal ? ' - Coauthors: ' . esc_html($coauthorsTotal) : '' ) ) ;
 
 						$newPurchase = -1;  // lifetime
 					if ( $mDuration ) {
 						$newPurchase = time() + $mDuration * 3600;
 					}
 						update_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, $newPurchase );
+						
+						//update purchase list
+						$purchases = get_user_meta( $current_user->ID, 'vw_client_purchase_list', true );
+						if (!is_array($purchases)) $purchases = array();
+						$purchases[$postID] = $newPurchase;
+						update_user_meta( $current_user->ID, 'vw_client_purchase_list', $purchases );
+						
 				} //end pruchase
 
 					// owner gets content without purchasing
 					$authorID = get_post_field( 'post_author', $postID );
 				if ( $current_user->ID == $authorID ) {
-					return $preContent . $preContent2 . $content . '<div class="ui ' . $options['interfaceClass'] . ' segment"> <i class="shopping cart icon"></i>' . __( 'Other users can see your content after purchasing access.', 'paid-membership' ) . ' ' . __( 'Access Price', 'paid-membership' ) . ': ' . $mPrice . ' ' . __( 'Duration', 'paid-membership' ) . ': ' . self::humanHours( $mDuration ) . '</div>' . self::poweredBy();
+					return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="user md icon"></i>' . esc_html__( 'Accessing as content owner.', 'paid-membership' ) . '<br><i class="shopping cart icon"></i>' . esc_html__( 'Other users can see this content after purchasing access.', 'paid-membership' ) . ( isset($mPrice) ?  ' ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) : '' ) . '</div>' . $afterContent . self::poweredBy();
 				}
+				
+				if (self::isModerator($current_user->ID , $options , $current_user)) return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="user md icon"></i>' . esc_html__( 'Accessing as moderator.', 'paid-membership' ) . '<br><i class="shopping cart icon"></i>' . esc_html__( 'Other users can see this content after purchasing access.', 'paid-membership' ) . ( isset($mPrice) ?  ' ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) : '' ) . '</div>' . $afterContent . self::poweredBy();
 
-					$clientPurchase = intval( get_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, true ) ); // get purchase expiration
+				if (self::isCoauthor($current_user->ID , $postID)) return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="user md icon"></i>' . esc_html__( 'Accessing as coauthor.', 'paid-membership' ) . '<br><i class="shopping cart icon"></i>' . esc_html__( 'Other users can see this content after purchasing access.', 'paid-membership' ) . ( isset($mPrice) ?  ' ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) : '' ) . '</div>' . $afterContent . self::poweredBy();
+				
+				//detect purchase, again after buying
+				$clientPurchase = intval( get_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, true ) ); // get purchase expiration
 				if ( $clientPurchase > 0 ) {
-					if ( $clientPurchase < time() ) {  // expired
-										delete_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID );
+					if ( $clientPurchase < time() ) 
+					{  // expired
+						delete_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID );
 						$clientPurchase = 0;
 					}
 				}
+				
 
+				//buyer gets content
 				if ( $clientPurchase ) {
-					return $preContent . $preContent2 . $content . '<div class="ui ' . $options['interfaceClass'] . ' segment"> <i class="shopping cart icon"></i>* ' . __( 'You purchased this content.', 'paid-membership' ) . ' ' . __( 'Access Price', 'paid-membership' ) . ': ' . $mPrice . ' ' . __( 'Duration', 'paid-membership' ) . ': ' . self::humanHours( $mDuration ) . '</div>' . self::poweredBy();
+					$afterContent .= self::limitComments($postID, $options); //also limit comments
+					return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"> <i class="shopping cart icon"></i>' . esc_html__( 'You purchased this content.', 'paid-membership' ) . ' ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div>' . $afterContent . self::poweredBy();
 				} else {
-					self::enqueueUI();
 
+					//hide comments
+					$afterContent .= self::hideComments($postID, $options);
+
+					//rest get buy button
 					if ( self::balance( $current_user->ID ) < $mPrice ) {
-						$buttonCode = __( 'Insufficient Funds', 'paid-membership' );
+						$buttonCode = '<div class="ui label">' . esc_html__( 'Insufficient Funds', 'paid-membership' ) . '</div>';
 					} else {
-								$purchaseURL = wp_nonce_url( add_query_arg( 'purchaseID', $postID, self::getCurrentURL() ), 'purchase' . $postID, 'verifyPurchase' );
-								$buttonCode  = '<a class="ui button" href="' . $purchaseURL . '"><i class="shopping cart icon"></i>' . __( 'Purchase Access', 'ppv-live-webcams' ) . '</a>';
+								$purchaseURL = wp_nonce_url( 
+									add_query_arg( 'purchaseID', $postID, self::getCurrentURL() ), 
+									'purchase' . $postID, 
+									'verifyPurchase' 
+								);
+								$buttonCode = '<a class="ui button" href="' . esc_url($purchaseURL) . '"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</a>';
 					}
+					
+					if (! self::rolesUser( $options['rolesBuyer'], $current_user ) ) $buttonCode = 'Buyer features not enabled for your role!';
 
-					return $preContent . $preContent2 . '<div class="ui ' . $options['interfaceClass'] . ' segment red warning"> <i class="shopping cart icon"></i> ' . $options['paidMessage'] . '<br>' . do_shortcode( '[videowhisper_wallet]' ) . $buttonCode . __( 'Access Price', 'paid-membership' ) . ': ' . $mPrice . ' ' . __( 'Duration', 'paid-membership' ) . ': ' . self::humanHours( $mDuration ) . '</div>' . self::poweredBy();
+					//user buy button
+					return $preContent . $preContent2 . '<div class="ui inverted segment red warning"> <i class="shopping cart icon"></i> &nbsp; ' . esc_html($options['paidMessage']) . '<br>' . do_shortcode( '[videowhisper_wallet]' ) . ' ' . $buttonCode . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div>' . $afterContent . self::poweredBy();
 				}
 			}
 
@@ -2494,19 +2396,24 @@ EOHTML;
 					$price      = get_post_meta( $postID, 'vw_micropay_price', true );
 
 					if ( $product_id && $price ) { // paid item
+						
+						$requiresPurchase = 1;
+						
 						if ( 0 == $current_user->ID ) { // visitor
 							self::enqueueUI();
-							return $preContent . $preContent2 . '<div class="ui ' . $options['interfaceClass'] . ' segment red warning"> <i class="shopping cart icon"></i> ' . $options['paidMessage'] . '<p><a class="ui button" href="' . get_permalink( $product_id ) . '"><i class="shopping cart icon"></i> ' . __( 'View Product', 'paid-membership' ) . '</a></p>' . '<BR><a class="ui button primary qbutton" href="' . wp_login_url() . '">' . __( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . wp_registration_url() . '">' . __( 'Register', 'paid-membership' ) . '</a>' . '</div>' . self::poweredBy();
+							$afterContent .= self::hideComments($postID, $options); //also hide comments
+							return $preContent . $preContent2 . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' segment red warning"> <i class="shopping cart icon"></i> ' . esc_html($options['paidMessage']) . '<p><a class="ui button" href="' . esc_url(get_permalink( $product_id )) . '"><i class="shopping cart icon"></i> ' . esc_html__( 'View Product', 'paid-membership' ) . '</a></p>' . '<BR><a class="ui button primary qbutton" href="' . esc_url(wp_login_url()) . '">' . esc_html__( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . esc_url(wp_registration_url()) . '">' . esc_html__( 'Register', 'paid-membership' ) . '</a>' . '</div>' . $afterContent . self::poweredBy();
 						}
 
 						// owner gets content without purchasing
 						$authorID = get_post_field( 'post_author', $postID );
 						if ( $current_user->ID == $authorID ) {
-							return $preContent . $preContent2 . $content . '<div class="ui ' . $options['interfaceClass'] . ' segment"> <i class="shopping cart icon"></i>' . __( 'Other users can see your content after purchasing access product.', 'paid-membership' ) . '<p><a class="ui button" href="' . get_permalink( $product_id ) . '"><i class="shopping cart icon"></i> ' . __( 'View Product', 'paid-membership' ) . '</a></p>' . '</div>' . self::poweredBy();
+							return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="shopping cart icon"></i>' . esc_html__( 'Other users can see your content after purchasing access product.', 'paid-membership' ) . '<p><a class="ui button" href="' . esc_url(get_permalink( $product_id )) . '"><i class="shopping cart icon"></i> ' . esc_html__( 'View Product', 'paid-membership' ) . '</a></p>' . '</div>' . $afterContent . self::poweredBy();
 						}
 
-						// GET USER ORDERS (COMPLETED)
-						$customer_orders = get_posts(
+							// GET USER ORDERS (COMPLETED)
+							// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- WooCommerce stores the order customer in its documented metadata.
+							$customer_orders = get_posts(
 							array(
 								'numberposts' => -1,
 								'meta_key'    => '_customer_user',
@@ -2515,7 +2422,8 @@ EOHTML;
 								// 'post_status' => array_keys( wc_get_is_paid_statuses() ),
 								'post_status' => 'wc-completed', // Only orders with "completed" status
 							)
-						);
+							);
+							// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 
 						$purchasedProduct = 0;
 
@@ -2535,19 +2443,37 @@ EOHTML;
 						}
 
 						if ( $purchasedProduct ) {
-							return $preContent . $preContent2 . $content . '<div class="ui message">*' . __( 'You purchased this content product.', 'paid-membership' ) . '</div>' . self::poweredBy();
+							$afterContent .= self::limitComments($postID, $options); //also limit comments
+							return $preContent . $preContent2 . $content . '<div class="ui message"><i class="shopping cart icon"></i>' . esc_html__( 'You purchased this content product.', 'paid-membership' ) . '</div>' . $afterContent . self::poweredBy();
 						} else {
 							self::enqueueUI();
-							return $preContent . $preContent2 . '<div class="ui ' . $options['interfaceClass'] . ' segment red warning"> <i class="shopping cart icon"></i> ' . $options['paidMessage'] . '<br><a class="ui button" href="' . get_permalink( $product_id ) . '"><i class="shopping cart icon"></i>' . __( 'Buy Product', 'ppv-live-webcams' ) . '</a></div>' . self::poweredBy();
+							$afterContent .= self::hideComments($postID, $options); //also hide comments
+							return $preContent . $preContent2 . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' segment red warning"> <i class="shopping cart icon"></i> ' . esc_html($options['paidMessage']) . '<br><a class="ui button" href="' . esc_url(get_permalink( $product_id )) . '"><i class="shopping cart icon"></i>' . esc_html__( 'Buy Product', 'paid-membership' ) . '</a></div>' . $afterContent . self::poweredBy();
 						}
 					}
 				}
 			}
 
 			// if requires subscription and not purchased
-			if ( $content_tier ) {
-				return $preContent . $preContent2 . self::poweredBy();
+			if ( $content_tier) 
+			{
+				if (self::isModerator($current_user->ID , $options , $current_user)) return $preContent . $preContent2 . $content . $afterContent . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="unlock icon"></i>' . esc_html__( 'Accessing as moderator.', 'paid-membership' ) . ' ' . esc_html__( 'Other users can see this content with subscription.', 'paid-membership' ) . '</div>' . self::poweredBy(); //moderator can access
+
+				if (self::isCoauthor($current_user->ID , $postID)) return $preContent . $preContent2 . $content . $afterContent . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="unlock icon"></i>' . esc_html__( 'Accessing as coauthor.', 'paid-membership' ) . ' ' . esc_html__( 'Other users can see this content with subscription.', 'paid-membership' ) . '</div>' . self::poweredBy(); //moderator can access
+
+				$afterContent .= self::hideComments($postID, $options); //also hide comments (if not owner/moderator/coauthor)
+				return $preContent . $preContent2 . ( ( $externalManage && !$requiresPurchase) ? $content : '' ) . $afterContent . self::poweredBy();
 			}
+
+			//regular content
+
+			//moderators and coauthors are not limited by role or comments
+			if (self::isModerator($current_user->ID , $options , $current_user)) return $preContent . $preContent2 . $content . $afterContent . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="unlock icon"></i>' . esc_html__( 'Accessing as moderator.', 'paid-membership' ) . ' ' . esc_html__( 'This content is free.', 'paid-membership' ) . '</div>' . self::poweredBy(); //moderator can access
+
+			if (self::isCoauthor($current_user->ID , $postID)) return $preContent . $preContent2 . $content . $afterContent . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="unlock icon"></i>' . esc_html__( 'Accessing as coauthor.', 'paid-membership' ) . ' ' . esc_html__( 'This content is free.', 'paid-membership' ) . '</div>' . self::poweredBy(); //coauthor can access
+
+			//limit comments for everybody else
+			$afterContent .= self::limitComments($postID, $options); //also limit comments (if not owner/moderator/coauthor)
 
 			// add progress
 			$preContent .= $preContent2;
@@ -2559,35 +2485,37 @@ EOHTML;
 			// return $content .'...'. $postRoles;
 
 			if ( ! $postRoles ) {
-				return $preContent . $content;
+				return $preContent . $content . $afterContent ;
 			}
 			if ( ! is_array( $postRoles ) ) {
-				return $preContent . $content;
+				return $preContent . $content . $afterContent;
 			}
 			if ( empty( $postRoles ) ) {
-				return $preContent . $content;
+				return $preContent . $content . $afterContent;
 			}
 
 			if ( ! is_user_logged_in() ) {
-				return '<div class="ui ' . $options['interfaceClass'] . ' segment red warning">' . $options['visitorMessage'] . '<BR><a class="ui button primary qbutton" href="' . wp_login_url() . '">' . __( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . wp_registration_url() . '">' . __( 'Register', 'paid-membership' ) . '</a>' . '</div>' . self::poweredBy();
+				self::hideComments($postID, $options); //also hide comments
+				return '<div class="ui ' . esc_attr($options['interfaceClass']) . ' segment red warning">' . esc_html($options['visitorMessage']) . '<BR><a class="ui button primary qbutton" href="' . esc_url(wp_login_url()) . '">' . esc_html__( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . esc_url(wp_registration_url()) . '">' . esc_html__( 'Register', 'paid-membership' ) . '</a>' . self::poweredBy();
 			} else {
 				if ( in_array( 'any-member', $postRoles ) ) {
-					return $preContent . $content;
+					return $preContent . $content . $afterContent;
 				}
 
 				$current_user = wp_get_current_user();
 
 				if ( self::any_in_array( $postRoles, $current_user->roles ) ) {
-					return $preContent . $content;
+					return $preContent . $content . $afterContent;
 				} else {
 					self::enqueueUI();
-					return $preContent . '<div class="ui ' . $options['interfaceClass'] . ' segment red warning">' . $options['roleMessage'] . self::poweredBy();
+					$preContent .= self::hideComments($postID, $options); //also hide comments
+					return $preContent . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' segment red warning">' . esc_html($options['roleMessage']) . self::poweredBy();
 				}
 			}
 
 			// otherwise return content
 			if ( ! strstr( $content, $preContent ) ) {
-				return $preContent . $content;
+				return $preContent . $content . $afterContent;
 			} else {
 				return '<!-- VideoWhisper.com MicroPayments : Duplicate Filter Detected -->' . $content;
 			}
@@ -2604,17 +2532,20 @@ EOHTML;
 
 
 		static function getCurrentURL() {
-			$currentURL  = ( @$_SERVER['HTTPS'] == 'on' ) ? 'https://' : 'http://';
-			$currentURL .= $_SERVER['SERVER_NAME'];
-
-			if ( $_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443' ) {
-				$currentURL .= ':' . $_SERVER['SERVER_PORT'];
+			global $wp;
+			
+			// Get current URL path and query string
+			$current_url = home_url(add_query_arg(array(), $wp->request));
+			
+			// If protocol doesn't match current request, fix it
+			if (is_ssl() && strpos($current_url, 'https://') !== 0) {
+				$current_url = str_replace('http://', 'https://', $current_url);
 			}
-
-			$uri_parts = explode( '?', $_SERVER['REQUEST_URI'], 2 );
-
-			$currentURL .= $uri_parts[0];
-			return $currentURL;
+			
+			// Remove any query string to match original behavior
+			$current_url = strtok($current_url, '?');
+			
+			return $current_url;
 		}
 
 
@@ -2622,7 +2553,7 @@ EOHTML;
 			if ( $t < 30 ) {
 				return 'NOW';
 			}
-			return sprintf( '%d%s%d%s%d%s', floor( $t / 86400 ), 'd ', ( $t / 3600 ) % 24, 'h ', ( $t / 60 ) % 60, 'm' );
+			return sprintf( '%d%s%d%s%d%s', floor( $t / 86400 ), 'd ', floor( $t / 3600 ) % 24, 'h ', floor( $t / 60 ) % 60, 'm' );
 		}
 
 
@@ -2638,7 +2569,7 @@ EOHTML;
 				$Protocol = 'https://';
 			}
 
-			$url = $Protocol . $_SERVER['HTTP_HOST'];
+			$url = home_url( '/', ( 'https://' === $Protocol || is_ssl() ) ? 'https' : 'http' );
 
 			// on godaddy hosting uploads is in different folder like /var/www/clients/ ..
 			$upload_dir = wp_upload_dir();
@@ -2652,8 +2583,10 @@ EOHTML;
 				return get_home_url() . str_replace( get_home_path(), '/', $file );
 			}
 
-			if ( strstr( $file, $_SERVER['DOCUMENT_ROOT'] ) ) {
-				return $url . str_replace( $_SERVER['DOCUMENT_ROOT'], '', $file );
+			$document_root = wp_normalize_path( ABSPATH );
+			$normalized_file = wp_normalize_path( $file );
+			if ( 0 === strpos( $normalized_file, $document_root ) ) {
+				return trailingslashit( $url ) . ltrim( str_replace( $document_root, '', $normalized_file ), '/' );
 			}
 
 			return $url . $file;
@@ -2668,7 +2601,7 @@ EOHTML;
 			$contentID = get_post_meta( $product_id, 'videowhisper_content', true );
 
 			if ( $contentID ) {
-				echo '<p><a class="ui button" href="' . get_permalink( $contentID ) . '">Access Content</a></p>';
+					echo '<p><a class="ui button" href="' . esc_url( get_permalink( $contentID ) ) . '">Access Content</a></p>';
 			}
 		}
 
@@ -2678,13 +2611,15 @@ EOHTML;
 
 		// ! Membership Processing
 
-		static function membership_update_all() {
-			$users = get_users(
+			static function membership_update_all() {
+				// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Daily membership processing intentionally selects users carrying plugin membership metadata.
+				$users = get_users(
 				array(
 					'meta_key' => 'vw_paid_membership',
 					'fields'   => 'ID',
 				)
-			);
+				);
+				// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 
 			foreach ( $users as $user ) {
 				self::membership_update( $user );
@@ -2796,33 +2731,115 @@ EOHTML;
 		}
 
 
-		// ! Billing Integration: MyCred, WooWallet
+		// ! Billing Integration: MyCred, WooWallet, MicroPayments (internal)
+		
+		static function micropayments_transaction ($userID, $type, $amount, $details = '', $postID = 0, $initiatorID = 0)
+		{
+			/*
+  `transaction_id` bigint(20) UNSIGNED NOT NULL,
+  `blog_id` bigint(20) UNSIGNED NOT NULL DEFAULT 1,
+  `user_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0,
+  `type` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `balance` decimal(10,2) NOT NULL,
+  `currency` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `details` longtext COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `post_id` int(11) UNSIGNED NOT NULL DEFAULT 0,
+  `initiator_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0,
+  `date` timestamp NOT NULL DEFAULT current_timestamp()
+				*/
+				
+				$options = self::getOptions();
+				
+				global $wpdb;
+				$table_transactions = esc_sql( $wpdb->prefix . 'vw_micropay_transactions' );
+
+					$current_balance = (float) get_user_meta( $userID, 'micropayments_balance', true );
+					$newBalance      = number_format( $current_balance + $amount, 2, '.', '' );
+
+					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Inserts into the plugin's custom transaction table use wpdb's typed insert API.
+					$wpdb->insert($table_transactions, [
+					'blog_id' => get_current_blog_id(),
+					'user_id' => $userID,
+					'type' => $type,
+					'amount' => $amount,
+					'balance' => $newBalance,
+					'currency' => $options['currency'],
+					'details' => $details,
+					'post_id' => $postID,
+					'initiator_id' => $initiatorID
+				], [
+					'%d', '%d', '%s', '%f', '%f', '%s', '%s', '%d', '%d'
+					]);
+					update_user_meta($userID, 'micropayments_balance', $newBalance );
+					self::invalidate_transaction_cache();
+				
+				return  $wpdb->insert_id;
+				
+		}
+		
+			static function micropayments_balance( $userID = 0) {
+
+			if ( ! $userID ) {
+				
+				if (!is_user_logged_in()) return 0;
+				$userID = get_current_user_id();
+			}
+			
+				return round ( floatval(get_user_meta($userID, 'micropayments_balance', true)), 2 );;
+			}
+
+
 
 		static function balances( $userID, $options = null ) {
 			// get html code listing balances
 			if ( ! $options ) {
 				$options = get_option( 'VWpaidMembershipOptions' );
 			}
+			
 			if ( ! $options['walletMulti'] ) {
 				return ''; // disabled
 			}
 
+			$htmlCode = '<!--VideoWhisper.com/MicroPayments/balances-->';
+
 			$balances = self::walletBalances( $userID, '', $options );
 
-			$walletTransfer = sanitize_text_field( $_GET['walletTransfer'] );
+			$walletTransfer = isset( $_GET['walletTransfer'] ) ? sanitize_text_field( wp_unslash( $_GET['walletTransfer'] ) ) : '';
+			$walletTransfer2 = isset( $_GET['walletTransfer2'] ) ? sanitize_text_field( wp_unslash( $_GET['walletTransfer2'] ) ) : '';
+			$wallet_transfer_nonce = isset( $_GET['vwpm_wallet_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['vwpm_wallet_nonce'] ) ) : '';
 
 			global $wp;
 			foreach ( $balances as $key => $value ) {
-				$htmlCode .= '<br>' . $key . ': ' . $value;
+				$htmlCode .= '<br>';
+				if ($key == $options['wallet']) $htmlCode .= '<i class="money bill alternate outline icon"></i> ';
+				else $htmlCode .= '<i class="money alternate bill icon"></i> ';
+					
+				$htmlCode .= esc_html($key) . ': ' . esc_html($value) ;
 
 				if ( $options['walletMulti'] == 2 && $walletTransfer != $key && $options['wallet'] != $key && $value > 0 ) {
-					$htmlCode .= ' <a class="ui button compact tiny" href=' . add_query_arg( array( 'walletTransfer' => $key ), $wp->request ) . ' data-tooltip="Transfer to Active Balance">Transfer</a>';
+					$transfer_url = wp_nonce_url( add_query_arg( array( 'walletTransfer' => $key ), home_url( $wp->request ) ), 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet'], 'vwpm_wallet_nonce' );
+					$htmlCode .= ' <a class="ui button compact tiny" href=' . esc_url( $transfer_url ) . ' data-tooltip="' . esc_html__('Transfer to Active Balance', 'paid-membership') . '">' . esc_html__('Transfer to', 'paid-membership') . ' ' . esc_html($options['wallet']) . ' </a>';
+				}
+				
+				if ($options['wallet2'] && $options['walletMulti'] == 2 && $walletTransfer2 != $key && $options['wallet2'] != $key && $value > 0 ) {
+					$transfer_url = wp_nonce_url( add_query_arg( array( 'walletTransfer2' => $key ), home_url( $wp->request ) ), 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet2'], 'vwpm_wallet_nonce' );
+					$htmlCode .= ' <a class="ui button compact tiny" href=' . esc_url( $transfer_url ) . ' data-tooltip="' . esc_html__('Transfer to Secondary Balance', 'paid-membership') . '">' . esc_html__('Transfer to', 'paid-membership') . ' ' . esc_html($options['wallet2']) .  ' </a>';
+				}
+				
+				//transfer to primary or auto
+				$can_transfer_to_primary = $walletTransfer === $key && wp_verify_nonce( $wallet_transfer_nonce, 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet'] );
+				if ( $can_transfer_to_primary || ( $value > 0 && $options['walletMulti'] == 3 && $options['wallet'] != $key && $options['wallet2'] != $key ) ) {
+					self::walletTransfer( $key, $options['wallet'], get_current_user_id(), $options );
+					$htmlCode .= ' ' . esc_html__('Transferred to active balance.', 'paid-membership') . ' (' . esc_html($options['wallet']) . ')';
+				}
+				
+				//transfer to secondary
+				if ( $walletTransfer2 === $key && wp_verify_nonce( $wallet_transfer_nonce, 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet2'] ) ) {
+					self::walletTransfer( $key, $options['wallet2'], get_current_user_id(), $options );
+					$htmlCode .= ' ' . esc_html__('Transferred to secondary balance.', 'paid-membership') . ' (' . esc_html($options['wallet2']) . ')';
 				}
 
-				if ( $walletTransfer == $key || ( $value > 0 && $options['walletMulti'] == 3 && $options['wallet'] != $key ) ) {
-					self::walletTransfer( $key, $options['wallet'], get_current_user_id(), $options );
-					$htmlCode .= ' Transferred to active balance.';
-				}
 			}
 
 			return $htmlCode;
@@ -2834,11 +2851,14 @@ EOHTML;
 			if ( ! $userID ) {
 				return $balances;
 			}
+			
+			//micropayments: snapshot in user meta
+			$balances['MicroPayments'] = number_format( floatval ( get_user_meta($userID, 'micropayments_balance', true) ), 2, '.', '' );
 
 			// woowallet
-			if ( $GLOBALS['woo_wallet'] ) {
+			if ( $GLOBALS['woo_wallet'] ?? false ) {
 				$wooWallet             = $GLOBALS['woo_wallet'];
-				$balances['WooWallet'] = $wooWallet->wallet->get_wallet_balance( $userID, $view );
+				if($wooWallet->wallet) $balances['WooWallet'] = $wooWallet->wallet->get_wallet_balance( $userID, $view );
 			}
 
 			// mycred
@@ -2864,8 +2884,8 @@ EOHTML;
 			$balances = self::walletBalances( $userID, '', $options );
 
 			if ( $balances[ $source ] > 0 ) {
-				self::walletTransaction( $destination, $balances[ $source ], $userID, "Wallet balance transfer from $source to $destination.", 'wallet_transfer' );
-				self::walletTransaction( $source, - $balances[ $source ], $userID, "Wallet balance transfer from $source to $destination.", 'wallet_transfer' );
+				self::walletTransaction( $destination, $balances[ $source ], $userID, esc_html__('Wallet balance transfer', 'paid-membership') . " $source - $destination.", 'wallet_transfer' );
+				self::walletTransaction( $source, - $balances[ $source ], $userID, esc_html__('Wallet balance transfer', 'paid-membership') . " $source - $destination.", 'wallet_transfer' );
 			}
 		}
 
@@ -2877,6 +2897,12 @@ EOHTML;
 			if ( $amount == 0 ) {
 				return; // no transaction
 			}
+			
+			//micropayments			
+			if ( $wallet == 'MicroPayments' )
+			{
+				self::micropayments_transaction ($user_id, $ref, $amount, $entry);
+			} 
 
 			// mycred
 			if ( $wallet == 'MyCred' ) {
@@ -2893,7 +2919,7 @@ EOHTML;
 
 			// woowallet
 			if ( $wallet == 'WooWallet' ) {
-				if ( $GLOBALS['woo_wallet'] ) {
+				if ( isset( $GLOBALS['woo_wallet'] ) && is_object( $GLOBALS['woo_wallet'] ) && isset( $GLOBALS['woo_wallet']->wallet ) ) {
 					$wooWallet = $GLOBALS['woo_wallet'];
 
 					if ( $amount > 0 ) {
@@ -2901,21 +2927,34 @@ EOHTML;
 					} else {
 						$wooWallet->wallet->debit( $user_id, -$amount, $entry );
 					}
+				} else 
+				{
+					return;
 				}
 			}
 		}
 
 
-		static function balance( $userID, $live = false, $options = null ) {
-			// get current user balance (as value)
+		static function option( $option )
+		{
+			$options = self::getOptions();
+
+			if ( isset($options[$option]) ) return $options[$option];
+			else return '';
+		}
+		
+		static function balance( $userID = 0, $live = false, $options = null ) {
+			// get user balance (as value), current user if not provided
 			// $live also estimates active (incomplete) session costs for client
 
 			if ( ! $userID ) {
-				return 0;
+				
+				if (!is_user_logged_in()) return 0;
+				$userID = get_current_user_id();
 			}
 
 			if ( ! $options ) {
-				$options = get_option( 'VWpaidMembershipOptions' );
+				$options = self::getOptions();
 			}
 
 			$balance = 0;
@@ -2937,7 +2976,7 @@ EOHTML;
 		}
 
 
-		static function transaction( $ref = 'paid_membership', $user_id = 1, $amount = 0, $entry = 'Paid Membership Transaction', $ref_id = null, $data = null, $options = null ) {
+		static function transaction( $ref = 'paid_membership', $user_id = 1, $amount = 0, $entry = 'MicroPayments', $ref_id = null, $data = null, $options = null ) {
 			// ref = explanation ex. ppv_client_payment
 			// entry = explanation ex. PPV client payment in room.
 			// utils: ref_id (int|string|array) , data (int|string|array|object)
@@ -2955,44 +2994,112 @@ EOHTML;
 				$wallet = $options['wallet'];
 			}
 			if ( ! $wallet ) {
-				$wallet = 'MyCred';
+				$wallet = 'MicroPayments';
 			}
-			if ( ! function_exists( 'mycred_add' ) ) {
-				if ( $GLOBALS['woo_wallet'] ) {
-					$wallet = 'WooWallet';
-				}
+						
+			self::walletTransaction( $wallet, $amount, $user_id, $entry, $ref, $ref_id, $data );
+		}
+	
+	
+	static function timeTo( $action, $expire = 60, $options = '' ) {
+			// if $action was already done in last $expire, return false
+
+			if ( ! $options ) {
+				$options = self::getOptions();
 			}
 
-				self::walletTransaction( $wallet, $amount, $user_id, $entry, $ref, $ref_id, $data );
+			$cleanNow = false;
+
+			$ztime = time();
+
+			$lastClean = 0;
+
+			// saves in specific folder
+			$timersPath = $options['uploadsPath'];
+			if ( ! file_exists( $timersPath ) ) {
+					wp_mkdir_p( $timersPath );
+			}
+			$timersPath .= '/_timers/';
+			if ( ! file_exists( $timersPath ) ) {
+					wp_mkdir_p( $timersPath );
+			}
+
+				$lastCleanFile = $timersPath . $action . '.txt';
+				$filesystem    = self::filesystem();
+				if ( ! $filesystem ) {
+					return false;
+				}
+
+				if ( ! file_exists( $dir = dirname( $lastCleanFile ) ) ) {
+						wp_mkdir_p( $dir );
+				} elseif ( file_exists( $lastCleanFile ) ) {
+					$lastClean = $filesystem->get_contents( $lastCleanFile );
+			}
+
+			if ( ! $lastClean ) {
+				$cleanNow = true;
+			} elseif ( $ztime - $lastClean > $expire ) {
+				$cleanNow = true;
+			}
+
+				if ( $cleanNow ) {
+					$filesystem->put_contents( $lastCleanFile, (string) $ztime, FS_CHMOD_FILE );
+			}
+
+				return $cleanNow;
+
 		}
+
+
+
+		static function template_redirect()
+		{
+			//fix rewrite rules if 404 but page exists (instead of saving permalinks manually from backend)
+			if (is_404())	
+			{
+			global $wp_query, $wp_rewrite;
+			$page_slug = $wp_query->query_vars['name'];
+			if ($page_slug) 
+				{ 
+					
+				$page = get_page_by_path($page_slug);
+			    if ($page) 
+			    {
+				    if (self::timeTo('fix_rewrite_rules'))  //rate limit to prevent resource abuse
+
+				    {
+					    $wp_rewrite->flush_rules(true); 					    
+						    wp_safe_redirect( get_permalink( $page->ID ) );
+						exit();
+					 }
+					echo '<!-- VideoWhisper/MicroPayments template_redirect is_404 --> <h4>Page exists but rewrite rules missing. Contact site administrator to save permalinks or troubleshoot!</h4>';
+			    }
+			    
+				}				
+			}	
+		}
+			
 	}
 
 
 }
 
 
-// instantiate
-if ( class_exists( 'VWpaidMembership' ) ) {
-	$paidMembership = new VWpaidMembership();
-}
-
 // Actions and Filters
-if ( isset( $paidMembership ) ) {
-	register_activation_hook( __FILE__, array( &$paidMembership, 'activation' ) );
-	register_deactivation_hook( __FILE__, array( &$paidMembership, 'deactivation' ) );
+if ( class_exists( 'VWpaidMembership' ) ) {
+	register_activation_hook( __FILE__, static function() { ( new VWpaidMembership() )->activation(); } );
+	register_deactivation_hook( __FILE__, static function() { ( new VWpaidMembership() )->deactivation(); } );
 
-	add_action( 'init', array( &$paidMembership, 'init' ) );
-	add_action( 'plugins_loaded', array( &$paidMembership, 'plugins_loaded' ) );
+	add_action( 'init', static function() { ( new VWpaidMembership() )->init(); } );
+	add_action( 'plugins_loaded', static function() { ( new VWpaidMembership() )->plugins_loaded(); } );
+	add_action( 'template_redirect', static function() { ( new VWpaidMembership() )->template_redirect(); } );
 
-	add_action( 'cron_membership_update', array( &$paidMembership, 'membership_update_all' ) );
-	add_action( 'cron_subscriptions_process', array( &$paidMembership, 'subscriptions_process' ) );
-	add_action( 'cron_packages_process', array( &$paidMembership, 'packages_process' ) );
+	add_action( 'cron_membership_update', array( 'VWpaidMembership', 'membership_update_all' ) );
+	add_action( 'cron_subscriptions_process', array( 'VWpaidMembership', 'subscriptions_process' ) );
+	add_action( 'cron_packages_process', array( 'VWpaidMembership', 'packages_process' ) );
 
-	// admin
-	add_action( 'admin_menu', array( &$paidMembership, 'admin_menu' ) );
-	add_action( 'admin_bar_menu', array( &$paidMembership, 'admin_bar_menu' ), 100 );
+	add_action( 'admin_menu', static function() { ( new VWpaidMembership() )->admin_menu(); } );
+	add_action( 'admin_bar_menu', static function( $wp_admin_bar ) { ( new VWpaidMembership() )->admin_bar_menu( $wp_admin_bar ); }, 100 );
 }
-
-
 
 ?>

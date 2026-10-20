@@ -2,6 +2,10 @@
 /*
 Template Name: VideoWhisper Full
 */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <?php get_header(); ?>
 <style type="text/css">
@@ -13,6 +17,8 @@ Template Name: VideoWhisper Full
 {
 
 }
+.featured-image{ display:none; }
+
 </style>
 
 			<?php
@@ -45,7 +51,7 @@ Template Name: VideoWhisper Full
 
 			<?php endwhile; else : ?>
 
-				<p><?php _e( "We couldn't find any posts that matched your query. Please try again.", 'picture-gallery' ); ?></p>
+				<p><?php esc_html_e( "We couldn't find any posts that matched your query. Please try again.", 'paid-membership' ); ?></p>
 
 			<?php endif; ?>
 
