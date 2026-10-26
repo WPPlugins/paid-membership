@@ -3352,10 +3352,12 @@ slider1.slider({
 				$vw_micropay_productid = get_post_meta( $postID, 'vw_micropay_productid', true );
 
 				$product_id = 0;
+				$productPost = null;
 				if ( $vw_micropay_productid ) {
 					$productPost = get_post( $vw_micropay_productid );
 				}
-				if ( ! $productPost ) {
+				// only ever update/delete a linked WooCommerce product, never another post type
+				if ( ! $productPost || 'product' !== $productPost->post_type ) {
 					$product = array();
 				} else {
 					$product_id = $vw_micropay_productid;

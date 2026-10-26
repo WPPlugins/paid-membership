@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: <strong>MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet</strong>: Sell subscription to author content, membership, content access or downloads with micropayments. Reduce billing fees, processing time and friction with micropayments using virtual wallet credits/tokens. Authors can accept donations, setup donation goals, crowdfunding for each content item. Credits/tokens can be purchased with real money using TeraWallet for WooCommerce or MyCred - multiple billing gateways supported. Control access to content (including custom posts) by site membership, author subscription. Sell digital assets (videos, pictures, documents, custom posts) as WooCommerce products. Upload files for membership/paid downloads from dedicated frontend pages. Micropayments allows users to do low value transactions from site wallet, without using a billing site each time. Increase user spending with easy instant payments, low friction, low billing fees, deposits on site. Leave a review if you find this free plugin idea useful and would like more updates!  <a href='https://wordpress.org/support/plugin/paid-membership/reviews/#new-post'>Review Plugin</a> |  <a href='https://fanspaysite.com/'>FansPaysite Homepage</a> | <a href='https://consult.videowhisper.com'>Consult Developers</a>
-Version: 3.2.11
+Version: 3.2.13
 Requires at least: 5.7
 Requires PHP: 7.4
 Author: VideoWhisper.com

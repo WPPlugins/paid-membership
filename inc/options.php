@@ -1252,8 +1252,10 @@ z-index: 10;
 
 </nav>
 
+<?php if ( 'users' !== $active_tab ) : ?>
 <form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=paid-membership&tab=' . rawurlencode( $active_tab ) ) ); ?>">
 	<?php wp_nonce_field( 'vwpm_save_admin_options', 'vwpm_admin_options_nonce' ); ?>
+<?php endif; ?>
 		<?php
 
 		$hideSubmit = false;
@@ -2547,7 +2549,8 @@ Users with membership managed with this plugin:
 <br>
 				<?php
 
-				if ( $delete_membership = intval( $_GET['delete_membership'] ?? 0 ) ) {
+				$delete_membership = isset( $_POST['delete_membership'] ) ? absint( wp_unslash( $_POST['delete_membership'] ) ) : 0;
+				if ( 'POST' === strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) && $delete_membership && current_user_can( 'manage_options' ) && isset( $_POST['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'pm_delete_membership_' . $delete_membership ) ) {
 					delete_user_meta( $delete_membership, 'vw_paid_membership' );
 					echo 'Deleted membership for: ' . esc_html( $delete_membership );
 				}
@@ -2568,7 +2571,10 @@ Users with membership managed with this plugin:
 						$user_info = get_userdata( $user );
 						echo '<br>' . esc_html( $user_info->user_login ) . ' : ';
 						echo esc_html( self::membership_info( $user ) );
-						echo ' - <a href="admin.php?page=paid-membership&tab=users&delete_membership=' . esc_attr( $user_info->ID ) . '">Delete Membership</a>';
+						echo ' <form method="post" action="' . esc_url( admin_url( 'admin.php?page=paid-membership&tab=users' ) ) . '" style="display:inline">';
+						echo '<input type="hidden" name="delete_membership" value="' . esc_attr( (string) $user_info->ID ) . '">';
+						echo wp_nonce_field( 'pm_delete_membership_' . intval( $user_info->ID ), '_wpnonce', true, false );
+						echo ' <button type="submit" class="button-link-delete">Delete Membership</button></form>';
 					}
 				} else {
 					echo '<BR>Currently, no users have paid membership setup with this plugin.';
@@ -2845,7 +2851,9 @@ Enable content (posts) that require purchase with micropayments for access. <a h
 		if ( ! $hideSubmit ?? false ) {
 			submit_button();
 		}
-		echo '</form>';
+		if ( 'users' !== $active_tab ) {
+			echo '</form>';
+		}
 
 	}
 

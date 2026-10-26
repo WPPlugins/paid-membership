@@ -143,6 +143,12 @@ Please report security bugs found in the source code of the MicroPayments plugin
 
 == Changelog ==
 
+= 3.2.13 =
+* Security: require a nonce-protected POST form for administrator membership removal.
+
+= 3.2.12 =
+* Security: require a nonce and administrator capability to delete a membership from the admin users list; only update or delete the linked WooCommerce product when it is a product post.
+
 = 3.2.11 =
 * Avoid uploader warnings and asset/activity links when the optional seller page has not been configured.
 * Security: isolate staged uploads by authenticated uploader and enforce the configured seller/upload policy on the upload endpoint.
