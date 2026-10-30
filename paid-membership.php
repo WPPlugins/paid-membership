@@ -3,9 +3,9 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: <strong>MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet</strong>: Sell subscription to author content, membership, content access or downloads with micropayments. Reduce billing fees, processing time and friction with micropayments using virtual wallet credits/tokens. Authors can accept donations, setup donation goals, crowdfunding for each content item. Credits/tokens can be purchased with real money using TeraWallet for WooCommerce or MyCred - multiple billing gateways supported. Control access to content (including custom posts) by site membership, author subscription. Sell digital assets (videos, pictures, documents, custom posts) as WooCommerce products. Upload files for membership/paid downloads from dedicated frontend pages. Micropayments allows users to do low value transactions from site wallet, without using a billing site each time. Increase user spending with easy instant payments, low friction, low billing fees, deposits on site. Leave a review if you find this free plugin idea useful and would like more updates!  <a href='https://wordpress.org/support/plugin/paid-membership/reviews/#new-post'>Review Plugin</a> |  <a href='https://fanspaysite.com/'>FansPaysite Homepage</a> | <a href='https://consult.videowhisper.com'>Consult Developers</a>
-Version: 3.2.13
-Requires at least: 5.7
-Requires PHP: 7.4
+Version: 3.2.14
+Requires at least: 6.9
+Requires PHP: 8.2
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com
@@ -400,6 +400,12 @@ static function bp_after_activity_post_form()
 			add_action( 'add_meta_boxes', array( 'VWpaidMembership', 'add_meta_boxes' ) );
 			add_action( 'save_post', array( 'VWpaidMembership', 'save_post' ) );
 
+			add_filter( 'the_content', array( 'VWpaidMembership', 'protect_content_early' ), 0 );
+			add_filter( 'get_the_excerpt', array( 'VWpaidMembership', 'protect_excerpt' ), 1000, 2 );
+			add_filter( 'woocommerce_short_description', array( 'VWpaidMembership', 'protect_short_description' ), 1000 );
+			add_filter( 'woocommerce_product_get_description', array( 'VWpaidMembership', 'protect_product_description' ), 1000, 2 );
+			add_filter( 'woocommerce_product_get_short_description', array( 'VWpaidMembership', 'protect_product_description' ), 1000, 2 );
+			add_action( 'rest_api_init', array( 'VWpaidMembership', 'protect_rest_types' ), 100 );
 			add_filter( 'the_content', array( 'VWpaidMembership', 'the_content' ), 1000 ); // high priority to run at end
 
 			// downloads
@@ -2016,6 +2022,97 @@ CREATE TABLE `$table_transactions` (
 			return '<div class="ui message"><i class="comments icon"></i>' . esc_html__( 'Comments are also hidden, with content.', 'paid-membership' ) . '</div>';
 		}
 
+		/** Whether a post carries a local access restriction. */
+		static function post_is_restricted( $post_id ) {
+			$roles = get_post_meta( $post_id, 'vwpm_roles', true );
+			return (bool) get_post_meta( $post_id, 'micropayments_price', true )
+				|| (bool) get_post_meta( $post_id, 'vw_subscription_tier', true )
+				|| ( get_post_meta( $post_id, 'vw_micropay_productid', true ) && get_post_meta( $post_id, 'vw_micropay_price', true ) )
+				|| ( is_array( $roles ) && ! empty( $roles ) );
+		}
+
+		/** Check access without rendering content or performing a purchase. */
+		static function can_read_protected_post( $post_id ) {
+			$post = get_post( $post_id );
+			if ( ! $post ) return true;
+			// Products created by this plugin may contain a copy of the protected post.
+			$linked = 'product' === $post->post_type ? (int) get_post_meta( $post_id, 'videowhisper_content', true ) : 0;
+			if ( $linked && $linked !== (int) $post_id && 'product' !== get_post_type( $linked ) && self::post_is_restricted( $linked ) ) return self::can_read_protected_post( $linked );
+			$price = get_post_meta( $post_id, 'micropayments_price', true );
+			$tier = get_post_meta( $post_id, 'vw_subscription_tier', true );
+			$product = get_post_meta( $post_id, 'vw_micropay_productid', true );
+			$wc_price = get_post_meta( $post_id, 'vw_micropay_price', true );
+			$roles = get_post_meta( $post_id, 'vwpm_roles', true );
+			$paid = (bool) $price;
+			$woo = $product && $wc_price;
+			$restricted_roles = is_array( $roles ) && ! empty( $roles );
+			if ( ! $paid && ! $tier && ! $woo && ! $restricted_roles ) return true;
+
+			$user = wp_get_current_user();
+			if ( ! $user->ID ) return false;
+			$options = self::getOptions();
+			if ( (int) $post->post_author === (int) $user->ID || self::isModerator( $user->ID, $options, $user ) || self::isCoauthor( $user->ID, $post_id ) ) return true;
+			if ( $tier && get_user_meta( $user->ID, 'vw_client_subscription_' . $post->post_author, true ) >= $tier ) return true;
+			if ( $paid ) {
+				$purchase = (int) get_user_meta( $user->ID, 'vw_client_purchase_' . $post_id, true );
+				return -1 === $purchase || $purchase >= time();
+			}
+			if ( $woo ) {
+				if ( ! function_exists( 'wc_get_orders' ) ) return false;
+				$orders = wc_get_orders( array( 'limit' => -1, 'customer_id' => $user->ID, 'status' => 'completed' ) );
+				foreach ( $orders as $order ) {
+					if ( ! $order ) continue;
+					foreach ( $order->get_items() as $item ) {
+						if ( (int) $product === (int) $item->get_product_id() ) return true;
+					}
+				}
+				return false;
+			}
+			if ( $tier ) return false;
+			return in_array( 'any-member', $roles, true ) || (bool) array_intersect( $roles, $user->roles );
+		}
+
+		/** Hide content before blocks and shortcodes run outside the purchase page. */
+		static function protect_content_early( $content ) {
+			if ( ( ! is_singular() || is_feed() || get_queried_object_id() !== get_the_ID() || 'product' === get_post_type( get_the_ID() ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) && ! self::can_read_protected_post( get_the_ID() ) ) return '';
+			return $content;
+		}
+
+		static function protect_excerpt( $excerpt, $post = null ) {
+			$post = get_post( $post );
+			return $post && ! self::can_read_protected_post( $post->ID ) ? '' : $excerpt;
+		}
+
+		static function protect_short_description( $description ) {
+			return self::can_read_protected_post( get_the_ID() ) ? $description : '';
+		}
+
+		static function protect_product_description( $description, $product ) {
+			return self::can_read_protected_post( $product->get_id() ) ? $description : '';
+		}
+
+		static function protect_rest_types() {
+			foreach ( get_post_types( array( 'show_in_rest' => true ), 'names' ) as $post_type ) {
+				add_filter( 'rest_prepare_' . $post_type, array( 'VWpaidMembership', 'protect_rest_response' ), 1000, 3 );
+			}
+		}
+
+		static function protect_rest_response( $response, $post, $request ) {
+			if ( ! $post || self::can_read_protected_post( $post->ID ) ) return $response;
+			// Core already authorizes edit context; retain editing for users allowed to edit this post.
+			if ( 'edit' === $request->get_param( 'context' ) && current_user_can( 'edit_post', $post->ID ) ) return $response;
+			$data = $response->get_data();
+			foreach ( array( 'content', 'excerpt' ) as $field ) {
+				if ( isset( $data[ $field ] ) && is_array( $data[ $field ] ) ) {
+					if ( array_key_exists( 'rendered', $data[ $field ] ) ) $data[ $field ]['rendered'] = '';
+					if ( array_key_exists( 'raw', $data[ $field ] ) ) $data[ $field ]['raw'] = '';
+					if ( array_key_exists( 'protected', $data[ $field ] ) ) $data[ $field ]['protected'] = true;
+				}
+			}
+			$response->set_data( $data );
+			return $response;
+		}
+
 		static function the_content( $content ) {
 			// ! content page
 
@@ -2411,36 +2508,8 @@ CREATE TABLE `$table_transactions` (
 							return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="shopping cart icon"></i>' . esc_html__( 'Other users can see your content after purchasing access product.', 'paid-membership' ) . '<p><a class="ui button" href="' . esc_url(get_permalink( $product_id )) . '"><i class="shopping cart icon"></i> ' . esc_html__( 'View Product', 'paid-membership' ) . '</a></p>' . '</div>' . $afterContent . self::poweredBy();
 						}
 
-							// GET USER ORDERS (COMPLETED)
-							// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- WooCommerce stores the order customer in its documented metadata.
-							$customer_orders = get_posts(
-							array(
-								'numberposts' => -1,
-								'meta_key'    => '_customer_user',
-								'meta_value'  => $current_user->ID,
-								'post_type'   => wc_get_order_types(),
-								// 'post_status' => array_keys( wc_get_is_paid_statuses() ),
-								'post_status' => 'wc-completed', // Only orders with "completed" status
-							)
-							);
-							// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-
-						$purchasedProduct = 0;
-
-						// LOOP THROUGH ORDERS AND GET PRODUCT IDS
-						if ( $customer_orders ) {
-							$product_ids = array();
-							foreach ( $customer_orders as $customer_order ) {
-								$order = wc_get_order( $customer_order->ID );
-								$items = $order->get_items();
-								foreach ( $items as $item ) {
-									if ( $product_id == $item->get_product_id() ) {
-										$purchasedProduct = 1;
-										break;
-									}
-								}
-							}
-						}
+						// Use the same purchase decision for the single view and other output.
+						$purchasedProduct = self::can_read_protected_post( $postID );
 
 						if ( $purchasedProduct ) {
 							$afterContent .= self::limitComments($postID, $options); //also limit comments

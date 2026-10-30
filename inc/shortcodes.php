@@ -266,6 +266,7 @@ HTMLCODE;
 			}
 
 			$options = self::getOptions();
+			if ( $download->post_type !== ( $options['custom_post'] ?? 'download' ) || ( 'publish' !== $download->post_status && ! current_user_can( 'read_post', $download_id ) ) || ! self::can_read_protected_post( $download_id ) ) return '';
 			$htmlCode = '';
 
 			// Access Control
@@ -3033,7 +3034,7 @@ jQuery("#vw_progress").progress();
 		$post = get_post( $postID );
 
 		if ( $post ) {
-			$contentCode .= '<div class="ui header">' . esc_html( $post->post_title ) . '</div> <p>' . esc_html( $post->post_excerpt ) . '</p>';
+			$contentCode .= '<div class="ui header">' . esc_html( $post->post_title ) . '</div> <p>' . esc_html( self::can_read_protected_post( $postID ) ? $post->post_excerpt : '' ) . '</p>';
 		}
 
 		$vw_donations = get_post_meta( $postID, 'vw_donations', true );
@@ -3261,7 +3262,7 @@ slider1.slider({
 				'primary_link' => get_permalink( $postID ),
 				'user_id'      => $clientID,
 				'item_id'      => $postID,
-				'content'      => '<a href="' . get_permalink( $postID ) . '">' . get_the_post_thumbnail( $postID, array( 150, 150 ), array( 'class' => 'ui small rounded middle aligned spaced image' ) ) . '</a> ' . $post->post_excerpt,
+				'content'      => '<a href="' . get_permalink( $postID ) . '">' . get_the_post_thumbnail( $postID, array( 150, 150 ), array( 'class' => 'ui small rounded middle aligned spaced image' ) ) . '</a> ' . ( self::post_is_restricted( $postID ) ? '' : $post->post_excerpt ),
 			);
 			$activity_id = bp_activity_add( $args );
 
@@ -3367,8 +3368,11 @@ slider1.slider({
 					// update product
 					$product['post_title']   = sanitize_text_field( $post->post_title );
 					$product['post_author']  = intval( $post->post_author );
-					$product['post_content'] = wp_filter_post_kses( $post->post_content );
-					$product['post_excerpt'] = wp_trim_excerpt( wp_filter_post_kses( $post->post_content ) );
+					// The product is public; never copy the paid post into its description.
+					if ( ! $product_id ) {
+						$product['post_content'] = '';
+						$product['post_excerpt'] = '';
+					}
 					$product['post_type']    = 'product';
 					$product['post_status']  = 'publish';
 
@@ -4352,7 +4356,7 @@ jQuery(document).ready(function(){
 				if ( $announceID > 0 ) {
 					// default
 					$format  = '%1$s: <a href="%2$s">%3$s</a>.';
-					$content = sprintf( $format, ucwords( $sPost->post_type ), get_permalink( $announceID ), $sPost->post_title ) . ' ' . wp_trim_excerpt( wp_filter_post_kses( $sPost->post_content ) );
+					$content = sprintf( $format, ucwords( $sPost->post_type ), get_permalink( $announceID ), $sPost->post_title ) . ( self::post_is_restricted( $announceID ) ? '' : ' ' . wp_trim_excerpt( wp_filter_post_kses( $sPost->post_content ) ) );
 				} else {
 					$content = '';
 				}

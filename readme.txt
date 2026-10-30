@@ -8,8 +8,8 @@ Donate link: https://consult.videowhisper.com
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: membership, paywall, subscriptions, creator monetization, digital downloads
-Requires at least: 5.7
-Requires PHP: 7.4
+Requires at least: 6.9
+Requires PHP: 8.2
 Tested up to: 7.1
 Stable tag: trunk
 
@@ -142,6 +142,9 @@ More information, the latest updates, other plugins and non-WordPress editions c
 Please report security bugs found in the source code of the MicroPayments plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/9e5fb85a-cde8-4954-a171-66ffb8332647). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Changelog ==
+
+= 3.2.14 =
+* Security: protect restricted content and excerpts in REST responses, feeds and listings.
 
 = 3.2.13 =
 * Security: require a nonce-protected POST form for administrator membership removal.
