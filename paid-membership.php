@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Sell digital content and creator subscriptions, manage buyer and creator workspaces, and accept payments through supported site wallets.
-Version: 4.1.0
+Version: 4.1.1
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -747,41 +747,40 @@ CREATE TABLE `$table_transactions` (
 
 			// This public AJAX endpoint only reads published download data.
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- A nonce is not required for read-only public filters.
-			$perPage = isset( $_GET['pp'] ) ? absint( wp_unslash( $_GET['pp'] ) ) : 0;
+			$get = static function ( $key ) { return isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ? wp_unslash( (string) $_GET[ $key ] ) : ''; };
+			$perPage = absint( $get( 'pp' ) );
 			if ( ! $perPage ) {
 				$perPage = absint( $options['perPage'] );
 			}
 			$perPage = min( $perPage, 100 );
 
-			$collection = isset( $_GET['collection'] ) ? sanitize_file_name( wp_unslash( $_GET['collection'] ) ) : '';
+			$collection = sanitize_file_name( $get( 'collection' ) );
 
-			$id = isset( $_GET['id'] ) ? sanitize_key( wp_unslash( $_GET['id'] ) ) : '';
+			$id = self::downloads_id( $get( 'id' ) );
 
-			$category = isset( $_GET['cat'] ) ? absint( wp_unslash( $_GET['cat'] ) ) : 0;
+			$category = absint( $get( 'cat' ) );
 
-			$page   = isset( $_GET['p'] ) ? absint( wp_unslash( $_GET['p'] ) ) : 0;
+			$page   = absint( $get( 'p' ) );
 			$offset = $page * $perPage;
 
-			$perRow = isset( $_GET['pr'] ) ? min( absint( wp_unslash( $_GET['pr'] ) ), 12 ) : 0;
+			$perRow = min( absint( $get( 'pr' ) ), 12 );
 
 			// order
 			$allowed_orderby = array( 'post_date', 'download-views', 'download-lastview', 'rateStarReview_rating', 'rateStarReview_ratingNumber', 'rateStarReview_ratingPoints', 'rand' );
-			$order_by = isset( $_GET['ob'] ) ? sanitize_key( wp_unslash( $_GET['ob'] ) ) : '';
-			if ( ! in_array( $order_by, $allowed_orderby, true ) ) {
-				$order_by = 'post_date';
-			}
+			$order_index = array_search( strtolower( sanitize_text_field( $get( 'ob' ) ) ), array_map( 'strtolower', $allowed_orderby ), true );
+			$order_by = false === $order_index ? 'post_date' : $allowed_orderby[ $order_index ];
 
 			// options
-			$selectCategory = isset( $_GET['sc'] ) ? absint( wp_unslash( $_GET['sc'] ) ) : 0;
-			$selectOrder    = isset( $_GET['so'] ) ? absint( wp_unslash( $_GET['so'] ) ) : 0;
-			$selectPage     = isset( $_GET['sp'] ) ? absint( wp_unslash( $_GET['sp'] ) ) : 0;
+			$selectCategory = absint( $get( 'sc' ) );
+			$selectOrder    = absint( $get( 'so' ) );
+			$selectPage     = absint( $get( 'sp' ) );
 
-			$selectName = isset( $_GET['sn'] ) ? absint( wp_unslash( $_GET['sn'] ) ) : 0;
-			$selectTags = isset( $_GET['sg'] ) ? absint( wp_unslash( $_GET['sg'] ) ) : 0;
+			$selectName = absint( $get( 'sn' ) );
+			$selectTags = absint( $get( 'sg' ) );
 
 			// tags,name search
-			$tags = isset( $_GET['tags'] ) ? sanitize_text_field( wp_unslash( $_GET['tags'] ) ) : '';
-			$name = isset( $_GET['name'] ) ? sanitize_text_field( wp_unslash( $_GET['name'] ) ) : '';
+			$tags = sanitize_text_field( $get( 'tags' ) );
+			$name = sanitize_text_field( $get( 'name' ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 			if ( $name == 'undefined' ) {
 				$name = '';
@@ -873,12 +872,14 @@ CREATE TABLE `$table_transactions` (
 			$ajaxurl = admin_url() . 'admin-ajax.php?action=vwpm_downloads&pp=' . $perPage . '&pr=' . $perRow . '&collection=' . urlencode( $collection ) . '&sc=' . $selectCategory . '&so=' . $selectOrder . '&sn=' . $selectName . '&sg=' . $selectTags . '&sp=' . $selectPage . '&id=' . $id;
 
 			// without page: changing goes to page 1 but selection persists
-			$ajaxurlC = $ajaxurl . '&cat=' . $category . '&ob=' . $order_by . '&tags=' . urlencode( $tags ) . '&name=' . urlencode( $name ); // sel ord
-			$ajaxurlO = $ajaxurl . '&ob=' . $order_by . '&ob=' . $order_by . '&tags=' . urlencode( $tags ) . '&name=' . urlencode( $name ); // sel cat
+			$ajaxurlC = $ajaxurl . '&cat=' . $category . '&tags=' . urlencode( $tags ) . '&name=' . urlencode( $name ); // sel ord
+			$ajaxurlO = $ajaxurl . '&ob=' . $order_by . '&tags=' . urlencode( $tags ) . '&name=' . urlencode( $name ); // sel cat
 
 			$ajaxurlCO = $ajaxurl . '&cat=' . $category . '&ob=' . $order_by; // select tag name
 
 			$ajaxurlA = $ajaxurl . '&cat=' . $category . '&ob=' . $order_by . '&tags=' . urlencode( $tags ) . '&name=' . urlencode( $name );
+			$url_json = static function ( $url ) { return self::frontend_json( esc_url_raw( $url ) ); };
+			$loading_json = static function ( $message ) { return self::frontend_json( '<div class="ui active inline text large loader">' . esc_html( $message ) . '</div>' ); };
 
 			// options
 			// echo '<div class="videowhisperListOptions">';
@@ -888,12 +889,14 @@ CREATE TABLE `$table_transactions` (
 
 			if ( $selectCategory ) {
 				echo '<div class="field">' . wp_dropdown_categories( 'show_count=0&echo=0&name=category' . esc_attr( $id ) . '&hide_empty=1&class=ui+dropdown+fluid&show_option_all=' . esc_html__( 'All', 'paid-membership' ) . '&selected=' . esc_attr( $category ) ) . '</div>';
-				echo '<script>var category' . esc_attr( $id ) . ' = document.getElementById("category' . esc_attr( $id ) . '"); 			category' . esc_attr( $id ) . '.onchange = function(){aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlO ) . '&cat=\'+ this.value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading category...</div>\')}
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- downloads_id() strictly allows identifier characters; other script values are HEX-encoded JSON, not HTML.
+				echo '<script>var category' . $id . ' = document.getElementById(' . self::frontend_json( 'category' . $id ) . '); category' . $id . '.onchange = function(){aurl' . $id . '=' . $url_json( $ajaxurlO . '&cat=' ) . '+encodeURIComponent(this.value); loadDownloads' . $id . '(' . $loading_json( __( 'Loading category...', 'paid-membership' ) ) . ')}
 			</script>';
 			}
 
 			if ( $selectOrder ) {
-				echo '<div class="field"><select class="ui dropdown v-select fluid" id="order_by' . esc_attr( $id ) . '" name="order_by' . esc_attr( $id ) . '" onchange="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlC ) . '&ob=\'+ this.value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Ordering downloads...</div>\')">';
+				$change = 'aurl' . $id . '=' . $url_json( $ajaxurlC . '&ob=' ) . '+encodeURIComponent(this.value); loadDownloads' . $id . '(' . $loading_json( __( 'Ordering downloads...', 'paid-membership' ) ) . ')';
+				echo '<div class="field"><select class="ui dropdown v-select fluid" id="order_by' . esc_attr( $id ) . '" name="order_by' . esc_attr( $id ) . '" onchange="' . esc_attr( $change ) . '">';
 				echo '<option value="">' . esc_html__( 'Order By', 'paid-membership' ) . ':</option>';
 				echo '<option value="post_date"' . ( $order_by == 'post_date' ? ' selected' : '' ) . '>' . esc_html__( 'Date Added', 'paid-membership' ) . '</option>';
 				echo '<option value="download-views"' . ( $order_by == 'download-views' ? ' selected' : '' ) . '>' . esc_html__( 'Views', 'paid-membership' ) . '</option>';
@@ -914,12 +917,12 @@ CREATE TABLE `$table_transactions` (
 				echo '<div class="field"></div>'; // separator
 
 				if ( $selectTags ) {
-					echo '<div class="field" data-tooltip="Tags, Comma Separated"><div class="ui left icon input fluid"><i class="tags icon"></i><INPUT class="videowhisperInput" type="text" size="12" name="tags" id="tags" placeholder="' . esc_html__( 'Tags', 'paid-membership' ) . '" value="' . esc_attr( htmlspecialchars( $tags ) ) . '">
+					echo '<div class="field" data-tooltip="Tags, Comma Separated"><div class="ui left icon input fluid"><i class="tags icon"></i><INPUT class="videowhisperInput" type="text" size="12" name="tags" id="tags" placeholder="' . esc_html__( 'Tags', 'paid-membership' ) . '" value="' . esc_attr( $tags ) . '">
 					</div></div>';
 				}
 
 				if ( $selectName ) {
-					echo '<div class="field"><div class="ui left corner labeled input fluid"><INPUT class="videowhisperInput" type="text" size="12" name="name" id="name" placeholder="' . esc_html__( 'Name', 'paid-membership' ) . '" value="' . esc_attr( htmlspecialchars( $name ) ) . '">
+					echo '<div class="field"><div class="ui left corner labeled input fluid"><INPUT class="videowhisperInput" type="text" size="12" name="name" id="name" placeholder="' . esc_html__( 'Name', 'paid-membership' ) . '" value="' . esc_attr( $name ) . '">
   <div class="ui left corner label">
     <i class="asterisk icon"></i>
   </div>
@@ -927,12 +930,14 @@ CREATE TABLE `$table_transactions` (
 				}
 
 				// search button
-				echo '<div class="field" data-tooltip="Search by Tags and/or Name"><button class="ui icon button" type="submit" name="submit" id="submit" value="' . esc_html__( 'Search', 'paid-membership' ) . '" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlCO ) . '&tags=\' + document.getElementById(\'tags\').value +\'&name=\' + document.getElementById(\'name\').value; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Searching downloads...</div>\')"><i class="search icon"></i></button></div>';
+				$search = 'var tags=document.getElementById("tags"),name=document.getElementById("name");aurl' . $id . '=' . $url_json( $ajaxurlCO . '&tags=' ) . '+encodeURIComponent(tags?tags.value:"")+"&name="+encodeURIComponent(name?name.value:"");loadDownloads' . $id . '(' . $loading_json( __( 'Searching downloads...', 'paid-membership' ) ) . ')';
+				echo '<div class="field" data-tooltip="Search by Tags and/or Name"><button class="ui icon button" type="submit" name="submit" id="submit" value="' . esc_html__( 'Search', 'paid-membership' ) . '" onclick="' . esc_attr( $search ) . '"><i class="search icon"></i></button></div>';
 			}
 
 			// reload button
 			if ( $selectCategory || $selectOrder || $selectTags || $selectName ) {
-				echo '<div class="field"></div> <div class="field" data-tooltip="Reload"><button class="ui icon button" type="submit" name="reload" id="reload" value="' . esc_html__( 'Reload', 'paid-membership' ) . '" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlA ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Reloading downloads...</div>\')"><i class="sync icon"></i></button></div>';
+				$reload = 'aurl' . $id . '=' . $url_json( $ajaxurlA ) . ';loadDownloads' . $id . '(' . $loading_json( __( 'Reloading downloads...', 'paid-membership' ) ) . ')';
+				echo '<div class="field"></div> <div class="field" data-tooltip="Reload"><button class="ui icon button" type="submit" name="reload" id="reload" value="' . esc_html__( 'Reload', 'paid-membership' ) . '" onclick="' . esc_attr( $reload ) . '"><i class="sync icon"></i></button></div>';
 			}
 
 			echo '</div></div>';
@@ -1020,13 +1025,15 @@ CREATE TABLE `$table_transactions` (
 				echo '<BR style="clear:both"><div class="ui form"><div class="inline fields">';
 
 				if ( $page > 0 ) {
-					echo ' <a class="ui labeled icon button" href="JavaScript: void()" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlA ) . '&p=' . intval( $page - 1 ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading previous page...</div>\');"><i class="left arrow icon"></i> ' . esc_html__( 'Previous', 'paid-membership' ) . '</a> ';
+					$previous = 'aurl' . $id . '=' . $url_json( $ajaxurlA . '&p=' . ( $page - 1 ) ) . ';loadDownloads' . $id . '(' . $loading_json( __( 'Loading previous page...', 'paid-membership' ) ) . ');return false;';
+					echo ' <a class="ui labeled icon button" href="#" onclick="' . esc_attr( $previous ) . '"><i class="left arrow icon"></i> ' . esc_html__( 'Previous', 'paid-membership' ) . '</a> ';
 				}
 
 				echo '<a class="ui labeled button" href="#"> ' . esc_html__( 'Page', 'paid-membership' ) . ' ' . intval( $page + 1 ) . ' </a>';
 
 				if ( count( $postslist ) >= $perPage ) {
-					echo ' <a class="ui right labeled icon button" href="JavaScript: void()" onclick="aurl' . esc_attr( $id ) . '=\'' . esc_url_raw( $ajaxurlA ) . '&p=' . intval( $page + 1 ) . '\'; loadDownloads' . esc_attr( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>Loading next page...</div>\');">' . esc_html__( 'Next', 'paid-membership' ) . ' <i class="right arrow icon"></i></a> ';
+					$next = 'aurl' . $id . '=' . $url_json( $ajaxurlA . '&p=' . ( $page + 1 ) ) . ';loadDownloads' . $id . '(' . $loading_json( __( 'Loading next page...', 'paid-membership' ) ) . ');return false;';
+					echo ' <a class="ui right labeled icon button" href="#" onclick="' . esc_attr( $next ) . '">' . esc_html__( 'Next', 'paid-membership' ) . ' <i class="right arrow icon"></i></a> ';
 				}
 			}
 

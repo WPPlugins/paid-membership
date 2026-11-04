@@ -739,7 +739,7 @@ vw_micropay_transactions
 		 // allowed file extensions
 		$options = self::getOptions();
 
-		if ( $options['download_extensions'] ) {
+		if ( ! empty( $options['download_extensions'] ) && is_string( $options['download_extensions'] ) ) {
 			$extensions = explode( ',', $options['download_extensions'] );
 
 			if ( is_array( $extensions ) ) {

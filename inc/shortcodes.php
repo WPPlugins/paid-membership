@@ -9,6 +9,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 // ini_set('display_errors', 1); //debug only
 
 trait Shortcodes {
+	/** The suffix is used in legacy JavaScript identifiers as well as DOM IDs. */
+	static function downloads_id( $value, $generate = false ) {
+		$id = is_string( $value ) ? substr( preg_replace( '/[^A-Za-z0-9_]/', '', substr( $value, 0, 512 ) ), 0, 64 ) : '';
+		return '' === $id && $generate ? uniqid() : $id;
+	}
+
+	/** Serialize data once for a script element; HTML attributes still need esc_attr(). */
+	static function frontend_json( $value ) {
+		return wp_json_encode( $value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+	}
+
+	/** Presentation only: retain finite configured values, never execute numeric settings. */
+	static function frontend_number( $value, $fallback ) {
+		return is_scalar( $value ) && is_numeric( $value ) && is_finite( (float) $value ) ? (float) $value : (float) $fallback;
+	}
 
 	/** Staging is scoped to the authenticated uploader, including publication. */
 	static function plupload_directory( $options ) {
@@ -181,24 +196,19 @@ trait Shortcodes {
 			);
 			// Ensure all values are properly sanitized
 			$atts = array_map('sanitize_text_field', $atts);
-			$atts = array_map( 'esc_attr', $atts );
-
-
-			$id = $atts['id'];
-			if ( ! $id ) {
-				$id = uniqid();
-			}
+			$id = self::downloads_id( $atts['id'], true );
 
 			self::enqueueUI();
 
 			// Properly escape all parameters for URL context
 			$ajaxurl = admin_url() . 'admin-ajax.php?action=vwpm_downloads&pp=' . urlencode($atts['perpage']) . '&pr=' . urlencode($atts['perrow']) . '&collection=' . urlencode( $atts['collection'] ) . '&ob=' . urlencode($atts['order_by']) . '&cat=' . urlencode($atts['category_id']) . '&sc=' . urlencode($atts['select_category']) . '&so=' . urlencode($atts['select_order']) . '&sp=' . urlencode($atts['select_page']) . '&sn=' . urlencode($atts['select_name']) . '&sg=' . urlencode($atts['select_tags']) . '&id=' . urlencode($id) . '&tags=' . urlencode( $atts['tags'] ) . '&name=' . urlencode( $atts['name'] );
 
-			$escaped_ajaxurl = esc_js($ajaxurl);
+			$escaped_ajaxurl = self::frontend_json( esc_url_raw( $ajaxurl ) );
+			$loading_downloads = esc_html__( 'Loading downloads...', 'paid-membership' );
 			// phpcs:ignore PluginCheck.CodeAnalysis.Heredoc.NotAllowed -- Context-escaped JavaScript template.
 			$htmlCode = <<<HTMLCODE
 <script type="text/javascript">
-var aurl{$id} = '{$escaped_ajaxurl}';
+var aurl{$id} = {$escaped_ajaxurl};
 var \$j = jQuery.noConflict();
 var loader{$id};
 
@@ -225,13 +235,13 @@ var loader{$id};
 
 	\$j(function(){
 		loadDownloads{$id}();
-		setInterval("loadDownloads{$id}('')", 60000);
+		setInterval(function(){ loadDownloads{$id}(''); }, 60000);
 	});
 
 </script>
 
 <div id="videowhisperDownloads{$id}">
-    Loading downloads...
+    {$loading_downloads}
 </div>
 
 HTMLCODE;
@@ -2201,7 +2211,7 @@ jQuery("#vw_progress").progress();
 			}
 		}
 
-		$ajaxurl = esc_url(admin_url( 'admin-ajax.php?action=vwpm_donate' ));
+		$ajaxurl = self::frontend_json( esc_url_raw( admin_url( 'admin-ajax.php?action=vwpm_donate' ) ) );
 		$clientID = esc_js($clientID);
 		$userID = esc_js($userID);
 		$postID = esc_js($postID);
@@ -2245,7 +2255,7 @@ jQuery("#vw_progress").progress();
 
 jQuery.ajax({
   method: \'POST\',
-  url: \'' . self::esc_url_for_js($ajaxurl) . '\',
+  url: ' . esc_attr( $ajaxurl ) . ',
   data: { 
 	  amount: jQuery(\'#amount\').val(), 
 	  clientID: \'' . esc_js($clientID) . '\', 
@@ -2267,10 +2277,10 @@ jQuery.ajax({
 jQuery(document).ready(function(){
 const slider1 = jQuery(\'#slider-1\');
 slider1.slider({
-    min: ' . $options['donationMin'] . ',
-    max: ' . $options['donationMax'] . ',
-    start: ' . $options['donationDefault'] . ',
-    step: ' . $options['donationStep'] . ',
+    min: ' . self::frontend_json( self::frontend_number( $options['donationMin'] ?? null, 1 ) ) . ',
+    max: ' . self::frontend_json( self::frontend_number( $options['donationMax'] ?? null, 31 ) ) . ',
+    start: ' . self::frontend_json( self::frontend_number( $options['donationDefault'] ?? null, 5 ) ) . ',
+    step: ' . self::frontend_json( self::frontend_number( $options['donationStep'] ?? null, 2 ) ) . ',
 	smooth: true,
 	showLabelTicks: true,
     onChange: () => { jQuery(\'#amount\').val(slider1.slider(\'get value\')) },
@@ -4568,7 +4578,7 @@ jQuery(".ui.checkbox").checkbox();
 
 		wp_enqueue_style( 'jquery-ui-css', dirname( plugin_dir_url( __FILE__ ) ) . '/interface/jquery.ui/jquery-ui.min.css', array(), '3.2.7' );
 		wp_enqueue_style( 'plupload2-widget', dirname( plugin_dir_url( __FILE__ ) ) . '/interface/jquery.ui.plupload/css/jquery.ui.plupload.css', array(), '3.2.7' );
-		wp_enqueue_script( 'plupload2-widget', dirname( plugin_dir_url( __FILE__ ) ) . '/interface/jquery.ui.plupload/jquery.ui.plupload.min.js', array( 'plupload' ), '3.2.7', true );
+		wp_enqueue_script( 'plupload2-widget', dirname( plugin_dir_url( __FILE__ ) ) . '/interface/jquery.ui.plupload/jquery.ui.plupload.min.js', array( 'plupload' ), '4.1.1', true );
 
 		if ( $atts['category'] ) {
 			$categories = '<input type="hidden" name="category" id="category" value="' . esc_attr( $atts['category'] ) . '"/>';
@@ -4892,20 +4902,20 @@ jQuery(document).ready(function(){
 		// file types support
 		$extensions = array();
 
-		$mime_types = '';
+		$mime_types = array();
 
 		if ( class_exists( 'VWvideoShare' ) ) {
-			$mime_types .= ( $mime_types ? ', ' : '' ) . '{title : "Videos", extensions : "' . implode( ',', \VWvideoShare::extensions_video() ) . '"}';
+			$mime_types[] = array( 'title' => __( 'Videos', 'paid-membership' ), 'extensions' => implode( ',', \VWvideoShare::extensions_video() ) );
 			$extensions = array_merge( $extensions, \VWvideoShare::extensions_video() );
 		}
 
 		if ( class_exists( 'VWpictureGallery' ) ) {
-			$mime_types .= ( $mime_types ? ', ' : '' ) . '{title : "Pictures", extensions : "' . implode( ',', \VWpictureGallery::extensions_picture() ) . '"}';
+			$mime_types[] = array( 'title' => __( 'Pictures', 'paid-membership' ), 'extensions' => implode( ',', \VWpictureGallery::extensions_picture() ) );
 			$extensions = array_merge( $extensions, \VWpictureGallery::extensions_picture() );
 		}
 
 		if ( $options['downloads'] ) {
-			$mime_types .= ( $mime_types ? ', ' : '' ) . '{title : "Documents", extensions : "' . implode( ',', self::extensions_download() ) . '"}';
+			$mime_types[] = array( 'title' => __( 'Documents', 'paid-membership' ), 'extensions' => implode( ',', self::extensions_download() ) );
 			$extensions = array_merge( $extensions, self::extensions_download() );
 
 		}
@@ -4915,6 +4925,8 @@ jQuery(document).ready(function(){
 		}
 
 		$ajaxurl = add_query_arg( array( 'action' => 'vwpm_plupload', '_wpnonce' => wp_create_nonce( 'vwpm_content_upload' ) ), admin_url( 'admin-ajax.php' ) );
+		$ajaxurl = self::frontend_json( esc_url_raw( $ajaxurl ) );
+		$mime_types = self::frontend_json( $mime_types );
 		$upload_nonce_field = wp_nonce_field( 'vwpm_content_upload', 'vwpm_content_upload_nonce', true, false );
 
 		$thisPage = esc_url( self::getCurrentURLfull() );
@@ -4968,7 +4980,7 @@ jQuery(function() {
 
 		// General settings
 		runtimes : 'html5,flash,silverlight,html4',
-		url : '$ajaxurl',
+		url : $ajaxurl,
 		multi_selection: $multi_selection,
 
 		// User can upload no more then 20 files in one go (sets multiple_queues to false)
@@ -4982,9 +4994,7 @@ jQuery(function() {
 			max_file_size : '6000mb',
 
 			// Specify what files to browse for
-			mime_types: [
-				$mime_types
-			],
+			mime_types: $mime_types,
 			prevent_duplicates: true
 		},
 
@@ -5011,7 +5021,7 @@ jQuery(function() {
 
 
 jQuery('#uploader').on('error', function(event, args) {
-			jQuery('#uploader').plupload('notify', 'error', args.error.message);
+			jQuery('#uploader').plupload('notify', 'error', plupload.xmlEncode(String(args.error.message || '')));
 			//console.log(args, event);
 							});
 

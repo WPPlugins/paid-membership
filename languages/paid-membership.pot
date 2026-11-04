@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.1.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T21:34:04+00:00\n"
+"POT-Creation-Date: 2026-11-04T23:15:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -292,7 +292,7 @@ msgid "Legacy key"
 msgstr ""
 
 #: inc/class-commerce-review.php:466
-#: inc/shortcodes.php:4480
+#: inc/shortcodes.php:4490
 msgid "Review"
 msgstr ""
 
@@ -300,7 +300,7 @@ msgstr ""
 #: inc/class-content-catalog.php:303
 #: inc/class-content-catalog.php:329
 #: inc/class-subscription-library.php:262
-#: paid-membership.php:1023
+#: paid-membership.php:1029
 msgid "Previous"
 msgstr ""
 
@@ -308,7 +308,7 @@ msgstr ""
 #: inc/class-content-catalog.php:306
 #: inc/class-content-catalog.php:332
 #: inc/class-subscription-library.php:267
-#: paid-membership.php:1029
+#: paid-membership.php:1036
 msgid "Next"
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr[1] ""
 #: inc/class-content-cards.php:114
 #: inc/class-content-catalog.php:241
 #: inc/class-content-catalog.php:370
-#: inc/shortcodes.php:3759
+#: inc/shortcodes.php:3769
 msgid "Subscription"
 msgstr ""
 
@@ -354,8 +354,8 @@ msgstr ""
 
 #: inc/class-content-cards.php:122
 #: inc/class-content-catalog.php:379
-#: inc/shortcodes.php:3760
-#: paid-membership.php:2268
+#: inc/shortcodes.php:3770
+#: paid-membership.php:2275
 msgid "Edit"
 msgstr ""
 
@@ -380,7 +380,7 @@ msgid "Popular"
 msgstr ""
 
 #: inc/class-content-catalog.php:242
-#: paid-membership.php:890
+#: paid-membership.php:891
 msgid "All"
 msgstr ""
 
@@ -393,22 +393,22 @@ msgid "Added Recently"
 msgstr ""
 
 #: inc/class-content-catalog.php:245
-#: paid-membership.php:908
+#: paid-membership.php:911
 msgid "Random"
 msgstr ""
 
 #: inc/class-content-catalog.php:246
-#: paid-membership.php:903
+#: paid-membership.php:906
 msgid "Rating"
 msgstr ""
 
 #: inc/class-content-catalog.php:246
-#: paid-membership.php:904
+#: paid-membership.php:907
 msgid "Ratings Number"
 msgstr ""
 
 #: inc/class-content-catalog.php:246
-#: paid-membership.php:905
+#: paid-membership.php:908
 msgid "Rate Popularity"
 msgstr ""
 
@@ -429,13 +429,13 @@ msgstr ""
 #: inc/class-content-catalog.php:280
 #: inc/class-content-catalog.php:284
 #: paid-membership.php:666
-#: paid-membership.php:897
+#: paid-membership.php:900
 msgid "Order By"
 msgstr ""
 
 #: inc/class-content-catalog.php:284
-#: inc/shortcodes.php:1709
-#: inc/shortcodes.php:3741
+#: inc/shortcodes.php:1719
+#: inc/shortcodes.php:3751
 msgid "Type"
 msgstr ""
 
@@ -444,22 +444,22 @@ msgid "Access"
 msgstr ""
 
 #: inc/class-content-catalog.php:291
-#: inc/shortcodes.php:483
-#: inc/shortcodes.php:633
-#: inc/shortcodes.php:4595
-#: paid-membership.php:917
+#: inc/shortcodes.php:493
+#: inc/shortcodes.php:643
+#: inc/shortcodes.php:4605
+#: paid-membership.php:920
 msgid "Tags"
 msgstr ""
 
 #: inc/class-content-catalog.php:291
-#: inc/shortcodes.php:1981
-#: inc/shortcodes.php:1982
-#: paid-membership.php:922
+#: inc/shortcodes.php:1991
+#: inc/shortcodes.php:1992
+#: paid-membership.php:925
 msgid "Name"
 msgstr ""
 
 #: inc/class-content-catalog.php:296
-#: paid-membership.php:930
+#: paid-membership.php:934
 msgid "Search"
 msgstr ""
 
@@ -490,8 +490,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:316
 #: inc/options.php:1275
-#: inc/shortcodes.php:4580
-#: inc/shortcodes.php:4584
+#: inc/shortcodes.php:4590
+#: inc/shortcodes.php:4594
 msgid "List"
 msgstr ""
 
@@ -513,11 +513,11 @@ msgid "All Categories"
 msgstr ""
 
 #: inc/class-content-catalog.php:340
-#: inc/shortcodes.php:464
-#: inc/shortcodes.php:614
-#: inc/shortcodes.php:3092
-#: inc/shortcodes.php:4244
-#: inc/shortcodes.php:4576
+#: inc/shortcodes.php:474
+#: inc/shortcodes.php:624
+#: inc/shortcodes.php:3102
+#: inc/shortcodes.php:4254
+#: inc/shortcodes.php:4586
 msgid "Category"
 msgstr ""
 
@@ -534,19 +534,19 @@ msgid "Sign in to open your workspace."
 msgstr ""
 
 #: inc/class-content-workspace.php:70
-#: inc/shortcodes.php:318
-#: inc/shortcodes.php:1487
-#: inc/shortcodes.php:1910
-#: inc/shortcodes.php:2160
-#: inc/shortcodes.php:2858
-#: inc/shortcodes.php:3380
-#: inc/shortcodes.php:3933
-#: inc/shortcodes.php:5253
-#: inc/shortcodes.php:5369
-#: inc/shortcodes.php:5492
-#: paid-membership.php:2367
-#: paid-membership.php:2524
-#: paid-membership.php:2590
+#: inc/shortcodes.php:328
+#: inc/shortcodes.php:1497
+#: inc/shortcodes.php:1920
+#: inc/shortcodes.php:2170
+#: inc/shortcodes.php:2868
+#: inc/shortcodes.php:3390
+#: inc/shortcodes.php:3943
+#: inc/shortcodes.php:5263
+#: inc/shortcodes.php:5379
+#: inc/shortcodes.php:5502
+#: paid-membership.php:2374
+#: paid-membership.php:2531
+#: paid-membership.php:2597
 msgid "Login"
 msgstr ""
 
@@ -600,19 +600,19 @@ msgid "Upload content"
 msgstr ""
 
 #: inc/class-content-workspace.php:93
-#: inc/shortcodes.php:3829
-#: inc/shortcodes.php:5065
+#: inc/shortcodes.php:3839
+#: inc/shortcodes.php:5075
 msgid "Record"
 msgstr ""
 
 #: inc/class-content-workspace.php:94
 #: inc/options.php:294
-#: inc/shortcodes.php:3210
-#: inc/shortcodes.php:3340
-#: inc/shortcodes.php:3833
-#: inc/shortcodes.php:4364
-#: inc/shortcodes.php:4640
-#: inc/shortcodes.php:5069
+#: inc/shortcodes.php:3220
+#: inc/shortcodes.php:3350
+#: inc/shortcodes.php:3843
+#: inc/shortcodes.php:4374
+#: inc/shortcodes.php:4650
+#: inc/shortcodes.php:5079
 msgid "Setup Subscriptions"
 msgstr ""
 
@@ -640,8 +640,8 @@ msgstr ""
 
 #: inc/class-content-workspace.php:108
 #: inc/class-content-workspace.php:147
-#: inc/shortcodes.php:5276
-#: inc/shortcodes.php:5299
+#: inc/shortcodes.php:5286
+#: inc/shortcodes.php:5309
 msgid "Unavailable content"
 msgstr ""
 
@@ -780,7 +780,7 @@ msgid "Paid Content"
 msgstr ""
 
 #: inc/options.php:161
-#: inc/shortcodes.php:5417
+#: inc/shortcodes.php:5427
 msgid "Token Packages"
 msgstr ""
 
@@ -830,6 +830,7 @@ msgid "Upload Document"
 msgstr ""
 
 #: inc/options.php:337
+#: inc/shortcodes.php:4918
 msgid "Documents"
 msgstr ""
 
@@ -920,9 +921,9 @@ msgid "Update Pages"
 msgstr ""
 
 #: inc/options.php:1971
-#: paid-membership.php:1732
-#: paid-membership.php:1746
-#: paid-membership.php:1756
+#: paid-membership.php:1739
+#: paid-membership.php:1753
+#: paid-membership.php:1763
 msgid "Downloads"
 msgstr ""
 
@@ -1032,969 +1033,981 @@ msgstr ""
 msgid "All User Balances"
 msgstr ""
 
-#: inc/shortcodes.php:318
-#: inc/shortcodes.php:1487
-#: inc/shortcodes.php:1910
-#: inc/shortcodes.php:2160
-#: inc/shortcodes.php:2858
-#: inc/shortcodes.php:3380
-#: inc/shortcodes.php:3933
-#: inc/shortcodes.php:5253
-#: inc/shortcodes.php:5369
-#: inc/shortcodes.php:5492
-#: paid-membership.php:2367
-#: paid-membership.php:2524
-#: paid-membership.php:2590
+#: inc/shortcodes.php:207
+msgid "Loading downloads..."
+msgstr ""
+
+#: inc/shortcodes.php:328
+#: inc/shortcodes.php:1497
+#: inc/shortcodes.php:1920
+#: inc/shortcodes.php:2170
+#: inc/shortcodes.php:2868
+#: inc/shortcodes.php:3390
+#: inc/shortcodes.php:3943
+#: inc/shortcodes.php:5263
+#: inc/shortcodes.php:5379
+#: inc/shortcodes.php:5502
+#: paid-membership.php:2374
+#: paid-membership.php:2531
+#: paid-membership.php:2597
 msgid "Register"
 msgstr ""
 
-#: inc/shortcodes.php:371
+#: inc/shortcodes.php:381
 msgid "Download"
 msgstr ""
 
-#: inc/shortcodes.php:422
+#: inc/shortcodes.php:432
 msgid "Login is required to import downloads!"
 msgstr ""
 
-#: inc/shortcodes.php:430
-#: inc/shortcodes.php:584
-#: paid-membership.php:1058
+#: inc/shortcodes.php:440
+#: inc/shortcodes.php:594
+#: paid-membership.php:1065
 msgid "Downloads are disabled from plugin settings!"
 msgstr ""
 
-#: inc/shortcodes.php:434
-#: inc/shortcodes.php:588
-#: paid-membership.php:1226
+#: inc/shortcodes.php:444
+#: inc/shortcodes.php:598
+#: paid-membership.php:1233
 msgid "You do not have permissions to share downloads!"
 msgstr ""
 
-#: inc/shortcodes.php:468
-#: inc/shortcodes.php:472
-#: inc/shortcodes.php:618
-#: inc/shortcodes.php:622
+#: inc/shortcodes.php:478
+#: inc/shortcodes.php:482
+#: inc/shortcodes.php:628
+#: inc/shortcodes.php:632
 msgid "collection"
 msgstr ""
 
-#: inc/shortcodes.php:470
+#: inc/shortcodes.php:480
 msgid "(comma separated)"
 msgstr ""
 
-#: inc/shortcodes.php:485
-#: inc/shortcodes.php:635
-#: inc/shortcodes.php:3094
-#: inc/shortcodes.php:4303
-#: inc/shortcodes.php:4597
+#: inc/shortcodes.php:495
+#: inc/shortcodes.php:645
+#: inc/shortcodes.php:3104
+#: inc/shortcodes.php:4313
+#: inc/shortcodes.php:4607
 msgid "Tag(s)"
 msgstr ""
 
-#: inc/shortcodes.php:493
-#: inc/shortcodes.php:643
+#: inc/shortcodes.php:503
+#: inc/shortcodes.php:653
 msgid "Picture"
 msgstr ""
 
-#: inc/shortcodes.php:501
-#: inc/shortcodes.php:503
-#: inc/shortcodes.php:651
-#: inc/shortcodes.php:653
-#: inc/shortcodes.php:2000
-#: inc/shortcodes.php:4311
-#: inc/shortcodes.php:4603
-#: inc/shortcodes.php:4605
+#: inc/shortcodes.php:511
+#: inc/shortcodes.php:513
+#: inc/shortcodes.php:661
+#: inc/shortcodes.php:663
+#: inc/shortcodes.php:2010
+#: inc/shortcodes.php:4321
+#: inc/shortcodes.php:4613
+#: inc/shortcodes.php:4615
 msgid "Description"
 msgstr ""
 
-#: inc/shortcodes.php:509
+#: inc/shortcodes.php:519
 msgid "Import downloads"
 msgstr ""
 
-#: inc/shortcodes.php:537
+#: inc/shortcodes.php:547
 msgid "Default"
 msgstr ""
 
-#: inc/shortcodes.php:558
+#: inc/shortcodes.php:568
 msgid "Install Picture Gallery plugin"
 msgstr ""
 
-#: inc/shortcodes.php:570
+#: inc/shortcodes.php:580
 msgid "Login is required to add downloads!"
 msgstr ""
 
-#: inc/shortcodes.php:620
+#: inc/shortcodes.php:630
 msgid "Collection(s)"
 msgstr ""
 
-#: inc/shortcodes.php:681
+#: inc/shortcodes.php:691
 msgid "or Drag & Drop files to this upload area<br>(select rest of options first)"
 msgstr ""
 
-#: inc/shortcodes.php:687
+#: inc/shortcodes.php:697
 msgid "Upload Files"
 msgstr ""
 
-#: inc/shortcodes.php:706
+#: inc/shortcodes.php:716
 msgid "Add Download: File Upload"
 msgstr ""
 
-#: inc/shortcodes.php:706
+#: inc/shortcodes.php:716
 msgid "Files to upload"
 msgstr ""
 
-#: inc/shortcodes.php:716
+#: inc/shortcodes.php:726
 msgid "Supported Extensions"
 msgstr ""
 
-#: inc/shortcodes.php:1143
+#: inc/shortcodes.php:1153
 msgid "Token package processing is waiting for administrator wallet review."
 msgstr ""
 
 #. translators: %1$d: completed WooCommerce order identifier.
-#: inc/shortcodes.php:1191
+#: inc/shortcodes.php:1201
 #, php-format
 msgid "Token package for order %1$d"
 msgstr ""
 
-#: inc/shortcodes.php:1201
+#: inc/shortcodes.php:1211
 msgid "A token package needs administrator review before processing can continue."
 msgstr ""
 
-#: inc/shortcodes.php:1202
+#: inc/shortcodes.php:1212
 msgid "Token package processing is waiting for a wallet provider."
 msgstr ""
 
-#: inc/shortcodes.php:1203
+#: inc/shortcodes.php:1213
 msgid "Token package processing completed."
 msgstr ""
 
-#: inc/shortcodes.php:1244
-#: inc/shortcodes.php:1327
-#: inc/shortcodes.php:1427
+#: inc/shortcodes.php:1254
+#: inc/shortcodes.php:1337
+#: inc/shortcodes.php:1437
 msgid "A subscription update is already running. Please try again."
 msgstr ""
 
-#: inc/shortcodes.php:1353
+#: inc/shortcodes.php:1363
 msgid "Already subscribed!"
 msgstr ""
 
-#: inc/shortcodes.php:1357
+#: inc/shortcodes.php:1367
 msgid "This subscription is unavailable."
 msgstr ""
 
-#: inc/shortcodes.php:1359
+#: inc/shortcodes.php:1369
 msgid "Not enough funds!"
 msgstr ""
 
-#: inc/shortcodes.php:1363
+#: inc/shortcodes.php:1373
 msgid "Subscribed to"
 msgstr ""
 
-#: inc/shortcodes.php:1363
+#: inc/shortcodes.php:1373
 msgid "The payment could not be completed. No subscription was added."
 msgstr ""
 
-#: inc/shortcodes.php:1366
+#: inc/shortcodes.php:1376
 msgid "New subscription from"
 msgstr ""
 
-#: inc/shortcodes.php:1400
+#: inc/shortcodes.php:1410
 msgid "subscribed to"
 msgstr ""
 
-#: inc/shortcodes.php:1417
+#: inc/shortcodes.php:1427
 msgid "Subscription was setup."
 msgstr ""
 
-#: inc/shortcodes.php:1452
+#: inc/shortcodes.php:1462
 msgid "Subscription not found!"
 msgstr ""
 
-#: inc/shortcodes.php:1461
+#: inc/shortcodes.php:1471
 msgid "Renewal was cancelled."
 msgstr ""
 
-#: inc/shortcodes.php:1487
-#: inc/shortcodes.php:1910
+#: inc/shortcodes.php:1497
+#: inc/shortcodes.php:1920
 msgid "Login to Manage!"
 msgstr ""
 
-#: inc/shortcodes.php:1514
-#: inc/shortcodes.php:1841
+#: inc/shortcodes.php:1524
+#: inc/shortcodes.php:1851
 msgid "Until"
 msgstr ""
 
-#: inc/shortcodes.php:1514
-#: inc/shortcodes.php:1841
+#: inc/shortcodes.php:1524
+#: inc/shortcodes.php:1851
 msgid "Recurring"
 msgstr ""
 
-#: inc/shortcodes.php:1523
-#: inc/shortcodes.php:1850
-#: inc/shortcodes.php:2241
+#: inc/shortcodes.php:1533
+#: inc/shortcodes.php:1860
+#: inc/shortcodes.php:2251
 msgid "Cancel"
 msgstr ""
 
-#: inc/shortcodes.php:1523
-#: inc/shortcodes.php:1850
+#: inc/shortcodes.php:1533
+#: inc/shortcodes.php:1860
 msgid "One Time"
 msgstr ""
 
-#: inc/shortcodes.php:1537
-#: inc/shortcodes.php:1632
-#: inc/shortcodes.php:1852
-#: inc/shortcodes.php:1863
-#: paid-membership.php:2327
+#: inc/shortcodes.php:1547
+#: inc/shortcodes.php:1642
+#: inc/shortcodes.php:1862
+#: inc/shortcodes.php:1873
+#: paid-membership.php:2334
 msgid "tier"
 msgstr ""
 
-#: inc/shortcodes.php:1540
+#: inc/shortcodes.php:1550
 msgid "You have no subscriptions, yet. If you subscribe to any creators, your subscriptions will show here."
 msgstr ""
 
-#: inc/shortcodes.php:1595
+#: inc/shortcodes.php:1605
 msgid "Stats"
 msgstr ""
 
-#: inc/shortcodes.php:1625
+#: inc/shortcodes.php:1635
 msgid "Subscribers"
 msgstr ""
 
-#: inc/shortcodes.php:1626
-#: inc/shortcodes.php:1725
+#: inc/shortcodes.php:1636
+#: inc/shortcodes.php:1735
 msgid "Total"
 msgstr ""
 
-#: inc/shortcodes.php:1647
+#: inc/shortcodes.php:1657
 msgid "No subscribers"
 msgstr ""
 
-#: inc/shortcodes.php:1654
+#: inc/shortcodes.php:1664
 msgid "Earnings"
 msgstr ""
 
-#: inc/shortcodes.php:1661
+#: inc/shortcodes.php:1671
 msgid "Last 24h"
 msgstr ""
 
-#: inc/shortcodes.php:1662
+#: inc/shortcodes.php:1672
 msgid "Last 7 days"
 msgstr ""
 
-#: inc/shortcodes.php:1663
+#: inc/shortcodes.php:1673
 msgid "Past 30 days"
 msgstr ""
 
-#: inc/shortcodes.php:1664
+#: inc/shortcodes.php:1674
 msgid "Past 12 Months"
 msgstr ""
 
-#: inc/shortcodes.php:1665
+#: inc/shortcodes.php:1675
 msgid "Previous Month"
 msgstr ""
 
-#: inc/shortcodes.php:1666
+#: inc/shortcodes.php:1676
 msgid "Month to Date"
 msgstr ""
 
-#: inc/shortcodes.php:1667
+#: inc/shortcodes.php:1677
 msgid "Previous Year"
 msgstr ""
 
-#: inc/shortcodes.php:1668
+#: inc/shortcodes.php:1678
 msgid "Year to Date"
 msgstr ""
 
-#: inc/shortcodes.php:1669
+#: inc/shortcodes.php:1679
 msgid "All Time"
 msgstr ""
 
-#: inc/shortcodes.php:1673
+#: inc/shortcodes.php:1683
 msgid "Subscriptions"
 msgstr ""
 
-#: inc/shortcodes.php:1674
+#: inc/shortcodes.php:1684
 msgid "Digital Sales"
 msgstr ""
 
-#: inc/shortcodes.php:1675
+#: inc/shortcodes.php:1685
 msgid "Digital Co-Sales"
 msgstr ""
 
-#: inc/shortcodes.php:1676
-#: inc/shortcodes.php:3262
-#: inc/shortcodes.php:4385
-#: inc/shortcodes.php:4661
+#: inc/shortcodes.php:1686
+#: inc/shortcodes.php:3272
+#: inc/shortcodes.php:4395
+#: inc/shortcodes.php:4671
 msgid "Donations"
 msgstr ""
 
-#: inc/shortcodes.php:1677
+#: inc/shortcodes.php:1687
 msgid "Private Videochat"
 msgstr ""
 
-#: inc/shortcodes.php:1678
+#: inc/shortcodes.php:1688
 msgid "Group Videochat"
 msgstr ""
 
-#: inc/shortcodes.php:1679
+#: inc/shortcodes.php:1689
 msgid "Videochat Tips"
 msgstr ""
 
-#: inc/shortcodes.php:1680
+#: inc/shortcodes.php:1690
 msgid "Paid Messages"
 msgstr ""
 
-#: inc/shortcodes.php:1681
+#: inc/shortcodes.php:1691
 msgid "Paid Votes"
 msgstr ""
 
-#: inc/shortcodes.php:1682
+#: inc/shortcodes.php:1692
 msgid "Support Conversations"
 msgstr ""
 
-#: inc/shortcodes.php:1683
+#: inc/shortcodes.php:1693
 msgid "Support Messages"
 msgstr ""
 
-#: inc/shortcodes.php:1805
+#: inc/shortcodes.php:1815
 msgid "The subscription request could not be verified."
 msgstr ""
 
-#: inc/shortcodes.php:1818
+#: inc/shortcodes.php:1828
 msgid "Confirm subscription"
 msgstr ""
 
-#: inc/shortcodes.php:1818
+#: inc/shortcodes.php:1828
 msgid "Cancel renewal"
 msgstr ""
 
-#: inc/shortcodes.php:1857
+#: inc/shortcodes.php:1867
 msgid "Premium content can be accessed by subscription."
 msgstr ""
 
-#: inc/shortcodes.php:1874
-#: paid-membership.php:2187
+#: inc/shortcodes.php:1884
+#: paid-membership.php:2194
 msgid "Subscribe"
 msgstr ""
 
-#: inc/shortcodes.php:1885
+#: inc/shortcodes.php:1895
 msgid "Buy"
 msgstr ""
 
-#: inc/shortcodes.php:1891
-#: inc/shortcodes.php:2015
-#: inc/shortcodes.php:3210
-#: inc/shortcodes.php:4364
-#: inc/shortcodes.php:4640
-msgid "Higher tier subscriptions include access to content from lower tiers."
-msgstr ""
-
-#: inc/shortcodes.php:1985
-#: inc/shortcodes.php:1986
-#: inc/shortcodes.php:3759
-msgid "Price"
-msgstr ""
-
-#: inc/shortcodes.php:1989
-#: paid-membership.php:2367
-#: paid-membership.php:2399
-#: paid-membership.php:2424
-#: paid-membership.php:2449
-#: paid-membership.php:2457
-#: paid-membership.php:2470
-#: paid-membership.php:2473
-#: paid-membership.php:2475
-#: paid-membership.php:2491
-#: paid-membership.php:2507
-msgid "Duration"
-msgstr ""
-
-#: inc/shortcodes.php:2004
-msgid "Remove"
-msgstr ""
-
-#: inc/shortcodes.php:2015
-#: inc/shortcodes.php:3337
-#: inc/shortcodes.php:4886
-#: inc/shortcodes.php:4924
-#: inc/shortcodes.php:5053
-#: paid-membership.php:2271
-msgid "My Assets"
-msgstr ""
-
-#: inc/shortcodes.php:2108
-#: inc/shortcodes.php:3266
-#: inc/shortcodes.php:4389
-#: inc/shortcodes.php:4665
-msgid "Crowdfunding"
-msgstr ""
-
-#: inc/shortcodes.php:2109
-msgid "Funders"
-msgstr ""
-
-#: inc/shortcodes.php:2160
-msgid "Login to Donate"
-msgstr ""
-
-#: inc/shortcodes.php:2214
-#: inc/shortcodes.php:2223
-#: inc/shortcodes.php:2240
-msgid "Donate"
-msgstr ""
-
-#: inc/shortcodes.php:2264
-msgid "Fund"
-msgstr ""
-
-#: inc/shortcodes.php:2264
-msgid "Donate to"
-msgstr ""
-
-#: inc/shortcodes.php:2304
-msgid "Donation amount must be greater than zero."
-msgstr ""
-
-#: inc/shortcodes.php:2347
-msgid "Donation"
-msgstr ""
-
-#: inc/shortcodes.php:2348
-msgid "donated"
-msgstr ""
-
-#: inc/shortcodes.php:2353
-msgid "Funding"
-msgstr ""
-
-#: inc/shortcodes.php:2354
-msgid "funded"
-msgstr ""
-
-#: inc/shortcodes.php:2359
-msgid "Not enough funds available to make donation!"
-msgstr ""
-
-#: inc/shortcodes.php:2370
-msgid "The payment could not be completed. No donation was recorded."
-msgstr ""
-
-#: inc/shortcodes.php:2408
-msgid "completed"
-msgstr ""
-
-#: inc/shortcodes.php:2409
-msgid "Reload page to see update!"
-msgstr ""
-
-#: inc/shortcodes.php:2516
-msgid "Linked product ownership could not be verified. Ask an administrator to review the content-product link."
-msgstr ""
-
-#: inc/shortcodes.php:2549
-msgid "added a new product"
-msgstr ""
-
-#: inc/shortcodes.php:2644
-msgid "Product was updated."
-msgstr ""
-
-#: inc/shortcodes.php:2823
-#: inc/shortcodes.php:2841
-msgid "The picture could not be uploaded. Please select it again."
-msgstr ""
-
-#: inc/shortcodes.php:2831
-msgid "Please select a valid JPEG, PNG or GIF picture."
-msgstr ""
-
-#: inc/shortcodes.php:2834
-msgid "The picture exceeds the available upload allowance."
-msgstr ""
-
-#: inc/shortcodes.php:2890
-msgid "This content type is not available in the creator editor."
-msgstr ""
-
-#: inc/shortcodes.php:2908
-msgid "Editing"
-msgstr ""
-
-#: inc/shortcodes.php:2948
-msgid "Coauthor removed:"
-msgstr ""
-
-#: inc/shortcodes.php:2962
-msgid "Coauthor user not found:"
-msgstr ""
-
-#: inc/shortcodes.php:2975
-msgid "Total coauthor percent exceeds 100%:"
-msgstr ""
-
-#: inc/shortcodes.php:2979
-msgid "Coauthor added:"
-msgstr ""
-
-#: inc/shortcodes.php:3081
-msgid "Use the media plugin’s editor to submit changes to published content for review. Pricing and subscription settings remain available here."
-msgstr ""
-
-#: inc/shortcodes.php:3083
-#: inc/shortcodes.php:4270
-#: inc/shortcodes.php:4273
-#: inc/shortcodes.php:4276
-#: paid-membership.php:654
-#: paid-membership.php:959
-msgid "Title"
-msgstr ""
-
-#: inc/shortcodes.php:3130
-msgid "Description Content"
-msgstr ""
-
-#: inc/shortcodes.php:3155
-msgid "Featured Image (Optional)"
-msgstr ""
-
-#: inc/shortcodes.php:3173
-msgid "Remove Image(s)"
-msgstr ""
-
-#: inc/shortcodes.php:3180
-msgid "Comments"
-msgstr ""
-
-#: inc/shortcodes.php:3181
-msgid "Open"
-msgstr ""
-
-#: inc/shortcodes.php:3182
-msgid "Closed"
-msgstr ""
-
-#: inc/shortcodes.php:3186
-#: inc/shortcodes.php:3188
-#: inc/shortcodes.php:3741
-msgid "Status"
-msgstr ""
-
-#: inc/shortcodes.php:3186
-msgid "Pending Review"
-msgstr ""
-
-#: inc/shortcodes.php:3189
-msgid "Public"
-msgstr ""
-
-#: inc/shortcodes.php:3189
-msgid "Submit for review"
-msgstr ""
-
-#: inc/shortcodes.php:3190
-msgid "Private"
-msgstr ""
-
-#: inc/shortcodes.php:3191
-msgid "Draft"
-msgstr ""
-
-#: inc/shortcodes.php:3192
-msgid "Trash"
-msgstr ""
-
-#: inc/shortcodes.php:3193
-msgid "Move item to Trash for removal. Trash can be permanently removed by admins."
-msgstr ""
-
-#: inc/shortcodes.php:3197
-#: inc/shortcodes.php:3742
-#: inc/shortcodes.php:4352
-#: inc/shortcodes.php:4628
-msgid "Monetization"
-msgstr ""
-
-#: inc/shortcodes.php:3201
-#: inc/shortcodes.php:4355
-#: inc/shortcodes.php:4631
-msgid "Subscription Tier"
-msgstr ""
-
-#: inc/shortcodes.php:3202
-#: inc/shortcodes.php:4356
-#: inc/shortcodes.php:4632
-msgid "None"
-msgstr ""
-
+#: inc/shortcodes.php:1901
+#: inc/shortcodes.php:2025
 #: inc/shortcodes.php:3220
 #: inc/shortcodes.php:4374
 #: inc/shortcodes.php:4650
+msgid "Higher tier subscriptions include access to content from lower tiers."
+msgstr ""
+
+#: inc/shortcodes.php:1995
+#: inc/shortcodes.php:1996
+#: inc/shortcodes.php:3769
+msgid "Price"
+msgstr ""
+
+#: inc/shortcodes.php:1999
+#: paid-membership.php:2374
+#: paid-membership.php:2406
+#: paid-membership.php:2431
+#: paid-membership.php:2456
+#: paid-membership.php:2464
+#: paid-membership.php:2477
+#: paid-membership.php:2480
+#: paid-membership.php:2482
+#: paid-membership.php:2498
+#: paid-membership.php:2514
+msgid "Duration"
+msgstr ""
+
+#: inc/shortcodes.php:2014
+msgid "Remove"
+msgstr ""
+
+#: inc/shortcodes.php:2025
+#: inc/shortcodes.php:3347
+#: inc/shortcodes.php:4896
+#: inc/shortcodes.php:4936
+#: inc/shortcodes.php:5063
+#: paid-membership.php:2278
+msgid "My Assets"
+msgstr ""
+
+#: inc/shortcodes.php:2118
+#: inc/shortcodes.php:3276
+#: inc/shortcodes.php:4399
+#: inc/shortcodes.php:4675
+msgid "Crowdfunding"
+msgstr ""
+
+#: inc/shortcodes.php:2119
+msgid "Funders"
+msgstr ""
+
+#: inc/shortcodes.php:2170
+msgid "Login to Donate"
+msgstr ""
+
+#: inc/shortcodes.php:2224
+#: inc/shortcodes.php:2233
+#: inc/shortcodes.php:2250
+msgid "Donate"
+msgstr ""
+
+#: inc/shortcodes.php:2274
+msgid "Fund"
+msgstr ""
+
+#: inc/shortcodes.php:2274
+msgid "Donate to"
+msgstr ""
+
+#: inc/shortcodes.php:2314
+msgid "Donation amount must be greater than zero."
+msgstr ""
+
+#: inc/shortcodes.php:2357
+msgid "Donation"
+msgstr ""
+
+#: inc/shortcodes.php:2358
+msgid "donated"
+msgstr ""
+
+#: inc/shortcodes.php:2363
+msgid "Funding"
+msgstr ""
+
+#: inc/shortcodes.php:2364
+msgid "funded"
+msgstr ""
+
+#: inc/shortcodes.php:2369
+msgid "Not enough funds available to make donation!"
+msgstr ""
+
+#: inc/shortcodes.php:2380
+msgid "The payment could not be completed. No donation was recorded."
+msgstr ""
+
+#: inc/shortcodes.php:2418
+msgid "completed"
+msgstr ""
+
+#: inc/shortcodes.php:2419
+msgid "Reload page to see update!"
+msgstr ""
+
+#: inc/shortcodes.php:2526
+msgid "Linked product ownership could not be verified. Ask an administrator to review the content-product link."
+msgstr ""
+
+#: inc/shortcodes.php:2559
+msgid "added a new product"
+msgstr ""
+
+#: inc/shortcodes.php:2654
+msgid "Product was updated."
+msgstr ""
+
+#: inc/shortcodes.php:2833
+#: inc/shortcodes.php:2851
+msgid "The picture could not be uploaded. Please select it again."
+msgstr ""
+
+#: inc/shortcodes.php:2841
+msgid "Please select a valid JPEG, PNG or GIF picture."
+msgstr ""
+
+#: inc/shortcodes.php:2844
+msgid "The picture exceeds the available upload allowance."
+msgstr ""
+
+#: inc/shortcodes.php:2900
+msgid "This content type is not available in the creator editor."
+msgstr ""
+
+#: inc/shortcodes.php:2918
+msgid "Editing"
+msgstr ""
+
+#: inc/shortcodes.php:2958
+msgid "Coauthor removed:"
+msgstr ""
+
+#: inc/shortcodes.php:2972
+msgid "Coauthor user not found:"
+msgstr ""
+
+#: inc/shortcodes.php:2985
+msgid "Total coauthor percent exceeds 100%:"
+msgstr ""
+
+#: inc/shortcodes.php:2989
+msgid "Coauthor added:"
+msgstr ""
+
+#: inc/shortcodes.php:3091
+msgid "Use the media plugin’s editor to submit changes to published content for review. Pricing and subscription settings remain available here."
+msgstr ""
+
+#: inc/shortcodes.php:3093
+#: inc/shortcodes.php:4280
+#: inc/shortcodes.php:4283
+#: inc/shortcodes.php:4286
+#: paid-membership.php:654
+#: paid-membership.php:964
+msgid "Title"
+msgstr ""
+
+#: inc/shortcodes.php:3140
+msgid "Description Content"
+msgstr ""
+
+#: inc/shortcodes.php:3165
+msgid "Featured Image (Optional)"
+msgstr ""
+
+#: inc/shortcodes.php:3183
+msgid "Remove Image(s)"
+msgstr ""
+
+#: inc/shortcodes.php:3190
+msgid "Comments"
+msgstr ""
+
+#: inc/shortcodes.php:3191
+msgid "Open"
+msgstr ""
+
+#: inc/shortcodes.php:3192
+msgid "Closed"
+msgstr ""
+
+#: inc/shortcodes.php:3196
+#: inc/shortcodes.php:3198
+#: inc/shortcodes.php:3751
+msgid "Status"
+msgstr ""
+
+#: inc/shortcodes.php:3196
+msgid "Pending Review"
+msgstr ""
+
+#: inc/shortcodes.php:3199
+msgid "Public"
+msgstr ""
+
+#: inc/shortcodes.php:3199
+msgid "Submit for review"
+msgstr ""
+
+#: inc/shortcodes.php:3200
+msgid "Private"
+msgstr ""
+
+#: inc/shortcodes.php:3201
+msgid "Draft"
+msgstr ""
+
+#: inc/shortcodes.php:3202
+msgid "Trash"
+msgstr ""
+
+#: inc/shortcodes.php:3203
+msgid "Move item to Trash for removal. Trash can be permanently removed by admins."
+msgstr ""
+
+#: inc/shortcodes.php:3207
+#: inc/shortcodes.php:3752
+#: inc/shortcodes.php:4362
+#: inc/shortcodes.php:4638
+msgid "Monetization"
+msgstr ""
+
+#: inc/shortcodes.php:3211
+#: inc/shortcodes.php:4365
+#: inc/shortcodes.php:4641
+msgid "Subscription Tier"
+msgstr ""
+
+#: inc/shortcodes.php:3212
+#: inc/shortcodes.php:4366
+#: inc/shortcodes.php:4642
+msgid "None"
+msgstr ""
+
+#: inc/shortcodes.php:3230
+#: inc/shortcodes.php:4384
+#: inc/shortcodes.php:4660
 msgid "Sell Price"
 msgstr ""
 
-#: inc/shortcodes.php:3221
-#: inc/shortcodes.php:4375
-#: inc/shortcodes.php:4651
+#: inc/shortcodes.php:3231
+#: inc/shortcodes.php:4385
+#: inc/shortcodes.php:4661
 msgid "Users need to pay this price to access this content. Set 0 for free access or by subscription. An individual price can also be configured for subscription items: If content is part of a subscription tier, client can opt to get the author subscription instead of purchasing content individually."
 msgstr ""
 
-#: inc/shortcodes.php:3224
-#: inc/shortcodes.php:4378
-#: inc/shortcodes.php:4654
+#: inc/shortcodes.php:3234
+#: inc/shortcodes.php:4388
+#: inc/shortcodes.php:4664
 msgid "Access Duration"
 msgstr ""
 
-#: inc/shortcodes.php:3226
-#: inc/shortcodes.php:4380
-#: inc/shortcodes.php:4656
+#: inc/shortcodes.php:3236
+#: inc/shortcodes.php:4390
+#: inc/shortcodes.php:4666
 msgid "Set 720 for 30 days, 336 for 2 weeks, 168 for 1 week, 24 for 1 day, 0 for unlimited time access (one time fee)."
 msgstr ""
 
-#: inc/shortcodes.php:3237
-#: paid-membership.php:2222
+#: inc/shortcodes.php:3247
+#: paid-membership.php:2229
 msgid "Coauthors"
 msgstr ""
 
-#: inc/shortcodes.php:3251
+#: inc/shortcodes.php:3261
 msgid "Check and save to remove coauthors. Total distributed:"
 msgstr ""
 
-#: inc/shortcodes.php:3256
+#: inc/shortcodes.php:3266
 msgid "Add New Coauthor"
 msgstr ""
 
-#: inc/shortcodes.php:3257
+#: inc/shortcodes.php:3267
 msgid "Username or email of user"
 msgstr ""
 
-#: inc/shortcodes.php:3257
+#: inc/shortcodes.php:3267
 msgid "Username or email of user to share earnings with."
 msgstr ""
 
-#: inc/shortcodes.php:3257
+#: inc/shortcodes.php:3267
 msgid "Percent"
 msgstr ""
 
-#: inc/shortcodes.php:3257
-msgid "Percent of earnings to share with coauthor. Sum of all coauthor percents should not be over 100."
-msgstr ""
-
-#: inc/shortcodes.php:3263
-#: inc/shortcodes.php:4386
-#: inc/shortcodes.php:4662
-msgid "Enabled"
-msgstr ""
-
-#: inc/shortcodes.php:3264
-#: inc/shortcodes.php:4387
-#: inc/shortcodes.php:4663
-msgid "Disabled"
-msgstr ""
-
-#: inc/shortcodes.php:3265
-#: inc/shortcodes.php:4388
-#: inc/shortcodes.php:4664
-msgid "Goal"
-msgstr ""
-
 #: inc/shortcodes.php:3267
-#: inc/shortcodes.php:4390
-#: inc/shortcodes.php:4666
-msgid "Goal will show progress and Crowdfunding will also publicly list all funders."
-msgstr ""
-
-#: inc/shortcodes.php:3269
-#: inc/shortcodes.php:4392
-#: inc/shortcodes.php:4668
-msgid "Goal Amount"
+msgid "Percent of earnings to share with coauthor. Sum of all coauthor percents should not be over 100."
 msgstr ""
 
 #: inc/shortcodes.php:3273
 #: inc/shortcodes.php:4396
 #: inc/shortcodes.php:4672
-msgid "Goal Name"
+msgid "Enabled"
+msgstr ""
+
+#: inc/shortcodes.php:3274
+#: inc/shortcodes.php:4397
+#: inc/shortcodes.php:4673
+msgid "Disabled"
+msgstr ""
+
+#: inc/shortcodes.php:3275
+#: inc/shortcodes.php:4398
+#: inc/shortcodes.php:4674
+msgid "Goal"
 msgstr ""
 
 #: inc/shortcodes.php:3277
 #: inc/shortcodes.php:4400
 #: inc/shortcodes.php:4676
-msgid "Goal Description"
+msgid "Goal will show progress and Crowdfunding will also publicly list all funders."
 msgstr ""
 
 #: inc/shortcodes.php:3279
 #: inc/shortcodes.php:4402
 #: inc/shortcodes.php:4678
+msgid "Goal Amount"
+msgstr ""
+
+#: inc/shortcodes.php:3283
+#: inc/shortcodes.php:4406
+#: inc/shortcodes.php:4682
+msgid "Goal Name"
+msgstr ""
+
+#: inc/shortcodes.php:3287
+#: inc/shortcodes.php:4410
+#: inc/shortcodes.php:4686
+msgid "Goal Description"
+msgstr ""
+
+#: inc/shortcodes.php:3289
+#: inc/shortcodes.php:4412
+#: inc/shortcodes.php:4688
 msgid "Crowdfunding Stake"
 msgstr ""
 
-#: inc/shortcodes.php:3280
-#: inc/shortcodes.php:4403
-#: inc/shortcodes.php:4679
+#: inc/shortcodes.php:3290
+#: inc/shortcodes.php:4413
+#: inc/shortcodes.php:4689
 msgid "Crowdfunding percent for backers."
 msgstr ""
 
-#: inc/shortcodes.php:3327
+#: inc/shortcodes.php:3337
 msgid "More"
 msgstr ""
 
-#: inc/shortcodes.php:3330
-#: inc/shortcodes.php:3764
-#: inc/shortcodes.php:3767
+#: inc/shortcodes.php:3340
+#: inc/shortcodes.php:3774
+#: inc/shortcodes.php:3777
 msgid "Announce"
 msgstr ""
 
-#: inc/shortcodes.php:3330
+#: inc/shortcodes.php:3340
 msgid "PeepSo Stream"
 msgstr ""
 
-#: inc/shortcodes.php:3333
+#: inc/shortcodes.php:3343
 msgid "Share this on your activity feed"
 msgstr ""
 
-#: inc/shortcodes.php:3333
+#: inc/shortcodes.php:3343
 msgid "Share to Feed"
 msgstr ""
 
-#: inc/shortcodes.php:3413
-#: inc/shortcodes.php:5053
+#: inc/shortcodes.php:3423
+#: inc/shortcodes.php:5063
 msgid "My Digital Content Assets"
 msgstr ""
 
-#: inc/shortcodes.php:3460
-#: inc/shortcodes.php:3764
-#: inc/shortcodes.php:3767
-#: inc/shortcodes.php:3818
-#: inc/shortcodes.php:5057
+#: inc/shortcodes.php:3470
+#: inc/shortcodes.php:3774
+#: inc/shortcodes.php:3777
+#: inc/shortcodes.php:3828
+#: inc/shortcodes.php:5067
 msgid "Post Update"
 msgstr ""
 
-#: inc/shortcodes.php:3484
+#: inc/shortcodes.php:3494
 msgid "Include Thumbnail"
 msgstr ""
 
-#: inc/shortcodes.php:3488
+#: inc/shortcodes.php:3498
 msgid "Mention Other Assets"
 msgstr ""
 
-#: inc/shortcodes.php:3513
+#: inc/shortcodes.php:3523
 msgid "Post to Feed"
 msgstr ""
 
-#: inc/shortcodes.php:3638
+#: inc/shortcodes.php:3648
 msgid "Posted Update"
 msgstr ""
 
-#: inc/shortcodes.php:3740
+#: inc/shortcodes.php:3750
 msgid "Asset"
 msgstr ""
 
-#: inc/shortcodes.php:3741
+#: inc/shortcodes.php:3751
 msgid "Updated"
 msgstr ""
 
-#: inc/shortcodes.php:3743
+#: inc/shortcodes.php:3753
 msgid "Action"
 msgstr ""
 
-#: inc/shortcodes.php:3799
+#: inc/shortcodes.php:3809
 msgid "Set Subscription"
 msgstr ""
 
-#: inc/shortcodes.php:3801
+#: inc/shortcodes.php:3811
 msgid "Set Price"
 msgstr ""
 
-#: inc/shortcodes.php:3813
+#: inc/shortcodes.php:3823
 msgid "You have no digital content assets, yet."
 msgstr ""
 
-#: inc/shortcodes.php:3818
-#: inc/shortcodes.php:5057
+#: inc/shortcodes.php:3828
+#: inc/shortcodes.php:5067
 msgid "PeepSo"
 msgstr ""
 
-#: inc/shortcodes.php:3821
-#: inc/shortcodes.php:5060
+#: inc/shortcodes.php:3831
+#: inc/shortcodes.php:5070
 #: paid-membership.php:162
 msgid "Share available content to activity feed"
 msgstr ""
 
-#: inc/shortcodes.php:3821
-#: inc/shortcodes.php:5060
+#: inc/shortcodes.php:3831
+#: inc/shortcodes.php:5070
 #: paid-membership.php:162
 msgid "Share Content"
 msgstr ""
 
-#: inc/shortcodes.php:3825
+#: inc/shortcodes.php:3835
 #: paid-membership.php:158
 msgid "Upload New Content"
 msgstr ""
 
-#: inc/shortcodes.php:3836
+#: inc/shortcodes.php:3846
 msgid "This page displays your digital content assets."
 msgstr ""
 
-#: inc/shortcodes.php:3892
+#: inc/shortcodes.php:3902
 msgid "The upload verification settings need administrator review."
 msgstr ""
 
-#: inc/shortcodes.php:3933
+#: inc/shortcodes.php:3943
 msgid "Please login to upload content. Visitor uploads are currently disabled from backend settings."
 msgstr ""
 
-#: inc/shortcodes.php:3956
+#: inc/shortcodes.php:3966
 msgid "Accepting Terms of Use is required."
 msgstr ""
 
-#: inc/shortcodes.php:3961
+#: inc/shortcodes.php:3971
 msgid "Nonce incorrect for content upload."
 msgstr ""
 
-#: inc/shortcodes.php:3975
+#: inc/shortcodes.php:3985
 msgid "Uploads per IP limit reached."
 msgstr ""
 
-#: inc/shortcodes.php:3983
+#: inc/shortcodes.php:3993
 msgid "The upload verification could not be completed. Please try again."
 msgstr ""
 
-#: inc/shortcodes.php:4282
+#: inc/shortcodes.php:4292
 msgid "Gallery(s)"
 msgstr ""
 
-#: inc/shortcodes.php:4282
-#: inc/shortcodes.php:4303
+#: inc/shortcodes.php:4292
+#: inc/shortcodes.php:4313
 msgid "comma separated"
 msgstr ""
 
-#: inc/shortcodes.php:4296
+#: inc/shortcodes.php:4306
 msgid "Email"
 msgstr ""
 
-#: inc/shortcodes.php:4333
+#: inc/shortcodes.php:4343
 msgid "Could not submit upload"
 msgstr ""
 
-#: inc/shortcodes.php:4451
-#: inc/shortcodes.php:4930
+#: inc/shortcodes.php:4461
+#: inc/shortcodes.php:4942
 msgid "Supported file types"
 msgstr ""
 
-#: inc/shortcodes.php:4454
+#: inc/shortcodes.php:4464
 msgid "File"
 msgstr ""
 
-#: inc/shortcodes.php:4456
+#: inc/shortcodes.php:4466
 msgid "File to upload"
 msgstr ""
 
-#: inc/shortcodes.php:4458
+#: inc/shortcodes.php:4468
 msgid "Details"
 msgstr ""
 
-#: inc/shortcodes.php:4473
-#: inc/shortcodes.php:4488
+#: inc/shortcodes.php:4483
+#: inc/shortcodes.php:4498
 msgid "Upload"
 msgstr ""
 
-#: inc/shortcodes.php:4478
+#: inc/shortcodes.php:4488
 msgid "I accept the Terms of Use"
 msgstr ""
 
-#: inc/shortcodes.php:4485
+#: inc/shortcodes.php:4495
 msgid "Uploading. Please wait..."
 msgstr ""
 
-#: inc/shortcodes.php:4524
+#: inc/shortcodes.php:4534
 msgid "Login is required to upload content!"
 msgstr ""
 
-#: inc/shortcodes.php:4537
+#: inc/shortcodes.php:4547
 msgid "You do not have permissions to share content!"
 msgstr ""
 
-#: inc/shortcodes.php:4582
+#: inc/shortcodes.php:4592
 msgid "List(s)"
 msgstr ""
 
-#: inc/shortcodes.php:4613
+#: inc/shortcodes.php:4623
 msgid "Default Picture"
 msgstr ""
 
-#: inc/shortcodes.php:4613
+#: inc/shortcodes.php:4623
 msgid "A previously uploaded picture can be associated to document uploads. Most content types like videos, pictures have own thumbnails."
 msgstr ""
 
-#: inc/shortcodes.php:4727
+#: inc/shortcodes.php:4737
 msgid "Submission Results"
 msgstr ""
 
-#: inc/shortcodes.php:4757
+#: inc/shortcodes.php:4767
 msgid "Only admin can upload for other users!"
 msgstr ""
 
-#: inc/shortcodes.php:4773
+#: inc/shortcodes.php:4783
 msgid "Unable to prepare the upload directory."
 msgstr ""
 
-#: inc/shortcodes.php:4886
-#: inc/shortcodes.php:4924
+#: inc/shortcodes.php:4896
+#: inc/shortcodes.php:4936
 msgid "Details for each item can be later edited individually from assets page."
 msgstr ""
 
-#: inc/shortcodes.php:4927
+#: inc/shortcodes.php:4908
+msgid "Videos"
+msgstr ""
+
+#: inc/shortcodes.php:4913
+msgid "Pictures"
+msgstr ""
+
+#: inc/shortcodes.php:4939
 msgid "Add Files"
 msgstr ""
 
-#: inc/shortcodes.php:4928
+#: inc/shortcodes.php:4940
 msgid "Add Common Details"
 msgstr ""
 
-#: inc/shortcodes.php:4929
+#: inc/shortcodes.php:4941
 msgid "Save Content"
 msgstr ""
 
-#: inc/shortcodes.php:5277
-#: paid-membership.php:1953
+#: inc/shortcodes.php:5287
+#: paid-membership.php:1960
 msgid "Lifetime"
 msgstr ""
 
-#: inc/shortcodes.php:5277
+#: inc/shortcodes.php:5287
 msgid "until"
 msgstr ""
 
-#: inc/shortcodes.php:5309
+#: inc/shortcodes.php:5319
 msgid "No purchases, yet. This section displays your digital content purchases, for easy access."
 msgstr ""
 
-#: inc/shortcodes.php:5318
+#: inc/shortcodes.php:5328
 msgid "Login for Wallet"
 msgstr ""
 
-#: inc/shortcodes.php:5369
+#: inc/shortcodes.php:5379
 msgid "Login to manage wallet!"
 msgstr ""
 
-#: inc/shortcodes.php:5372
-#: paid-membership.php:2980
-#: paid-membership.php:3010
+#: inc/shortcodes.php:5382
+#: paid-membership.php:2987
+#: paid-membership.php:3017
 msgid "This wallet requires administrator review before a payment can be made."
 msgstr ""
 
-#: inc/shortcodes.php:5380
+#: inc/shortcodes.php:5390
 msgid "Active balance"
 msgstr ""
 
-#: inc/shortcodes.php:5381
+#: inc/shortcodes.php:5391
 msgid "All Balances"
 msgstr ""
 
-#: inc/shortcodes.php:5429
+#: inc/shortcodes.php:5439
 msgid "MicroPayments: Transactions"
 msgstr ""
 
-#: inc/shortcodes.php:5441
+#: inc/shortcodes.php:5451
 msgid "MyCred: Transactions"
 msgstr ""
 
-#: inc/shortcodes.php:5460
+#: inc/shortcodes.php:5470
 msgid "TeraWallet: Transactions"
 msgstr ""
 
@@ -2023,7 +2036,7 @@ msgid "Subscribed to author "
 msgstr ""
 
 #: paid-membership.php:658
-#: paid-membership.php:1685
+#: paid-membership.php:1692
 msgid "Collection"
 msgstr ""
 
@@ -2036,8 +2049,8 @@ msgid "Date"
 msgstr ""
 
 #: paid-membership.php:669
-#: paid-membership.php:899
-#: paid-membership.php:959
+#: paid-membership.php:902
+#: paid-membership.php:964
 msgid "Views"
 msgstr ""
 
@@ -2077,419 +2090,443 @@ msgstr ""
 msgid "Include CSS"
 msgstr ""
 
+#: paid-membership.php:893
+msgid "Loading category..."
+msgstr ""
+
 #: paid-membership.php:898
+msgid "Ordering downloads..."
+msgstr ""
+
+#: paid-membership.php:901
 msgid "Date Added"
 msgstr ""
 
-#: paid-membership.php:900
+#: paid-membership.php:903
 msgid "Viewed Recently"
 msgstr ""
 
-#: paid-membership.php:935
+#: paid-membership.php:933
+msgid "Searching downloads..."
+msgstr ""
+
+#: paid-membership.php:939
+msgid "Reloading downloads..."
+msgstr ""
+
+#: paid-membership.php:940
 msgid "Reload"
 msgstr ""
 
-#: paid-membership.php:959
+#: paid-membership.php:964
 msgid "Age"
 msgstr ""
 
-#: paid-membership.php:960
+#: paid-membership.php:965
 msgid "views"
 msgstr ""
 
-#: paid-membership.php:985
+#: paid-membership.php:990
 msgid "EDIT"
 msgstr ""
 
-#: paid-membership.php:1015
+#: paid-membership.php:1020
 msgid "No downloads."
 msgstr ""
 
-#: paid-membership.php:1026
+#: paid-membership.php:1028
+msgid "Loading previous page..."
+msgstr ""
+
+#: paid-membership.php:1032
 msgid "Page"
 msgstr ""
 
-#: paid-membership.php:1156
+#: paid-membership.php:1035
+msgid "Loading next page..."
+msgstr ""
+
+#: paid-membership.php:1163
 msgid "The upload could not be written to the configured directory."
 msgstr ""
 
-#: paid-membership.php:1169
+#: paid-membership.php:1176
 msgid "No files were received."
 msgstr ""
 
-#: paid-membership.php:1189
+#: paid-membership.php:1196
 msgid "The uploaded file could not be saved."
 msgstr ""
 
-#: paid-membership.php:1337
+#: paid-membership.php:1344
 msgid "Download was submitted and is pending approval."
 msgstr ""
 
-#: paid-membership.php:1339
+#: paid-membership.php:1346
 msgid "Download was published"
 msgstr ""
 
-#: paid-membership.php:1677
-#: paid-membership.php:1678
+#: paid-membership.php:1684
+#: paid-membership.php:1685
 msgid "Channel"
 msgstr ""
 
-#: paid-membership.php:1681
+#: paid-membership.php:1688
 msgid "Paid Channel Item"
 msgstr ""
 
-#: paid-membership.php:1681
+#: paid-membership.php:1688
 msgid "This video is only accessible after paying for channel"
 msgstr ""
 
-#: paid-membership.php:1695
+#: paid-membership.php:1702
 msgid "Download Views"
 msgstr ""
 
-#: paid-membership.php:1701
+#: paid-membership.php:1708
 msgid "My Review"
 msgstr ""
 
-#: paid-membership.php:1703
+#: paid-membership.php:1710
 msgid "Warning: shortcodes missing. Plugin"
 msgstr ""
 
-#: paid-membership.php:1703
+#: paid-membership.php:1710
 msgid "Rate Star Review"
 msgstr ""
 
-#: paid-membership.php:1703
+#: paid-membership.php:1710
 msgid "should be installed and enabled or feature disabled."
 msgstr ""
 
-#: paid-membership.php:1707
+#: paid-membership.php:1714
 msgid "Reviews"
 msgstr ""
 
-#: paid-membership.php:1730
+#: paid-membership.php:1737
 msgctxt "Post Type General Name"
 msgid "Downloads"
 msgstr ""
 
-#: paid-membership.php:1731
+#: paid-membership.php:1738
 msgctxt "Post Type Singular Name"
 msgid "Download"
 msgstr ""
 
-#: paid-membership.php:1733
+#: paid-membership.php:1740
 msgid "Parent Download:"
 msgstr ""
 
-#: paid-membership.php:1734
+#: paid-membership.php:1741
 msgid "All Downloads"
 msgstr ""
 
-#: paid-membership.php:1735
+#: paid-membership.php:1742
 msgid "View Download"
 msgstr ""
 
-#: paid-membership.php:1736
+#: paid-membership.php:1743
 msgid "Add New Download"
 msgstr ""
 
-#: paid-membership.php:1737
+#: paid-membership.php:1744
 msgid "New Download"
 msgstr ""
 
-#: paid-membership.php:1738
+#: paid-membership.php:1745
 msgid "Edit Download"
 msgstr ""
 
-#: paid-membership.php:1739
+#: paid-membership.php:1746
 msgid "Update Download"
 msgstr ""
 
-#: paid-membership.php:1740
+#: paid-membership.php:1747
 msgid "Search Downloads"
 msgstr ""
 
-#: paid-membership.php:1741
+#: paid-membership.php:1748
 msgid "No Downloads found"
 msgstr ""
 
-#: paid-membership.php:1742
+#: paid-membership.php:1749
 msgid "No Downloads found in Trash"
 msgstr ""
 
-#: paid-membership.php:1745
+#: paid-membership.php:1752
 msgid "New download published"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL.
-#: paid-membership.php:1748
+#: paid-membership.php:1755
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL, 3: Site name.
-#: paid-membership.php:1750
+#: paid-membership.php:1757
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>, on the site %3$s"
 msgstr ""
 
-#: paid-membership.php:1755
+#: paid-membership.php:1762
 msgid "download"
 msgstr ""
 
-#: paid-membership.php:1791
+#: paid-membership.php:1798
 msgctxt "taxonomy general name"
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1792
+#: paid-membership.php:1799
 msgctxt "taxonomy singular name"
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:1793
+#: paid-membership.php:1800
 msgid "Search Collections"
 msgstr ""
 
-#: paid-membership.php:1794
+#: paid-membership.php:1801
 msgid "All Collections"
 msgstr ""
 
-#: paid-membership.php:1795
+#: paid-membership.php:1802
 msgid "Parent Collection"
 msgstr ""
 
-#: paid-membership.php:1796
+#: paid-membership.php:1803
 msgid "Parent Collection:"
 msgstr ""
 
-#: paid-membership.php:1797
+#: paid-membership.php:1804
 msgid "Edit Collection"
 msgstr ""
 
-#: paid-membership.php:1798
+#: paid-membership.php:1805
 msgid "Update Collection"
 msgstr ""
 
-#: paid-membership.php:1799
+#: paid-membership.php:1806
 msgid "Add New Collection"
 msgstr ""
 
-#: paid-membership.php:1800
+#: paid-membership.php:1807
 msgid "New Collection Name"
 msgstr ""
 
-#: paid-membership.php:1801
+#: paid-membership.php:1808
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1933
+#: paid-membership.php:1940
 msgid "One time"
 msgstr ""
 
-#: paid-membership.php:1936
+#: paid-membership.php:1943
 msgid "Weekly"
 msgstr ""
 
-#: paid-membership.php:1939
+#: paid-membership.php:1946
 msgid "Biweekly"
 msgstr ""
 
-#: paid-membership.php:1942
+#: paid-membership.php:1949
 msgid "Monthly"
 msgstr ""
 
-#: paid-membership.php:1945
+#: paid-membership.php:1952
 msgid "Yearly"
 msgstr ""
 
-#: paid-membership.php:1956
+#: paid-membership.php:1963
 msgid "1 Week"
 msgstr ""
 
-#: paid-membership.php:1959
+#: paid-membership.php:1966
 msgid "2 Weeks"
 msgstr ""
 
-#: paid-membership.php:1962
+#: paid-membership.php:1969
 msgid "1 Month"
 msgstr ""
 
-#: paid-membership.php:1965
+#: paid-membership.php:1972
 msgid "1 Year"
 msgstr ""
 
-#: paid-membership.php:1975
+#: paid-membership.php:1982
 msgid "lifetime"
 msgstr ""
 
-#: paid-membership.php:1977
+#: paid-membership.php:1984
 msgid "hours"
 msgstr ""
 
-#: paid-membership.php:1996
+#: paid-membership.php:2003
 msgid "As content owner, you can add unlimited comments."
 msgstr ""
 
-#: paid-membership.php:2013
+#: paid-membership.php:2020
 msgid "You can not add more comments. Comments limit:"
 msgstr ""
 
-#: paid-membership.php:2027
+#: paid-membership.php:2034
 msgid "Comments are shown."
 msgstr ""
 
-#: paid-membership.php:2032
+#: paid-membership.php:2039
 msgid "Comments are also hidden, with content."
 msgstr ""
 
-#: paid-membership.php:2199
+#: paid-membership.php:2206
 msgid "Author"
 msgstr ""
 
-#: paid-membership.php:2213
+#: paid-membership.php:2220
 msgid "You removed yourself from coauthors."
 msgstr ""
 
-#: paid-membership.php:2245
+#: paid-membership.php:2252
 msgid "Remove me as coauthor"
 msgstr ""
 
-#: paid-membership.php:2276
+#: paid-membership.php:2283
 msgid "You are the owner of this content."
 msgstr ""
 
-#: paid-membership.php:2304
+#: paid-membership.php:2311
 msgid "You have access to this content, by subscription."
 msgstr ""
 
-#: paid-membership.php:2325
+#: paid-membership.php:2332
 msgid "This content is available with author subscription."
 msgstr ""
 
-#: paid-membership.php:2333
+#: paid-membership.php:2340
 msgid "See Subscriptions"
 msgstr ""
 
-#: paid-membership.php:2367
-#: paid-membership.php:2399
-#: paid-membership.php:2470
-#: paid-membership.php:2473
-#: paid-membership.php:2475
-#: paid-membership.php:2491
-#: paid-membership.php:2507
+#: paid-membership.php:2374
+#: paid-membership.php:2406
+#: paid-membership.php:2477
+#: paid-membership.php:2480
+#: paid-membership.php:2482
+#: paid-membership.php:2498
+#: paid-membership.php:2514
 msgid "Access Price"
 msgstr ""
 
-#: paid-membership.php:2381
+#: paid-membership.php:2388
 msgid "Buyer features are not enabled for your role."
 msgstr ""
 
-#: paid-membership.php:2383
-#: paid-membership.php:2421
-#: paid-membership.php:2423
-#: paid-membership.php:2425
+#: paid-membership.php:2390
+#: paid-membership.php:2428
 #: paid-membership.php:2430
-#: paid-membership.php:2939
-#: paid-membership.php:2945
-#: paid-membership.php:3005
+#: paid-membership.php:2432
+#: paid-membership.php:2437
+#: paid-membership.php:2946
+#: paid-membership.php:2952
+#: paid-membership.php:3012
 msgid "Payment could not be confirmed. Contact the site administrator before trying again."
 msgstr ""
 
-#: paid-membership.php:2399
+#: paid-membership.php:2406
 msgid "You already purchased this content."
 msgstr ""
 
-#: paid-membership.php:2407
+#: paid-membership.php:2414
 msgid "Insufficient funds!"
 msgstr ""
 
-#: paid-membership.php:2459
+#: paid-membership.php:2466
 msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
 msgstr ""
 
-#: paid-membership.php:2470
+#: paid-membership.php:2477
 msgid "Accessing as content owner."
 msgstr ""
 
-#: paid-membership.php:2470
-#: paid-membership.php:2473
-#: paid-membership.php:2475
+#: paid-membership.php:2477
+#: paid-membership.php:2480
+#: paid-membership.php:2482
 msgid "Other users can see this content after purchasing access."
 msgstr ""
 
-#: paid-membership.php:2473
-#: paid-membership.php:2551
-#: paid-membership.php:2562
+#: paid-membership.php:2480
+#: paid-membership.php:2558
+#: paid-membership.php:2569
 msgid "Accessing as moderator."
 msgstr ""
 
-#: paid-membership.php:2475
-#: paid-membership.php:2553
-#: paid-membership.php:2564
+#: paid-membership.php:2482
+#: paid-membership.php:2560
+#: paid-membership.php:2571
 msgid "Accessing as coauthor."
 msgstr ""
 
-#: paid-membership.php:2491
+#: paid-membership.php:2498
 msgid "You purchased this content."
 msgstr ""
 
-#: paid-membership.php:2499
+#: paid-membership.php:2506
 msgid "Insufficient Funds"
 msgstr ""
 
-#: paid-membership.php:2501
+#: paid-membership.php:2508
 msgid "Purchase Access"
 msgstr ""
 
-#: paid-membership.php:2524
-#: paid-membership.php:2530
+#: paid-membership.php:2531
+#: paid-membership.php:2537
 msgid "View Product"
 msgstr ""
 
-#: paid-membership.php:2530
+#: paid-membership.php:2537
 msgid "Other users can see your content after purchasing access product."
 msgstr ""
 
-#: paid-membership.php:2538
+#: paid-membership.php:2545
 msgid "You purchased this content product."
 msgstr ""
 
-#: paid-membership.php:2542
+#: paid-membership.php:2549
 msgid "Buy Product"
 msgstr ""
 
-#: paid-membership.php:2551
-#: paid-membership.php:2553
+#: paid-membership.php:2558
+#: paid-membership.php:2560
 msgid "Other users can see this content with subscription."
 msgstr ""
 
-#: paid-membership.php:2562
-#: paid-membership.php:2564
+#: paid-membership.php:2569
+#: paid-membership.php:2571
 msgid "This content is free."
 msgstr ""
 
-#: paid-membership.php:2928
-#: paid-membership.php:2932
+#: paid-membership.php:2935
+#: paid-membership.php:2939
 msgid "Transfer to"
 msgstr ""
 
-#: paid-membership.php:2939
+#: paid-membership.php:2946
 msgid "Transferred to active balance."
 msgstr ""
 
-#: paid-membership.php:2945
+#: paid-membership.php:2952
 msgid "Transferred to secondary balance."
 msgstr ""
 
-#: paid-membership.php:2983
+#: paid-membership.php:2990
 msgid "Choose two different wallets for a transfer."
 msgstr ""
 
-#: paid-membership.php:2992
+#: paid-membership.php:2999
 msgid "The transfer balance could not be confirmed."
 msgstr ""
 
-#: paid-membership.php:2994
+#: paid-membership.php:3001
 msgid "Wallet balance transfer"
 msgstr ""
 

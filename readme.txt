@@ -101,7 +101,7 @@ No VideoWhisper hosting account is required for the included catalog and workspa
 
 The bundled Fomantic UI 2.8.8 JavaScript/CSS is MIT-licensed. Human-readable source and build tools are available in the [tagged upstream repository](https://github.com/fomantic/Fomantic-UI/tree/2.8.8). The plugin removes its Google Fonts import and conditional Twemoji CDN image requests; typography uses available fallback fonts, and custom content can use native Unicode emoji text. Exact patch instructions, source links and hashes are included in `interface/semantic/README.txt` and `asset-provenance.json`.
 
-Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https://github.com/Semantic-Org/Semantic-UI/tree/2.3.3/dist/themes/default/assets/fonts), with Font Awesome copyright notices and the SIL Open Font License 1.1 included alongside the font files. The UI code's MIT license does not replace the font license. The bundled jQuery UI theme retains its MIT notice; the Plupload UI widget retains its GPL notice and its readable JavaScript source.
+Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https://github.com/Semantic-Org/Semantic-UI/tree/2.3.3/dist/themes/default/assets/fonts), with Font Awesome copyright notices and the SIL Open Font License 1.1 included alongside the font files. The UI code's MIT license does not replace the font license. The bundled jQuery UI theme retains its MIT notice; the Plupload UI widget retains its GPL notice, readable JavaScript source and local text-rendering maintenance notice. Rebuild its matching minified file with the pinned Terser command in that source header.
 
 == Installation ==
 
@@ -224,6 +224,12 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 9. The native Public preview editor control explains consent and creates an independent small promotional image.
 
 == Changelog ==
+
+= 4.1.1 =
+* Serialize frontend donation and uploader settings as data, validate numeric slider values and reject malformed extension arrays.
+* Normalize legacy download-list identifiers consistently, preserve case, safely encode filter links and retain normal search, sorting and pagination.
+* Render uploader filenames, renamed titles and error details as text while retaining notification formatting. Refresh the matching readable/minified uploader build.
+* Keep existing purchases, subscriptions, balances, creator permissions and modern library behavior unchanged.
 
 = 4.1.0 =
 * Add a separate Included with subscriptions source to modern buyer workspaces for native MicroPayments creator-tier entitlements, using the same model for one creator and multiple creators.
@@ -363,6 +369,9 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 * Original release
 
 == Upgrade Notice ==
+
+= 4.1.1 =
+Security maintenance for frontend settings and legacy listing/uploader output. Existing commerce records and access rules are retained.
 
 = 4.0.0 =
 Requires WordPress 6.9/PHP 8.2. Multisite: network-activate; retained legacy funds/access stay held until reviewed adoption, and shared wallets need per-site account/unit approval. Data is retained; single-site data is unchanged. English-first.
