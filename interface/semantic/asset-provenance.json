@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-04",
+  "ui_version": "Fomantic UI 2.8.8",
+  "css_upstream_url": "https://raw.githubusercontent.com/fomantic/Fomantic-UI/2.8.8/dist/semantic.min.css",
+  "css_upstream_sha256": "724060da937d645f4a3e7faf634d095c091da84d67bf6d2218cda1699842065e",
+  "css_patched_sha256": "39510800f06a19ee59358e421afaec54341fab4cde7061f4c1ed3eba60a4cdf7",
+  "js_upstream_url": "https://raw.githubusercontent.com/fomantic/Fomantic-UI/2.8.8/dist/semantic.min.js",
+  "js_sha256": "5712fd657388b49d22e2724b9b7f472285fcbb770244f4640e33125d9fd18904",
+  "patches": [
+    {
+      "operation": "remove exact Google Fonts Lato import",
+      "occurrences": 1,
+      "removed_bytes": 125
+    },
+    {
+      "operation": "replace Twemoji CDN url(...) expressions with none",
+      "occurrences": 3057
+    }
+  ],
+  "remaining_remote_css_urls": 0,
+  "fonts": [
+    {
+      "file": "brand-icons.woff",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/brand-icons.woff",
+      "sha256": "9fafd6c3e7bfc145db42a906e5fa68fe6a6f97221f013d3e833fc3231b992c44",
+      "byte_match": true
+    },
+    {
+      "file": "outline-icons.ttf",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/outline-icons.ttf",
+      "sha256": "67172172eafce4563725e661043d5db854b86768a9e8bd39758dbe81c4796935",
+      "byte_match": true
+    },
+    {
+      "file": "icons.eot",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/icons.eot",
+      "sha256": "8b4e1b847e22233d4f467d34faefe7bcbfebce6fa9bbbee560c45cd894868751",
+      "byte_match": true
+    },
+    {
+      "file": "brand-icons.ttf",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/brand-icons.ttf",
+      "sha256": "42e369dc8c372973ba77a826b62d2c7a2070532313df832a23288ddb76974158",
+      "byte_match": true
+    },
+    {
+      "file": "icons.woff2",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/icons.woff2",
+      "sha256": "434466b59545a8a1cac6ddb38197cdc6b35995a98c3f3812fb88d61b1c300dd3",
+      "byte_match": true
+    },
+    {
+      "file": "icons.otf",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/icons.otf",
+      "sha256": "bdc5d0b9f397be83e886c74b0141d1954aa4384b359dce49829994c4a2e1f7bf",
+      "byte_match": true
+    },
+    {
+      "file": "icons.woff",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/icons.woff",
+      "sha256": "95b6a4840f8711ecab427bc236eb86098db7e5c782bafb139c8c30805aa5ffe1",
+      "byte_match": true
+    },
+    {
+      "file": "outline-icons.eot",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/outline-icons.eot",
+      "sha256": "4537fa06340ee62c264e9d7a4d8aabcab3de7bda2c5cc334010f46b683106fcb",
+      "byte_match": true
+    },
+    {
+      "file": "icons.ttf",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/icons.ttf",
+      "sha256": "cb7f81f542f5c418a3bbb9ad3f9fbe784151d13b04cec50ecedec6013324a3da",
+      "byte_match": true
+    },
+    {
+      "file": "outline-icons.woff2",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/outline-icons.woff2",
+      "sha256": "4d2883443b24e424527f6a0a7aa2897b3df71f239db40373c4ff760e48147801",
+      "byte_match": true
+    },
+    {
+      "file": "brand-icons.eot",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/brand-icons.eot",
+      "sha256": "d023c55fde220495f13a87b72995e0df98c8d2893577299d199da5bbf5b4fe02",
+      "byte_match": true
+    },
+    {
+      "file": "brand-icons.woff2",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/brand-icons.woff2",
+      "sha256": "e7d4d5340bbe57a01d8f7992142e2763d438d5783890c76748306eebfa056a69",
+      "byte_match": true
+    },
+    {
+      "file": "outline-icons.woff",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/outline-icons.woff",
+      "sha256": "4bc359c27057b3ed0baca66d6c5349a5d4a605096fbc7875061ba2d91a3d6d05",
+      "byte_match": true
+    },
+    {
+      "file": "outline-icons.svg",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/outline-icons.svg",
+      "sha256": "ae8fd02a7bb87479fe46a541e2ea5af7e342393e8ef88d351cdaf10ce71ce601",
+      "byte_match": true
+    },
+    {
+      "file": "brand-icons.svg",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/brand-icons.svg",
+      "sha256": "6519a15b08294be395ed914c40236ba604214cb1163b5311a9875f1df5eed86d",
+      "byte_match": true
+    },
+    {
+      "file": "icons.svg",
+      "url": "https://raw.githubusercontent.com/Semantic-Org/Semantic-UI/2.3.3/dist/themes/default/assets/fonts/icons.svg",
+      "sha256": "282a64fb600cdac6ff790bd01f92dd671d10a98278cccf52fb22479a18ab6934",
+      "byte_match": true
+    }
+  ],
+  "license_files": {
+    "Font-Awesome-LICENSE.txt": "6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b",
+    "OFL-1.1.txt": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+    "NOTICE.txt": "4515e986a76e5d72e8f0955a1013f4ac020ae73727f01721ed874c2d1eb2974f"
+  }
+}

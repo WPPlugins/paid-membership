@@ -2,14 +2,15 @@
 /*
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
-Description: <strong>MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet</strong>: Sell subscription to author content, membership, content access or downloads with micropayments. Reduce billing fees, processing time and friction with micropayments using virtual wallet credits/tokens. Authors can accept donations, setup donation goals, crowdfunding for each content item. Credits/tokens can be purchased with real money using TeraWallet for WooCommerce or MyCred - multiple billing gateways supported. Control access to content (including custom posts) by site membership, author subscription. Sell digital assets (videos, pictures, documents, custom posts) as WooCommerce products. Upload files for membership/paid downloads from dedicated frontend pages. Micropayments allows users to do low value transactions from site wallet, without using a billing site each time. Increase user spending with easy instant payments, low friction, low billing fees, deposits on site. Leave a review if you find this free plugin idea useful and would like more updates!  <a href='https://wordpress.org/support/plugin/paid-membership/reviews/#new-post'>Review Plugin</a> |  <a href='https://fanspaysite.com/'>FansPaysite Homepage</a> | <a href='https://consult.videowhisper.com'>Consult Developers</a>
-Version: 3.2.14
+Description: Sell digital content and creator subscriptions, manage buyer and creator workspaces, and accept payments through supported site wallets.
+Version: 4.0.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com
 Domain Path: /languages/
+Text Domain: paid-membership
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -18,6 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-commerce-context.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-commerce-review.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-cards.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-workspace.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-catalog.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-policy.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/shortcodes.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/options.php';
 
@@ -2052,7 +2059,7 @@ CREATE TABLE `$table_transactions` (
 			if ( ! $user->ID ) return false;
 			$options = self::getOptions();
 			if ( (int) $post->post_author === (int) $user->ID || self::isModerator( $user->ID, $options, $user ) || self::isCoauthor( $user->ID, $post_id ) ) return true;
-			if ( $tier && get_user_meta( $user->ID, 'vw_client_subscription_' . $post->post_author, true ) >= $tier ) return true;
+				if ( $tier && self::subscription_allows( $user->ID, (int) $post->post_author, $tier ) ) return true;
 			if ( $paid ) {
 				$purchase = (int) get_user_meta( $user->ID, 'vw_client_purchase_' . $post_id, true );
 				return -1 === $purchase || $purchase >= time();
@@ -2061,7 +2068,7 @@ CREATE TABLE `$table_transactions` (
 				if ( ! function_exists( 'wc_get_orders' ) ) return false;
 				$orders = wc_get_orders( array( 'limit' => -1, 'customer_id' => $user->ID, 'status' => 'completed' ) );
 				foreach ( $orders as $order ) {
-					if ( ! $order ) continue;
+						if ( ! $order instanceof WC_Order || (int) $order->get_customer_id() !== (int) $user->ID || 'completed' !== $order->get_status() ) continue;
 					foreach ( $order->get_items() as $item ) {
 						if ( (int) $product === (int) $item->get_product_id() ) return true;
 					}
@@ -2289,7 +2296,7 @@ CREATE TABLE `$table_transactions` (
 					$client_tier = 0;
 				}
 
-				if ( $client_tier >= $content_tier ) { // client gets content per subscription, higher tiers include lower content
+					if ( self::subscription_allows( $current_user->ID, (int) $authorID, $content_tier ) ) { // Higher tiers include lower content while the grant remains valid.
 					$afterContent .= self::limitComments($postID, $options); //also limit comments
 					$afterContent = '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"><i class="unlock icon"></i>' . esc_html__( 'You have access to this content, by subscription.', 'paid-membership' ). '</div>' . $afterContent;
 					return $preContent . $preContent2 . $content . $afterContent . self::poweredBy();
@@ -2358,9 +2365,9 @@ CREATE TABLE `$table_transactions` (
 				}
 
 
-				  if ( isset( $_GET['purchaseID'], $_GET['verifyPurchase'] ) && absint( wp_unslash( $_GET['purchaseID'] ) ) === (int) $postID ) {
+					  if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && isset( $_POST['purchaseID'], $_POST['verifyPurchase'] ) && is_scalar( $_POST['purchaseID'] ) && is_scalar( $_POST['verifyPurchase'] ) && absint( wp_unslash( $_POST['purchaseID'] ) ) === (int) $postID ) {
 					//start purchase
-					$purchase_nonce = sanitize_text_field( wp_unslash( $_GET['verifyPurchase'] ) );
+						$purchase_nonce = sanitize_text_field( wp_unslash( $_POST['verifyPurchase'] ) );
 					if ( ! wp_verify_nonce( $purchase_nonce, 'purchase' . $postID ) ) {
 						
 						$afterContent .= self::hideComments($postID, $options); //also hide comments
@@ -2368,7 +2375,12 @@ CREATE TABLE `$table_transactions` (
 						return 'Security Error: Incorrect verification nonce!';
 					}
 
-				//detect purchase, avoid duplicate
+						if ( ! self::rolesUser( $options['rolesBuyer'], $current_user ) ) { return esc_html__( 'Buyer features are not enabled for your role.', 'paid-membership' ); }
+						$purchase_lock = self::financial_lock( 'purchase:' . $current_user->ID . ':' . $postID );
+						if ( ! $purchase_lock ) { return esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' ); }
+						try {
+						wp_cache_delete( $current_user->ID, 'user_meta' );
+					//detect purchase, avoid duplicate
 				$clientPurchase = intval( get_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, true ) ); // get purchase expiration
 				if ( $clientPurchase > 0 ) {
 					if ( $clientPurchase < time() ) 
@@ -2401,7 +2413,23 @@ CREATE TABLE `$table_transactions` (
 					$remaining = $receivable; //all amount if there's no coauthors
 					
 					// transactions
-						self::transaction( 'micropayments_purchase', $current_user->ID, - $mPrice, 'Purchase of <a href="' . get_permalink( $postID ) . '">#' . $postID . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) );
+							$receipt_key = 'vwpm_purchase_payment_' . $postID;
+							$receipt = get_user_meta( $current_user->ID, $receipt_key, true );
+							if ( is_array( $receipt ) && 'complete' !== ( $receipt['status'] ?? '' ) ) { return esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' ); }
+							$receipt = array( 'status' => 'processing', 'amount' => (float) $mPrice, 'created_gmt' => time() );
+							if ( false === update_user_meta( $current_user->ID, $receipt_key, $receipt ) ) { return esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' ); }
+							$debit = self::transaction( 'micropayments_purchase', $current_user->ID, - $mPrice, 'Purchase of <a href="' . get_permalink( $postID ) . '">#' . $postID . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) );
+							if ( true !== $debit ) { return esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' ); }
+							$receipt['status'] = 'debited';
+							update_user_meta( $current_user->ID, $receipt_key, $receipt );
+							// A confirmed payer keeps access even if a later recipient leg fails.
+							$newPurchase = $mDuration ? time() + $mDuration * 3600 : -1;
+							if ( false === update_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, $newPurchase ) ) { return esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' ); }
+							$purchases = get_user_meta( $current_user->ID, 'vw_client_purchase_list', true );
+							$purchases = is_array( $purchases ) ? $purchases : array();
+							$purchases[ $postID ] = $newPurchase;
+							update_user_meta( $current_user->ID, 'vw_client_purchase_list', $purchases );
+							$settlement_failed = false;
 
 						//coauthors
 						$coauthors = get_post_meta( $postID, 'vw_coauthors', true );
@@ -2410,30 +2438,26 @@ CREATE TABLE `$table_transactions` (
 						$coauthorsTotal = 0;
 						if (count($coauthors)) foreach ($coauthors as $coauthorID => $coauthorPercent)
 						{
-							$coreceivable = $receivable * $coauthorPercent / 100;
+								if ( ! is_numeric( $coauthorPercent ) || $coauthorPercent < 0 || $coauthorPercent > 100 || ! get_userdata( (int) $coauthorID ) ) { continue; }
+								$coreceivable = round( $receivable * $coauthorPercent / 100, 2 );
 
-							if ( $coauthorsTotal + $coreceivable < $receivable ) //double check to avoid paying more than available
+								if ( $coauthorsTotal + $coreceivable <= $receivable ) // A full coauthor allocation is also valid.
 							{
-							self::transaction( 'micropayments_cosale', $authorID,  $coreceivable , ' Coauthor ' . esc_html($coauthorPercent) . '% sale to ' . esc_html($current_user->display_name) . ' of <a href="' . get_permalink( $postID ) . '">#' . esc_html($postID) . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) );
+								$credit = self::transaction( 'micropayments_cosale', (int) $coauthorID, $coreceivable, ' Coauthor ' . esc_html($coauthorPercent) . '% sale to ' . esc_html($current_user->display_name) . ' of <a href="' . get_permalink( $postID ) . '">#' . esc_html($postID) . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) );
+								if ( true !== $credit ) { self::record_settlement_failure( $current_user->ID, (int) $coauthorID, $coreceivable, 'purchase-coauthor-' . $postID ); $settlement_failed = true; }
 
 							$coauthorsTotal += $coreceivable;
 							$remaining -= $coreceivable; //reduce remaining
 							}
 						}
 			
-						self::transaction( 'micropayments_sale', $authorID, $remaining , ' Sale to ' . esc_html($current_user->display_name) . ' of <a href="' . get_permalink( $postID ) . '">#' . esc_html($postID) . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . ( $coauthorsTotal ? ' - Coauthors: ' . esc_html($coauthorsTotal) : '' ) ) ;
-
-						$newPurchase = -1;  // lifetime
-					if ( $mDuration ) {
-						$newPurchase = time() + $mDuration * 3600;
-					}
-						update_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, $newPurchase );
-						
-						//update purchase list
-						$purchases = get_user_meta( $current_user->ID, 'vw_client_purchase_list', true );
-						if (!is_array($purchases)) $purchases = array();
-						$purchases[$postID] = $newPurchase;
-						update_user_meta( $current_user->ID, 'vw_client_purchase_list', $purchases );
+							$credit = self::transaction( 'micropayments_sale', $authorID, $remaining, ' Sale to ' . esc_html($current_user->display_name) . ' of <a href="' . get_permalink( $postID ) . '">#' . esc_html($postID) . '</a> ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . ( $coauthorsTotal ? ' - Coauthors: ' . esc_html($coauthorsTotal) : '' ) );
+							if ( true !== $credit ) { self::record_settlement_failure( $current_user->ID, $authorID, $remaining, 'purchase-author-' . $postID ); $settlement_failed = true; }
+							if ( $settlement_failed ) { $afterContent .= '<p>' . esc_html__( 'Your payment was confirmed. A recipient payment needs administrator review; your access is retained.', 'paid-membership' ) . '</p>'; }
+							$receipt['status'] = 'complete';
+							$receipt['settlement_pending'] = $settlement_failed;
+							update_user_meta( $current_user->ID, $receipt_key, $receipt );
+						} finally { self::financial_unlock( $purchase_lock ); }
 						
 				} //end pruchase
 
@@ -2471,12 +2495,7 @@ CREATE TABLE `$table_transactions` (
 					if ( self::balance( $current_user->ID ) < $mPrice ) {
 						$buttonCode = '<div class="ui label">' . esc_html__( 'Insufficient Funds', 'paid-membership' ) . '</div>';
 					} else {
-								$purchaseURL = wp_nonce_url( 
-									add_query_arg( 'purchaseID', $postID, self::getCurrentURL() ), 
-									'purchase' . $postID, 
-									'verifyPurchase' 
-								);
-								$buttonCode = '<a class="ui button" href="' . esc_url($purchaseURL) . '"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</a>';
+									$buttonCode = '<form method="post" action="' . esc_url( get_permalink( $postID ) ) . '"><input type="hidden" name="purchaseID" value="' . esc_attr( $postID ) . '">' . wp_nonce_field( 'purchase' . $postID, 'verifyPurchase', true, false ) . '<button class="ui button" type="submit"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</button></form>';
 					}
 					
 					if (! self::rolesUser( $options['rolesBuyer'], $current_user ) ) $buttonCode = 'Buyer features not enabled for your role!';
@@ -2778,10 +2797,13 @@ CREATE TABLE `$table_transactions` (
 
 
 		static function membership_apply( $membership, $user_ID ) {
+				if ( ! is_array( $membership ) || ! is_numeric( $membership['price'] ?? null ) || ! is_finite( (float) $membership['price'] ) || $membership['price'] < 0 || ! is_string( $membership['role'] ?? null ) || ! $membership['role'] || ! get_userdata( $user_ID ) ) { return 0; }
 			$balance = self::balance( $user_ID );
 			if ( $membership['price'] > $balance ) {
 				return 0;
 			}
+				$debit = self::transaction( 'paid_membership', $user_ID, - $membership['price'], $membership['label'] . '- Paid Membership Fee.', null, $membership );
+				if ( true !== $debit ) { return 0; }
 
 			// create role if missing
 			if ( ! get_role( $membership['role'] ) ) {
@@ -2795,8 +2817,7 @@ CREATE TABLE `$table_transactions` (
 				)
 			);
 
-			self::transaction( 'paid_membership', $user_ID, - $membership['price'], $membership['label'] . '- Paid Membership Fee.', null, $membership );
-			return 1;
+				return is_wp_error( $user_ID ) ? 0 : 1;
 		}
 
 
@@ -2823,11 +2844,20 @@ CREATE TABLE `$table_transactions` (
 				global $wpdb;
 				$table_transactions = esc_sql( $wpdb->prefix . 'vw_micropay_transactions' );
 
-					$current_balance = (float) get_user_meta( $userID, 'micropayments_balance', true );
-					$newBalance      = number_format( $current_balance + $amount, 2, '.', '' );
+						if ( ! is_numeric( $amount ) || ! is_finite( (float) $amount ) || ! get_userdata( $userID ) ) { return false; }
+						$amount = round( (float) $amount, 2 );
+						if ( 0.0 === $amount ) { return false; }
+						$lock = self::financial_lock( 'wallet:' . (int) $userID );
+						if ( ! $lock ) { return false; }
+						try {
+						// A different request may have changed this account while we waited.
+						wp_cache_delete( $userID, 'user_meta' );
+						$current_balance = (float) get_user_meta( $userID, 'micropayments_balance', true );
+						$newBalance      = number_format( $current_balance + $amount, 2, '.', '' );
+						if ( ! is_finite( (float) $newBalance ) || (float) $newBalance < 0 || abs( (float) $newBalance ) > 99999999.99 ) { return false; }
 
 					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Inserts into the plugin's custom transaction table use wpdb's typed insert API.
-					$wpdb->insert($table_transactions, [
+						$inserted = $wpdb->insert($table_transactions, [
 					'blog_id' => get_current_blog_id(),
 					'user_id' => $userID,
 					'type' => $type,
@@ -2840,10 +2870,14 @@ CREATE TABLE `$table_transactions` (
 				], [
 					'%d', '%d', '%s', '%f', '%f', '%s', '%s', '%d', '%d'
 					]);
-					update_user_meta($userID, 'micropayments_balance', $newBalance );
+						if ( 1 !== $inserted || ! $wpdb->insert_id ) { return false; }
+						$transaction_id = (int) $wpdb->insert_id;
+						// Retain the ledger row on a partial failure for manual reconciliation.
+						if ( false === update_user_meta( $userID, 'micropayments_balance', $newBalance ) ) { self::invalidate_transaction_cache(); return false; }
 					self::invalidate_transaction_cache();
 				
-				return  $wpdb->insert_id;
+						return $transaction_id;
+						} finally { self::financial_unlock( $lock ); }
 				
 		}
 		
@@ -2874,9 +2908,10 @@ CREATE TABLE `$table_transactions` (
 
 			$balances = self::walletBalances( $userID, '', $options );
 
-			$walletTransfer = isset( $_GET['walletTransfer'] ) ? sanitize_text_field( wp_unslash( $_GET['walletTransfer'] ) ) : '';
-			$walletTransfer2 = isset( $_GET['walletTransfer2'] ) ? sanitize_text_field( wp_unslash( $_GET['walletTransfer2'] ) ) : '';
-			$wallet_transfer_nonce = isset( $_GET['vwpm_wallet_nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['vwpm_wallet_nonce'] ) ) : '';
+				$is_transfer_post = 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' );
+				$walletTransfer = $is_transfer_post && isset( $_POST['walletTransfer'] ) && is_string( $_POST['walletTransfer'] ) ? sanitize_text_field( wp_unslash( $_POST['walletTransfer'] ) ) : '';
+				$walletTransfer2 = $is_transfer_post && isset( $_POST['walletTransfer2'] ) && is_string( $_POST['walletTransfer2'] ) ? sanitize_text_field( wp_unslash( $_POST['walletTransfer2'] ) ) : '';
+				$wallet_transfer_nonce = isset( $_POST['vwpm_wallet_nonce'] ) && is_string( $_POST['vwpm_wallet_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['vwpm_wallet_nonce'] ) ) : '';
 
 			global $wp;
 			foreach ( $balances as $key => $value ) {
@@ -2887,26 +2922,24 @@ CREATE TABLE `$table_transactions` (
 				$htmlCode .= esc_html($key) . ': ' . esc_html($value) ;
 
 				if ( $options['walletMulti'] == 2 && $walletTransfer != $key && $options['wallet'] != $key && $value > 0 ) {
-					$transfer_url = wp_nonce_url( add_query_arg( array( 'walletTransfer' => $key ), home_url( $wp->request ) ), 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet'], 'vwpm_wallet_nonce' );
-					$htmlCode .= ' <a class="ui button compact tiny" href=' . esc_url( $transfer_url ) . ' data-tooltip="' . esc_html__('Transfer to Active Balance', 'paid-membership') . '">' . esc_html__('Transfer to', 'paid-membership') . ' ' . esc_html($options['wallet']) . ' </a>';
+						$htmlCode .= '<form method="post"><input type="hidden" name="walletTransfer" value="' . esc_attr( $key ) . '">' . wp_nonce_field( 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet'], 'vwpm_wallet_nonce', true, false ) . '<button type="submit" class="ui button compact tiny">' . esc_html__( 'Transfer to', 'paid-membership' ) . ' ' . esc_html( $options['wallet'] ) . '</button></form>';
 				}
 				
 				if ($options['wallet2'] && $options['walletMulti'] == 2 && $walletTransfer2 != $key && $options['wallet2'] != $key && $value > 0 ) {
-					$transfer_url = wp_nonce_url( add_query_arg( array( 'walletTransfer2' => $key ), home_url( $wp->request ) ), 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet2'], 'vwpm_wallet_nonce' );
-					$htmlCode .= ' <a class="ui button compact tiny" href=' . esc_url( $transfer_url ) . ' data-tooltip="' . esc_html__('Transfer to Secondary Balance', 'paid-membership') . '">' . esc_html__('Transfer to', 'paid-membership') . ' ' . esc_html($options['wallet2']) .  ' </a>';
+						$htmlCode .= '<form method="post"><input type="hidden" name="walletTransfer2" value="' . esc_attr( $key ) . '">' . wp_nonce_field( 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet2'], 'vwpm_wallet_nonce', true, false ) . '<button type="submit" class="ui button compact tiny">' . esc_html__( 'Transfer to', 'paid-membership' ) . ' ' . esc_html( $options['wallet2'] ) . '</button></form>';
 				}
 				
 				//transfer to primary or auto
 				$can_transfer_to_primary = $walletTransfer === $key && wp_verify_nonce( $wallet_transfer_nonce, 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet'] );
 				if ( $can_transfer_to_primary || ( $value > 0 && $options['walletMulti'] == 3 && $options['wallet'] != $key && $options['wallet2'] != $key ) ) {
-					self::walletTransfer( $key, $options['wallet'], get_current_user_id(), $options );
-					$htmlCode .= ' ' . esc_html__('Transferred to active balance.', 'paid-membership') . ' (' . esc_html($options['wallet']) . ')';
+						$transfer = self::walletTransfer( $key, $options['wallet'], get_current_user_id(), $options );
+						$htmlCode .= true === $transfer ? ' ' . esc_html__( 'Transferred to active balance.', 'paid-membership' ) . ' (' . esc_html( $options['wallet'] ) . ')' : ' ' . esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' );
 				}
 				
 				//transfer to secondary
 				if ( $walletTransfer2 === $key && wp_verify_nonce( $wallet_transfer_nonce, 'vwpm_wallet_transfer_' . $key . '_' . $options['wallet2'] ) ) {
-					self::walletTransfer( $key, $options['wallet2'], get_current_user_id(), $options );
-					$htmlCode .= ' ' . esc_html__('Transferred to secondary balance.', 'paid-membership') . ' (' . esc_html($options['wallet2']) . ')';
+						$transfer = self::walletTransfer( $key, $options['wallet2'], get_current_user_id(), $options );
+						$htmlCode .= true === $transfer ? ' ' . esc_html__( 'Transferred to secondary balance.', 'paid-membership' ) . ' (' . esc_html( $options['wallet2'] ) . ')' : ' ' . esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' );
 				}
 
 			}
@@ -2925,13 +2958,13 @@ CREATE TABLE `$table_transactions` (
 			$balances['MicroPayments'] = number_format( floatval ( get_user_meta($userID, 'micropayments_balance', true) ), 2, '.', '' );
 
 			// woowallet
-			if ( $GLOBALS['woo_wallet'] ?? false ) {
+			if ( PaidContent\Commerce_Context::provider_allowed( 'WooWallet' ) && ( $GLOBALS['woo_wallet'] ?? false ) ) {
 				$wooWallet             = $GLOBALS['woo_wallet'];
 				if($wooWallet->wallet) $balances['WooWallet'] = $wooWallet->wallet->get_wallet_balance( $userID, $view );
 			}
 
 			// mycred
-			if ( function_exists( 'mycred_get_users_balance' ) ) {
+			if ( PaidContent\Commerce_Context::provider_allowed( 'MyCred' ) && function_exists( 'mycred_get_users_balance' ) ) {
 				$balances['MyCred'] = mycred_get_users_balance( $userID );
 			}
 
@@ -2941,9 +2974,10 @@ CREATE TABLE `$table_transactions` (
 
 		static function walletTransfer( $source, $destination, $userID, $options = null ) {
 			// transfer balance from a wallet to another wallet
+			if ( ! PaidContent\Commerce_Context::provider_allowed( $source ) || ! PaidContent\Commerce_Context::provider_allowed( $destination ) ) { return new WP_Error( 'vwpm_wallet_scope', __( 'This wallet requires administrator review before a payment can be made.', 'paid-membership' ) ); }
 
 			if ( $source == $destination ) {
-				return;
+					return new WP_Error( 'vwpm_transfer_wallet', __( 'Choose two different wallets for a transfer.', 'paid-membership' ) );
 			}
 
 			if ( ! $options ) {
@@ -2952,56 +2986,75 @@ CREATE TABLE `$table_transactions` (
 
 			$balances = self::walletBalances( $userID, '', $options );
 
-			if ( $balances[ $source ] > 0 ) {
-				self::walletTransaction( $destination, $balances[ $source ], $userID, esc_html__('Wallet balance transfer', 'paid-membership') . " $source - $destination.", 'wallet_transfer' );
-				self::walletTransaction( $source, - $balances[ $source ], $userID, esc_html__('Wallet balance transfer', 'paid-membership') . " $source - $destination.", 'wallet_transfer' );
-			}
+				if ( ! isset( $balances[ $source ], $balances[ $destination ] ) || ! is_numeric( $balances[ $source ] ) || $balances[ $source ] <= 0 ) { return new WP_Error( 'vwpm_transfer_balance', __( 'The transfer balance could not be confirmed.', 'paid-membership' ) ); }
+				$amount = (float) $balances[ $source ];
+				$entry = esc_html__( 'Wallet balance transfer', 'paid-membership' ) . " $source - $destination.";
+				$debit = self::walletTransaction( $source, -$amount, $userID, $entry, 'wallet_transfer' );
+				if ( true !== $debit ) { return $debit; }
+				$credit = self::walletTransaction( $destination, $amount, $userID, $entry, 'wallet_transfer' );
+				if ( true !== $credit ) { self::record_settlement_failure( $userID, $userID, $amount, 'wallet-transfer-' . $source . '-' . $destination ); }
+				return $credit;
 		}
 
 
-		static function walletTransaction( $wallet, $amount, $user_id, $entry, $ref, $ref_id = null, $data = null ) {
-			// transactions on all supported wallets
-			// $wallet : MyCred/WooWallet
-
-			if ( $amount == 0 ) {
-				return; // no transaction
-			}
-			
-			//micropayments			
-			if ( $wallet == 'MicroPayments' )
-			{
-				self::micropayments_transaction ($user_id, $ref, $amount, $entry);
-			} 
-
-			// mycred
-			if ( $wallet == 'MyCred' ) {
-				if ( $amount > 0 ) {
-					if ( function_exists( 'mycred_add' ) ) {
-						mycred_add( $ref, $user_id, $amount, $entry, $ref_id, $data );
+			/** Confirm one wallet leg. Never infer success from an absent/unknown provider. */
+			static function walletTransaction( $wallet, $amount, $user_id, $entry, $ref, $ref_id = null, $data = null ) {
+				$error = new WP_Error( 'vwpm_payment_unconfirmed', __( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' ) );
+				if ( ! is_numeric( $amount ) || ! is_finite( (float) $amount ) || ! is_numeric( $user_id ) || (int) $user_id <= 0 || (float) $user_id !== (float) (int) $user_id || ! get_userdata( (int) $user_id ) ) { return $error; }
+				$amount = (float) $amount;
+				$user_id = (int) $user_id;
+				if ( 0.0 === $amount ) { return true; } // A deliberately free action needs no provider.
+				if ( ! PaidContent\Commerce_Context::provider_allowed( $wallet ) ) { return new WP_Error( 'vwpm_wallet_scope', __( 'This wallet requires administrator review before a payment can be made.', 'paid-membership' ) ); }
+				$provider_lock = null;
+				if ( is_multisite() && 'network' === PaidContent\Commerce_Context::provider_scope( $wallet ) ) { $provider_lock = self::financial_lock( 'provider:' . $wallet . ':' . $user_id, true ); if ( ! $provider_lock ) { return $error; } }
+				try {
+					if ( 'MicroPayments' === $wallet ) {
+						$result = self::micropayments_transaction( $user_id, $ref, $amount, $entry );
+						return is_int( $result ) && $result > 0 ? true : $error;
 					}
-				} else {
-					if ( function_exists( 'mycred_subtract' ) ) {
-						mycred_subtract( $ref, $user_id, $amount, $entry, $ref_id, $data );
+					if ( 'MyCred' === $wallet ) {
+						$function = $amount > 0 ? 'mycred_add' : 'mycred_subtract';
+						if ( ! function_exists( $function ) ) { return $error; }
+						// myCred accepts a signed subtraction and documents a boolean result.
+						$result = $function( $ref, $user_id, $amount, $entry, $ref_id, $data );
+						if ( false === $result ) { return new WP_Error( 'vwpm_payment_declined', $error->get_error_message() ); }
+						return true === $result ? true : $error;
 					}
-				}
+					if ( 'WooWallet' === $wallet ) {
+						$provider = $GLOBALS['woo_wallet']->wallet ?? null;
+						$method = $amount > 0 ? 'credit' : 'debit';
+						if ( ! is_object( $provider ) || ! is_callable( array( $provider, $method ) ) ) { return $error; }
+						$result = $provider->$method( $user_id, abs( $amount ), $entry );
+						if ( false === $result ) { return new WP_Error( 'vwpm_payment_declined', $error->get_error_message() ); }
+						// TeraWallet returns a transaction ID, not an arbitrary truthy value.
+						return ( is_int( $result ) || ( is_string( $result ) && ctype_digit( $result ) ) ) && (int) $result > 0 ? true : $error;
+					}
+				} catch ( \Throwable $exception ) { return $error; }
+				finally { if ( $provider_lock ) { self::financial_unlock( $provider_lock ); } } // Do not expose private provider messages.
+				return $error;
 			}
 
-			// woowallet
-			if ( $wallet == 'WooWallet' ) {
-				if ( isset( $GLOBALS['woo_wallet'] ) && is_object( $GLOBALS['woo_wallet'] ) && isset( $GLOBALS['woo_wallet']->wallet ) ) {
-					$wooWallet = $GLOBALS['woo_wallet'];
-
-					if ( $amount > 0 ) {
-						$wooWallet->wallet->credit( $user_id, $amount, $entry );
-					} else {
-						$wooWallet->wallet->debit( $user_id, -$amount, $entry );
-					}
-				} else 
-				{
-					return;
-				}
+			/** Serialize this plugin's writers; not a distributed transaction with other wallets. */
+			static function financial_lock( $identity, $network = false ) {
+				global $wpdb;
+				$token = 'vwpm:' . hash( 'sha256', ( $network ? 'network:' . $wpdb->base_prefix : get_current_blog_id() ) . ':' . (string) $identity );
+				$token = substr( $token, 0, 64 );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Prepared advisory lock; no request SQL fragments.
+				return '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $token ) ) ? $token : false;
 			}
-		}
+
+			static function financial_unlock( $token ) {
+				global $wpdb;
+				if ( ! is_string( $token ) || ! preg_match( '/^vwpm:[a-f0-9]{59}$/D', $token ) ) { return; }
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Release only the connection's matching prepared lock.
+				$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $token ) );
+			}
+
+			/** One bounded private record per failed recipient leg; never truncate older financial evidence. */
+			static function record_settlement_failure( $payer_id, $recipient_id, $amount, $reference ) {
+				if ( ! get_userdata( (int) $payer_id ) || ! get_userdata( (int) $recipient_id ) || ! is_numeric( $amount ) || ! is_finite( (float) $amount ) || $amount <= 0 ) { return false; }
+				return add_user_meta( (int) $payer_id, 'vwpm_settlement_failure', array( 'site_id' => get_current_blog_id(), 'recipient_id' => (int) $recipient_id, 'amount' => (float) $amount, 'reference' => substr( sanitize_key( (string) $reference ), 0, 128 ), 'created_gmt' => time(), 'status' => 'pending' ), false );
+			}
 
 
 		static function option( $option )
@@ -3050,23 +3103,14 @@ CREATE TABLE `$table_transactions` (
 			// entry = explanation ex. PPV client payment in room.
 			// utils: ref_id (int|string|array) , data (int|string|array|object)
 
-			if ( $amount == 0 ) {
-				return; // nothing
-			}
-
 			if ( ! $options ) {
 				$options = get_option( 'VWpaidMembershipOptions' );
 			}
 
 			// active wallet
-			if ( $options['wallet'] ) {
-				$wallet = $options['wallet'];
-			}
-			if ( ! $wallet ) {
-				$wallet = 'MicroPayments';
-			}
+				$wallet = is_array( $options ) && ! empty( $options['wallet'] ) ? $options['wallet'] : 'MicroPayments';
 						
-			self::walletTransaction( $wallet, $amount, $user_id, $entry, $ref, $ref_id, $data );
+				return self::walletTransaction( $wallet, $amount, $user_id, $entry, $ref, $ref_id, $data );
 		}
 	
 	
@@ -3156,6 +3200,8 @@ CREATE TABLE `$table_transactions` (
 
 // Actions and Filters
 if ( class_exists( 'VWpaidMembership' ) ) {
+	PaidContent\Commerce_Context::register();
+	PaidContent\Commerce_Review::register();
 	register_activation_hook( __FILE__, static function() { ( new VWpaidMembership() )->activation(); } );
 	register_deactivation_hook( __FILE__, static function() { ( new VWpaidMembership() )->deactivation(); } );
 

@@ -393,9 +393,9 @@ trait Options {
 <a href="https://ppvscript.com/micropayments/" class="button" ><?php esc_html_e('MicroPayments Plugin Homepage', 'paid-membership'); ?></a>  
 <a href="<?php echo esc_url(admin_url( 'admin.php?page=paid-membership' )); ?>" class="button" ><?php esc_html_e('Plugin Setup & Settings', 'paid-membership'); ?></a>
 
-<p><?php echo wp_kses_post( __( 'If you find this plugin idea useful or interesting, <a href="https://profiles.wordpress.org/videowhisper/#content-plugins">leave a review</a> to help us drive more resources into further development and improvements. After posting a review, you can also <a href="https://consult.videowhisper.com/">contact us</a> with the review link to claim a gift.', 'paid-membership' ) ); ?></p>
+<p><?php echo wp_kses_post( __( 'If you find this plugin idea useful or interesting, <a href="https://profiles.wordpress.org/videowhisper/#content-plugins">leave a review</a> to help us drive more resources into further development and improvements.', 'paid-membership' ) ); ?></p>
 
-<p><?php echo wp_kses_post( __( 'If you need changes, extra features or permission to remove any developer references, <a href="https://consult.videowhisper.com/">contact us</a>.', 'paid-membership' ) ); ?></p>
+<p><?php echo wp_kses_post( __( 'For implementation help or additional features, <a href="https://consult.videowhisper.com/">contact us</a>. Public attribution is optional in plugin settings.', 'paid-membership' ) ); ?></p>
 
 	
 <h3>Shortcodes</h3>
@@ -799,6 +799,8 @@ vw_micropay_transactions
 
 			'listingsTabs' => 'auto', //show tabs section for listings
 			'listingsMenu'                    => 'auto', //show menu section for listings
+			'catalogLayout' => 'legacy',
+			'workspaceLayout' => 'legacy',
 			
 			'postTypesExternal' => 'webcam, room',
 			'roleModerators' 	  => 'administrator, editor, moderator',
@@ -1140,7 +1142,7 @@ text-shadow:1px 1px 1px #333;
 z-index: 10;
 }		
 ',
-			'videowhisper'        => 1,
+			'videowhisper'        => 0,
 
 		);
 
@@ -1176,6 +1178,7 @@ z-index: 10;
 	static function adminOptions() {
 		$options        = self::getAdminOptions();
 		$optionsDefault = self::adminOptionsDefault();
+		if ( is_multisite() ) { echo '<p><a class="button" href="' . esc_url( Commerce_Review::review_url() ) . '">' . esc_html__( 'Review legacy commerce data', 'paid-membership' ) . '</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=vwpm-shared-wallets' ) ) . '">' . esc_html__( 'Review shared wallets', 'paid-membership' ) . '</a></p>'; }
 
 			if ( ! empty( $_POST ) ) {
 					$posted_options = wp_unslash( $_POST );
@@ -1188,11 +1191,13 @@ z-index: 10;
 				foreach ( $options as $key => $value ) {
 						if ( isset( $posted_options[ $key ] ) ) {
 						// Different sanitization based on field type
-						if ( in_array( $key, [ 'loginMessage', 'roleMessage', 'visitorMessage', 'accessDenied'] ) ) {
+						if ( in_array( $key, array( 'catalogLayout', 'workspaceLayout' ), true ) ) {
+							$options[ $key ] = Content_Catalog::layout( $posted_options[ $key ] );
+						} else if ( in_array( $key, [ 'loginMessage', 'roleMessage', 'visitorMessage', 'accessDenied'] ) ) {
 								$options[ $key ] = wp_kses_post( trim( $posted_options[ $key ] ) );
 						} else if ( in_array( $key, [ 'customCSS', 'contentCSS', 'downloadsCSS' ] ) ) {
-							// Allow CSS content with minimal sanitization
-								$options[ $key ] = sanitize_textarea_field( $posted_options[ $key ] );
+							// Keep settings safe in HTML style elements.
+								$options[ $key ] = self::sanitize_css_content( sanitize_textarea_field( $posted_options[ $key ] ) );
 							} else if ( is_array( $posted_options[ $key ] ) ) {
 							// Handle array values
 								$options[ $key ] = array_map( 'sanitize_text_field', $posted_options[ $key ] );
@@ -1266,6 +1271,17 @@ z-index: 10;
 				?>
 				<h3>Listings</h3>
 				Configuration for listings (mainly for [videowhisper_content_list] shortcode).
+				<?php
+				$catalog_layouts = array( 'legacy' => __( 'Styled tiles / classic workspace', 'paid-membership' ), 'grid' => __( 'Cards', 'paid-membership' ), 'list' => __( 'List', 'paid-membership' ), 'feed' => __( 'Creator feed', 'paid-membership' ) );
+				foreach ( array( 'catalogLayout' => __( 'Public catalog layout', 'paid-membership' ), 'workspaceLayout' => __( 'Buyer and creator workspace layout', 'paid-membership' ) ) as $key => $label ) {
+					echo '<h4><label for="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></h4><select id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '">';
+					foreach ( $catalog_layouts as $value => $text ) { echo '<option value="' . esc_attr( $value ) . '" ' . selected( Content_Catalog::layout( $options[ $key ] ?? 'legacy' ), $value, false ) . '>' . esc_html( $text ) . '</option>'; }
+					echo '</select>';
+				}
+				echo '<p>' . esc_html__( 'Cards suit storefronts, Creator feed highlights creator updates, and List suits documents and management. Styled tiles and classic workspaces retain the previous presentation.', 'paid-membership' ) . '</p>';
+				echo '<p>' . esc_html__( 'Override a layout per shortcode with layout="grid", layout="list", layout="feed" or layout="legacy". These options change presentation without changing purchases, access rules or page identities.', 'paid-membership' ) . '</p>';
+				echo '<code>[videowhisper_content_list layout="grid" perrow="3"]</code><br><code>[videowhisper_content layout="list"]</code><br><code>[videowhisper_content_seller layout="grid"]</code>';
+				?>
 
 <h4>Listings Tabs: Type, Access (Monetization)</h4>
 <select name="listingsTabs" id="listingsTabs">
@@ -1714,10 +1730,10 @@ Subscriptions are processed by WP cron, daily and each time when accessing this 
 <br><a class="button secondary" href="admin.php?page=paid-membership&tab=pages">Setup MicroPayments Pages</a>
 <br><a class="button secondary" href="admin.php?page=paid-membership&tab=billing">Setup Billing Wallets</a>
 
-<p>If you find this plugin idea useful or interesting, <a href="https://profiles.wordpress.org/videowhisper/#content-plugins">leave a review</a> to help us drive more resources into further development and improvements. After posting a review, you can also <a href="https://consult.videowhisper.com/">contact us</a> with the review link to claim a gift.</p>
+<p>If you find this plugin idea useful or interesting, <a href="https://profiles.wordpress.org/videowhisper/#content-plugins">leave a review</a> to help us drive more resources into further development and improvements.</p>
 
 <p>Plugin is free to use and developed, improved by VideoWhisper and customer funding.
-VideoWhisper clients also have permission to remove developer notices, attribution. <a href="https://consult.videowhisper.com">Ask How</a></p>
+Public attribution is optional in plugin settings.</p>
 
 
 <h3>Turnkey Feature Plugins</h3>
@@ -2366,7 +2382,7 @@ Your balance: <?php
 				if ( is_plugin_active( 'woo-wallet/woo-wallet.php' ) ) {
 					echo 'TeraWallet (WooWallet) Plugin Detected';
 
-					if ( $GLOBALS['woo_wallet'] ) {
+					if ( Commerce_Context::provider_allowed( 'WooWallet' ) && ( $GLOBALS['woo_wallet'] ?? false ) ) {
 						$wooWallet = $GLOBALS['woo_wallet'];
 						$userID    = get_current_user_id();
 
@@ -2479,7 +2495,7 @@ WooCommerce Wallet plugin is based on WooCommerce plugin and allows customers to
 					echo 'Not detected. Please install and activate <a target="_mycred" href="https://wordpress.org/plugins/mycred/">myCRED</a> from <a href="plugin-install.php">Plugins > Add New</a>!';
 				}
 
-				if ( function_exists( 'mycred_get_users_balance' ) ) {
+				if ( Commerce_Context::provider_allowed( 'MyCred' ) && function_exists( 'mycred_get_users_balance' ) ) {
 						echo '<br>Testing balance: You have ' . esc_html( mycred_get_users_balance( get_current_user_id() ) ) . ' ' . esc_html( $options['currencyLong'] ) . '.';
 					?>
 	<ul>
@@ -2573,7 +2589,8 @@ Users with membership managed with this plugin:
 						echo esc_html( self::membership_info( $user ) );
 						echo ' <form method="post" action="' . esc_url( admin_url( 'admin.php?page=paid-membership&tab=users' ) ) . '" style="display:inline">';
 						echo '<input type="hidden" name="delete_membership" value="' . esc_attr( (string) $user_info->ID ) . '">';
-						echo wp_nonce_field( 'pm_delete_membership_' . intval( $user_info->ID ), '_wpnonce', true, false );
+						// Core prints the nonce/referrer fields with escaped attributes.
+						wp_nonce_field( 'pm_delete_membership_' . intval( $user_info->ID ), '_wpnonce' );
 						echo ' <button type="submit" class="button-link-delete">Delete Membership</button></form>';
 					}
 				} else {
@@ -2951,8 +2968,8 @@ Enable content (posts) that require purchase with micropayments for access. <a h
 			$vars = $user_search->query_vars;
 
 			if ( 'micropayments_balance' == $vars['orderby'] ) {
-				$user_search->query_from   .= " LEFT JOIN {$wpdb->usermeta} m1 ON {$wpdb->users}.ID=m1.user_id AND (m1.meta_key='micropayments_balance')";
-				$user_search->query_orderby = $wpdb->prepare(' ORDER BY COALESCE(m1.meta_value, 0) * 1 %s', $vars['order']);
+				$user_search->query_from   .= $wpdb->prepare( " LEFT JOIN {$wpdb->usermeta} m1 ON {$wpdb->users}.ID=m1.user_id AND (m1.meta_key=%s)", Commerce_Context::key( 'micropayments_balance' ) );
+				$user_search->query_orderby = ' ORDER BY COALESCE(m1.meta_value, 0) * 1 ' . ( is_string( $vars['order'] ?? null ) && 'ASC' === strtoupper( $vars['order'] ) ? 'ASC' : 'DESC' );
 			}
 
 		}

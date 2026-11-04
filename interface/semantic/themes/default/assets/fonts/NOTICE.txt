@@ -1,0 +1,30 @@
+Font assets retained without changes in MicroPayments 4.0.0
+
+All 16 font files in this directory byte-match the official Semantic UI 2.3.3 distribution:
+https://github.com/Semantic-Org/Semantic-UI/tree/2.3.3/dist/themes/default/assets/fonts
+
+The three webfont families are Font Awesome 5 Free / Font Awesome 5 Brands.
+Their embedded font copyright record is "Font Awesome". They are distributed
+under the SIL Open Font License 1.1, not under the surrounding UI code's MIT
+license. The .svg files are SVG font containers, not standalone SVG icon art.
+Authentic Font Awesome Free licensing notice (the 5.0.8 and 5.0.13 notices
+are identical):
+https://github.com/FortAwesome/Font-Awesome/blob/5.0.8/LICENSE.txt
+See the accompanying unmodified Font-Awesome-LICENSE.txt and OFL-1.1.txt.
+
+The additional legacy icons.otf is an unchanged Font Awesome 4.3.0 font.
+It byte-matches:
+https://github.com/FortAwesome/Font-Awesome/blob/v4.3.0/fonts/FontAwesome.otf
+Its embedded copyright is:
+Copyright Dave Gandy 2015. All rights reserved.
+Font author: Dave Gandy. Manufacturer: Fort Awesome.
+Its official font license statement is SIL OFL 1.1:
+https://github.com/FortAwesome/Font-Awesome/blob/v4.3.0/README.md#license
+
+The complete standard OFL 1.1 text is included from the SPDX-maintained copy:
+https://github.com/spdx/license-list-data/blob/main/text/OFL-1.1.txt
+No font is relicensed as MIT or GPL by these notices. Existing font metadata,
+names and bytes are preserved. Brand symbols remain their owners' trademarks.
+
+Exact source URLs and per-file SHA-256 hashes: asset-provenance.json in the
+containing interface/semantic directory.
