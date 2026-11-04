@@ -95,8 +95,9 @@ final class Content_Cards {
 		self::creator( $post, $owner );
 		echo '<div class="vwpm-card__preview">';
 		if ( $published ) { echo '<a href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">'; }
-		// Keep the established featured-preview projection; core srcset can add full originals.
-		$image = get_the_post_thumbnail_url( $post, 'post-thumbnail' );
+		// Prefer an explicitly published preview; preserve established merchandising elsewhere.
+		$poster = Library_Poster::resolve( $post->ID );
+		$image = $poster ? $poster['url'] : get_the_post_thumbnail_url( $post, 'post-thumbnail' );
 		if ( $image ) { echo '<img class="vwpm-card__image" src="' . esc_url( $image ) . '" alt="" loading="lazy" decoding="async">'; }
 		else { echo '<span class="vwpm-card__placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>'; }
 		if ( $published ) { echo '</a>'; }

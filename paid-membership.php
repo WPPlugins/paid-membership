@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Sell digital content and creator subscriptions, manage buyer and creator workspaces, and accept payments through supported site wallets.
-Version: 4.0.0
+Version: 4.1.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -21,7 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-commerce-context.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-commerce-review.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-library-poster.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-library-gallery-terms.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-cards.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-subscription-library.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-workspace.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-catalog.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-policy.php';
@@ -3202,6 +3205,7 @@ CREATE TABLE `$table_transactions` (
 if ( class_exists( 'VWpaidMembership' ) ) {
 	PaidContent\Commerce_Context::register();
 	PaidContent\Commerce_Review::register();
+	PaidContent\Library_Poster::register();
 	register_activation_hook( __FILE__, static function() { ( new VWpaidMembership() )->activation(); } );
 	register_deactivation_hook( __FILE__, static function() { ( new VWpaidMembership() )->deactivation(); } );
 

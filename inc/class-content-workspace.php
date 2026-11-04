@@ -30,6 +30,8 @@ final class Content_Workspace {
 		$state = isset( $_GET['vwpm_catalog'][ $id ] ) && is_array( $_GET['vwpm_catalog'][ $id ] ) ? wp_unslash( $_GET['vwpm_catalog'][ $id ] ) : array();
 		if ( isset( $state['layout'] ) ) { $layout = $state['layout']; }
 		$layout = Content_Catalog::layout( $layout );
+		// This explicit new source uses modern presentation without changing stored defaults.
+		if ( 'buyer' === $scope && 'subscriptions' === ( $state['source'] ?? ( $atts['source'] ?? '' ) ) && 'legacy' === $layout ) { $layout = 'grid'; }
 		// Existing forms keep their own nonce, role and per-object ownership checks.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Dispatch only; the existing handlers authorize mutations.
 		$classic_action = 'creator' === $scope && ( ! empty( $_POST ) || isset( $_GET['bpID'] ) || isset( $_GET['peepsoID'] ) || isset( $_GET['announceID'] ) );
@@ -45,7 +47,7 @@ final class Content_Workspace {
 		$atts = array_merge( array( 'menu' => 0, 'tabs' => 0, 'select_access' => 0, 'select_tags' => 0, 'select_category' => 0, 'select_order' => 0 ), $atts );
 		$atts['id'] = $id;
 		$atts['layout'] = Content_Catalog::layout( $layout );
-		unset( $atts['author_id'], $atts['ids'] );
+		if ( 'creator' === $scope ) { unset( $atts['author_id'], $atts['ids'] ); }
 		return Content_Catalog::shortcode( $atts, $scope, $id );
 	}
 
@@ -77,7 +79,10 @@ final class Content_Workspace {
 
 	public static function header( $p, $base, $options ) {
 		$creator = 'creator' === $p['scope'];
-		echo '<header class="vwpm-workspace-header"><div><p class="vwpm-eyebrow">' . esc_html__( 'Your workspace', 'paid-membership' ) . '</p><h2>' . esc_html( $creator ? __( 'My content studio', 'paid-membership' ) : __( 'My purchases', 'paid-membership' ) ) . '</h2><p>' . esc_html( $creator ? __( 'Manage your content, pricing and subscriptions.', 'paid-membership' ) : __( 'Review past purchases or open an item for access options.', 'paid-membership' ) ) . '</p></div>';
+		$included = ! $creator && 'subscriptions' === ( $p['source'] ?? '' );
+		$title = $creator ? __( 'My content studio', 'paid-membership' ) : ( $included ? __( 'Included with subscriptions', 'paid-membership' ) : __( 'My purchases', 'paid-membership' ) );
+		$description = $creator ? __( 'Manage your content, pricing and subscriptions.', 'paid-membership' ) : ( $included ? __( 'Browse content currently included by your creator subscriptions.', 'paid-membership' ) : __( 'Review past purchases or open an item for access options.', 'paid-membership' ) );
+		echo '<header class="vwpm-workspace-header"><div><p class="vwpm-eyebrow">' . esc_html__( 'Your workspace', 'paid-membership' ) . '</p><h2>' . esc_html( $title ) . '</h2><p>' . esc_html( $description ) . '</p></div>';
 		echo '<nav class="vwpm-workspace-nav" aria-label="' . esc_attr__( 'Workspace navigation', 'paid-membership' ) . '">';
 		self::page_link( 'p_videowhisper_content_list', __( 'Browse content', 'paid-membership' ), $options );
 		self::page_link( 'p_videowhisper_content', __( 'My purchases', 'paid-membership' ), $options );
@@ -154,18 +159,23 @@ final class Content_Workspace {
 	public static function buyer( $p, $base, $options ) {
 		self::private_headers();
 		if ( ! self::allowed( 'buyer', $options ) ) { return self::denied( $p ); }
+		$library = 'subscriptions' === $p['source'] ? Subscription_Library::page( $p, $options ) : null;
 		ob_start();
-		echo '<div class="vwpm-catalog-fragment" data-layout="' . esc_attr( $p['layout'] ) . '" data-page-url="' . esc_url( Content_Catalog::link( $base, $p, array() ) ) . '">';
+		echo '<div class="vwpm-catalog-fragment" data-layout="' . esc_attr( $p['layout'] ) . '" data-page-url="' . esc_url( Content_Catalog::link( $base, $p, array() ) ) . '"' . ( null !== $library ? ' data-library-continuation="' . esc_attr( $library['continuation_pending'] ? '1' : '0' ) . '" data-library-state="' . esc_attr( $library['error'] ? 'unavailable' : ( $library['continuation_pending'] ? 'pending' : 'complete' ) ) . '"' : '' ) . '>';
 		self::header( $p, $base, $options );
 		Content_Catalog::layouts( $p, $base );
-		echo '<nav class="vwpm-workspace-sections" aria-label="' . esc_attr__( 'Purchase history source', 'paid-membership' ) . '">';
+		echo '<nav class="vwpm-workspace-sections" aria-label="' . esc_attr__( 'Buyer workspace views', 'paid-membership' ) . '">';
 		$sources = array( 'purchases' => __( 'Content purchases', 'paid-membership' ) );
 		if ( function_exists( 'wc_get_orders' ) || 'orders' === $p['source'] ) { $sources['orders'] = __( 'Completed orders', 'paid-membership' ); }
+		$sources['subscriptions'] = __( 'Included with subscriptions', 'paid-membership' );
 		foreach ( $sources as $key => $label ) { echo '<a data-catalog-link' . ( $key === $p['source'] ? ' aria-current="true"' : '' ) . ' href="' . esc_url( Content_Catalog::link( $base, $p, array( 'source' => $key, 'page' => 1 ) ) ) . '">' . esc_html( $label ) . '</a>'; }
 		echo '</nav><div class="vwpm-catalog-items">';
-		$next = 'orders' === $p['source'] ? self::orders( $p, $options ) : self::purchases( $p, $options );
+		if ( 'subscriptions' === $p['source'] ) {
+			Subscription_Library::render_items( $library, $options );
+		} else { $next = 'orders' === $p['source'] ? self::orders( $p, $options ) : self::purchases( $p, $options ); }
 		echo '</div>';
-		Content_Catalog::pagination( $p, $base, $next );
+		if ( null !== $library ) { Subscription_Library::navigation( $library, $p, $base ); }
+		else { Content_Catalog::pagination( $p, $base, $next ); }
 		echo '<p class="vwpm-catalog-status screen-reader-text" role="status" aria-live="polite"></p></div>';
 		return ob_get_clean();
 	}

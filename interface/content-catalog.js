@@ -2,7 +2,7 @@
 (function () {
     'use strict';
     var controllers = new WeakMap();
-    var stateMap = {page: 'p', type: 'ttype', access: 'tacc', category: 'cat', order: 'ob', tags: 'tags', name: 'name', layout: 'layout', status: 'status', source: 'source'};
+    var stateMap = {page: 'p', type: 'ttype', access: 'tacc', category: 'cat', order: 'ob', tags: 'tags', name: 'name', layout: 'layout', status: 'status', source: 'source', cursor: 'cursor'};
 
     function preserveOtherState(root, target) {
         var prefix = 'vwpm_catalog[' + root.dataset.catalogId + ']';

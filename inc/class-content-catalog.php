@@ -45,10 +45,13 @@ final class Content_Catalog {
 		$p['layout'] = self::layout( $input['layout'] ?? ( $options['catalogLayout'] ?? 'legacy' ) );
 		$p['status'] = sanitize_key( self::scalar( $input['status'] ?? '' ) );
 		if ( ! in_array( $p['status'], array( '', 'publish', 'draft', 'pending', 'private', 'future', 'auto-draft', 'inherit', 'trash' ), true ) ) { $p['status'] = ''; }
-		$p['source'] = 'orders' === ( $input['source'] ?? '' ) ? 'orders' : 'purchases';
+		$p['source'] = 'orders' === ( $input['source'] ?? '' ) ? 'orders' : ( 'buyer' === $p['scope'] && 'subscriptions' === ( $input['source'] ?? '' ) ? 'subscriptions' : 'purchases' );
+		if ( 'subscriptions' === $p['source'] && 'legacy' === $p['layout'] ) { $p['layout'] = 'grid'; }
+		$p['cursor'] = 'subscriptions' === $p['source'] ? self::scalar( $input['cursor'] ?? '' ) : '';
 		if ( 'creator' === $p['scope'] ) { $p['author_id'] = get_current_user_id(); }
 		$p['types'] = self::types( $options, $p['scope'] );
 		$p['invalid'] = false;
+		if ( 'subscriptions' === $p['source'] && ( strlen( $p['cursor'] ) > 2048 || ( isset( $input['cursor'] ) && ! is_string( $input['cursor'] ) ) ) ) { $p['invalid'] = true; }
 		foreach ( array( 'ids', 'author_id', 'ttype', 'tacc', 'collection', 'cat', 'tags', 'name', 'ob', 'pp', 'pr', 'page' ) as $key ) { if ( isset( $input[ $key ] ) && ! is_scalar( $input[ $key ] ) ) { $p['invalid'] = true; } }
 		if ( strlen( self::scalar( $input['ids'] ?? '' ) ) > 4096 || ( ! empty( $input['author_id'] ) && ! preg_match( '/^[1-9][0-9]*$/D', self::scalar( $input['author_id'] ) ) ) ) { $p['invalid'] = true; }
 		if ( $p['ttype'] && 'all' !== $p['ttype'] && ! in_array( $p['ttype'], $p['types'], true ) ) { $p['invalid'] = true; }
@@ -68,6 +71,7 @@ final class Content_Catalog {
 		}
 		$map = array_combine( array_map( 'strtolower', $sorts ), $sorts );
 		$p['ob'] = $map[ strtolower( $p['ob'] ) ] ?? 'post_date';
+		if ( 'subscriptions' === $p['source'] ) { $p['ob'] = 'post_date'; }
 		foreach ( array( 'tags', 'name' ) as $key ) { if ( 'undefined' === $p[ $key ] ) { $p[ $key ] = ''; } }
 		return $p;
 	}
@@ -106,8 +110,8 @@ final class Content_Catalog {
 		$state = isset( $query['vwpm_catalog'] ) && is_array( $query['vwpm_catalog'] ) ? $query['vwpm_catalog'] : array();
 		foreach ( array_slice( $state, 0, 20, true ) as $id => $fields ) {
 			if ( ! is_array( $fields ) ) { continue; }
-			foreach ( array( 'page', 'type', 'access', 'category', 'order', 'tags', 'name', 'layout', 'status', 'source' ) as $key ) {
-				if ( isset( $fields[ $key ] ) && is_scalar( $fields[ $key ] ) ) { $keep['vwpm_catalog'][ substr( sanitize_key( $id ), 0, 64 ) ][ $key ] = sanitize_text_field( substr( (string) $fields[ $key ], 0, 200 ) ); }
+			foreach ( array( 'page', 'type', 'access', 'category', 'order', 'tags', 'name', 'layout', 'status', 'source', 'cursor' ) as $key ) {
+				if ( isset( $fields[ $key ] ) && is_scalar( $fields[ $key ] ) ) { $keep['vwpm_catalog'][ substr( sanitize_key( $id ), 0, 64 ) ][ $key ] = sanitize_text_field( substr( (string) $fields[ $key ], 0, 'cursor' === $key ? 2048 : 200 ) ); }
 			}
 		}
 		$base = preg_replace( '/[?#].*$/', '', $url );
@@ -115,10 +119,11 @@ final class Content_Catalog {
 	}
 
 	private static function state( $p ) {
-		return array( 'page' => $p['page'], 'type' => $p['ttype'], 'access' => $p['tacc'], 'category' => $p['cat'], 'order' => $p['ob'], 'tags' => $p['tags'], 'name' => $p['name'], 'layout' => $p['layout'], 'status' => $p['status'], 'source' => $p['source'] );
+		return array( 'page' => $p['page'], 'type' => $p['ttype'], 'access' => $p['tacc'], 'category' => $p['cat'], 'order' => $p['ob'], 'tags' => $p['tags'], 'name' => $p['name'], 'layout' => $p['layout'], 'status' => $p['status'], 'source' => $p['source'], 'cursor' => $p['cursor'] ?? '' );
 	}
 
 	public static function link( $base, $p, $changes ) {
+		if ( ! array_key_exists( 'cursor', $changes ) && ( array_intersect( array_keys( $changes ), array( 'source', 'type', 'access', 'category', 'order', 'tags', 'name', 'collection' ) ) || ( isset( $changes['page'] ) && 1 === (int) $changes['page'] ) ) ) { $changes['cursor'] = ''; }
 		$query = array(); parse_str( wp_parse_url( $base, PHP_URL_QUERY ) ?: '', $query );
 		$query['vwpm_catalog'][ $p['id'] ] = array_merge( self::state( $p ), $changes );
 		return add_query_arg( $query, preg_replace( '/[?#].*$/', '', $base ) );
@@ -165,14 +170,14 @@ final class Content_Catalog {
 	public static function navigation_assets() {
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_style( 'semantic', $root . 'interface/semantic/semantic.min.css', array(), '2.8.8-vw1' );
-		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.0.0' );
+		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.1.0' );
 	}
 
 	private static function assets() {
 		self::navigation_assets();
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_script( 'semantic', $root . 'interface/semantic/semantic.min.js', array( 'jquery' ), '4.0.0', true );
-		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array(), '4.0.0', true );
+		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array(), '4.1.0', true );
 	}
 
 	/** Build the same normalized read-only state for rendered catalogs and native navigation. */
@@ -186,7 +191,7 @@ final class Content_Catalog {
 		$defaults = self::normalize( $input, $options, $scope );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only, instance-scoped filters.
 		$state = isset( $_GET['vwpm_catalog'][ $id ] ) && is_array( $_GET['vwpm_catalog'][ $id ] ) ? wp_unslash( $_GET['vwpm_catalog'][ $id ] ) : array();
-		foreach ( array( 'page' => 'page', 'type' => 'ttype', 'access' => 'tacc', 'category' => 'cat', 'order' => 'ob', 'tags' => 'tags', 'name' => 'name', 'layout' => 'layout', 'status' => 'status', 'source' => 'source' ) as $from => $to ) { if ( isset( $state[ $from ] ) ) { $input[ $to ] = $state[ $from ]; } }
+		foreach ( array( 'page' => 'page', 'type' => 'ttype', 'access' => 'tacc', 'category' => 'cat', 'order' => 'ob', 'tags' => 'tags', 'name' => 'name', 'layout' => 'layout', 'status' => 'status', 'source' => 'source', 'cursor' => 'cursor' ) as $from => $to ) { if ( isset( $state[ $from ] ) ) { $input[ $to ] = $state[ $from ]; } }
 		$p = self::normalize( $input, $options, $scope );
 		// Frontend navigation preserves other catalog instances, not purchase/nonce parameters.
 		$base = self::page_url();
@@ -200,8 +205,8 @@ final class Content_Catalog {
 		$atts = $context['atts']; $defaults = $context['defaults']; $p = $context['p']; $base = $context['base']; $options = $context['options'];
 		self::assets();
 		$refresh = min( 3600, absint( self::scalar( $atts['refresh'] ) ) );
-		$config = array_intersect_key( $defaults, array_flip( array( 'scope', 'layout', 'status', 'source', 'menu', 'tabs', 'collection', 'id', 'tags', 'name', 'ttype', 'tacc', 'ob', 'ids', 'pp', 'pr', 'cat', 'author_id', 'st', 'sa', 'sc', 'so', 'sp', 'sn', 'sg' ) ) );
-		if ( 'public' !== $scope ) { unset( $config['author_id'], $config['ids'] ); }
+		$config = array_intersect_key( $defaults, array_flip( array( 'scope', 'layout', 'status', 'source', 'cursor', 'menu', 'tabs', 'collection', 'id', 'tags', 'name', 'ttype', 'tacc', 'ob', 'ids', 'pp', 'pr', 'cat', 'author_id', 'st', 'sa', 'sc', 'so', 'sp', 'sn', 'sg' ) ) );
+		if ( 'creator' === $scope ) { unset( $config['author_id'], $config['ids'] ); }
 		$theme_managed = function_exists( 'fanspaysite_get_current_theme_mode' );
 		$theme_mode = $theme_managed ? fanspaysite_get_current_theme_mode() : '';
 		$theme_mode = $theme_mode ?: ( $options['themeMode'] ?? '' );
@@ -310,6 +315,7 @@ final class Content_Catalog {
 	public static function layouts( $p, $base, $enhance = true ) {
 		$labels = array( 'legacy' => __( 'Styled tiles', 'paid-membership' ), 'grid' => __( 'Cards', 'paid-membership' ), 'list' => __( 'List', 'paid-membership' ), 'feed' => __( 'Creator feed', 'paid-membership' ) );
 		if ( 'public' !== $p['scope'] ) { $labels['legacy'] = __( 'Classic view', 'paid-membership' ); }
+		if ( 'buyer' === $p['scope'] && 'subscriptions' === $p['source'] ) { unset( $labels['legacy'] ); }
 		echo '<nav class="vwpm-layout-switcher" aria-label="' . esc_attr__( 'Listing layout', 'paid-membership' ) . '">';
 		foreach ( $labels as $key => $label ) {
 			$enhance_link = $enhance && ( 'legacy' !== $key || 'public' === $p['scope'] );

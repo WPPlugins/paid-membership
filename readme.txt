@@ -19,7 +19,7 @@ Sell digital content and creator subscriptions with site wallets, searchable cat
 
 Build a digital content storefront for one creator or a community of creators. MicroPayments - Fans Paysite brings together creator subscriptions, paid posts and downloads, site memberships, wallet credits, and frontend content management.
 
-Version 4.0 adds included, opt-in Cards, List and Feed presentations for your public catalog and signed-in workspaces. Visitors can browse videos, pictures, documents and other configured content types; buyers can review their purchase records; creators can manage their own assets. The plugin works with other WordPress themes. FansPaysite is an optional companion theme, not a requirement.
+Use Cards, List and Feed presentations for public catalogs and signed-in workspaces. Included with subscriptions shows supported content currently included by the signed-in buyer's MicroPayments creator subscriptions, separately from purchase records and completed orders. One creator and multiple creators use the same features. The plugin works with other WordPress themes; FansPaysite is an optional companion theme.
 
 = Included catalog and workspace options =
 
@@ -27,11 +27,12 @@ Version 4.0 adds included, opt-in Cards, List and Feed presentations for your pu
 * Cards, List and Feed layouts alongside the existing Styled tiles layout. Feed is a one-column presentation of your selected content and ordering; it does not add follows or a recommendation algorithm.
 * Searchable, shareable GET filters and ordinary pagination that work without JavaScript. Optional AJAX enhancement supports browser Back/Forward and independent listings on the same page.
 * Single-creator catalogs through author_id, or an aggregated catalog for multiple creators, using the same renderer and permission model.
-* Buyer workspace: existing content purchase records, including expired/unavailable entries, with the buyer's completed WooCommerce orders in a separate section when WooCommerce is available.
+* Buyer workspace: recorded content purchases, including expired/unavailable entries, and completed WooCommerce orders when available. A separate Included with subscriptions view shows supported content currently allowed by the buyer's MicroPayments creator subscriptions and the content provider.
+* Optional public library previews: an authorized creator or editor can explicitly publish a small preview from an independent promotional featured image. Unapproved or unavailable previews use a placeholder; the library never falls back to the protected content original.
 * Creator studio: the signed-in creator's configured content types, publication-status filters, item Edit links, and links to existing bulk management, announcements, upload and subscription pages.
 * Responsive controls, keyboard navigation, logical spacing for RTL, and light/dark presentation. Existing installations keep their selected layouts until an administrator changes them.
 
-Catalog summaries are discovery information, not permission to consume the underlying content. Item pages and the configured access/payment provider continue to determine current access. Buyer purchase history is not a complete library of everything included in a subscription.
+Catalog summaries are discovery information, not permission to consume the underlying content. My purchases retains purchase history. Included with subscriptions checks current creator-subscription access separately. Neither a listing nor a purchase record guarantees permanent access or private media delivery; the item page and its content provider still enforce access.
 
 = Monetization and creator tools =
 
@@ -109,10 +110,11 @@ Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https
 3. If you will accept external payments, install/configure the required WooCommerce, TeraWallet or myCRED components and verify merchant eligibility before using real payments.
 4. Use Setup Pages to review/create the frontend pages you need, or add the documented shortcodes to existing pages. Review visibility, ownership and the destination of each page before making it available to users.
 5. Under MicroPayments > Listings, choose the public catalog layout and buyer/creator workspace layout independently. Styled tiles and Classic workspaces remain available; a shortcode can override its page's layout.
-6. Add public preview images and sample content. Check a visitor, an unentitled member, a buyer and a creator before opening the site for purchases.
+6. Add sample content and independent promotional featured images. The native editor's Public preview box and the existing frontend content editor can approve a small public copy for subscription-library cards. Review the public-preview notice before saving. Check a visitor, an unentitled member, a buyer and a creator before opening the site for purchases.
 7. Configure guest submissions/reCAPTCHA and the site's terms/privacy notices only if you intend to offer guest content upload. Public credits can be enabled or disabled in settings.
 8. On multisite, network-activate MicroPayments before using Network Admin > Settings > Legacy commerce. Activation only on a subsite does not provide this Network Admin workflow; the plugin never activates itself automatically. Ask a network administrator to review retained records there. Verify the target site, ownership/access terms and credit units before adopting records. Do not distribute one historical balance or grant to multiple sites.
 9. For a confirmed shared myCRED or TeraWallet account, use MicroPayments > Shared wallets on the relevant site as a network administrator. Review the provider account and units before approval. Unknown configurations remain unavailable; verify the intended site and provider before real transactions.
+10. Sign in as a test buyer in a modern workspace and open Included with subscriptions. Check an allowed item, an expired subscription and an item declined by its media provider. Purchase history and completed orders remain separate. Verify the hosting/provider requirements below, native navigation without JavaScript and that private workspace responses are not cached publicly.
 
 == Frequently Asked Questions ==
 
@@ -125,7 +127,7 @@ Public content discovery:
 
 Signed-in workspaces:
 
-* `[videowhisper_content layout="list"]` - the current buyer's purchase history.
+* `[videowhisper_content layout="list"]` - the current buyer's purchase history; use source="subscriptions" for the separate Included with subscriptions view.
 * `[videowhisper_content_seller layout="feed"]` - the current creator's asset studio.
 * `[videowhisper_content_edit]` - existing frontend item editing workflow for permitted content owners.
 
@@ -153,9 +155,31 @@ Use a unique `id` for each catalog on a page to keep shared links stable. Layout
 
 No. Feed is a one-column layout honoring the selected catalog and ordering. It does not create a social network, personalized recommendations, follows or an independent chronological-post service.
 
-= Does My purchases show everything included in a subscription? =
+= How do purchases and subscription-included content differ? =
 
-No. It shows recorded content purchases and, separately, completed orders for the current WooCommerce customer. Expired or unavailable records remain visible without exposing a newly private title/poster. Open an item or the existing subscription pages to determine current access. Subscription-included content enumeration is not part of this workspace.
+Content purchases shows recorded item purchases, including expired or unavailable records without exposing a newly private title/poster. Completed orders shows the current customer's completed WooCommerce orders. Included with subscriptions is a separate modern-workspace view of supported, published content currently allowed by both the buyer's native MicroPayments creator subscription and the content provider. My subscriptions remains the place to review subscription records and settings. A purchase, site role or external subscription does not automatically add an item to Included with subscriptions.
+
+= What does Included with subscriptions require? =
+
+Use a modern buyer workspace layout: Cards, List or Feed. If Classic is the configured or requested layout, Included with subscriptions automatically uses Cards for that view. Saved defaults and purchase/order views are unchanged. Configure supported content types and native MicroPayments creator subscription tiers. PHP must have OpenSSL enabled with AES-256-GCM support for private navigation links. The site must permit private, uncached workspace requests; JavaScript is optional.
+
+Each media plugin must provide a qualified complete access check. Public Video Share VOD 3.1.9 cannot qualify videos for this view. Its composed check requires version 3.1.10 or later; use its current qualified release and supported provider configuration. Picture Gallery keeps its own access rules and final veto, so an entitlement recognized by MicroPayments may still be declined by Gallery. Missing or unsupported provider checks do not grant access. Ask the site administrator to review configuration when expected items are absent; do not change a buyer's grants merely to fill the listing.
+
+Library cards use an explicitly approved small public preview or a placeholder, plus the item link. They do not expose the private body, original image, player, manifest or download URL. Playback, protected file delivery and external-platform subscription synchronization remain separate features.
+
+= How do I add or stop using a public library preview? =
+
+Choose a separate promotional featured image for the content item. In the native WordPress editor, use Public preview; in the existing frontend content editor, use Show a public preview in subscription libraries. An authorized save creates a separate JPEG up to 480 by 270 pixels. Reads do not generate images. Known VOD, Gallery and download source files, and Gallery-owned source attachments, are refused for this option. Local JPEG, PNG and WebP sources are supported by the preview processor when the server's image editor supports them; the frontend uploader retains its documented upload types. This preview workflow requires local uploads served from the same origin as the WordPress site; external storage or CDN URL rewriting needs a separately qualified adapter. Ask the administrator to check uploads and image-editor support if approval fails.
+
+That generated preview is public to anyone with its link. Turning the option off stops its use in new cards; previously shared or cached copies can remain public. Replacing a featured image requires a new approval. Public catalogs and existing purchase/creator cards retain their established featured-preview behavior and prefer an approved small preview when available. This option does not make a private-media-origin guarantee.
+
+= What happens when many candidates are declined by the provider? =
+
+The library checks a bounded candidate window and offers Continue checking if more work is needed. It does not claim the library has ended just because that window is full. Native Gallery access rules and its final veto still run for every candidate. A narrow cache optimization reuses a proven empty Gallery term inventory; custom or nonempty term queries keep their native behavior. Hosting, plugin filters and the amount of content affect response cost; no universal throughput guarantee is made.
+
+= Why does the subscription view ask me to continue checking? =
+
+The site checks content in groups and applies the current subscription and content-access rules before showing results. Continue checking looks for more matching items; it does not buy or renew anything. A view with no items may still have more items to check. Start again if an old navigation link no longer works.
 
 = Can creators keep using bulk management and announcements? =
 
@@ -187,15 +211,28 @@ Not in this English-first package. The Spanish PO/MO files are preserved separat
 
 == Screenshots ==
 
-1. Public Cards catalog with creator identity, featured previews and current offers, shown with the optional FansPaysite theme and synthetic demo content.
+Screenshots use fictional creators and synthetic demo media. The optional FansPaysite theme is shown; catalog and workspace features also work with other themes.
+
+1. Public Cards catalog with creator identity, varied promotional previews and current offers.
 2. Single-creator Feed presentation for videos, pictures and documents.
 3. Buyer workspace with purchase records and separate completed-order navigation.
 4. Mobile creator workspace with publication filters, responsive cards and Edit actions.
 5. Creator studio showing the signed-in creator’s published and draft content.
 6. Network administrator previews a retained legacy record, target site and concrete changes before reviewed adoption.
 7. Shared wallet review displays the site, detected provider account and credit/currency units before network-administrator approval.
+8. Included with subscriptions keeps current creator-tier content separate from purchase records, with approved public previews.
+9. The native Public preview editor control explains consent and creates an independent small promotional image.
 
 == Changelog ==
+
+= 4.1.0 =
+* Add a separate Included with subscriptions source to modern buyer workspaces for native MicroPayments creator-tier entitlements, using the same model for one creator and multiple creators.
+* Apply current creator entitlement and complete content-provider checks before filling each library page. Preserve native Gallery decisions and require the qualified composed Video Share VOD authorizer for videos; Video Share VOD 3.1.10 or newer is required for this source; 3.1.9 is unsupported.
+* Add bounded, private navigation with an explicit Continue checking state when more candidates need review; retain ordinary links without JavaScript. Document the PHP OpenSSL requirement in setup guidance.
+* Add an explicit, authorized public-preview workflow for subscription cards, using small independent derivatives with placeholder fallback and no original/source/srcset fallback. Retain prior featured-preview behavior in existing catalog, purchase and creator views.
+* Reuse a proven empty native Gallery relationship cache only for the matching read query; retain complete provider checks, final vetoes and native custom-query fallback.
+* Show approved public previews or placeholders without adding player, source or download URLs. Keep purchase/order histories, existing grants, billing and creator-management workflows separate.
+* Clarify empty, unfinished and unavailable states with plain recovery messages. Keep the package English-first and the incomplete Spanish draft outside runtime.
 
 = 4.0.0 =
 * Add included, opt-in Cards, List and Feed layouts for public catalogs and buyer/creator workspaces, alongside Styled tiles and Classic management.

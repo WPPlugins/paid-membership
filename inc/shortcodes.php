@@ -62,7 +62,7 @@ trait Shortcodes {
 	}
 
 	static function enqueueUI() {
-		$asset_version = '4.0.0';
+		$asset_version = '4.1.0';
 		wp_enqueue_script( 'jquery' );
 
 		wp_enqueue_style( 'semantic', dirname( plugin_dir_url( __FILE__ ) ) . '/interface/semantic/semantic.min.css', array(), '2.8.8-vw1' );
@@ -3058,7 +3058,14 @@ slider1.slider({
 
 			self::isPremium($postID); //update premium marker
 
-			if ( Content_Policy::edit_details( $post, $options ) ) { $htmlCode .= self::addFeaturedImage( $postID, $options ); }
+			if ( Content_Policy::edit_details( $post, $options ) ) {
+				$featured_error = self::addFeaturedImage( $postID, $options );
+				$htmlCode .= $featured_error;
+				if ( '' === $featured_error ) {
+					$preview = Library_Poster::frontend_save( $postID, $content_edit_data );
+					if ( is_wp_error( $preview ) ) { $htmlCode .= '<p class="ui message">' . esc_html( $preview->get_error_message() ) . '</p>'; }
+				}
+			}
 
 			$post = get_post( $postID );
 		}
@@ -3167,6 +3174,8 @@ slider1.slider({
 		}
 
 		$htmlCode .= '</div>';
+
+		$htmlCode .= Library_Poster::form( $post );
 
 		$htmlCode .= '<div class="field"><label for="comment_status">' . esc_html__( 'Comments', 'paid-membership' ) . '</label><select class="ui dropdown v-select" name="comment_status" id="comment_status"/>
 			<option value="open" ' . ( $post->comment_status == 'open' ? 'selected' : '' ) . '>' . esc_html__( 'Open', 'paid-membership' ) . '</option>
