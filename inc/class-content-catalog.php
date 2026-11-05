@@ -171,23 +171,24 @@ final class Content_Catalog {
 	public static function navigation_assets() {
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_style( 'semantic', $root . 'interface/semantic/semantic.min.css', array(), '2.8.8-vw1' );
-		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.2.0' );
+		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.3.0' );
 	}
 
 	private static function assets() {
 		self::navigation_assets();
+		Audio_Download::enqueue_assets();
 		$options = self::options();
 		if ( ! empty( $options['rateStarReview'] ) && ( ! empty( $options['listingStars'] ?? 1 ) || ! empty( $options['listingLikes'] ?? 1 ) ) && is_callable( array( '\\VWrateStarReview', 'enqueue_listing_assets' ) ) ) { \VWrateStarReview::enqueue_listing_assets(); }
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_script( 'semantic', $root . 'interface/semantic/semantic.min.js', array( 'jquery' ), '4.0.0', true );
-		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array(), '4.2.0', true );
+		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array(), '4.3.0', true );
 	}
 
 	/** Build the same normalized read-only state for rendered catalogs and native navigation. */
 	public static function navigation_context( $atts, $scope = 'public', $reserved_id = null ) {
 		$options = self::options();
-		$atts = shortcode_atts( array( 'layout' => $options['catalogLayout'] ?? 'legacy', 'status' => '', 'source' => 'purchases', 'menu' => $options['listingsMenu'] ?? 'auto', 'ids' => '', 'perpage' => $options['perPageContent'] ?? 8, 'perrow' => '', 'collection' => '', 'order_by' => '', 'category_id' => '', 'tabs' => $options['listingsTabs'] ?? 'auto', 'select_layout' => $options['catalogLayoutSelector'] ?? 1, 'select_type' => 1, 'select_access' => 1, 'select_category' => 1, 'select_order' => 1, 'select_page' => 1, 'select_tags' => 1, 'select_name' => 1, 'include_css' => 1, 'tags' => '', 'name' => '', 'id' => '', 'author_id' => '', 'refresh' => 0 ), $atts, 'videowhisper_content_list' );
-		$map = array( 'select_layout' => 'sl', 'perpage' => 'pp', 'perrow' => 'pr', 'order_by' => 'ob', 'category_id' => 'cat', 'select_type' => 'st', 'select_access' => 'sa', 'select_category' => 'sc', 'select_order' => 'so', 'select_page' => 'sp', 'select_name' => 'sn', 'select_tags' => 'sg' );
+		$atts = shortcode_atts( array( 'layout' => $options['catalogLayout'] ?? 'legacy', 'status' => '', 'source' => 'purchases', 'type' => '', 'menu' => $options['listingsMenu'] ?? 'auto', 'ids' => '', 'perpage' => $options['perPageContent'] ?? 8, 'perrow' => '', 'collection' => '', 'order_by' => '', 'category_id' => '', 'tabs' => $options['listingsTabs'] ?? 'auto', 'select_layout' => $options['catalogLayoutSelector'] ?? 1, 'select_type' => 1, 'select_access' => 1, 'select_category' => 1, 'select_order' => 1, 'select_page' => 1, 'select_tags' => 1, 'select_name' => 1, 'include_css' => 1, 'tags' => '', 'name' => '', 'id' => '', 'author_id' => '', 'refresh' => 0 ), $atts, 'videowhisper_content_list' );
+		$map = array( 'type' => 'ttype', 'select_layout' => 'sl', 'perpage' => 'pp', 'perrow' => 'pr', 'order_by' => 'ob', 'category_id' => 'cat', 'select_type' => 'st', 'select_access' => 'sa', 'select_category' => 'sc', 'select_order' => 'so', 'select_page' => 'sp', 'select_name' => 'sn', 'select_tags' => 'sg' );
 		$input = $atts; foreach ( $map as $from => $to ) { $input[ $to ] = $atts[ $from ]; }
 		$id = null !== $reserved_id ? $reserved_id : self::reserve_id( $atts['id'] );
 		$input['id'] = $id;
@@ -365,6 +366,7 @@ final class Content_Catalog {
 	}
 
 	private static function card( $item, $options ) {
+		$audio = Audio_Download::descriptor( $item );
 		$age = \VWpaidMembership::humanAge( time() - strtotime( $item->post_date ) );
 		$image = get_the_post_thumbnail_url( $item->ID, 'post-thumbnail' ) ?: plugins_url( 'default_picture.png', dirname( __DIR__ ) . '/paid-membership.php' );
 		$price = 0;
@@ -374,7 +376,7 @@ final class Content_Catalog {
 			case 'woocommerce': $product_id = absint( self::scalar( get_post_meta( $item->ID, 'vw_micropay_productid', true ) ) ); $product = $product_id ? get_post( $product_id ) : null; $price = $product && 'product' === $product->post_type ? get_post_meta( $product->ID, '_price', true ) : 0; break;
 		}
 		$url = get_permalink( $item->ID );
-		echo '<article class="videowhisperContent" data-content-id="' . esc_attr( $item->ID ) . '"><a href="' . esc_url( $url ) . '"><div class="videowhisperContentTitle">' . esc_html( wp_trim_words( $item->post_title, 5 ) ) . '</div></a><div class="videowhisperContentType">' . esc_html( get_post_type_object( $item->post_type )->labels->singular_name ) . '</div><div class="videowhisperContentDate">' . esc_html( $age ) . '</div>';
+		echo '<article class="videowhisperContent" data-content-id="' . esc_attr( $item->ID ) . '"><a href="' . esc_url( $url ) . '"><div class="videowhisperContentTitle">' . esc_html( wp_trim_words( $item->post_title, 5 ) ) . '</div></a><div class="videowhisperContentType">' . esc_html( $audio ? __( 'Audio', 'paid-membership' ) : get_post_type_object( $item->post_type )->labels->singular_name ) . '</div><div class="videowhisperContentDate">' . esc_html( $age ) . '</div>';
 		if ( is_numeric( $price ) && is_finite( (float) $price ) && (float) $price > 0 ) { echo '<div class="videowhisperContentPrice"><span class="ui tag label tiny red">' . esc_html( number_format( (float) $price, 2, '.', '' ) ) . '</span></div>'; }
 		if ( get_post_meta( $item->ID, 'vw_subscription_tier', true ) ) { echo '<div class="videowhisperContentSubscription"><span class="ui tag label tiny orange">' . esc_html__( 'Subscription', 'paid-membership' ) . '</span></div>'; }
 		if ( ! empty( $options['rateStarReview'] ) ) { echo '<div class="videowhisperContentRating">'; Content_Cards::social( $item, $options ); echo '</div>'; }
@@ -387,6 +389,13 @@ final class Content_Catalog {
 		// Preserve existing paid title/poster merchandising, never serialize body or unapproved clips.
 		echo '<a class="vwpm-preview-link" href="' . esc_url( $url ) . '"><img class="videowhisperPreviewImg" src="' . esc_url( $image ) . '" width="' . esc_attr( absint( self::scalar( $options['thumbWidth'] ?? 256 ) ) ) . '" height="' . esc_attr( absint( self::scalar( $options['thumbHeight'] ?? 256 ) ) ) . '" alt="' . esc_attr( $item->post_title ) . '" loading="lazy">';
 		Content_Cards::hover_preview( $item, $options );
-		echo '</a></article>';
+		echo '</a>';
+		if ( $audio ) {
+			echo '<div class="vwpm-legacy-audio">';
+			echo Audio_Download::render_metadata( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped descriptor markup.
+			echo Audio_Download::render_sample( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Approved independent sample, outside navigation link.
+			echo '</div>';
+		}
+		echo '</article>';
 	}
 }

@@ -246,8 +246,10 @@ final class Subscription_Library {
 			if ( $poster ) { echo '<img class="vwpm-card__image" src="' . esc_url( $poster['url'] ) . '" width="' . esc_attr( $poster['width'] ) . '" height="' . esc_attr( $poster['height'] ) . '" alt="" loading="lazy" decoding="async">'; }
 			else { echo '<span class="vwpm-card__placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>'; }
 			Content_Cards::hover_preview( $post, $options );
-			echo '<span class="vwpm-card__type">' . esc_html( $type->labels->singular_name ) . '</span></div><div class="vwpm-card__body"><h3 class="vwpm-card__title"><a href="' . esc_url( $url ) . '">' . esc_html( $post->post_title ) . '</a></h3><p class="vwpm-badge">' . esc_html__( 'Included with subscriptions', 'paid-membership' ) . '</p>';
+			echo '<span class="vwpm-card__type">' . esc_html( Audio_Download::descriptor( $post ) ? __( 'Audio', 'paid-membership' ) : $type->labels->singular_name ) . '</span></div><div class="vwpm-card__body"><h3 class="vwpm-card__title"><a href="' . esc_url( $url ) . '">' . esc_html( $post->post_title ) . '</a></h3><p class="vwpm-badge">' . esc_html__( 'Included with subscriptions', 'paid-membership' ) . '</p>';
 			Content_Cards::social( $post, $options );
+			echo Audio_Download::render_metadata( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe audio presentation after the existing access decision.
+			echo Audio_Download::render_sample( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Explicitly approved independent public sample only.
 			echo '<div class="vwpm-card__actions"><a class="ui tiny button vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View item', 'paid-membership' ) . '<span aria-hidden="true"> →</span></a></div></div></article>';
 		}
 		if ( $result['error'] ) {

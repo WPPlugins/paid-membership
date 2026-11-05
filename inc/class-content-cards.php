@@ -135,13 +135,16 @@ final class Content_Cards {
 		else { echo '<span class="vwpm-card__placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>'; }
 		if ( $published ) { self::hover_preview( $post, $options ); }
 		if ( $published ) { echo '</a>'; }
-		echo '<span class="vwpm-card__type">' . esc_html( $type->labels->singular_name ) . '</span>';
+		$audio = Audio_Download::descriptor( $post );
+		echo '<span class="vwpm-card__type">' . esc_html( $audio ? __( 'Audio', 'paid-membership' ) : $type->labels->singular_name ) . '</span>';
 		$duration = get_post_meta( $post->ID, 'video-duration', true );
 		if ( 'video' === $post->post_type && is_numeric( $duration ) && $duration > 0 && $duration < 604800 ) { echo '<span class="vwpm-card__duration">' . esc_html( gmdate( $duration >= 3600 ? 'H:i:s' : 'i:s', (int) $duration ) ) . '</span>'; }
 		echo '</div><div class="vwpm-card__body"><h3 class="vwpm-card__title">';
 		if ( $published ) { echo '<a href="' . esc_url( $url ) . '">' . esc_html( $post->post_title ) . '</a>'; }
 		else { echo esc_html( $post->post_title ); }
 		echo '</h3>';
+		echo Audio_Download::render_metadata( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped descriptor markup.
+		echo Audio_Download::render_sample( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Approved, escaped independent sample only.
 		$has_offers = $price || ( is_numeric( $tier ) && $tier > 0 ) || ( is_array( $roles ) && $roles ) || $owner;
 		if ( $has_offers ) { echo '<div class="vwpm-card__offers">'; }
 		if ( $price ) { echo '<span class="vwpm-badge vwpm-badge--price">' . esc_html( $price ) . '</span>'; }

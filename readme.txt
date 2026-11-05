@@ -39,6 +39,11 @@ Catalog summaries are discovery information, not permission to consume the under
 
 = Monetization and creator tools =
 
+* Creator site setup: choose Single creator or Multiple creators, feature an existing enabled creator, select the home catalog emphasis/layout, and preview missing pages before applying. Existing pages, site menus, permissions and payment settings remain configured. Resume a preview or undo the latest setup; later settings edits are protected and original content is retained.
+* Audio-aware downloads: verified local audio can show duration, format and size in catalogs and item pages. Refresh existing downloads from their audio settings; catalog reads do not analyze the full file.
+* Approved public audio samples: select a separate audio attachment up to 60 seconds and 8 MiB, then explicitly approve publication. Native click-to-play controls use preload="none"; playing another sample pauses the first. Samples never substitute the paid original. Turning approval off stops new listing use; shared or cached copies may remain public.
+* Recorded audio drafts: review an eligible accepted recording from your recorder page, creator studio or Media Library, then explicitly create an unpublished, unpriced download draft. The original is retained and repeated creation requests resume the same draft. Existing comment, activity or post-associated recordings keep their original workflow.
+
 * Offer access to individual content items, creator subscription tiers, or site membership roles.
 * Configure creator tiers with their own label, description, price and duration. Where configured, a content item can have both subscription access and a separate item price.
 * Use the plugin's internal credit wallet, or optional TeraWallet/WooWallet and myCRED integrations.
@@ -109,7 +114,7 @@ Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https
 == Installation ==
 
 1. Install and activate MicroPayments on WordPress 6.9 or newer with PHP 8.2 or newer. Prefer a currently supported newer PHP hosting branch where available.
-2. Open MicroPayments settings. Configure the allowed creator, buyer and moderator roles, content types, wallet and monetization options for your site.
+2. Open MicroPayments > Creator setup. Choose the creator mode and presentation, preview changes, then apply the reviewed setup or skip it. Configure the allowed creator, buyer and moderator roles, content types, wallet and monetization options for your site.
 3. If you will accept external payments, install/configure the required WooCommerce, TeraWallet or myCRED components and verify merchant eligibility before using real payments.
 4. Use Setup Pages to review/create the frontend pages you need, or add the documented shortcodes to existing pages. Review visibility, ownership and the destination of each page before making it available to users.
 5. Under MicroPayments > Listings, choose the public catalog layout and buyer/creator workspace layout independently. Styled tiles and Classic workspaces remain available; a shortcode can override its page's layout.
@@ -120,6 +125,20 @@ Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https
 10. Sign in as a test buyer in a modern workspace and open Included with subscriptions. Check an allowed item, an expired subscription and an item declined by its media provider. Purchase history and completed orders remain separate. Verify the hosting/provider requirements below, native navigation without JavaScript and that private workspace responses are not cached publicly.
 
 == Frequently Asked Questions ==
+
+= What does Creator setup change? =
+
+The wizard previews a separate creator home, its featured creator/content emphasis/layout and any missing shortcode pages before saving. Existing pages are reused without rewriting their content. It does not select your global homepage, install a theme, edit menus, grant seller privileges or configure payment providers. Follow the linked settings and offer-editing prerequisites before inviting buyers. You can skip or resume the preview. Undo restores only the latest setup fields; later edits block replacement. Created pages are retained, with unchanged pages returned to draft where they are not already assigned as a homepage, privacy page or menu item. When custom block navigation exists, published setup pages are conservatively retained.
+
+= How do I add an audio sample? =
+
+Open the download's native editor or frontend content editor. Save to refresh verified duration, format and size. Upload a separate promotional audio file to Media Library, enter its attachment ID under Audio download and sample, and explicitly approve its public use. The limit is 60 seconds and 8 MiB. Samples use deliberate click-to-play controls; full paid files are not used as a fallback. Shared or cached public samples cannot be recalled by changing approval. Full-source inspection supports compatible MP3, M4A, OGG/Opus, WAV, FLAC and audio-only WebM files up to 512 MiB; browser playback depends on the encoded format. No conversion, listening queue or private podcast feed is added.
+
+= How does recorded audio become a download? =
+
+With a supported VideoWhisper recorder active, accept an audio capture and open Recorded audio drafts from your creator studio, recording page or eligible Media Library row. Review the title, description and original-file notice, then confirm creation. The bridge copies an eligible owned recording into a new unpublished download, retains the recorder original and reuses its receipt on retry. It requires existing seller, native creation and download-sharing permissions and an enabled file extension. The bridge supports a local download store under this site's uploads and recordings up to 100 MiB. Existing recording pages are not rewritten; add [videowhisper_recorder_drafts] below the recorder shortcode if needed.
+
+Recordings already associated with comments, activity or posts stay in their original workflow. Interrupted attempts and missing/trashed drafts retain receipts for administrator review instead of silently creating replacements. A paid draft does not make an already-public recorder original private.
 
 = Which shortcodes should I start with? =
 
@@ -227,8 +246,17 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 9. The native Public preview editor control explains consent and creates an independent small promotional image.
 10. Justified mixed-content catalog with compact Fomantic controls, star ratings and likes.
 11. Content cards in dark mode with optional layout choices.
+12. Creator setup previews the selected mode, presentation and missing pages before applying changes.
+13. Audio download cards show verified metadata and separately approved click-to-play promotional samples.
+14. An accepted recording is explicitly reviewed before creating an unpublished, unpriced download draft.
 
 == Changelog ==
+
+= 4.3.0 =
+* Added a resumable single-/multi-creator setup wizard with concrete page previews, stale-change protection and non-destructive latest-change undo.
+* Added audio metadata and explicitly approved independent click-to-play samples in catalog, workspace and download detail views.
+* Added an owner-reviewed accepted-recorder-audio to download-draft workflow, retaining recordings and reusing confirmed draft receipts.
+* Preserved existing purchases, subscriptions, balances, seller policies, ownership and media access rules.
 
 = 4.2.0 =
 * Add Justified mixed-content rows alongside Styled tiles, Cards, List and Creator feed for public catalogs and modern buyer/creator workspaces.
@@ -381,6 +409,9 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 * Original release
 
 == Upgrade Notice ==
+
+= 4.3.0 =
+Review creator setup before applying. Audio samples require separate public approval; existing purchases, access, settings and recordings are retained. Recorder format allowances and provider setup remain administrator choices.
 
 = 4.2.0 =
 Adds compact listing controls, optional Justified rows, approved promotional hover previews and separate stars/likes switches. Review Listings settings to choose your site presentation.

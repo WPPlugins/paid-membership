@@ -96,6 +96,7 @@ final class Content_Workspace {
 			self::page_link( 'p_videowhisper_provider_subscriptions', __( 'Setup Subscriptions', 'paid-membership' ), $options );
 		}
 		if ( $creator ) { echo '<a href="' . esc_url( Content_Catalog::link( $base, $p, array( 'layout' => 'legacy' ) ) ) . '">' . esc_html__( 'Bulk management and announcements', 'paid-membership' ) . '</a>'; }
+		if ( $creator ) { echo Recorder_Draft::workspace_link( $options ); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped, owner-policy checked link.
 		echo '</nav></header>';
 	}
 

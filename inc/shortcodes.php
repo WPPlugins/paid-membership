@@ -3074,6 +3074,8 @@ slider1.slider({
 				if ( '' === $featured_error ) {
 					$preview = Library_Poster::frontend_save( $postID, $content_edit_data );
 					if ( is_wp_error( $preview ) ) { $htmlCode .= '<p class="ui message">' . esc_html( $preview->get_error_message() ) . '</p>'; }
+					$audio = Audio_Download::frontend_save( $postID, $content_edit_data );
+					if ( is_wp_error( $audio ) ) { $htmlCode .= '<p class="ui message">' . esc_html( $audio->get_error_message() ) . '</p>'; }
 				}
 			}
 
@@ -3186,6 +3188,7 @@ slider1.slider({
 		$htmlCode .= '</div>';
 
 		$htmlCode .= Library_Poster::form( $post );
+		$htmlCode .= Audio_Download::form( $post );
 
 		$htmlCode .= '<div class="field"><label for="comment_status">' . esc_html__( 'Comments', 'paid-membership' ) . '</label><select class="ui dropdown v-select" name="comment_status" id="comment_status"/>
 			<option value="open" ' . ( $post->comment_status == 'open' ? 'selected' : '' ) . '>' . esc_html__( 'Open', 'paid-membership' ) . '</option>

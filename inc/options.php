@@ -378,6 +378,7 @@ trait Options {
 
 
 	static function settings_link( $links ) {
+		$links[] = '<a href="' . esc_url( Creator_Setup::url() ) . '">' . esc_html__( 'Creator setup', 'paid-membership' ) . '</a>';
 		$settings_link = '<a href="admin.php?page=paid-membership">' . esc_html__( 'Settings', 'paid-membership') . '</a>';
 		array_unshift( $links, $settings_link );
 		return $links;
@@ -1180,6 +1181,7 @@ z-index: 10;
 
 
 	static function adminOptions() {
+		echo '<p><a class="button button-primary" href="' . esc_url( Creator_Setup::url() ) . '">' . esc_html__( 'Creator site setup', 'paid-membership' ) . '</a></p>';
 		$options        = self::getAdminOptions();
 		$optionsDefault = self::adminOptionsDefault();
 		if ( is_multisite() ) { echo '<p><a class="button" href="' . esc_url( Commerce_Review::review_url() ) . '">' . esc_html__( 'Review legacy commerce data', 'paid-membership' ) . '</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=vwpm-shared-wallets' ) ) . '">' . esc_html__( 'Review shared wallets', 'paid-membership' ) . '</a></p>'; }

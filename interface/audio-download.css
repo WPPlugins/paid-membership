@@ -1,0 +1,6 @@
+.vwpm-audio-metadata{font-size:.85em;line-height:1.5;margin-block:.4em;color:inherit;opacity:.88}
+.vwpm-audio-sample{min-width:0;max-width:100%;margin-block:.65em}
+.vwpm-audio-sample__label{display:block;font-size:.8em;font-weight:600;margin-block-end:.35em}
+.vwpm-audio-sample__player{display:block;max-width:100%;width:100%;min-width:0;height:40px}
+.vwpm-audio-settings input[type=number]{max-width:100%;width:100%}
+@media (prefers-color-scheme:dark){.vwpm-audio-sample__player{color-scheme:dark}}

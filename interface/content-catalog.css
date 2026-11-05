@@ -1,4 +1,11 @@
 .vwpm-catalog { color: var(--text-color, inherit); }
+.vwpm-catalog .vwpm-legacy-audio { position:absolute; inset-inline:5px; inset-block-end:78px; z-index:13; padding:4px; background:#111d; color:#fff; border-radius:4px; }
+.vwpm-catalog .vwpm-legacy-audio .vwpm-audio-metadata { margin:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.vwpm-catalog .vwpm-legacy-audio .vwpm-audio-sample { margin-block:3px 0; }
+.vwpm-catalog .vwpm-legacy-audio audio { color-scheme:dark; }
+.vwpm-catalog[data-catalog-theme="dark"] .vwpm-audio-sample__player { color-scheme:dark; }
+.vwpm-catalog[data-catalog-theme="light"] .vwpm-audio-sample__player { color-scheme:light; }
+.vwpm-creator-navigation { display:flex; flex-wrap:wrap; gap:.4rem; margin-block:1rem; }
 .vwpm-catalog[data-catalog-theme="dark"] { color:#fff; background:#333; padding:.75rem; }
 .vwpm-catalog[data-catalog-theme="dark"] .vwpm-catalog-filters select { color:#fff; background:#333; }
 .vwpm-catalog .vwpm-catalog-filters { margin-block:1rem; }
