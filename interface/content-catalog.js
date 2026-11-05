@@ -2,6 +2,7 @@
 (function () {
     'use strict';
     var controllers = new WeakMap();
+    var observers = new WeakMap();
     var stateMap = {page: 'p', type: 'ttype', access: 'tacc', category: 'cat', order: 'ob', tags: 'tags', name: 'name', layout: 'layout', status: 'status', source: 'source', cursor: 'cursor'};
 
     function preserveOtherState(root, target) {
@@ -26,6 +27,7 @@
         var endpoint = new URL(root.dataset.endpoint, window.location.href);
         Object.keys(query).forEach(function (key) { endpoint.searchParams.set(key, String(query[key])); });
         Object.keys(stateMap).forEach(function (key) {
+            if (key === 'layout' && !Number(query.sl)) { return; }
             var value = target.searchParams.get('vwpm_catalog[' + root.dataset.catalogId + '][' + key + ']');
             if (value !== null) { endpoint.searchParams.set(stateMap[key], key === 'page' ? String(Math.max(0, Number(value) - 1)) : value); }
         });
@@ -41,6 +43,7 @@
                 var documentResult = new DOMParser().parseFromString(html, 'text/html');
                 var fragment = documentResult.querySelector('.vwpm-catalog-fragment');
                 if (!fragment) { throw new Error('catalog'); }
+                root.querySelectorAll('.vwpm-hover-preview').forEach(stopPreview);
                 root.replaceChildren(document.importNode(fragment, true));
                 if (fragment.dataset && fragment.dataset.layout) { root.dataset.layout = fragment.dataset.layout; }
                 root.removeAttribute('aria-busy');
@@ -59,6 +62,7 @@
     }
 
     function decorate(root) {
+        if (window.jQuery && window.jQuery.fn.dropdown) { window.jQuery(root).find('select.ui.dropdown').dropdown(); }
         var mode = root.dataset.themeMode;
         if (root.dataset.themeManaged === '1') { mode = document.documentElement.dataset.theme || document.body.dataset.theme || mode; }
         if (mode === 'auto') { mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
@@ -67,7 +71,69 @@
             root.querySelectorAll('.ui').forEach(function (element) { element.classList.toggle('inverted', mode === 'dark'); });
         }
         if (window.jQuery && window.jQuery.fn.rating) { window.jQuery(root).find('.ui.rating.readonly').rating('disable'); }
+        justify(root);
+        if (window.ResizeObserver && !observers.has(root)) {
+            var lastWidth = root.clientWidth;
+            var observer = new ResizeObserver(function () {
+                if (lastWidth !== root.clientWidth) { lastWidth = root.clientWidth; justify(root); }
+            });
+            observer.observe(root); observers.set(root, observer);
+        }
     }
+
+    // Full rows share a media height. The last row keeps its natural target height.
+    function justify(root) {
+        if (root.dataset.layout !== 'justified') { return; }
+        var items = root.querySelector('.vwpm-catalog-items');
+        if (!items || !items.clientWidth) { return; }
+        var cards = Array.from(items.children).filter(function (card) { return card.matches('.vwpm-card'); });
+        var width = items.clientWidth;
+        var gap = parseFloat(window.getComputedStyle(items).columnGap) || 8;
+        var target = width < 600 ? 180 : 220;
+        var row = [], total = 0;
+        function finish(full) {
+            var height = Math.min(full ? 320 : target, (width - Math.max(0, row.length - 1) * gap) / total);
+            row.forEach(function (item) { item.card.style.width = Math.max(1, item.ratio * height) + 'px'; });
+            row = []; total = 0;
+        }
+        cards.forEach(function (card) {
+            var ratio = Number(card.dataset.vwpmAspect);
+            ratio = Number.isFinite(ratio) && ratio > 0 ? Math.max(.35, Math.min(3, ratio)) : 4 / 3;
+            row.push({card: card, ratio: ratio}); total += ratio;
+            if (total * target + Math.max(0, row.length - 1) * gap >= width) { finish(true); }
+        });
+        if (row.length) { finish(false); }
+    }
+
+    function stopPreview(video) {
+        video.dataset.wanted = '0'; video.dataset.playing = '0'; video.pause();
+        try { video.currentTime = 0; } catch (error) { /* Unloaded promotional clip. */ }
+    }
+    function previewFor(target) {
+        var card = target.closest('.vwpm-catalog article');
+        return card ? card.querySelector('.vwpm-hover-preview') : null;
+    }
+    document.addEventListener('pointerover', function (event) {
+        if (event.pointerType === 'touch' || (navigator.connection && navigator.connection.saveData) || (window.matchMedia && (!window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches))) { return; }
+        var video = previewFor(event.target);
+        if (!video || (event.relatedTarget && video.closest('article').contains(event.relatedTarget))) { return; }
+        video.dataset.wanted = '1';
+        video.muted = true;
+        if (!video.getAttribute('src')) { video.src = video.dataset.vwpmPreview; }
+        var playing = video.play();
+        if (playing && playing.then) { playing.then(function () {
+            if (video.dataset.wanted === '1' && video.isConnected) { video.dataset.playing = '1'; }
+            else { stopPreview(video); }
+        }).catch(function () { video.dataset.playing = '0'; }); }
+    });
+    document.addEventListener('pointerout', function (event) {
+        var video = previewFor(event.target);
+        if (video && (!event.relatedTarget || !video.closest('article').contains(event.relatedTarget))) { stopPreview(video); }
+    });
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { document.querySelectorAll('.vwpm-hover-preview').forEach(stopPreview); }
+    });
+    window.addEventListener('pagehide', function () { document.querySelectorAll('.vwpm-hover-preview').forEach(stopPreview); });
 
     document.addEventListener('click', function (event) {
         var link = event.target.closest('a[data-catalog-link]');

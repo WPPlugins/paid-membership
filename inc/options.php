@@ -800,6 +800,10 @@ vw_micropay_transactions
 			'listingsTabs' => 'auto', //show tabs section for listings
 			'listingsMenu'                    => 'auto', //show menu section for listings
 			'catalogLayout' => 'legacy',
+			'catalogLayoutSelector' => '1',
+			'listingStars' => '1',
+			'listingLikes' => '1',
+			'listingHoverPreview' => '1',
 			'workspaceLayout' => 'legacy',
 			
 			'postTypesExternal' => 'webcam, room',
@@ -1191,7 +1195,9 @@ z-index: 10;
 				foreach ( $options as $key => $value ) {
 						if ( isset( $posted_options[ $key ] ) ) {
 						// Different sanitization based on field type
-						if ( in_array( $key, array( 'catalogLayout', 'workspaceLayout' ), true ) ) {
+						if ( in_array( $key, array( 'catalogLayoutSelector', 'listingStars', 'listingLikes', 'listingHoverPreview' ), true ) ) {
+							$options[ $key ] = is_scalar( $posted_options[ $key ] ) && '1' === (string) $posted_options[ $key ] ? '1' : '0';
+						} else if ( in_array( $key, array( 'catalogLayout', 'workspaceLayout' ), true ) ) {
 							$options[ $key ] = Content_Catalog::layout( $posted_options[ $key ] );
 						} else if ( in_array( $key, [ 'loginMessage', 'roleMessage', 'visitorMessage', 'accessDenied'] ) ) {
 								$options[ $key ] = wp_kses_post( trim( $posted_options[ $key ] ) );
@@ -1272,14 +1278,19 @@ z-index: 10;
 				<h3>Listings</h3>
 				Configuration for listings (mainly for [videowhisper_content_list] shortcode).
 				<?php
-				$catalog_layouts = array( 'legacy' => __( 'Styled tiles / classic workspace', 'paid-membership' ), 'grid' => __( 'Cards', 'paid-membership' ), 'list' => __( 'List', 'paid-membership' ), 'feed' => __( 'Creator feed', 'paid-membership' ) );
+				$catalog_layouts = array( 'legacy' => __( 'Styled tiles / classic workspace', 'paid-membership' ), 'grid' => __( 'Cards', 'paid-membership' ), 'list' => __( 'List', 'paid-membership' ), 'feed' => __( 'Creator feed', 'paid-membership' ), 'justified' => __( 'Justified', 'paid-membership' ) );
 				foreach ( array( 'catalogLayout' => __( 'Public catalog layout', 'paid-membership' ), 'workspaceLayout' => __( 'Buyer and creator workspace layout', 'paid-membership' ) ) as $key => $label ) {
 					echo '<h4><label for="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></h4><select id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '">';
 					foreach ( $catalog_layouts as $value => $text ) { echo '<option value="' . esc_attr( $value ) . '" ' . selected( Content_Catalog::layout( $options[ $key ] ?? 'legacy' ), $value, false ) . '>' . esc_html( $text ) . '</option>'; }
 					echo '</select>';
 				}
+				foreach ( array( 'catalogLayoutSelector' => __( 'Show frontend layout selector', 'paid-membership' ), 'listingStars' => __( 'Show star ratings in listings', 'paid-membership' ), 'listingLikes' => __( 'Show likes in listings', 'paid-membership' ), 'listingHoverPreview' => __( 'Play public video previews on hover', 'paid-membership' ) ) as $key => $label ) {
+					echo '<p><input type="hidden" name="' . esc_attr( $key ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( $key ) . '" value="1"' . checked( ! empty( $options[ $key ] ), true, false ) . '> ' . esc_html( $label ) . '</label></p>';
+				}
+				echo '<p>' . esc_html__( 'Stars and likes use Rate Star Review when installed and enabled. Video hover previews use separately approved public promotional clips from Video Share VOD; they never use the full video as a fallback.', 'paid-membership' ) . '</p>';
+				echo '<p>' . esc_html__( 'Justified rows preserve image and video proportions. Documents and other content use a consistent preview shape.', 'paid-membership' ) . '</p>';
 				echo '<p>' . esc_html__( 'Cards suit storefronts, Creator feed highlights creator updates, and List suits documents and management. Styled tiles and classic workspaces retain the previous presentation.', 'paid-membership' ) . '</p>';
-				echo '<p>' . esc_html__( 'Override a layout per shortcode with layout="grid", layout="list", layout="feed" or layout="legacy". These options change presentation without changing purchases, access rules or page identities.', 'paid-membership' ) . '</p>';
+				echo '<p>' . esc_html__( 'Override a layout per shortcode with layout="grid", layout="list", layout="feed", layout="justified" or layout="legacy". These options change presentation without changing purchases, access rules or page identities.', 'paid-membership' ) . '</p>';
 				echo '<code>[videowhisper_content_list layout="grid" perrow="3"]</code><br><code>[videowhisper_content layout="list"]</code><br><code>[videowhisper_content_seller layout="grid"]</code>';
 				?>
 

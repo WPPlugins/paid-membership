@@ -19,18 +19,21 @@ Sell digital content and creator subscriptions with site wallets, searchable cat
 
 Build a digital content storefront for one creator or a community of creators. MicroPayments - Fans Paysite brings together creator subscriptions, paid posts and downloads, site memberships, wallet credits, and frontend content management.
 
-Use Cards, List and Feed presentations for public catalogs and signed-in workspaces. Included with subscriptions shows supported content currently included by the signed-in buyer's MicroPayments creator subscriptions, separately from purchase records and completed orders. One creator and multiple creators use the same features. The plugin works with other WordPress themes; FansPaysite is an optional companion theme.
+Use Styled tiles, Cards, List, Creator feed and Justified presentations for public catalogs and signed-in workspaces. Included with subscriptions shows supported content currently included by the signed-in buyer's MicroPayments creator subscriptions, separately from purchase records and completed orders. One creator and multiple creators use the same features. The plugin works with other WordPress themes; FansPaysite is an optional companion theme.
 
 = Included catalog and workspace options =
 
 * Public storefront: server-rendered content listings with title, featured preview, creator, media type, video duration, rating summary when available, and current offer information.
-* Cards, List and Feed layouts alongside the existing Styled tiles layout. Feed is a one-column presentation of your selected content and ordering; it does not add follows or a recommendation algorithm.
+* Styled tiles (the default), Cards, List, Creator feed and Justified layouts with compact Fomantic layout buttons and an optional frontend selector. Set separate public-catalog and workspace defaults in Listings settings. Feed is a one-column presentation of your selected content and ordering; it does not add follows or a recommendation algorithm.
+* Justified rows preserve portrait/landscape picture and video proportions; documents and other content use a consistent preview shape.
+* Optional muted video previews on pointer hover use Video Share VOD's separately approved public promotional clips. Full videos and private sources are never substituted. No clip is loaded before hover; reduced-motion and data-saving preferences are respected.
+* Independently show stars, likes, or both with the current Rate Star Review plugin. Older providers retain available star summaries. Likes follow the provider's category and post-type configuration.
 * Searchable, shareable GET filters and ordinary pagination that work without JavaScript. Optional AJAX enhancement supports browser Back/Forward and independent listings on the same page.
 * Single-creator catalogs through author_id, or an aggregated catalog for multiple creators, using the same renderer and permission model.
 * Buyer workspace: recorded content purchases, including expired/unavailable entries, and completed WooCommerce orders when available. A separate Included with subscriptions view shows supported content currently allowed by the buyer's MicroPayments creator subscriptions and the content provider.
 * Optional public library previews: an authorized creator or editor can explicitly publish a small preview from an independent promotional featured image. Unapproved or unavailable previews use a placeholder; the library never falls back to the protected content original.
 * Creator studio: the signed-in creator's configured content types, publication-status filters, item Edit links, and links to existing bulk management, announcements, upload and subscription pages.
-* Responsive controls, keyboard navigation, logical spacing for RTL, and light/dark presentation. Existing installations keep their selected layouts until an administrator changes them.
+* Compact category/order dropdowns, search controls and content-type buttons, keyboard navigation, logical spacing for RTL, and light/dark presentation. Existing installations keep their selected layouts until an administrator changes them.
 
 Catalog summaries are discovery information, not permission to consume the underlying content. My purchases retains purchase history. Included with subscriptions checks current creator-subscription access separately. Neither a listing nor a purchase record guarantees permanent access or private media delivery; the item page and its content provider still enforce access.
 
@@ -57,7 +60,7 @@ The included internal wallet and content-management features can be used without
 * Video Share VOD: optional video upload, conversion and playback integration. Its media-hosting/FFmpeg requirements are separate from this plugin.
 * Picture Gallery: optional image upload/gallery integration.
 * Paid Videochat and Broadcast Live Video: optional live content integrations with their own streaming requirements.
-* Rate Star Review: optional content rating summaries and rating-based catalog sorting.
+* Rate Star Review: optional star summaries, likes counters/buttons and rating-based catalog sorting. Stars and likes have separate listing switches; paid voting stays an explicit action on the item page.
 
 WooCommerce product sales follow WooCommerce checkout/order behavior; they do not automatically credit the content creator's token wallet. Multi-creator settlement or external payouts need a separately configured, supported workflow. Site credit renewals and creator subscription settings are not a promise of recurring card billing or payment-provider approval.
 
@@ -222,8 +225,17 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 7. Shared wallet review displays the site, detected provider account and credit/currency units before network-administrator approval.
 8. Included with subscriptions keeps current creator-tier content separate from purchase records, with approved public previews.
 9. The native Public preview editor control explains consent and creates an independent small promotional image.
+10. Justified mixed-content catalog with compact Fomantic controls, star ratings and likes.
+11. Content cards in dark mode with optional layout choices.
 
 == Changelog ==
+
+= 4.2.0 =
+* Add Justified mixed-content rows alongside Styled tiles, Cards, List and Creator feed for public catalogs and modern buyer/creator workspaces.
+* Use compact Fomantic layout/type/access buttons, category/order dropdowns, search fields and Edit buttons; reduce Styled tile spacing.
+* Add an enabled-by-default frontend layout selector switch, independent stars/likes switches and public video hover-preview switch under Listings.
+* Reuse Rate Star Review's server-rendered listing controls and approved Video Share VOD promotional clips, with no private/full-video fallback and no automatic preview download.
+* Keep existing purchases, subscription inclusion checks, wallets and content-provider access behavior.
 
 = 4.1.1 =
 * Serialize frontend donation and uploader settings as data, validate numeric slider values and reject malformed extension arrays.
@@ -369,6 +381,9 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 * Original release
 
 == Upgrade Notice ==
+
+= 4.2.0 =
+Adds compact listing controls, optional Justified rows, approved promotional hover previews and separate stars/likes switches. Review Listings settings to choose your site presentation.
 
 = 4.1.1 =
 Security maintenance for frontend settings and legacy listing/uploader output. Existing commerce records and access rules are retained.

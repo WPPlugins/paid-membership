@@ -42,6 +42,7 @@ final class Content_Catalog {
 		foreach ( array( 'st', 'sa', 'sc', 'so', 'sp', 'sn', 'sg' ) as $key ) { $p[ $key ] = empty( $input[ $key ] ) || ! is_scalar( $input[ $key ] ) ? 0 : 1; }
 		$p['scope'] = in_array( $scope, array( 'public', 'creator', 'buyer' ), true ) ? $scope : 'public';
 		if ( 'creator' === $p['scope'] && 'all' === $p['ttype'] ) { $p['ttype'] = ''; }
+		$p['sl'] = ! empty( $input['sl'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) && is_scalar( $input['sl'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) ? 1 : 0;
 		$p['layout'] = self::layout( $input['layout'] ?? ( $options['catalogLayout'] ?? 'legacy' ) );
 		$p['status'] = sanitize_key( self::scalar( $input['status'] ?? '' ) );
 		if ( ! in_array( $p['status'], array( '', 'publish', 'draft', 'pending', 'private', 'future', 'auto-draft', 'inherit', 'trash' ), true ) ) { $p['status'] = ''; }
@@ -77,7 +78,7 @@ final class Content_Catalog {
 	}
 
 	public static function layout( $value ) {
-		return is_string( $value ) && in_array( $value, array( 'legacy', 'grid', 'list', 'feed' ), true ) ? $value : 'legacy';
+		return is_string( $value ) && in_array( $value, array( 'legacy', 'grid', 'list', 'feed', 'justified' ), true ) ? $value : 'legacy';
 	}
 
 	public static function reserve_id( $value ) {
@@ -170,28 +171,33 @@ final class Content_Catalog {
 	public static function navigation_assets() {
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_style( 'semantic', $root . 'interface/semantic/semantic.min.css', array(), '2.8.8-vw1' );
-		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.1.0' );
+		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.2.0' );
 	}
 
 	private static function assets() {
 		self::navigation_assets();
+		$options = self::options();
+		if ( ! empty( $options['rateStarReview'] ) && ( ! empty( $options['listingStars'] ?? 1 ) || ! empty( $options['listingLikes'] ?? 1 ) ) && is_callable( array( '\\VWrateStarReview', 'enqueue_listing_assets' ) ) ) { \VWrateStarReview::enqueue_listing_assets(); }
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_script( 'semantic', $root . 'interface/semantic/semantic.min.js', array( 'jquery' ), '4.0.0', true );
-		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array(), '4.1.0', true );
+		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array(), '4.2.0', true );
 	}
 
 	/** Build the same normalized read-only state for rendered catalogs and native navigation. */
 	public static function navigation_context( $atts, $scope = 'public', $reserved_id = null ) {
 		$options = self::options();
-		$atts = shortcode_atts( array( 'layout' => $options['catalogLayout'] ?? 'legacy', 'status' => '', 'source' => 'purchases', 'menu' => $options['listingsMenu'] ?? 'auto', 'ids' => '', 'perpage' => $options['perPageContent'] ?? 8, 'perrow' => '', 'collection' => '', 'order_by' => '', 'category_id' => '', 'tabs' => $options['listingsTabs'] ?? 'auto', 'select_type' => 1, 'select_access' => 1, 'select_category' => 1, 'select_order' => 1, 'select_page' => 1, 'select_tags' => 1, 'select_name' => 1, 'include_css' => 1, 'tags' => '', 'name' => '', 'id' => '', 'author_id' => '', 'refresh' => 0 ), $atts, 'videowhisper_content_list' );
-		$map = array( 'perpage' => 'pp', 'perrow' => 'pr', 'order_by' => 'ob', 'category_id' => 'cat', 'select_type' => 'st', 'select_access' => 'sa', 'select_category' => 'sc', 'select_order' => 'so', 'select_page' => 'sp', 'select_name' => 'sn', 'select_tags' => 'sg' );
+		$atts = shortcode_atts( array( 'layout' => $options['catalogLayout'] ?? 'legacy', 'status' => '', 'source' => 'purchases', 'menu' => $options['listingsMenu'] ?? 'auto', 'ids' => '', 'perpage' => $options['perPageContent'] ?? 8, 'perrow' => '', 'collection' => '', 'order_by' => '', 'category_id' => '', 'tabs' => $options['listingsTabs'] ?? 'auto', 'select_layout' => $options['catalogLayoutSelector'] ?? 1, 'select_type' => 1, 'select_access' => 1, 'select_category' => 1, 'select_order' => 1, 'select_page' => 1, 'select_tags' => 1, 'select_name' => 1, 'include_css' => 1, 'tags' => '', 'name' => '', 'id' => '', 'author_id' => '', 'refresh' => 0 ), $atts, 'videowhisper_content_list' );
+		$map = array( 'select_layout' => 'sl', 'perpage' => 'pp', 'perrow' => 'pr', 'order_by' => 'ob', 'category_id' => 'cat', 'select_type' => 'st', 'select_access' => 'sa', 'select_category' => 'sc', 'select_order' => 'so', 'select_page' => 'sp', 'select_name' => 'sn', 'select_tags' => 'sg' );
 		$input = $atts; foreach ( $map as $from => $to ) { $input[ $to ] = $atts[ $from ]; }
 		$id = null !== $reserved_id ? $reserved_id : self::reserve_id( $atts['id'] );
 		$input['id'] = $id;
 		$defaults = self::normalize( $input, $options, $scope );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only, instance-scoped filters.
 		$state = isset( $_GET['vwpm_catalog'][ $id ] ) && is_array( $_GET['vwpm_catalog'][ $id ] ) ? wp_unslash( $_GET['vwpm_catalog'][ $id ] ) : array();
-		foreach ( array( 'page' => 'page', 'type' => 'ttype', 'access' => 'tacc', 'category' => 'cat', 'order' => 'ob', 'tags' => 'tags', 'name' => 'name', 'layout' => 'layout', 'status' => 'status', 'source' => 'source', 'cursor' => 'cursor' ) as $from => $to ) { if ( isset( $state[ $from ] ) ) { $input[ $to ] = $state[ $from ]; } }
+		foreach ( array( 'page' => 'page', 'type' => 'ttype', 'access' => 'tacc', 'category' => 'cat', 'order' => 'ob', 'tags' => 'tags', 'name' => 'name', 'layout' => 'layout', 'status' => 'status', 'source' => 'source', 'cursor' => 'cursor' ) as $from => $to ) {
+			if ( 'layout' === $from && empty( $defaults['sl'] ) ) { continue; }
+			if ( isset( $state[ $from ] ) ) { $input[ $to ] = $state[ $from ]; }
+		}
 		$p = self::normalize( $input, $options, $scope );
 		// Frontend navigation preserves other catalog instances, not purchase/nonce parameters.
 		$base = self::page_url();
@@ -205,7 +211,7 @@ final class Content_Catalog {
 		$atts = $context['atts']; $defaults = $context['defaults']; $p = $context['p']; $base = $context['base']; $options = $context['options'];
 		self::assets();
 		$refresh = min( 3600, absint( self::scalar( $atts['refresh'] ) ) );
-		$config = array_intersect_key( $defaults, array_flip( array( 'scope', 'layout', 'status', 'source', 'cursor', 'menu', 'tabs', 'collection', 'id', 'tags', 'name', 'ttype', 'tacc', 'ob', 'ids', 'pp', 'pr', 'cat', 'author_id', 'st', 'sa', 'sc', 'so', 'sp', 'sn', 'sg' ) ) );
+		$config = array_intersect_key( $defaults, array_flip( array( 'scope', 'layout', 'status', 'source', 'cursor', 'menu', 'tabs', 'collection', 'id', 'tags', 'name', 'ttype', 'tacc', 'ob', 'ids', 'pp', 'pr', 'cat', 'author_id', 'st', 'sa', 'sc', 'so', 'sp', 'sn', 'sg', 'sl' ) ) );
 		if ( 'creator' === $scope ) { unset( $config['author_id'], $config['ids'] ); }
 		$theme_managed = function_exists( 'fanspaysite_get_current_theme_mode' );
 		$theme_mode = $theme_managed ? fanspaysite_get_current_theme_mode() : '';
@@ -258,14 +264,16 @@ final class Content_Catalog {
 		$use_tabs = $p['tabs'] && '0' !== $p['tabs'];
 		$use_menu = $p['menu'] && '0' !== $p['menu'];
 		if ( $use_tabs && ( $p['st'] || $p['sa'] ) ) {
-			echo '<div class="ui secondary wrapping menu vwpm-catalog-tabs">';
+			echo '<div class="vwpm-catalog-tabs">';
 			foreach ( array( array( 'type', 'ttype', $types, $p['st'] ), array( 'access', 'tacc', $access, $p['sa'] ) ) as $group ) {
 				if ( ! $group[3] ) { continue; }
-				foreach ( $group[2] as $key => $label ) { echo '<a class="item ' . ( (string) $key === $p[ $group[1] ] ? 'active' : '' ) . '" data-catalog-link href="' . esc_url( self::link( $base, $p, array( $group[0] => $key, 'page' => 1 ) ) ) . '">' . esc_html( $label ) . '</a>'; }
+				echo '<nav class="ui ' . ( count( $group[2] ) > 6 ? 'mini' : 'tiny' ) . ' compact buttons vwpm-filter-buttons" aria-label="' . esc_attr( 'type' === $group[0] ? __( 'Content types', 'paid-membership' ) : __( 'Access', 'paid-membership' ) ) . '">';
+				foreach ( $group[2] as $key => $label ) { echo '<a class="ui button ' . ( (string) $key === $p[ $group[1] ] ? 'active' : '' ) . '"' . ( (string) $key === $p[ $group[1] ] ? ' aria-current="true"' : '' ) . ' data-catalog-link href="' . esc_url( self::link( $base, $p, array( $group[0] => $key, 'page' => 1 ) ) ) . '">' . esc_html( $label ) . '</a>'; }
+				echo '</nav>';
 			}
 			echo '</div>';
 		}
-		echo '<form class="ui form vwpm-catalog-filters" method="get" action="' . esc_url( preg_replace( '/\?.*$/', '', $base ) ) . '">';
+		echo '<form class="ui small form vwpm-catalog-filters" method="get" action="' . esc_url( preg_replace( '/\?.*$/', '', $base ) ) . '">';
 		$carry = array(); parse_str( wp_parse_url( self::link( $base, $p, array( 'page' => 1 ) ), PHP_URL_QUERY ) ?: '', $carry );
 		$shown = array();
 		if ( 'creator' === $p['scope'] ) {
@@ -289,11 +297,11 @@ final class Content_Catalog {
 		foreach ( array( 'tags' => 'sg', 'name' => 'sn' ) as $key => $flag ) {
 			if ( ! $p[ $flag ] ) { continue; } $shown[] = $key;
 			$label = 'tags' === $key ? __( 'Tags', 'paid-membership' ) : __( 'Name', 'paid-membership' );
-			echo '<label class="field" for="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '">' . esc_html( $label ) . '<input id="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '" type="search" name="' . esc_attr( 'vwpm_catalog[' . $p['id'] . '][' . $key . ']' ) . '" value="' . esc_attr( $p[ $key ] ) . '"></label>';
+			echo '<label class="field vwpm-search-field" for="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '">' . esc_html( $label ) . '<input id="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '" type="search" name="' . esc_attr( 'vwpm_catalog[' . $p['id'] . '][' . $key . ']' ) . '" value="' . esc_attr( $p[ $key ] ) . '"></label>';
 		}
 		foreach ( $shown as $key ) { unset( $carry['vwpm_catalog'][ $p['id'] ][ $key ] ); }
 		self::hidden( $carry );
-		if ( $shown ) { echo '<button class="ui button" type="submit">' . esc_html__( 'Search', 'paid-membership' ) . '</button>'; }
+		if ( $shown ) { echo '<button class="ui tiny button" type="submit">' . esc_html__( 'Search', 'paid-membership' ) . '</button>'; }
 		echo '</div><div class="vwpm-catalog-items"' . ( $p['pr'] ? ' style="--vwpm-columns:' . esc_attr( $p['pr'] ) . '"' : '' ) . '>';
 		foreach ( $items as $item ) { if ( 'legacy' === $p['layout'] ) { self::card( $item, $options ); } else { Content_Cards::render( $item, $options, $p['scope'] ); } }
 		if ( ! $items ) { echo '<p>' . esc_html__( 'No content.', 'paid-membership' ) . '</p>'; }
@@ -313,23 +321,24 @@ final class Content_Catalog {
 
 	/** Internal rendering contract shared with the two actor-bound workspaces. */
 	public static function layouts( $p, $base, $enhance = true ) {
-		$labels = array( 'legacy' => __( 'Styled tiles', 'paid-membership' ), 'grid' => __( 'Cards', 'paid-membership' ), 'list' => __( 'List', 'paid-membership' ), 'feed' => __( 'Creator feed', 'paid-membership' ) );
+		if ( empty( $p['sl'] ) ) { return; }
+		$labels = array( 'legacy' => __( 'Styled tiles', 'paid-membership' ), 'grid' => __( 'Cards', 'paid-membership' ), 'list' => __( 'List', 'paid-membership' ), 'feed' => __( 'Creator feed', 'paid-membership' ), 'justified' => __( 'Justified', 'paid-membership' ) );
 		if ( 'public' !== $p['scope'] ) { $labels['legacy'] = __( 'Classic view', 'paid-membership' ); }
 		if ( 'buyer' === $p['scope'] && 'subscriptions' === $p['source'] ) { unset( $labels['legacy'] ); }
-		echo '<nav class="vwpm-layout-switcher" aria-label="' . esc_attr__( 'Listing layout', 'paid-membership' ) . '">';
+		echo '<nav class="ui tiny compact buttons vwpm-layout-switcher" aria-label="' . esc_attr__( 'Listing layout', 'paid-membership' ) . '">';
 		foreach ( $labels as $key => $label ) {
 			$enhance_link = $enhance && ( 'legacy' !== $key || 'public' === $p['scope'] );
-			echo '<a class="vwpm-layout-choice"' . ( $enhance_link ? ' data-catalog-link' : '' ) . ( $key === $p['layout'] ? ' aria-current="true"' : '' ) . ' href="' . esc_url( self::link( $base, $p, array( 'layout' => $key ) ) ) . '">' . esc_html( $label ) . '</a>';
+			echo '<a class="ui button vwpm-layout-choice' . ( $key === $p['layout'] ? ' active' : '' ) . '"' . ( $enhance_link ? ' data-catalog-link' : '' ) . ( $key === $p['layout'] ? ' aria-current="true"' : '' ) . ' href="' . esc_url( self::link( $base, $p, array( 'layout' => $key ) ) ) . '">' . esc_html( $label ) . '</a>';
 		}
 		echo '</nav>';
 	}
 
 	public static function pagination( $p, $base, $has_next ) {
 		echo '<nav class="vwpm-catalog-pagination" aria-label="' . esc_attr__( 'Content pagination', 'paid-membership' ) . '">';
-		if ( $p['page'] > 1 ) { echo '<a class="vwpm-action" data-catalog-link rel="prev" href="' . esc_url( self::link( $base, $p, array( 'page' => $p['page'] - 1 ) ) ) . '">' . esc_html__( 'Previous', 'paid-membership' ) . '</a>'; }
+		if ( $p['page'] > 1 ) { echo '<a class="ui tiny button vwpm-action" data-catalog-link rel="prev" href="' . esc_url( self::link( $base, $p, array( 'page' => $p['page'] - 1 ) ) ) . '">' . esc_html__( 'Previous', 'paid-membership' ) . '</a>'; }
 		/* translators: %1$d: current catalog page number. */
 		echo '<span aria-current="page">' . esc_html( sprintf( __( 'Page %1$d', 'paid-membership' ), $p['page'] ) ) . '</span>';
-		if ( $has_next ) { echo '<a class="vwpm-action" data-catalog-link rel="next" href="' . esc_url( self::link( $base, $p, array( 'page' => $p['page'] + 1 ) ) ) . '">' . esc_html__( 'Next', 'paid-membership' ) . '</a>'; }
+		if ( $has_next ) { echo '<a class="ui tiny button vwpm-action" data-catalog-link rel="next" href="' . esc_url( self::link( $base, $p, array( 'page' => $p['page'] + 1 ) ) ) . '">' . esc_html__( 'Next', 'paid-membership' ) . '</a>'; }
 		echo '</nav>';
 	}
 
@@ -342,7 +351,7 @@ final class Content_Catalog {
 
 	private static function select( $p, $key, $label, $choices ) {
 		$value = self::state( $p )[ $key ];
-		echo '<label class="field" for="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '">' . esc_html( $label ) . '<select id="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '" name="' . esc_attr( 'vwpm_catalog[' . $p['id'] . '][' . $key . ']' ) . '">';
+		echo '<label class="field" for="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '">' . esc_html( $label ) . '<select class="ui compact dropdown" id="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '" name="' . esc_attr( 'vwpm_catalog[' . $p['id'] . '][' . $key . ']' ) . '">';
 		foreach ( $choices as $id => $text ) { echo '<option value="' . esc_attr( $id ) . '" ' . selected( (string) $value, (string) $id, false ) . '>' . esc_html( $text ) . '</option>'; }
 		echo '</select></label>';
 	}
@@ -368,17 +377,16 @@ final class Content_Catalog {
 		echo '<article class="videowhisperContent" data-content-id="' . esc_attr( $item->ID ) . '"><a href="' . esc_url( $url ) . '"><div class="videowhisperContentTitle">' . esc_html( wp_trim_words( $item->post_title, 5 ) ) . '</div></a><div class="videowhisperContentType">' . esc_html( get_post_type_object( $item->post_type )->labels->singular_name ) . '</div><div class="videowhisperContentDate">' . esc_html( $age ) . '</div>';
 		if ( is_numeric( $price ) && is_finite( (float) $price ) && (float) $price > 0 ) { echo '<div class="videowhisperContentPrice"><span class="ui tag label tiny red">' . esc_html( number_format( (float) $price, 2, '.', '' ) ) . '</span></div>'; }
 		if ( get_post_meta( $item->ID, 'vw_subscription_tier', true ) ) { echo '<div class="videowhisperContentSubscription"><span class="ui tag label tiny orange">' . esc_html__( 'Subscription', 'paid-membership' ) . '</span></div>'; }
-		if ( ! empty( $options['rateStarReview'] ) ) {
-			$rating = get_post_meta( $item->ID, 'rateStarReview_rating', true );
-			if ( is_numeric( $rating ) && $rating > 0 && $rating <= 1 ) { echo '<div class="videowhisperContentRating"><div class="ui yellow star rating readonly" data-rating="' . esc_attr( round( (float) $rating * 5 ) ) . '" data-max-rating="5"></div></div>'; }
-		}
+		if ( ! empty( $options['rateStarReview'] ) ) { echo '<div class="videowhisperContentRating">'; Content_Cards::social( $item, $options ); echo '</div>'; }
 		$edit_page_id = absint( self::scalar( $options['p_videowhisper_content_edit'] ?? 0 ) );
 		$edit_page = $edit_page_id ? get_post( $edit_page_id ) : null;
 		$user = wp_get_current_user();
 		if ( ! empty( $options['editContent'] ) && $edit_page && 'page' === $edit_page->post_type && 'publish' === $edit_page->post_status && $user->ID && ( (int) $item->post_author === (int) $user->ID || in_array( 'administrator', $user->roles, true ) ) && \VWpaidMembership::rolesUser( $options['rolesSeller'] ?? '', $user ) ) {
-			echo '<a class="videowhisperContentEdit" href="' . esc_url( add_query_arg( 'editID', $item->ID, get_permalink( $edit_page ) ) ) . '">' . esc_html__( 'Edit', 'paid-membership' ) . '</a>';
+			echo '<a class="ui tiny button videowhisperContentEdit" href="' . esc_url( add_query_arg( 'editID', $item->ID, get_permalink( $edit_page ) ) ) . '">' . esc_html__( 'Edit', 'paid-membership' ) . '</a>';
 		}
 		// Preserve existing paid title/poster merchandising, never serialize body or unapproved clips.
-		echo '<a href="' . esc_url( $url ) . '"><img class="videowhisperPreviewImg" src="' . esc_url( $image ) . '" width="' . esc_attr( absint( self::scalar( $options['thumbWidth'] ?? 256 ) ) ) . '" height="' . esc_attr( absint( self::scalar( $options['thumbHeight'] ?? 256 ) ) ) . '" alt="' . esc_attr( $item->post_title ) . '" loading="lazy"></a></article>';
+		echo '<a class="vwpm-preview-link" href="' . esc_url( $url ) . '"><img class="videowhisperPreviewImg" src="' . esc_url( $image ) . '" width="' . esc_attr( absint( self::scalar( $options['thumbWidth'] ?? 256 ) ) ) . '" height="' . esc_attr( absint( self::scalar( $options['thumbHeight'] ?? 256 ) ) ) . '" alt="' . esc_attr( $item->post_title ) . '" loading="lazy">';
+		Content_Cards::hover_preview( $item, $options );
+		echo '</a></article>';
 	}
 }

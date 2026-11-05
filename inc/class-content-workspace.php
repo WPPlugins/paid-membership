@@ -28,7 +28,8 @@ final class Content_Workspace {
 		$layout = $default_layout;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only presentation choice, never actor selection.
 		$state = isset( $_GET['vwpm_catalog'][ $id ] ) && is_array( $_GET['vwpm_catalog'][ $id ] ) ? wp_unslash( $_GET['vwpm_catalog'][ $id ] ) : array();
-		if ( isset( $state['layout'] ) ) { $layout = $state['layout']; }
+		$show_layout = ! empty( $atts['select_layout'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) );
+		if ( $show_layout && isset( $state['layout'] ) ) { $layout = $state['layout']; }
 		$layout = Content_Catalog::layout( $layout );
 		// This explicit new source uses modern presentation without changing stored defaults.
 		if ( 'buyer' === $scope && 'subscriptions' === ( $state['source'] ?? ( $atts['source'] ?? '' ) ) && 'legacy' === $layout ) { $layout = 'grid'; }
@@ -36,8 +37,8 @@ final class Content_Workspace {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Dispatch only; the existing handlers authorize mutations.
 		$classic_action = 'creator' === $scope && ( ! empty( $_POST ) || isset( $_GET['bpID'] ) || isset( $_GET['peepsoID'] ) || isset( $_GET['announceID'] ) );
 		if ( 'legacy' === $layout || $classic_action ) {
-			$explicit_view = isset( $state['layout'] ) && is_string( $state['layout'] ) && in_array( $state['layout'], array( 'legacy', 'grid', 'list', 'feed' ), true );
-			if ( self::allowed( $scope, $options ) && ( 'legacy' !== $default_layout || $explicit_view ) ) {
+			$explicit_view = isset( $state['layout'] ) && is_string( $state['layout'] ) && in_array( $state['layout'], array( 'legacy', 'grid', 'list', 'feed', 'justified' ), true );
+			if ( self::allowed( $scope, $options ) && ( ! empty( $atts['select_layout'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) || 'legacy' !== $default_layout || $explicit_view ) ) {
 				$legacy_context = Content_Catalog::navigation_context( array_merge( $atts, array( 'id' => $id, 'layout' => 'legacy' ) ), $scope, $id );
 				$legacy_context['p']['layout'] = 'legacy';
 			}
@@ -55,6 +56,7 @@ final class Content_Workspace {
 	public static function classic_navigation( $context ) {
 		if ( ! is_array( $context ) || empty( $context['p'] ) || ! is_array( $context['p'] ) || ! isset( $context['base'], $context['options'] ) ) { return ''; }
 		$p = $context['p'];
+		if ( empty( $p['sl'] ) ) { return ''; }
 		if ( ! in_array( $p['scope'] ?? '', array( 'buyer', 'creator' ), true ) || ! self::allowed( $p['scope'], $context['options'] ) ) { return ''; }
 		Content_Catalog::navigation_assets();
 		ob_start();
@@ -67,7 +69,7 @@ final class Content_Workspace {
 	public static function denied( $p ) {
 		$message = is_user_logged_in() ? __( 'Creator tools are not enabled for your account.', 'paid-membership' ) : __( 'Sign in to open your workspace.', 'paid-membership' );
 		$html = '<div class="vwpm-catalog-fragment" data-layout="' . esc_attr( $p['layout'] ) . '"><p class="vwpm-empty">' . esc_html( $message ) . '</p>';
-		if ( ! is_user_logged_in() ) { $html .= '<a class="vwpm-action" href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html__( 'Login', 'paid-membership' ) . '</a>'; }
+		if ( ! is_user_logged_in() ) { $html .= '<a class="ui tiny button vwpm-action" href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html__( 'Login', 'paid-membership' ) . '</a>'; }
 		return $html . '</div>';
 	}
 
@@ -149,7 +151,7 @@ final class Content_Workspace {
 			echo '</ul><p class="vwpm-card__receipt">' . wp_kses_post( $order->get_formatted_order_total() ) . '</p>';
 			$url = $order->get_view_order_url();
 			$home = wp_parse_url( home_url( '/' ) ); $parts = wp_parse_url( $url );
-			if ( is_array( $parts ) && ( $parts['host'] ?? '' ) === ( $home['host'] ?? '' ) && ( $parts['scheme'] ?? '' ) === ( $home['scheme'] ?? '' ) && ( $parts['port'] ?? null ) === ( $home['port'] ?? null ) && ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) ) { echo '<a class="vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View order', 'paid-membership' ) . '</a>'; }
+			if ( is_array( $parts ) && ( $parts['host'] ?? '' ) === ( $home['host'] ?? '' ) && ( $parts['scheme'] ?? '' ) === ( $home['scheme'] ?? '' ) && ( $parts['port'] ?? null ) === ( $home['port'] ?? null ) && ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) ) { echo '<a class="ui tiny button vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View order', 'paid-membership' ) . '</a>'; }
 			echo '</div></article>';
 		}
 		if ( ! $orders ) { echo '<p class="vwpm-empty">' . esc_html__( 'No completed orders on this page.', 'paid-membership' ) . '</p>'; }

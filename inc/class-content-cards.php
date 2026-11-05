@@ -76,6 +76,38 @@ final class Content_Cards {
 		echo '<span class="vwpm-card__rating" aria-label="' . esc_attr( $label ) . '"><span aria-hidden="true">' . esc_html( str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars ) ) . '</span><span aria-hidden="true">' . esc_html( number_format_i18n( $count ) ) . '</span></span>';
 	}
 
+	/** Dimensions only: no source paths or body media are included in a card. */
+	public static function aspect( $post, $poster = false ) {
+		$vod = get_option( 'VWvideoShareOptions' ); $gallery = get_option( 'VWpictureGalleryOptions' );
+		$video_type = is_array( $vod ) && is_string( $vod['custom_post'] ?? null ) ? $vod['custom_post'] : 'video';
+		$picture_type = is_array( $gallery ) && is_string( $gallery['custom_post'] ?? null ) ? $gallery['custom_post'] : 'picture';
+		if ( ! in_array( $post->post_type, array( $video_type, $picture_type ), true ) ) { return 4 / 3; }
+		$prefix = $video_type === $post->post_type ? 'video' : 'picture';
+		$width = get_post_meta( $post->ID, $prefix . '-width', true ); $height = get_post_meta( $post->ID, $prefix . '-height', true );
+		if ( ! is_numeric( $width ) || ! is_numeric( $height ) || $width <= 0 || $height <= 0 ) {
+			$meta = $poster ?: wp_get_attachment_metadata( get_post_thumbnail_id( $post ) );
+			$width = is_array( $meta ) ? ( $meta['width'] ?? 0 ) : 0; $height = is_array( $meta ) ? ( $meta['height'] ?? 0 ) : 0;
+		}
+		return is_numeric( $width ) && is_numeric( $height ) && $width > 0 && $height > 0 && is_finite( (float) $width / (float) $height ) ? max( .35, min( 3, (float) $width / (float) $height ) ) : 4 / 3;
+	}
+
+	/** Provider owns voting, identity, category eligibility and any payment workflow. */
+	public static function social( $post, $options ) {
+		if ( empty( $options['rateStarReview'] ) ) { return; }
+		$stars = ! empty( $options['listingStars'] ?? 1 ); $likes = ! empty( $options['listingLikes'] ?? 1 );
+		if ( is_callable( array( '\\VWrateStarReview', 'listing_summary' ) ) ) {
+			echo \VWrateStarReview::listing_summary( $post->ID, array( 'stars' => $stars, 'likes' => $likes ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Provider returns context-escaped listing markup.
+		} elseif ( $stars ) { self::rating( $post ); }
+	}
+
+	/** Only the VOD provider's explicitly approved independent public clip. */
+	public static function hover_preview( $post, $options ) {
+		if ( empty( $options['listingHoverPreview'] ?? 1 ) || ! self::public_summary( $post, $options ) || ! is_callable( array( '\\VideoWhisper\\VideoShareVOD\\Public_Preview', 'resolve' ) ) ) { return; }
+		$preview = \VideoWhisper\VideoShareVOD\Public_Preview::resolve( $post->ID );
+		if ( ! is_array( $preview ) || ! is_string( $preview['url'] ?? null ) ) { return; }
+		echo '<video class="vwpm-hover-preview" data-vwpm-preview="' . esc_url( $preview['url'] ) . '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>';
+	}
+
 	/** Only a public projection, or a verified current owner's management projection. */
 	public static function render( $post, $options, $scope = 'public', $receipt = '' ) {
 		if ( ! $post instanceof \WP_Post ) { return; }
@@ -91,15 +123,17 @@ final class Content_Cards {
 		$price = 'buyer' === $scope ? '' : self::price( $post, $options );
 		$tier = 'buyer' === $scope ? 0 : get_post_meta( $post->ID, 'vw_subscription_tier', true );
 		$roles = 'buyer' === $scope ? array() : get_post_meta( $post->ID, 'vwpm_roles', true );
-		echo '<article class="videowhisperContent vwpm-card" data-content-id="' . esc_attr( $post->ID ) . '">';
+		$poster = Library_Poster::resolve( $post->ID );
+		$aspect = self::aspect( $post, $poster );
+		echo '<article class="videowhisperContent vwpm-card" data-content-id="' . esc_attr( $post->ID ) . '" data-vwpm-aspect="' . esc_attr( (string) $aspect ) . '" style="--vwpm-aspect:' . esc_attr( (string) $aspect ) . '">';
 		self::creator( $post, $owner );
 		echo '<div class="vwpm-card__preview">';
 		if ( $published ) { echo '<a href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">'; }
 		// Prefer an explicitly published preview; preserve established merchandising elsewhere.
-		$poster = Library_Poster::resolve( $post->ID );
 		$image = $poster ? $poster['url'] : get_the_post_thumbnail_url( $post, 'post-thumbnail' );
 		if ( $image ) { echo '<img class="vwpm-card__image" src="' . esc_url( $image ) . '" alt="" loading="lazy" decoding="async">'; }
 		else { echo '<span class="vwpm-card__placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>'; }
+		if ( $published ) { self::hover_preview( $post, $options ); }
 		if ( $published ) { echo '</a>'; }
 		echo '<span class="vwpm-card__type">' . esc_html( $type->labels->singular_name ) . '</span>';
 		$duration = get_post_meta( $post->ID, 'video-duration', true );
@@ -116,10 +150,10 @@ final class Content_Cards {
 		if ( $owner ) { $status = get_post_status_object( $post->post_status ); echo '<span class="vwpm-badge vwpm-badge--status">' . esc_html( $status ? $status->label : $post->post_status ) . '</span>'; }
 		if ( $has_offers ) { echo '</div>'; }
 		if ( $receipt ) { echo '<p class="vwpm-card__receipt">' . esc_html( $receipt ) . '</p>'; }
-		if ( ! empty( $options['rateStarReview'] ) ) { self::rating( $post ); }
+		self::social( $post, $options );
 		echo '<div class="vwpm-card__actions">';
-		if ( $published ) { echo '<a class="vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View item', 'paid-membership' ) . '<span aria-hidden="true"> →</span></a>'; }
-		if ( $edit && ( $owner || 'public' === $scope ) ) { echo '<a class="vwpm-action vwpm-action--secondary" href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'paid-membership' ) . '</a>'; }
+		if ( $published ) { echo '<a class="ui tiny button vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View item', 'paid-membership' ) . '<span aria-hidden="true"> →</span></a>'; }
+		if ( $edit && ( $owner || 'public' === $scope ) ) { echo '<a class="ui tiny basic button vwpm-action vwpm-action--secondary" href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'paid-membership' ) . '</a>'; }
 		echo '</div></div></article>';
 	}
 }

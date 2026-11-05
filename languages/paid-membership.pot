@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.1.1\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T23:15:18+00:00\n"
+"POT-Creation-Date: 2026-11-05T13:56:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -85,7 +85,7 @@ msgid "The configured wallet needs a network administrator to review its account
 msgstr ""
 
 #: inc/class-commerce-context.php:182
-#: inc/options.php:1181
+#: inc/options.php:1185
 msgid "Review shared wallets"
 msgstr ""
 
@@ -297,17 +297,17 @@ msgid "Review"
 msgstr ""
 
 #: inc/class-commerce-review.php:469
-#: inc/class-content-catalog.php:303
-#: inc/class-content-catalog.php:329
-#: inc/class-subscription-library.php:262
+#: inc/class-content-catalog.php:311
+#: inc/class-content-catalog.php:338
+#: inc/class-subscription-library.php:266
 #: paid-membership.php:1029
 msgid "Previous"
 msgstr ""
 
 #: inc/class-commerce-review.php:470
-#: inc/class-content-catalog.php:306
-#: inc/class-content-catalog.php:332
-#: inc/class-subscription-library.php:267
+#: inc/class-content-catalog.php:314
+#: inc/class-content-catalog.php:341
+#: inc/class-subscription-library.php:271
 #: paid-membership.php:1036
 msgid "Next"
 msgstr ""
@@ -336,114 +336,119 @@ msgid_plural "Rated %1$s out of 5 (%2$s ratings)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/class-content-cards.php:114
-#: inc/class-content-catalog.php:241
-#: inc/class-content-catalog.php:370
+#: inc/class-content-cards.php:148
+#: inc/class-content-catalog.php:247
+#: inc/class-content-catalog.php:379
 #: inc/shortcodes.php:3769
 msgid "Subscription"
 msgstr ""
 
-#: inc/class-content-cards.php:115
+#: inc/class-content-cards.php:149
 msgid "Members only"
 msgstr ""
 
-#: inc/class-content-cards.php:121
-#: inc/class-subscription-library.php:247
+#: inc/class-content-cards.php:155
+#: inc/class-subscription-library.php:251
 msgid "View item"
 msgstr ""
 
-#: inc/class-content-cards.php:122
-#: inc/class-content-catalog.php:379
+#: inc/class-content-cards.php:156
+#: inc/class-content-catalog.php:385
 #: inc/shortcodes.php:3770
 #: paid-membership.php:2275
 msgid "Edit"
 msgstr ""
 
-#: inc/class-content-catalog.php:241
+#: inc/class-content-catalog.php:247
 msgid "Any"
 msgstr ""
 
-#: inc/class-content-catalog.php:241
+#: inc/class-content-catalog.php:247
 msgid "Premium"
 msgstr ""
 
-#: inc/class-content-catalog.php:241
+#: inc/class-content-catalog.php:247
 msgid "Paid"
 msgstr ""
 
-#: inc/class-content-catalog.php:241
+#: inc/class-content-catalog.php:247
 msgid "Free"
 msgstr ""
 
-#: inc/class-content-catalog.php:242
+#: inc/class-content-catalog.php:248
 msgid "Popular"
 msgstr ""
 
-#: inc/class-content-catalog.php:242
+#: inc/class-content-catalog.php:248
 #: paid-membership.php:891
 msgid "All"
 msgstr ""
 
-#: inc/class-content-catalog.php:243
+#: inc/class-content-catalog.php:249
 msgid "All types"
 msgstr ""
 
-#: inc/class-content-catalog.php:245
+#: inc/class-content-catalog.php:251
 msgid "Added Recently"
 msgstr ""
 
-#: inc/class-content-catalog.php:245
+#: inc/class-content-catalog.php:251
 #: paid-membership.php:911
 msgid "Random"
 msgstr ""
 
-#: inc/class-content-catalog.php:246
+#: inc/class-content-catalog.php:252
 #: paid-membership.php:906
 msgid "Rating"
 msgstr ""
 
-#: inc/class-content-catalog.php:246
+#: inc/class-content-catalog.php:252
 #: paid-membership.php:907
 msgid "Ratings Number"
 msgstr ""
 
-#: inc/class-content-catalog.php:246
+#: inc/class-content-catalog.php:252
 #: paid-membership.php:908
 msgid "Rate Popularity"
 msgstr ""
 
 #. translators: %1$s: rating sort label.
-#: inc/class-content-catalog.php:250
+#: inc/class-content-catalog.php:256
 #, php-format
 msgid "%1$s in Category"
 msgstr ""
 
-#: inc/class-content-catalog.php:273
+#: inc/class-content-catalog.php:270
+msgid "Content types"
+msgstr ""
+
+#: inc/class-content-catalog.php:270
+#: inc/class-content-catalog.php:292
+msgid "Access"
+msgstr ""
+
+#: inc/class-content-catalog.php:281
 msgid "Current content"
 msgstr ""
 
-#: inc/class-content-catalog.php:275
+#: inc/class-content-catalog.php:283
 msgid "Publication status"
 msgstr ""
 
-#: inc/class-content-catalog.php:280
-#: inc/class-content-catalog.php:284
+#: inc/class-content-catalog.php:288
+#: inc/class-content-catalog.php:292
 #: paid-membership.php:666
 #: paid-membership.php:900
 msgid "Order By"
 msgstr ""
 
-#: inc/class-content-catalog.php:284
+#: inc/class-content-catalog.php:292
 #: inc/shortcodes.php:1719
 #: inc/shortcodes.php:3751
 msgid "Type"
 msgstr ""
 
-#: inc/class-content-catalog.php:284
-msgid "Access"
-msgstr ""
-
-#: inc/class-content-catalog.php:291
+#: inc/class-content-catalog.php:299
 #: inc/shortcodes.php:493
 #: inc/shortcodes.php:643
 #: inc/shortcodes.php:4605
@@ -451,68 +456,73 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: inc/class-content-catalog.php:291
+#: inc/class-content-catalog.php:299
 #: inc/shortcodes.php:1991
 #: inc/shortcodes.php:1992
 #: paid-membership.php:925
 msgid "Name"
 msgstr ""
 
-#: inc/class-content-catalog.php:296
+#: inc/class-content-catalog.php:304
 #: paid-membership.php:934
 msgid "Search"
 msgstr ""
 
-#: inc/class-content-catalog.php:299
+#: inc/class-content-catalog.php:307
 msgid "No content."
 msgstr ""
 
-#: inc/class-content-catalog.php:302
-#: inc/class-content-catalog.php:328
+#: inc/class-content-catalog.php:310
+#: inc/class-content-catalog.php:337
 msgid "Content pagination"
 msgstr ""
 
 #. translators: %1$d: current catalog page number.
-#: inc/class-content-catalog.php:305
-#: inc/class-content-catalog.php:331
+#: inc/class-content-catalog.php:313
+#: inc/class-content-catalog.php:340
 #, php-format
 msgid "Page %1$d"
 msgstr ""
 
-#: inc/class-content-catalog.php:316
+#: inc/class-content-catalog.php:325
 msgid "Styled tiles"
 msgstr ""
 
-#: inc/class-content-catalog.php:316
-#: inc/options.php:1275
+#: inc/class-content-catalog.php:325
+#: inc/options.php:1281
 msgid "Cards"
 msgstr ""
 
-#: inc/class-content-catalog.php:316
-#: inc/options.php:1275
+#: inc/class-content-catalog.php:325
+#: inc/options.php:1281
 #: inc/shortcodes.php:4590
 #: inc/shortcodes.php:4594
 msgid "List"
 msgstr ""
 
-#: inc/class-content-catalog.php:316
-#: inc/options.php:1275
+#: inc/class-content-catalog.php:325
+#: inc/options.php:1281
 msgid "Creator feed"
 msgstr ""
 
-#: inc/class-content-catalog.php:317
+#: inc/class-content-catalog.php:325
+#: inc/options.php:1281
+msgid "Justified"
+msgstr ""
+
+#: inc/class-content-catalog.php:326
 msgid "Classic view"
 msgstr ""
 
-#: inc/class-content-catalog.php:319
+#: inc/class-content-catalog.php:328
 msgid "Listing layout"
 msgstr ""
 
-#: inc/class-content-catalog.php:337
+#: inc/class-content-catalog.php:346
 msgid "All Categories"
 msgstr ""
 
-#: inc/class-content-catalog.php:340
+#: inc/class-content-catalog.php:349
 #: inc/shortcodes.php:474
 #: inc/shortcodes.php:624
 #: inc/shortcodes.php:3102
@@ -521,19 +531,19 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: inc/class-content-workspace.php:61
+#: inc/class-content-workspace.php:63
 msgid "Return to a modern workspace view."
 msgstr ""
 
-#: inc/class-content-workspace.php:68
+#: inc/class-content-workspace.php:70
 msgid "Creator tools are not enabled for your account."
 msgstr ""
 
-#: inc/class-content-workspace.php:68
+#: inc/class-content-workspace.php:70
 msgid "Sign in to open your workspace."
 msgstr ""
 
-#: inc/class-content-workspace.php:70
+#: inc/class-content-workspace.php:72
 #: inc/shortcodes.php:328
 #: inc/shortcodes.php:1497
 #: inc/shortcodes.php:1920
@@ -550,62 +560,62 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: inc/class-content-workspace.php:83
-#: inc/class-content-workspace.php:91
+#: inc/class-content-workspace.php:85
+#: inc/class-content-workspace.php:93
 msgid "My content studio"
 msgstr ""
 
-#: inc/class-content-workspace.php:83
-#: inc/class-content-workspace.php:170
-#: inc/class-subscription-library.php:247
-#: inc/class-subscription-library.php:265
+#: inc/class-content-workspace.php:85
+#: inc/class-content-workspace.php:172
+#: inc/class-subscription-library.php:249
+#: inc/class-subscription-library.php:269
 msgid "Included with subscriptions"
 msgstr ""
 
-#: inc/class-content-workspace.php:83
-#: inc/class-content-workspace.php:88
+#: inc/class-content-workspace.php:85
+#: inc/class-content-workspace.php:90
 msgid "My purchases"
 msgstr ""
 
-#: inc/class-content-workspace.php:84
+#: inc/class-content-workspace.php:86
 msgid "Manage your content, pricing and subscriptions."
 msgstr ""
 
-#: inc/class-content-workspace.php:84
+#: inc/class-content-workspace.php:86
 msgid "Browse content currently included by your creator subscriptions."
 msgstr ""
 
-#: inc/class-content-workspace.php:84
+#: inc/class-content-workspace.php:86
 msgid "Review past purchases or open an item for access options."
 msgstr ""
 
-#: inc/class-content-workspace.php:85
+#: inc/class-content-workspace.php:87
 msgid "Your workspace"
 msgstr ""
 
-#: inc/class-content-workspace.php:86
+#: inc/class-content-workspace.php:88
 msgid "Workspace navigation"
 msgstr ""
 
-#: inc/class-content-workspace.php:87
+#: inc/class-content-workspace.php:89
 msgid "Browse content"
 msgstr ""
 
-#: inc/class-content-workspace.php:89
+#: inc/class-content-workspace.php:91
 msgid "My subscriptions"
 msgstr ""
 
-#: inc/class-content-workspace.php:92
+#: inc/class-content-workspace.php:94
 msgid "Upload content"
 msgstr ""
 
-#: inc/class-content-workspace.php:93
+#: inc/class-content-workspace.php:95
 #: inc/shortcodes.php:3839
 #: inc/shortcodes.php:5075
 msgid "Record"
 msgstr ""
 
-#: inc/class-content-workspace.php:94
+#: inc/class-content-workspace.php:96
 #: inc/options.php:294
 #: inc/shortcodes.php:3220
 #: inc/shortcodes.php:3350
@@ -616,78 +626,78 @@ msgstr ""
 msgid "Setup Subscriptions"
 msgstr ""
 
-#: inc/class-content-workspace.php:96
+#: inc/class-content-workspace.php:98
 msgid "Bulk management and announcements"
 msgstr ""
 
-#: inc/class-content-workspace.php:101
+#: inc/class-content-workspace.php:103
 msgid "Lifetime purchase record"
 msgstr ""
 
-#: inc/class-content-workspace.php:102
+#: inc/class-content-workspace.php:104
 msgid "Purchase period ended"
 msgstr ""
 
 #. translators: %1$s: recorded purchase expiry date; the item page determines current access.
-#: inc/class-content-workspace.php:104
+#: inc/class-content-workspace.php:106
 #, php-format
 msgid "Purchase recorded until %1$s"
 msgstr ""
 
-#: inc/class-content-workspace.php:108
+#: inc/class-content-workspace.php:110
 msgid "Unavailable"
 msgstr ""
 
-#: inc/class-content-workspace.php:108
-#: inc/class-content-workspace.php:147
+#: inc/class-content-workspace.php:110
+#: inc/class-content-workspace.php:149
 #: inc/shortcodes.php:5286
 #: inc/shortcodes.php:5309
 msgid "Unavailable content"
 msgstr ""
 
-#: inc/class-content-workspace.php:108
+#: inc/class-content-workspace.php:110
 msgid "This item is no longer listed. Your purchase record is retained."
 msgstr ""
 
-#: inc/class-content-workspace.php:127
+#: inc/class-content-workspace.php:129
 msgid "No purchases on this page. Explore content or return to an earlier page."
 msgstr ""
 
-#: inc/class-content-workspace.php:132
+#: inc/class-content-workspace.php:134
 msgid "Order history is unavailable while WooCommerce is inactive."
 msgstr ""
 
-#: inc/class-content-workspace.php:135
+#: inc/class-content-workspace.php:137
 msgid "Order history could not be loaded. Please try again."
 msgstr ""
 
 #. translators: %1$s: the current buyer's order number.
-#: inc/class-content-workspace.php:141
+#: inc/class-content-workspace.php:143
 #, php-format
 msgid "Order %1$s"
 msgstr ""
 
-#: inc/class-content-workspace.php:142
+#: inc/class-content-workspace.php:144
 msgid "Completed order"
 msgstr ""
 
-#: inc/class-content-workspace.php:152
+#: inc/class-content-workspace.php:154
 msgid "View order"
 msgstr ""
 
-#: inc/class-content-workspace.php:155
+#: inc/class-content-workspace.php:157
 msgid "No completed orders on this page."
 msgstr ""
 
-#: inc/class-content-workspace.php:167
+#: inc/class-content-workspace.php:169
 msgid "Buyer workspace views"
 msgstr ""
 
-#: inc/class-content-workspace.php:168
+#: inc/class-content-workspace.php:170
 msgid "Content purchases"
 msgstr ""
 
-#: inc/class-content-workspace.php:169
+#: inc/class-content-workspace.php:171
 msgid "Completed orders"
 msgstr ""
 
@@ -711,43 +721,43 @@ msgstr ""
 msgid "Public preview"
 msgstr ""
 
-#: inc/class-subscription-library.php:250
+#: inc/class-subscription-library.php:254
 msgid "This link is no longer valid. Start again to check your current subscriptions."
 msgstr ""
 
-#: inc/class-subscription-library.php:251
+#: inc/class-subscription-library.php:255
 msgid "This view is unavailable. Please contact the site administrator."
 msgstr ""
 
-#: inc/class-subscription-library.php:252
+#: inc/class-subscription-library.php:256
 msgid "This view could not be loaded. Start again, or contact the site administrator if it keeps happening."
 msgstr ""
 
-#: inc/class-subscription-library.php:255
+#: inc/class-subscription-library.php:259
 msgid "No included content is available in this view right now."
 msgstr ""
 
-#: inc/class-subscription-library.php:256
+#: inc/class-subscription-library.php:260
 msgid "More items need to be checked for subscription access."
 msgstr ""
 
-#: inc/class-subscription-library.php:260
+#: inc/class-subscription-library.php:264
 msgid "Subscription library navigation"
 msgstr ""
 
-#: inc/class-subscription-library.php:262
+#: inc/class-subscription-library.php:266
 msgid "Check newer items"
 msgstr ""
 
-#: inc/class-subscription-library.php:267
+#: inc/class-subscription-library.php:271
 msgid "Check older items"
 msgstr ""
 
-#: inc/class-subscription-library.php:270
+#: inc/class-subscription-library.php:274
 msgid "Continue checking"
 msgstr ""
 
-#: inc/class-subscription-library.php:271
+#: inc/class-subscription-library.php:275
 msgid "Start again"
 msgstr ""
 
@@ -862,174 +872,198 @@ msgstr ""
 msgid "For implementation help or additional features, <a href=\"https://consult.videowhisper.com/\">contact us</a>. Public attribution is optional in plugin settings."
 msgstr ""
 
-#: inc/options.php:1181
+#: inc/options.php:1185
 msgid "Review legacy commerce data"
 msgstr ""
 
-#: inc/options.php:1187
-#: inc/options.php:2899
-#: inc/options.php:3010
+#: inc/options.php:1191
+#: inc/options.php:2910
+#: inc/options.php:3021
 msgid "Invalid nonce!"
 msgstr ""
 
-#: inc/options.php:1275
+#: inc/options.php:1281
 msgid "Styled tiles / classic workspace"
 msgstr ""
 
-#: inc/options.php:1276
+#: inc/options.php:1282
 msgid "Public catalog layout"
 msgstr ""
 
-#: inc/options.php:1276
+#: inc/options.php:1282
 msgid "Buyer and creator workspace layout"
 msgstr ""
 
-#: inc/options.php:1281
+#: inc/options.php:1287
+msgid "Show frontend layout selector"
+msgstr ""
+
+#: inc/options.php:1287
+msgid "Show star ratings in listings"
+msgstr ""
+
+#: inc/options.php:1287
+msgid "Show likes in listings"
+msgstr ""
+
+#: inc/options.php:1287
+msgid "Play public video previews on hover"
+msgstr ""
+
+#: inc/options.php:1290
+msgid "Stars and likes use Rate Star Review when installed and enabled. Video hover previews use separately approved public promotional clips from Video Share VOD; they never use the full video as a fallback."
+msgstr ""
+
+#: inc/options.php:1291
+msgid "Justified rows preserve image and video proportions. Documents and other content use a consistent preview shape."
+msgstr ""
+
+#: inc/options.php:1292
 msgid "Cards suit storefronts, Creator feed highlights creator updates, and List suits documents and management. Styled tiles and classic workspaces retain the previous presentation."
 msgstr ""
 
-#: inc/options.php:1282
-msgid "Override a layout per shortcode with layout=\"grid\", layout=\"list\", layout=\"feed\" or layout=\"legacy\". These options change presentation without changing purchases, access rules or page identities."
+#: inc/options.php:1293
+msgid "Override a layout per shortcode with layout=\"grid\", layout=\"list\", layout=\"feed\", layout=\"justified\" or layout=\"legacy\". These options change presentation without changing purchases, access rules or page identities."
 msgstr ""
 
-#: inc/options.php:1311
+#: inc/options.php:1322
 msgid "Default Content Listings Per Page"
 msgstr ""
 
-#: inc/options.php:1428
+#: inc/options.php:1439
 msgid "Reset Options"
 msgstr ""
 
-#: inc/options.php:1439
+#: inc/options.php:1450
 msgid "Security check failed! Invalid nonce."
 msgstr ""
 
-#: inc/options.php:1572
+#: inc/options.php:1583
 msgid "Add Package"
 msgstr ""
 
-#: inc/options.php:1787
+#: inc/options.php:1798
 msgid "Import Options"
 msgstr ""
 
-#: inc/options.php:1837
+#: inc/options.php:1848
 msgid "Setup Pages"
 msgstr ""
 
-#: inc/options.php:1844
+#: inc/options.php:1855
 msgid "Update Pages"
 msgstr ""
 
-#: inc/options.php:1971
+#: inc/options.php:1982
 #: paid-membership.php:1739
 #: paid-membership.php:1753
 #: paid-membership.php:1763
 msgid "Downloads"
 msgstr ""
 
-#: inc/options.php:2049
+#: inc/options.php:2060
 msgid "Uploads Path"
 msgstr ""
 
-#: inc/options.php:2050
+#: inc/options.php:2061
 msgid "Path where video files will be stored. Make sure you use a location outside plugin folder to avoid losing files on updates and plugin uninstallation."
 msgstr ""
 
-#: inc/options.php:2055
+#: inc/options.php:2066
 msgid "Plugin Integrations"
 msgstr ""
 
-#: inc/options.php:2071
+#: inc/options.php:2082
 msgid "Show VideoWhisper Powered by"
 msgstr ""
 
-#: inc/options.php:2078
+#: inc/options.php:2089
 msgid ""
 "Show a mention that items were posted with VideoWhisper plugin.\n"
 ""
 msgstr ""
 
-#: inc/options.php:2091
+#: inc/options.php:2102
 msgid "Download Sharing"
 msgstr ""
 
-#: inc/options.php:2093
+#: inc/options.php:2104
 msgid "Users allowed to upload and share files"
 msgstr ""
 
-#: inc/options.php:2095
+#: inc/options.php:2106
 msgid "Who can share downloads: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2097
+#: inc/options.php:2108
 msgid "Users allowed to directly publish downloads"
 msgstr ""
 
-#: inc/options.php:2099
+#: inc/options.php:2110
 msgid "Users not in this list will add downloads as \"pending\"."
 msgstr ""
 
-#: inc/options.php:2100
+#: inc/options.php:2111
 msgid "Who can publish items: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2103
+#: inc/options.php:2114
 msgid "Default Downloads Per Page"
 msgstr ""
 
-#: inc/options.php:2107
+#: inc/options.php:2118
 msgid "Thumbnail Width"
 msgstr ""
 
-#: inc/options.php:2110
+#: inc/options.php:2121
 msgid "Thumbnail Height"
 msgstr ""
 
-#: inc/options.php:2858
+#: inc/options.php:2869
 msgid "Price:"
 msgstr ""
 
-#: inc/options.php:2858
+#: inc/options.php:2869
 msgid ", Duration:"
 msgstr ""
 
-#: inc/options.php:2858
+#: inc/options.php:2869
 msgid "h"
 msgstr ""
 
-#: inc/options.php:2858
+#: inc/options.php:2869
 msgid "unlimited"
 msgstr ""
 
-#: inc/options.php:2858
+#: inc/options.php:2869
 msgid "recurring."
 msgstr ""
 
-#: inc/options.php:2858
+#: inc/options.php:2869
 msgid "one time fee."
 msgstr ""
 
-#: inc/options.php:2919
+#: inc/options.php:2930
 msgid "Import folder not found on server: "
 msgstr ""
 
-#: inc/options.php:2947
+#: inc/options.php:2958
 msgid "Balance"
 msgstr ""
 
-#: inc/options.php:3019
+#: inc/options.php:3030
 msgid "Adjustment applied: "
 msgstr ""
 
-#: inc/options.php:3032
+#: inc/options.php:3043
 msgid "Apply Adjustment"
 msgstr ""
 
-#: inc/options.php:3039
+#: inc/options.php:3050
 msgid "Transactions For All Users"
 msgstr ""
 
-#: inc/options.php:3043
+#: inc/options.php:3054
 msgid "All User Balances"
 msgstr ""
 

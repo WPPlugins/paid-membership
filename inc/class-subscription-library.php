@@ -237,14 +237,18 @@ final class Subscription_Library {
 			if ( ! $type || ! Content_Cards::public_summary( $post, $options ) ) { continue; }
 			$creator = get_userdata( $post->post_author );
 			$poster = Library_Poster::resolve( $post->ID );
+			$aspect = Content_Cards::aspect( $post, $poster );
 			$url = get_permalink( $post ); $creator_url = $creator ? get_author_posts_url( $creator->ID ) : '';
 			if ( get_current_user_id() !== $result['actor_id'] || get_current_blog_id() !== $result['site_id'] ) { return; }
-			echo '<article class="videowhisperContent vwpm-card" data-content-id="' . esc_attr( $post->ID ) . '"><div class="vwpm-card__creator">';
+			echo '<article class="videowhisperContent vwpm-card" data-content-id="' . esc_attr( $post->ID ) . '" data-vwpm-aspect="' . esc_attr( (string) $aspect ) . '" style="--vwpm-aspect:' . esc_attr( (string) $aspect ) . '"><div class="vwpm-card__creator">';
 			if ( $creator ) { echo '<a class="vwpm-card__creator-name" href="' . esc_url( $creator_url ) . '">' . esc_html( $creator->display_name ) . '</a>'; }
 			echo '</div><div class="vwpm-card__preview">';
 			if ( $poster ) { echo '<img class="vwpm-card__image" src="' . esc_url( $poster['url'] ) . '" width="' . esc_attr( $poster['width'] ) . '" height="' . esc_attr( $poster['height'] ) . '" alt="" loading="lazy" decoding="async">'; }
 			else { echo '<span class="vwpm-card__placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>'; }
-			echo '<span class="vwpm-card__type">' . esc_html( $type->labels->singular_name ) . '</span></div><div class="vwpm-card__body"><h3 class="vwpm-card__title"><a href="' . esc_url( $url ) . '">' . esc_html( $post->post_title ) . '</a></h3><p class="vwpm-badge">' . esc_html__( 'Included with subscriptions', 'paid-membership' ) . '</p><div class="vwpm-card__actions"><a class="vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View item', 'paid-membership' ) . '<span aria-hidden="true"> →</span></a></div></div></article>';
+			Content_Cards::hover_preview( $post, $options );
+			echo '<span class="vwpm-card__type">' . esc_html( $type->labels->singular_name ) . '</span></div><div class="vwpm-card__body"><h3 class="vwpm-card__title"><a href="' . esc_url( $url ) . '">' . esc_html( $post->post_title ) . '</a></h3><p class="vwpm-badge">' . esc_html__( 'Included with subscriptions', 'paid-membership' ) . '</p>';
+			Content_Cards::social( $post, $options );
+			echo '<div class="vwpm-card__actions"><a class="ui tiny button vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View item', 'paid-membership' ) . '<span aria-hidden="true"> →</span></a></div></div></article>';
 		}
 		if ( $result['error'] ) {
 			if ( 'invalid_cursor' === $result['error'] ) { $message = __( 'This link is no longer valid. Start again to check your current subscriptions.', 'paid-membership' ); }
@@ -260,14 +264,14 @@ final class Subscription_Library {
 		echo '<nav class="vwpm-catalog-pagination" aria-label="' . esc_attr__( 'Subscription library navigation', 'paid-membership' ) . '">';
 		if ( $result['previous_cursor'] ) {
 			$label = true === $result['has_previous'] ? __( 'Previous', 'paid-membership' ) : __( 'Check newer items', 'paid-membership' );
-			echo '<a class="vwpm-action" data-catalog-link rel="prev" href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => $result['previous_cursor'], 'page' => max( 1, $p['page'] - 1 ) ) ) ) . '">' . esc_html( $label ) . '</a>';
+			echo '<a class="ui tiny button vwpm-action" data-catalog-link rel="prev" href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => $result['previous_cursor'], 'page' => max( 1, $p['page'] - 1 ) ) ) ) . '">' . esc_html( $label ) . '</a>';
 		}
 		echo '<span aria-current="page">' . esc_html__( 'Included with subscriptions', 'paid-membership' ) . '</span>';
 		if ( $result['next_cursor'] ) {
 			$label = true === $result['has_next'] ? __( 'Next', 'paid-membership' ) : __( 'Check older items', 'paid-membership' );
-			echo '<a class="vwpm-action" data-catalog-link' . ( true === $result['has_next'] ? ' rel="next"' : '' ) . ' href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => $result['next_cursor'], 'page' => $p['page'] + 1 ) ) ) . '">' . esc_html( $label ) . '</a>';
+			echo '<a class="ui tiny button vwpm-action" data-catalog-link' . ( true === $result['has_next'] ? ' rel="next"' : '' ) . ' href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => $result['next_cursor'], 'page' => $p['page'] + 1 ) ) ) . '">' . esc_html( $label ) . '</a>';
 		}
-		if ( $result['continue_cursor'] ) { echo '<a class="vwpm-action" data-catalog-link data-library-continue href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => $result['continue_cursor'], 'page' => $p['page'] ) ) ) . '">' . esc_html__( 'Continue checking', 'paid-membership' ) . '</a>'; }
-		echo '<a class="vwpm-action" data-catalog-link href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => '', 'page' => 1 ) ) ) . '">' . esc_html__( 'Start again', 'paid-membership' ) . '</a></nav>';
+		if ( $result['continue_cursor'] ) { echo '<a class="ui tiny button vwpm-action" data-catalog-link data-library-continue href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => $result['continue_cursor'], 'page' => $p['page'] ) ) ) . '">' . esc_html__( 'Continue checking', 'paid-membership' ) . '</a>'; }
+		echo '<a class="ui tiny button vwpm-action" data-catalog-link href="' . esc_url( Content_Catalog::link( $base, $p, array( 'cursor' => '', 'page' => 1 ) ) ) . '">' . esc_html__( 'Start again', 'paid-membership' ) . '</a></nav>';
 	}
 }
