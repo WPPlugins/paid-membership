@@ -180,6 +180,7 @@ final class Recorder_Draft {
 	private static function shell( $html, $response = 200 ) {
 		Content_Workspace::private_headers();
 		$html .= self::setup_links();
+		if ( current_user_can( 'manage_options' ) ) { $html .= '<p><a href="' . esc_url( Recorder_Recovery::url() ) . '">' . esc_html__( 'Review retained draft attempts', 'paid-membership' ) . '</a></p>'; }
 		wp_die( $html, esc_html__( 'Review recorded audio', 'paid-membership' ), array( 'response' => $response ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Only locally escaped review markup reaches the native shell.
 	}
 

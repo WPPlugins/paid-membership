@@ -43,6 +43,7 @@ Catalog summaries are discovery information, not permission to consume the under
 * Audio-aware downloads: verified local audio can show duration, format and size in catalogs and item pages. Refresh existing downloads from their audio settings; catalog reads do not analyze the full file.
 * Approved public audio samples: select a separate audio attachment up to 60 seconds and 8 MiB, then explicitly approve publication. Native click-to-play controls use preload="none"; playing another sample pauses the first. Samples never substitute the paid original. Turning approval off stops new listing use; shared or cached copies may remain public.
 * Recorded audio drafts: review an eligible accepted recording from your recorder page, creator studio or Media Library, then explicitly create an unpublished, unpriced download draft. The original is retained and repeated creation requests resume the same draft. Existing comment, activity or post-associated recordings keep their original workflow.
+* Recorded draft recovery: administrators can review retained attempts under MicroPayments > Draft recovery. When exactly one existing draft, its creator, accepted recording and separate audio copy can be verified, preview and explicitly reconnect its receipt. Recovery creates no content or copies, changes no offers or access, and removes no media. Missing, changed, published, trashed or ambiguous drafts remain retained for manual review.
 
 * Offer access to individual content items, creator subscription tiers, or site membership roles.
 * Configure creator tiers with their own label, description, price and duration. Where configured, a content item can have both subscription access and a separate item price.
@@ -249,8 +250,14 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 12. Creator setup previews the selected mode, presentation and missing pages before applying changes.
 13. Audio download cards show verified metadata and separately approved click-to-play promotional samples.
 14. An accepted recording is explicitly reviewed before creating an unpublished, unpriced download draft.
+15. An administrator reviews a retained recorder attempt and its verified existing draft before explicitly reconnecting the receipt.
 
 == Changelog ==
+
+= 4.3.1 =
+* Added a site-local administrator screen to review retained recorder-to-download draft attempts, with bounded pagination and a selected review before confirmation.
+* Added explicit reconciliation of a verified existing draft after an interrupted receipt update. Current object permissions, accepted ownership, matching audio and a fresh preview are required. No replacement draft, copy, publication, price or access grant is created.
+* Retain ambiguous attempts and all original/copy files; do not automatically retry or reset them.
 
 = 4.3.0 =
 * Added a resumable single-/multi-creator setup wizard with concrete page previews, stale-change protection and non-destructive latest-change undo.
@@ -409,6 +416,9 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 * Original release
 
 == Upgrade Notice ==
+
+= 4.3.1 =
+Administrators can review retained recording attempts and reconnect a verified existing draft. Recovery retains media and offers and does not create replacement content or automatically retry interrupted copies.
 
 = 4.3.0 =
 Review creator setup before applying. Audio samples require separate public approval; existing purchases, access, settings and recordings are retained. Recorder format allowances and provider setup remain administrator choices.
