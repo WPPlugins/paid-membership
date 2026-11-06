@@ -68,11 +68,12 @@ final class Recorder_Draft {
 	}
 
 	/** No source is moved, removed, published or priced. One durable claim prevents duplicate retries. */
-	public static function create( $attachment_id, $title, $description, $nonce, $confirmed ) {
+	public static function create( $attachment_id, $title, $description, $nonce, $confirmed, $creator_context = null ) {
 		$id = self::id( $attachment_id );
 		if ( ! $id || ! is_string( $nonce ) || ! wp_verify_nonce( $nonce, 'vwpm_recorder_draft_' . $id ) || true !== $confirmed || ! is_string( $title ) || ! is_string( $description ) || strlen( $title ) > 600 || strlen( $description ) > 12000 ) { return self::error(); }
 		$review = self::review( $id );
 		if ( is_wp_error( $review ) ) { return $review; }
+		if ( null !== $creator_context && ! Creator_Media::context( $id, $creator_context ) ) { return self::error(); }
 		$existing = self::existing( $review );
 		if ( null !== $existing ) { return $existing; }
 		$title = sanitize_text_field( $title );
@@ -93,7 +94,9 @@ final class Recorder_Draft {
 			$claim['state'] = 'interrupted'; update_option( $review['receipt_key'], $claim, false );
 			return self::error( __( 'The audio copy could not be confirmed. The original is retained; ask an administrator to review this attempt.', 'paid-membership' ) );
 		}
-		$post_id = wp_insert_post( array( 'post_type' => $options['custom_post'], 'post_status' => 'draft', 'post_title' => $title, 'post_author' => get_current_user_id(), 'post_content' => sanitize_textarea_field( $description ), 'meta_input' => array( 'download-source-file' => $destination, '_vwpm_recorder_attachment' => $id, '_vwpm_recorder_claim' => $claim['token'] ) ), true );
+		$meta = array( 'download-source-file' => $destination, '_vwpm_recorder_attachment' => $id, '_vwpm_recorder_claim' => $claim['token'] );
+		if ( is_array( $creator_context ) ) { $meta['_vw_creator_media_token'] = $creator_context['token']; $meta['_vw_creator_media_attachment'] = $id; $meta['_vw_creator_media_publish_mode'] = $creator_context['publish_mode']; $meta['_vw_creator_media_source'] = $creator_context['source']; }
+		$post_id = wp_insert_post( array( 'post_type' => $options['custom_post'], 'post_status' => 'draft', 'post_title' => $title, 'post_author' => get_current_user_id(), 'post_content' => sanitize_textarea_field( $description ), 'meta_input' => $meta ), true );
 		if ( is_wp_error( $post_id ) || ! $post_id ) {
 			$claim['state'] = 'interrupted'; update_option( $review['receipt_key'], $claim, false );
 			return self::error( __( 'The draft could not be confirmed. The original and attempt receipt are retained for administrator review.', 'paid-membership' ) );

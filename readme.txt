@@ -21,6 +21,14 @@ Build a digital content storefront for one creator or a community of creators. M
 
 Use Styled tiles, Cards, List, Creator feed and Justified presentations for public catalogs and signed-in workspaces. Included with subscriptions shows supported content currently included by the signed-in buyer's MicroPayments creator subscriptions, separately from purchase records and completed orders. One creator and multiple creators use the same features. The plugin works with other WordPress themes; FansPaysite is an optional companion theme.
 
+= Quick setup and shared media creation =
+
+Open Creator setup for single-creator or multi-creator presentation, a concrete page preview and quick listing settings. Review-first and Fast testing presets fill the form; Preview then Save applies only the reviewed settings. Existing pages, roles, wallet and payment settings are retained.
+
+With the optional Media Capture plugin active, the Create content page combines uploads with video, audio, webcam photos and screenshots. Choose Video Share VOD for video, Picture Gallery for images or MicroPayments for audio downloads when those destinations are enabled and your account is allowed to create that content. Documents and other downloads retain the native content-upload form. Each content plugin also works independently.
+
+New audio in this shared workflow is saved as a draft by default, with the original retained in Media Library and a separate managed audio copy. An administrator can select direct publishing for testing or a reviewed site policy; the creator still needs native publication permission. The first attempt retains its selected destination and review mode. Retrying checks the saved item and does not automatically create or publish another copy. Prices, samples, subscriptions and access remain separate explicit choices in the native editor. Public audio samples still need their own approval.
+
 = Included catalog and workspace options =
 
 * Public storefront: server-rendered content listings with title, featured preview, creator, media type, video duration, rating summary when available, and current offer information.
@@ -251,8 +259,14 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 13. Audio download cards show verified metadata and separately approved click-to-play promotional samples.
 14. An accepted recording is explicitly reviewed before creating an unpublished, unpriced download draft.
 15. An administrator reviews a retained recorder attempt and its verified existing draft before explicitly reconnecting the receipt.
+16. Capture and listing quick setup with reviewed presets, native publication permissions and advanced integration links.
 
 == Changelog ==
+
+= 4.4.0 =
+* Add a shared Create content workspace with optional Media Capture, Video Share VOD and Picture Gallery destinations, alongside native document uploads.
+* Add reviewed quick setup presets and separate review/direct publication settings for new unified-workflow audio. Preserve native creator and publication permissions.
+* Retain original media, create draft-first audio copies and resolve existing destinations on retries without changing prices, purchases, subscriptions or access.
 
 = 4.3.1 =
 * Added a site-local administrator screen to review retained recorder-to-download draft attempts, with bounded pagination and a selected review before confirmation.
@@ -416,6 +430,9 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 * Original release
 
 == Upgrade Notice ==
+
+= 4.4.0 =
+New shared media creation is review-first. Direct publication requires an explicit administrator setting and native creator permission. Review quick setup before saving; existing content, commerce and access are retained.
 
 = 4.3.1 =
 Administrators can review retained recording attempts and reconnect a verified existing draft. Recovery retains media and offers and does not create replacement content or automatically retry interrupted copies.

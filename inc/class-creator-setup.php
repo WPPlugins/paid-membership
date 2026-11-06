@@ -60,6 +60,7 @@ final class Creator_Setup {
 			'p_videowhisper_provider_subscriptions' => array( 'p_videowhisper_provider_subscriptions', __( 'Setup Subscriptions', 'paid-membership' ), '[videowhisper_provider_subscriptions]' ),
 		);
 		if ( shortcode_exists( 'videowhisper_recorder' ) ) { $pages['p_videowhisper_provider_record'] = array( 'p_videowhisper_provider_record', __( 'Add Recording', 'paid-membership' ), '[videowhisper_recorder][videowhisper_recorder_drafts]' ); }
+		if ( shortcode_exists( 'videowhisper_creator_media' ) ) { $pages['p_videowhisper_creator_media'] = array( 'p_videowhisper_creator_media', __( 'Create content', 'paid-membership' ), '[videowhisper_create_content]' ); }
 		return $pages;
 	}
 	private static function page_digest( $page ) {
@@ -271,6 +272,7 @@ final class Creator_Setup {
 		echo '<div class="wrap"><h1>' . esc_html__( 'Creator site setup', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Choose a creator presentation, review the exact changes, then apply them. You can leave and resume the preview.', 'paid-membership' ) . '</p>';
 		if ( null !== $result ) { echo '<div class="notice ' . ( is_wp_error( $result ) ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( is_wp_error( $result ) ? $result->get_error_message() : __( 'The setup action is complete. Review the resulting pages and prerequisites below.', 'paid-membership' ) ) . '</p></div>'; }
 		if ( $plan ) { self::preview( $plan ); }
+		Creator_Onboarding::section();
 		self::form( $choices ); self::next_steps(); echo '</div>';
 	}
 	private static function form( $choices ) {

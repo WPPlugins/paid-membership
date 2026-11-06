@@ -97,6 +97,7 @@ final class Content_Workspace {
 		}
 		if ( $creator ) { echo '<a href="' . esc_url( Content_Catalog::link( $base, $p, array( 'layout' => 'legacy' ) ) ) . '">' . esc_html__( 'Bulk management and announcements', 'paid-membership' ) . '</a>'; }
 		if ( $creator ) { echo Recorder_Draft::workspace_link( $options ); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped, owner-policy checked link.
+		if ( $creator ) { echo wp_kses( Creator_Media::workspace_link(), array( 'a' => array( 'class' => true, 'href' => true ) ) ); }
 		echo '</nav></header>';
 	}
 

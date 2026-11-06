@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.3.1\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-05T22:16:22+00:00\n"
+"POT-Creation-Date: 2026-11-06T10:21:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -351,7 +351,7 @@ msgstr ""
 #: inc/class-content-catalog.php:312
 #: inc/class-content-catalog.php:339
 #: inc/class-subscription-library.php:268
-#: paid-membership.php:1033
+#: paid-membership.php:1035
 msgid "Previous"
 msgstr ""
 
@@ -359,7 +359,7 @@ msgstr ""
 #: inc/class-content-catalog.php:315
 #: inc/class-content-catalog.php:342
 #: inc/class-subscription-library.php:273
-#: paid-membership.php:1040
+#: paid-membership.php:1042
 msgid "Next"
 msgstr ""
 
@@ -412,7 +412,7 @@ msgstr ""
 #: inc/class-content-cards.php:159
 #: inc/class-content-catalog.php:387
 #: inc/shortcodes.php:3773
-#: paid-membership.php:2279
+#: paid-membership.php:2281
 msgid "Edit"
 msgstr ""
 
@@ -437,7 +437,7 @@ msgid "Popular"
 msgstr ""
 
 #: inc/class-content-catalog.php:249
-#: paid-membership.php:895
+#: paid-membership.php:897
 msgid "All"
 msgstr ""
 
@@ -450,22 +450,22 @@ msgid "Added Recently"
 msgstr ""
 
 #: inc/class-content-catalog.php:252
-#: paid-membership.php:915
+#: paid-membership.php:917
 msgid "Random"
 msgstr ""
 
 #: inc/class-content-catalog.php:253
-#: paid-membership.php:910
+#: paid-membership.php:912
 msgid "Rating"
 msgstr ""
 
 #: inc/class-content-catalog.php:253
-#: paid-membership.php:911
+#: paid-membership.php:913
 msgid "Ratings Number"
 msgstr ""
 
 #: inc/class-content-catalog.php:253
-#: paid-membership.php:912
+#: paid-membership.php:914
 msgid "Rate Popularity"
 msgstr ""
 
@@ -494,8 +494,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:289
 #: inc/class-content-catalog.php:293
-#: paid-membership.php:670
-#: paid-membership.php:904
+#: paid-membership.php:672
+#: paid-membership.php:906
 msgid "Order By"
 msgstr ""
 
@@ -509,19 +509,19 @@ msgstr ""
 #: inc/shortcodes.php:493
 #: inc/shortcodes.php:643
 #: inc/shortcodes.php:4608
-#: paid-membership.php:924
+#: paid-membership.php:926
 msgid "Tags"
 msgstr ""
 
 #: inc/class-content-catalog.php:300
 #: inc/shortcodes.php:1991
 #: inc/shortcodes.php:1992
-#: paid-membership.php:929
+#: paid-membership.php:931
 msgid "Name"
 msgstr ""
 
 #: inc/class-content-catalog.php:305
-#: paid-membership.php:938
+#: paid-membership.php:940
 msgid "Search"
 msgstr ""
 
@@ -542,18 +542,21 @@ msgid "Page %1$d"
 msgstr ""
 
 #: inc/class-content-catalog.php:326
-#: inc/class-creator-setup.php:227
+#: inc/class-creator-onboarding.php:127
+#: inc/class-creator-setup.php:228
 msgid "Styled tiles"
 msgstr ""
 
 #: inc/class-content-catalog.php:326
-#: inc/class-creator-setup.php:227
+#: inc/class-creator-onboarding.php:127
+#: inc/class-creator-setup.php:228
 #: inc/options.php:1283
 msgid "Cards"
 msgstr ""
 
 #: inc/class-content-catalog.php:326
-#: inc/class-creator-setup.php:227
+#: inc/class-creator-onboarding.php:127
+#: inc/class-creator-setup.php:228
 #: inc/options.php:1283
 #: inc/shortcodes.php:4593
 #: inc/shortcodes.php:4597
@@ -561,13 +564,15 @@ msgid "List"
 msgstr ""
 
 #: inc/class-content-catalog.php:326
-#: inc/class-creator-setup.php:227
+#: inc/class-creator-onboarding.php:127
+#: inc/class-creator-setup.php:228
 #: inc/options.php:1283
 msgid "Creator feed"
 msgstr ""
 
 #: inc/class-content-catalog.php:326
-#: inc/class-creator-setup.php:227
+#: inc/class-creator-onboarding.php:127
+#: inc/class-creator-setup.php:228
 #: inc/options.php:1283
 msgid "Justified"
 msgstr ""
@@ -616,21 +621,21 @@ msgstr ""
 #: inc/shortcodes.php:5266
 #: inc/shortcodes.php:5382
 #: inc/shortcodes.php:5505
-#: paid-membership.php:2378
-#: paid-membership.php:2535
-#: paid-membership.php:2601
+#: paid-membership.php:2380
+#: paid-membership.php:2537
+#: paid-membership.php:2603
 msgid "Login"
 msgstr ""
 
 #: inc/class-content-workspace.php:85
 #: inc/class-content-workspace.php:93
 #: inc/class-creator-setup.php:55
-#: inc/class-creator-setup.php:200
+#: inc/class-creator-setup.php:201
 msgid "My content studio"
 msgstr ""
 
 #: inc/class-content-workspace.php:85
-#: inc/class-content-workspace.php:173
+#: inc/class-content-workspace.php:174
 #: inc/class-subscription-library.php:249
 #: inc/class-subscription-library.php:271
 msgid "Included with subscriptions"
@@ -639,7 +644,7 @@ msgstr ""
 #: inc/class-content-workspace.php:85
 #: inc/class-content-workspace.php:90
 #: inc/class-creator-setup.php:54
-#: inc/class-creator-setup.php:199
+#: inc/class-creator-setup.php:200
 msgid "My purchases"
 msgstr ""
 
@@ -664,17 +669,18 @@ msgid "Workspace navigation"
 msgstr ""
 
 #: inc/class-content-workspace.php:89
-#: inc/class-creator-setup.php:199
+#: inc/class-creator-setup.php:200
 msgid "Browse content"
 msgstr ""
 
 #: inc/class-content-workspace.php:91
 #: inc/class-creator-setup.php:59
-#: inc/class-creator-setup.php:199
+#: inc/class-creator-setup.php:200
 msgid "My subscriptions"
 msgstr ""
 
 #: inc/class-content-workspace.php:94
+#: inc/class-creator-media.php:69
 #: inc/class-creator-setup.php:56
 msgid "Upload content"
 msgstr ""
@@ -701,80 +707,260 @@ msgstr ""
 msgid "Bulk management and announcements"
 msgstr ""
 
-#: inc/class-content-workspace.php:104
+#: inc/class-content-workspace.php:105
 msgid "Lifetime purchase record"
 msgstr ""
 
-#: inc/class-content-workspace.php:105
+#: inc/class-content-workspace.php:106
 msgid "Purchase period ended"
 msgstr ""
 
 #. translators: %1$s: recorded purchase expiry date; the item page determines current access.
-#: inc/class-content-workspace.php:107
+#: inc/class-content-workspace.php:108
 #, php-format
 msgid "Purchase recorded until %1$s"
 msgstr ""
 
-#: inc/class-content-workspace.php:111
+#: inc/class-content-workspace.php:112
 #: inc/class-recorder-recovery.php:137
 msgid "Unavailable"
 msgstr ""
 
-#: inc/class-content-workspace.php:111
-#: inc/class-content-workspace.php:150
+#: inc/class-content-workspace.php:112
+#: inc/class-content-workspace.php:151
 #: inc/shortcodes.php:5289
 #: inc/shortcodes.php:5312
 msgid "Unavailable content"
 msgstr ""
 
-#: inc/class-content-workspace.php:111
+#: inc/class-content-workspace.php:112
 msgid "This item is no longer listed. Your purchase record is retained."
 msgstr ""
 
-#: inc/class-content-workspace.php:130
+#: inc/class-content-workspace.php:131
 msgid "No purchases on this page. Explore content or return to an earlier page."
 msgstr ""
 
-#: inc/class-content-workspace.php:135
+#: inc/class-content-workspace.php:136
 msgid "Order history is unavailable while WooCommerce is inactive."
 msgstr ""
 
-#: inc/class-content-workspace.php:138
+#: inc/class-content-workspace.php:139
 msgid "Order history could not be loaded. Please try again."
 msgstr ""
 
 #. translators: %1$s: the current buyer's order number.
-#: inc/class-content-workspace.php:144
+#: inc/class-content-workspace.php:145
 #, php-format
 msgid "Order %1$s"
 msgstr ""
 
-#: inc/class-content-workspace.php:145
+#: inc/class-content-workspace.php:146
 msgid "Completed order"
 msgstr ""
 
-#: inc/class-content-workspace.php:155
+#: inc/class-content-workspace.php:156
 msgid "View order"
 msgstr ""
 
-#: inc/class-content-workspace.php:158
+#: inc/class-content-workspace.php:159
 msgid "No completed orders on this page."
 msgstr ""
 
-#: inc/class-content-workspace.php:170
+#: inc/class-content-workspace.php:171
 msgid "Buyer workspace views"
 msgstr ""
 
-#: inc/class-content-workspace.php:171
+#: inc/class-content-workspace.php:172
 msgid "Content purchases"
 msgstr ""
 
-#: inc/class-content-workspace.php:172
+#: inc/class-content-workspace.php:173
 msgid "Completed orders"
 msgstr ""
 
+#: inc/class-creator-media.php:11
+msgid "This audio is unavailable for the selected content workflow. Existing media and attempts are retained."
+msgstr ""
+
+#: inc/class-creator-media.php:16
+msgid "Audio download"
+msgstr ""
+
+#: inc/class-creator-media.php:47
+msgid "Your audio draft is retained for review. This account or publication setting does not permit direct publication."
+msgstr ""
+
+#: inc/class-creator-media.php:57
+#: inc/class-creator-setup.php:63
+msgid "Create content"
+msgstr ""
+
+#: inc/class-creator-media.php:61
+msgid "Sign in with a creator account allowed to add downloads to use this workspace."
+msgstr ""
+
+#: inc/class-creator-media.php:65
+msgid "Upload documents or other content"
+msgstr ""
+
+#: inc/class-creator-media.php:68
+msgid "Enable the optional Media Capture plugin for the combined upload and recording workspace. Existing content upload and editing remain available."
+msgstr ""
+
+#: inc/class-creator-media.php:70
+msgid "Review the optional Media Capture integration"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:40
+#: inc/class-creator-onboarding.php:111
+msgid "You cannot change creator quick setup."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:41
+msgid "The quick setup request is unavailable. Preview your choices again."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:42
+msgid "Settings changed after this preview. Preview the current choices again before saving."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:43
+msgid "The current settings need administrator review before quick setup can continue."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:124
+msgid "New audio publication"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:124
+#: inc/options.php:1284
+msgid "Public catalog layout"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:124
+#: inc/options.php:1284
+msgid "Buyer and creator workspace layout"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:124
+#: inc/options.php:1289
+msgid "Show frontend layout selector"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:128
+msgid "Review before publishing"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:128
+msgid "Publish directly when permitted"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:128
+msgid "Hidden"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:128
+msgid "Visible"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:139
+msgid "Capture and listing quick setup"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:143
+msgid "Reviewed quick setup saved."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:149
+msgid "Review quick setup changes"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:149
+msgctxt "setup comparison column"
+msgid "Setting"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:149
+msgctxt "setup comparison column"
+msgid "Current"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:149
+msgctxt "setup comparison column"
+msgid "Selected"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:154
+msgid "Save reviewed quick setup"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:156
+msgid "Publication mode applies only to new audio from the unified creator-media workflow. Review is the default. Direct publication still requires the creator’s existing native and configured publishing permissions. Existing drafts, uploads, purchases and access rules remain unchanged."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:158
+msgid "Presets fill these fields only. Preview the changes before saving."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:159
+msgid "Review-first"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:159
+msgid "Fast testing"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:160
+msgid "Fast testing selects direct publication and visible layout choices. It does not change roles, prices, wallets or existing content."
+msgstr ""
+
+#: inc/class-creator-onboarding.php:163
+msgid "Preview quick setup"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:169
+msgid "Optional integrations and advanced settings"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:169
+msgid "MicroPayments works independently. These links do not install plugins, activate them or create accounts."
+msgstr ""
+
+#. translators: %1$s: optional plugin name; %2$s: current active or inactive status.
+#: inc/class-creator-onboarding.php:174
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %1$s: optional plugin name; %2$s: current active or inactive status.
+#: inc/class-creator-onboarding.php:174
+msgid "Active setup"
+msgstr ""
+
+#. translators: %1$s: optional plugin name; %2$s: current active or inactive status.
+#: inc/class-creator-onboarding.php:174
+msgid "Not active"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:178
+msgid "Audio formats and download storage"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:178
+msgid "Sharing and publishing permissions"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:178
+msgid "Wallet and billing settings"
+msgstr ""
+
+#: inc/class-creator-onboarding.php:178
+msgid "Listing controls"
+msgstr ""
+
 #: inc/class-creator-setup.php:12
-#: inc/class-creator-setup.php:271
+#: inc/class-creator-setup.php:272
 #: inc/options.php:1184
 msgid "Creator site setup"
 msgstr ""
@@ -818,283 +1004,283 @@ msgstr ""
 msgid "Add Recording"
 msgstr ""
 
-#: inc/class-creator-setup.php:70
-#: inc/class-creator-setup.php:251
+#: inc/class-creator-setup.php:71
+#: inc/class-creator-setup.php:252
 msgid "You cannot manage creator site setup."
 msgstr ""
 
-#: inc/class-creator-setup.php:75
+#: inc/class-creator-setup.php:76
 msgid "Your account cannot create and publish setup pages."
 msgstr ""
 
-#: inc/class-creator-setup.php:80
+#: inc/class-creator-setup.php:81
 msgid "A configured page is missing or unavailable. Review the Pages settings before setup continues."
 msgstr ""
 
-#: inc/class-creator-setup.php:83
+#: inc/class-creator-setup.php:84
 msgid "Several setup pages match this task. Review them in Pages before continuing."
 msgstr ""
 
-#: inc/class-creator-setup.php:86
+#: inc/class-creator-setup.php:87
 msgid "A retained setup page has changed. Review it in Pages instead of replacing it."
 msgstr ""
 
-#: inc/class-creator-setup.php:105
+#: inc/class-creator-setup.php:106
 msgid "The setup request is not authorized. Review the preview and try again."
 msgstr ""
 
-#: inc/class-creator-setup.php:107
-#: inc/class-creator-setup.php:155
+#: inc/class-creator-setup.php:108
+#: inc/class-creator-setup.php:156
 msgid "Another setup operation is in progress. If it was interrupted, ask an administrator to review the setup lock."
 msgstr ""
 
-#: inc/class-creator-setup.php:111
+#: inc/class-creator-setup.php:112
 msgid "Settings or pages changed after the preview. Review a fresh preview before saving."
 msgstr ""
 
-#: inc/class-creator-setup.php:119
+#: inc/class-creator-setup.php:120
 msgid "A setup page could not be created. Completed draft pages are retained so setup can resume."
 msgstr ""
 
-#: inc/class-creator-setup.php:135
+#: inc/class-creator-setup.php:136
 msgid "Settings changed while setup was saving. Draft pages were retained; review a fresh preview to resume."
 msgstr ""
 
-#: inc/class-creator-setup.php:153
+#: inc/class-creator-setup.php:154
 msgid "The undo request is not authorized."
 msgstr ""
 
-#: inc/class-creator-setup.php:161
+#: inc/class-creator-setup.php:162
 msgid "There is no matching setup change to undo."
 msgstr ""
 
-#: inc/class-creator-setup.php:162
+#: inc/class-creator-setup.php:163
 msgid "A setup field was edited later. Keep that edit and review the settings manually instead of overwriting it."
 msgstr ""
 
-#: inc/class-creator-setup.php:167
+#: inc/class-creator-setup.php:168
 msgid "Settings changed during undo. Review them and try again."
 msgstr ""
 
-#: inc/class-creator-setup.php:202
+#: inc/class-creator-setup.php:203
 msgid "Creator site navigation"
 msgstr ""
 
-#: inc/class-creator-setup.php:206
+#: inc/class-creator-setup.php:207
 msgid "Creator site setup is not active."
 msgstr ""
 
-#: inc/class-creator-setup.php:208
+#: inc/class-creator-setup.php:209
 msgid "Discover creators and content"
 msgstr ""
 
-#: inc/class-creator-setup.php:211
+#: inc/class-creator-setup.php:212
 msgid "This creator page is unavailable. Existing purchases remain in your purchase library."
 msgstr ""
 
-#: inc/class-creator-setup.php:225
+#: inc/class-creator-setup.php:226
 msgid "Creator mode"
 msgstr ""
 
-#: inc/class-creator-setup.php:225
+#: inc/class-creator-setup.php:226
 msgid "Single creator"
 msgstr ""
 
-#: inc/class-creator-setup.php:225
+#: inc/class-creator-setup.php:226
 msgid "Multiple creators"
 msgstr ""
 
-#: inc/class-creator-setup.php:226
+#: inc/class-creator-setup.php:227
 msgid "Content emphasis"
 msgstr ""
 
-#: inc/class-creator-setup.php:226
+#: inc/class-creator-setup.php:227
 msgid "All enabled content"
 msgstr ""
 
-#: inc/class-creator-setup.php:226
+#: inc/class-creator-setup.php:227
 #: inc/shortcodes.php:4911
 msgid "Videos"
 msgstr ""
 
-#: inc/class-creator-setup.php:226
+#: inc/class-creator-setup.php:227
 #: inc/shortcodes.php:4916
 msgid "Pictures"
 msgstr ""
 
-#: inc/class-creator-setup.php:226
+#: inc/class-creator-setup.php:227
 msgid "Downloads and audio"
 msgstr ""
 
-#: inc/class-creator-setup.php:227
+#: inc/class-creator-setup.php:228
 msgid "Home catalog layout"
 msgstr ""
 
-#: inc/class-creator-setup.php:231
+#: inc/class-creator-setup.php:232
 msgid "Review before applying"
 msgstr ""
 
-#: inc/class-creator-setup.php:231
+#: inc/class-creator-setup.php:232
 msgid "Only the creator-home presentation and the page references listed here will change. The site homepage, menus, permissions and payment settings stay as configured."
 msgstr ""
 
-#: inc/class-creator-setup.php:234
+#: inc/class-creator-setup.php:235
 msgid "Not configured"
 msgstr ""
 
 #. translators: %1$s: previous setting label; %2$s: proposed setting label.
-#: inc/class-creator-setup.php:236
+#: inc/class-creator-setup.php:237
 #, php-format
 msgid "Previous: %1$s. Proposed: %2$s."
 msgstr ""
 
-#: inc/class-creator-setup.php:239
+#: inc/class-creator-setup.php:240
 msgid "Featured creator"
 msgstr ""
 
-#: inc/class-creator-setup.php:240
+#: inc/class-creator-setup.php:241
 msgid "Show layout selector"
 msgstr ""
 
-#: inc/class-creator-setup.php:240
+#: inc/class-creator-setup.php:241
 msgid "Yes"
 msgstr ""
 
-#: inc/class-creator-setup.php:240
+#: inc/class-creator-setup.php:241
 msgid "No"
 msgstr ""
 
-#: inc/class-creator-setup.php:240
-#: paid-membership.php:1036
+#: inc/class-creator-setup.php:241
+#: paid-membership.php:1038
 msgid "Page"
 msgstr ""
 
-#: inc/class-creator-setup.php:240
+#: inc/class-creator-setup.php:241
 msgid "Change"
 msgstr ""
 
-#: inc/class-creator-setup.php:241
+#: inc/class-creator-setup.php:242
 msgid "Keep existing page and content"
 msgstr ""
 
-#: inc/class-creator-setup.php:241
+#: inc/class-creator-setup.php:242
 msgid "Create and publish this shortcode page"
 msgstr ""
 
-#: inc/class-creator-setup.php:241
+#: inc/class-creator-setup.php:242
 msgid "Resume retained draft and publish it"
 msgstr ""
 
-#: inc/class-creator-setup.php:241
+#: inc/class-creator-setup.php:242
 msgid "Leave this page unconfigured"
 msgstr ""
 
-#: inc/class-creator-setup.php:247
+#: inc/class-creator-setup.php:248
 msgid "Undo restores the previous setup fields. Created pages are retained; unedited pages return to draft only when no later assignment or custom block navigation needs to be preserved. Only the latest setup change can be undone."
 msgstr ""
 
-#: inc/class-creator-setup.php:248
+#: inc/class-creator-setup.php:249
 msgid "Apply reviewed setup"
 msgstr ""
 
-#: inc/class-creator-setup.php:268
+#: inc/class-creator-setup.php:269
 msgid "The setup form expired. Review your choices and try again."
 msgstr ""
 
-#: inc/class-creator-setup.php:271
+#: inc/class-creator-setup.php:272
 msgid "Choose a creator presentation, review the exact changes, then apply them. You can leave and resume the preview."
 msgstr ""
 
-#: inc/class-creator-setup.php:272
+#: inc/class-creator-setup.php:273
 msgid "The setup action is complete. Review the resulting pages and prerequisites below."
 msgstr ""
 
-#: inc/class-creator-setup.php:277
+#: inc/class-creator-setup.php:279
 msgid "Choose presentation"
 msgstr ""
 
-#: inc/class-creator-setup.php:283
+#: inc/class-creator-setup.php:285
 msgid "Existing creator for single-creator mode"
 msgstr ""
 
-#: inc/class-creator-setup.php:283
+#: inc/class-creator-setup.php:285
 msgid "Select a creator"
 msgstr ""
 
 #. translators: %1$s: public creator name; %2$d: existing user ID.
-#: inc/class-creator-setup.php:289
+#: inc/class-creator-setup.php:291
 #, php-format
 msgid "%1$s (ID %2$d)"
 msgstr ""
 
-#: inc/class-creator-setup.php:292
+#: inc/class-creator-setup.php:294
 msgid "Choose a creator outside this list"
 msgstr ""
 
-#: inc/class-creator-setup.php:292
+#: inc/class-creator-setup.php:294
 msgid "The list shows up to 200 site members and the saved creator. Enter another existing creator ID if needed."
 msgstr ""
 
-#: inc/class-creator-setup.php:292
+#: inc/class-creator-setup.php:294
 msgid "Existing creator ID"
 msgstr ""
 
-#: inc/class-creator-setup.php:293
+#: inc/class-creator-setup.php:295
 msgid "Show layout choices on the creator home"
 msgstr ""
 
-#: inc/class-creator-setup.php:293
+#: inc/class-creator-setup.php:295
 msgid "Create missing pages and publish the listed shortcode pages"
 msgstr ""
 
-#: inc/class-creator-setup.php:294
+#: inc/class-creator-setup.php:296
 msgid "Preview changes"
 msgstr ""
 
-#: inc/class-creator-setup.php:296
+#: inc/class-creator-setup.php:298
 msgid "Skip setup"
 msgstr ""
 
-#: inc/class-creator-setup.php:301
-#: inc/class-creator-setup.php:302
+#: inc/class-creator-setup.php:303
+#: inc/class-creator-setup.php:304
 msgid "Undo latest setup"
 msgstr ""
 
-#: inc/class-creator-setup.php:301
+#: inc/class-creator-setup.php:303
 msgid "Restore previous setup fields. Created pages, later page assignments and page edits are retained. Later edits to a setup field block undo so they can be reviewed."
 msgstr ""
 
-#: inc/class-creator-setup.php:304
+#: inc/class-creator-setup.php:306
 msgid "Complete your creator journey"
 msgstr ""
 
-#: inc/class-creator-setup.php:304
+#: inc/class-creator-setup.php:306
 msgid "Existing publishing and seller approval rules still apply. Review creator permissions, content types, wallet/provider configuration and the initial offer before inviting buyers. Setup does not create prices or enable payments."
 msgstr ""
 
-#: inc/class-creator-setup.php:305
+#: inc/class-creator-setup.php:307
 msgid "Review content and creator settings"
 msgstr ""
 
-#: inc/class-creator-setup.php:305
+#: inc/class-creator-setup.php:307
 msgid "Review pages"
 msgstr ""
 
-#: inc/class-creator-setup.php:305
+#: inc/class-creator-setup.php:307
 msgid "Review wallet setup"
 msgstr ""
 
-#: inc/class-creator-setup.php:305
-#: inc/class-recorder-draft.php:177
+#: inc/class-creator-setup.php:307
+#: inc/class-recorder-draft.php:180
 msgid "Review audio formats and download storage"
 msgstr ""
 
-#: inc/class-creator-setup.php:305
-#: inc/class-recorder-draft.php:177
+#: inc/class-creator-setup.php:307
+#: inc/class-recorder-draft.php:180
 msgid "Review download-sharing permissions"
 msgstr ""
 
-#: inc/class-creator-setup.php:305
+#: inc/class-creator-setup.php:307
 msgid "Choose the site homepage"
 msgstr ""
 
@@ -1138,126 +1324,126 @@ msgstr ""
 msgid "The earlier download is unavailable. Its receipt is retained and no replacement draft was created."
 msgstr ""
 
-#: inc/class-recorder-draft.php:79
+#: inc/class-recorder-draft.php:80
 msgid "Enter a title before creating the draft."
 msgstr ""
 
-#: inc/class-recorder-draft.php:82
+#: inc/class-recorder-draft.php:83
 msgid "The download storage directory is unavailable. Ask an administrator to review the download settings."
 msgstr ""
 
-#: inc/class-recorder-draft.php:90
-#: inc/class-recorder-draft.php:94
+#: inc/class-recorder-draft.php:91
+#: inc/class-recorder-draft.php:95
 msgid "The audio copy could not be confirmed. The original is retained; ask an administrator to review this attempt."
 msgstr ""
 
-#: inc/class-recorder-draft.php:99
+#: inc/class-recorder-draft.php:102
 msgid "The draft could not be confirmed. The original and attempt receipt are retained for administrator review."
 msgstr ""
 
-#: inc/class-recorder-draft.php:102
+#: inc/class-recorder-draft.php:105
 msgid "The draft receipt needs administrator review. Do not create another copy."
 msgstr ""
 
-#: inc/class-recorder-draft.php:141
-#: inc/class-recorder-draft.php:158
+#: inc/class-recorder-draft.php:144
+#: inc/class-recorder-draft.php:161
 msgid "Recorded audio drafts"
 msgstr ""
 
-#: inc/class-recorder-draft.php:147
+#: inc/class-recorder-draft.php:150
 msgid "Review download draft"
 msgstr ""
 
-#: inc/class-recorder-draft.php:153
-#: inc/class-recorder-draft.php:188
+#: inc/class-recorder-draft.php:156
+#: inc/class-recorder-draft.php:191
 msgid "Sign in with a creator account that can add downloads to review recorded audio."
 msgstr ""
 
-#: inc/class-recorder-draft.php:156
+#: inc/class-recorder-draft.php:159
 msgid "Review this accepted recording as a download draft"
 msgstr ""
 
-#: inc/class-recorder-draft.php:158
+#: inc/class-recorder-draft.php:161
 msgid "Accept an audio recording, then review it here before creating a download draft. Existing recordings and all prices remain unchanged."
 msgstr ""
 
-#: inc/class-recorder-draft.php:167
+#: inc/class-recorder-draft.php:170
 msgid "No eligible accepted audio is shown. Record audio without attaching it to a post, comment or activity, or review its format in the download settings."
 msgstr ""
 
-#: inc/class-recorder-draft.php:170
+#: inc/class-recorder-draft.php:173
 msgid "Record audio"
 msgstr ""
 
-#: inc/class-recorder-draft.php:171
+#: inc/class-recorder-draft.php:174
 msgid "This list shows eligible audio among your latest 16 accepted captures. Older recordings can be reviewed from Media Library."
 msgstr ""
 
-#: inc/class-recorder-draft.php:171
+#: inc/class-recorder-draft.php:174
 msgid "Open Media Library"
 msgstr ""
 
-#: inc/class-recorder-draft.php:172
+#: inc/class-recorder-draft.php:175
 msgid "Refresh accepted recordings"
 msgstr ""
 
-#: inc/class-recorder-draft.php:183
+#: inc/class-recorder-draft.php:186
 msgid "Review retained draft attempts"
 msgstr ""
 
-#: inc/class-recorder-draft.php:184
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:187
+#: inc/class-recorder-draft.php:200
 msgid "Review recorded audio"
 msgstr ""
 
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:200
 msgid "Create an unpublished download draft from a separate copy. The recording remains in Media Library. Review the cover, sample, offer and publishing status in the content editor next."
 msgstr ""
 
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:200
 msgid "The recorder original may already have a public upload URL. Creating a paid draft does not make that original private."
 msgstr ""
 
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:200
 msgid "Draft title"
 msgstr ""
 
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:200
 msgid "Draft description"
 msgstr ""
 
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:200
 msgid "Create this draft with no price or access grant. I will review it before publishing."
 msgstr ""
 
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:200
 msgid "Create download draft"
 msgstr ""
 
-#: inc/class-recorder-draft.php:197
+#: inc/class-recorder-draft.php:200
 #: inc/shortcodes.php:1533
 #: inc/shortcodes.php:1860
 #: inc/shortcodes.php:2251
 msgid "Cancel"
 msgstr ""
 
-#: inc/class-recorder-draft.php:202
+#: inc/class-recorder-draft.php:205
 msgid "Download draft ready"
 msgstr ""
 
-#: inc/class-recorder-draft.php:202
+#: inc/class-recorder-draft.php:205
 msgid "The existing draft is ready for review. No price, purchase or access grant was created. Your recording is retained."
 msgstr ""
 
-#: inc/class-recorder-draft.php:202
+#: inc/class-recorder-draft.php:205
 msgid "Review content and offer"
 msgstr ""
 
-#: inc/class-recorder-draft.php:202
+#: inc/class-recorder-draft.php:205
 msgid "Back to recorded audio"
 msgstr ""
 
-#: inc/class-recorder-draft.php:206
+#: inc/class-recorder-draft.php:209
 msgid "Use the review form to create a draft."
 msgstr ""
 
@@ -1478,7 +1664,7 @@ msgid "Manage Assets"
 msgstr ""
 
 #: inc/options.php:308
-#: paid-membership.php:254
+#: paid-membership.php:256
 msgid "Creator Stats"
 msgstr ""
 
@@ -1531,18 +1717,6 @@ msgstr ""
 
 #: inc/options.php:1283
 msgid "Styled tiles / classic workspace"
-msgstr ""
-
-#: inc/options.php:1284
-msgid "Public catalog layout"
-msgstr ""
-
-#: inc/options.php:1284
-msgid "Buyer and creator workspace layout"
-msgstr ""
-
-#: inc/options.php:1289
-msgid "Show frontend layout selector"
 msgstr ""
 
 #: inc/options.php:1289
@@ -1602,9 +1776,9 @@ msgid "Update Pages"
 msgstr ""
 
 #: inc/options.php:1984
-#: paid-membership.php:1743
-#: paid-membership.php:1757
-#: paid-membership.php:1767
+#: paid-membership.php:1745
+#: paid-membership.php:1759
+#: paid-membership.php:1769
 msgid "Downloads"
 msgstr ""
 
@@ -1728,9 +1902,9 @@ msgstr ""
 #: inc/shortcodes.php:5266
 #: inc/shortcodes.php:5382
 #: inc/shortcodes.php:5505
-#: paid-membership.php:2378
-#: paid-membership.php:2535
-#: paid-membership.php:2601
+#: paid-membership.php:2380
+#: paid-membership.php:2537
+#: paid-membership.php:2603
 msgid "Register"
 msgstr ""
 
@@ -1744,13 +1918,13 @@ msgstr ""
 
 #: inc/shortcodes.php:440
 #: inc/shortcodes.php:594
-#: paid-membership.php:1069
+#: paid-membership.php:1071
 msgid "Downloads are disabled from plugin settings!"
 msgstr ""
 
 #: inc/shortcodes.php:444
 #: inc/shortcodes.php:598
-#: paid-membership.php:1237
+#: paid-membership.php:1239
 msgid "You do not have permissions to share downloads!"
 msgstr ""
 
@@ -1921,7 +2095,7 @@ msgstr ""
 #: inc/shortcodes.php:1642
 #: inc/shortcodes.php:1862
 #: inc/shortcodes.php:1873
-#: paid-membership.php:2338
+#: paid-membership.php:2340
 msgid "tier"
 msgstr ""
 
@@ -2050,7 +2224,7 @@ msgid "Premium content can be accessed by subscription."
 msgstr ""
 
 #: inc/shortcodes.php:1884
-#: paid-membership.php:2198
+#: paid-membership.php:2200
 msgid "Subscribe"
 msgstr ""
 
@@ -2073,16 +2247,16 @@ msgid "Price"
 msgstr ""
 
 #: inc/shortcodes.php:1999
-#: paid-membership.php:2378
-#: paid-membership.php:2410
-#: paid-membership.php:2435
-#: paid-membership.php:2460
-#: paid-membership.php:2468
-#: paid-membership.php:2481
-#: paid-membership.php:2484
+#: paid-membership.php:2380
+#: paid-membership.php:2412
+#: paid-membership.php:2437
+#: paid-membership.php:2462
+#: paid-membership.php:2470
+#: paid-membership.php:2483
 #: paid-membership.php:2486
-#: paid-membership.php:2502
-#: paid-membership.php:2518
+#: paid-membership.php:2488
+#: paid-membership.php:2504
+#: paid-membership.php:2520
 msgid "Duration"
 msgstr ""
 
@@ -2095,7 +2269,7 @@ msgstr ""
 #: inc/shortcodes.php:4899
 #: inc/shortcodes.php:4939
 #: inc/shortcodes.php:5066
-#: paid-membership.php:2282
+#: paid-membership.php:2284
 msgid "My Assets"
 msgstr ""
 
@@ -2221,8 +2395,8 @@ msgstr ""
 #: inc/shortcodes.php:4283
 #: inc/shortcodes.php:4286
 #: inc/shortcodes.php:4289
-#: paid-membership.php:658
-#: paid-membership.php:968
+#: paid-membership.php:660
+#: paid-membership.php:970
 msgid "Title"
 msgstr ""
 
@@ -2322,7 +2496,7 @@ msgid "Set 720 for 30 days, 336 for 2 weeks, 168 for 1 week, 24 for 1 day, 0 for
 msgstr ""
 
 #: inc/shortcodes.php:3250
-#: paid-membership.php:2233
+#: paid-membership.php:2235
 msgid "Coauthors"
 msgstr ""
 
@@ -2486,18 +2660,18 @@ msgstr ""
 
 #: inc/shortcodes.php:3834
 #: inc/shortcodes.php:5073
-#: paid-membership.php:166
+#: paid-membership.php:168
 msgid "Share available content to activity feed"
 msgstr ""
 
 #: inc/shortcodes.php:3834
 #: inc/shortcodes.php:5073
-#: paid-membership.php:166
+#: paid-membership.php:168
 msgid "Share Content"
 msgstr ""
 
 #: inc/shortcodes.php:3838
-#: paid-membership.php:162
+#: paid-membership.php:164
 msgid "Upload New Content"
 msgstr ""
 
@@ -2626,7 +2800,7 @@ msgid "Save Content"
 msgstr ""
 
 #: inc/shortcodes.php:5290
-#: paid-membership.php:1964
+#: paid-membership.php:1966
 msgid "Lifetime"
 msgstr ""
 
@@ -2647,8 +2821,8 @@ msgid "Login to manage wallet!"
 msgstr ""
 
 #: inc/shortcodes.php:5385
-#: paid-membership.php:2991
-#: paid-membership.php:3021
+#: paid-membership.php:2993
+#: paid-membership.php:3023
 msgid "This wallet requires administrator review before a payment can be made."
 msgstr ""
 
@@ -2672,518 +2846,518 @@ msgstr ""
 msgid "TeraWallet: Transactions"
 msgstr ""
 
-#: paid-membership.php:296
+#: paid-membership.php:298
 msgid "Author Content"
 msgstr ""
 
-#: paid-membership.php:300
+#: paid-membership.php:302
 msgid "Subscribe to Author"
 msgstr ""
 
-#: paid-membership.php:540
+#: paid-membership.php:542
 msgid "Made a Donation"
 msgstr ""
 
-#: paid-membership.php:546
+#: paid-membership.php:548
 msgid "Added a product"
 msgstr ""
 
-#: paid-membership.php:552
+#: paid-membership.php:554
 msgid "Added content"
 msgstr ""
 
-#: paid-membership.php:558
+#: paid-membership.php:560
 msgid "Subscribed to author "
 msgstr ""
 
-#: paid-membership.php:662
-#: paid-membership.php:1696
+#: paid-membership.php:664
+#: paid-membership.php:1698
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:666
+#: paid-membership.php:668
 msgid "Category ID"
 msgstr ""
 
-#: paid-membership.php:672
+#: paid-membership.php:674
 msgid "Date"
 msgstr ""
 
-#: paid-membership.php:673
-#: paid-membership.php:906
-#: paid-membership.php:968
+#: paid-membership.php:675
+#: paid-membership.php:908
+#: paid-membership.php:970
 msgid "Views"
 msgstr ""
 
-#: paid-membership.php:674
+#: paid-membership.php:676
 msgid "Recently Watched"
 msgstr ""
 
-#: paid-membership.php:677
+#: paid-membership.php:679
 msgid "Downloads per Page"
 msgstr ""
 
-#: paid-membership.php:681
+#: paid-membership.php:683
 msgid "Downloads per Row"
 msgstr ""
 
-#: paid-membership.php:685
+#: paid-membership.php:687
 msgid "Category Selector"
 msgstr ""
 
-#: paid-membership.php:691
+#: paid-membership.php:693
 msgid "Tags Selector"
 msgstr ""
 
-#: paid-membership.php:697
+#: paid-membership.php:699
 msgid "Name Selector"
 msgstr ""
 
-#: paid-membership.php:703
+#: paid-membership.php:705
 msgid "Order Selector"
 msgstr ""
 
-#: paid-membership.php:709
+#: paid-membership.php:711
 msgid "Page Selector"
 msgstr ""
 
-#: paid-membership.php:715
+#: paid-membership.php:717
 msgid "Include CSS"
 msgstr ""
 
-#: paid-membership.php:897
+#: paid-membership.php:899
 msgid "Loading category..."
 msgstr ""
 
-#: paid-membership.php:902
+#: paid-membership.php:904
 msgid "Ordering downloads..."
 msgstr ""
 
-#: paid-membership.php:905
+#: paid-membership.php:907
 msgid "Date Added"
 msgstr ""
 
-#: paid-membership.php:907
+#: paid-membership.php:909
 msgid "Viewed Recently"
 msgstr ""
 
-#: paid-membership.php:937
+#: paid-membership.php:939
 msgid "Searching downloads..."
 msgstr ""
 
-#: paid-membership.php:943
+#: paid-membership.php:945
 msgid "Reloading downloads..."
 msgstr ""
 
-#: paid-membership.php:944
+#: paid-membership.php:946
 msgid "Reload"
 msgstr ""
 
-#: paid-membership.php:968
+#: paid-membership.php:970
 msgid "Age"
 msgstr ""
 
-#: paid-membership.php:969
+#: paid-membership.php:971
 msgid "views"
 msgstr ""
 
-#: paid-membership.php:994
+#: paid-membership.php:996
 msgid "EDIT"
 msgstr ""
 
-#: paid-membership.php:1024
+#: paid-membership.php:1026
 msgid "No downloads."
 msgstr ""
 
-#: paid-membership.php:1032
+#: paid-membership.php:1034
 msgid "Loading previous page..."
 msgstr ""
 
-#: paid-membership.php:1039
+#: paid-membership.php:1041
 msgid "Loading next page..."
 msgstr ""
 
-#: paid-membership.php:1167
+#: paid-membership.php:1169
 msgid "The upload could not be written to the configured directory."
 msgstr ""
 
-#: paid-membership.php:1180
+#: paid-membership.php:1182
 msgid "No files were received."
 msgstr ""
 
-#: paid-membership.php:1200
+#: paid-membership.php:1202
 msgid "The uploaded file could not be saved."
 msgstr ""
 
-#: paid-membership.php:1348
+#: paid-membership.php:1350
 msgid "Download was submitted and is pending approval."
 msgstr ""
 
-#: paid-membership.php:1350
+#: paid-membership.php:1352
 msgid "Download was published"
 msgstr ""
 
-#: paid-membership.php:1688
-#: paid-membership.php:1689
+#: paid-membership.php:1690
+#: paid-membership.php:1691
 msgid "Channel"
 msgstr ""
 
-#: paid-membership.php:1692
+#: paid-membership.php:1694
 msgid "Paid Channel Item"
 msgstr ""
 
-#: paid-membership.php:1692
+#: paid-membership.php:1694
 msgid "This video is only accessible after paying for channel"
 msgstr ""
 
-#: paid-membership.php:1706
+#: paid-membership.php:1708
 msgid "Download Views"
 msgstr ""
 
-#: paid-membership.php:1712
+#: paid-membership.php:1714
 msgid "My Review"
 msgstr ""
 
-#: paid-membership.php:1714
+#: paid-membership.php:1716
 msgid "Warning: shortcodes missing. Plugin"
 msgstr ""
 
-#: paid-membership.php:1714
+#: paid-membership.php:1716
 msgid "Rate Star Review"
 msgstr ""
 
-#: paid-membership.php:1714
+#: paid-membership.php:1716
 msgid "should be installed and enabled or feature disabled."
 msgstr ""
 
-#: paid-membership.php:1718
+#: paid-membership.php:1720
 msgid "Reviews"
 msgstr ""
 
-#: paid-membership.php:1741
+#: paid-membership.php:1743
 msgctxt "Post Type General Name"
 msgid "Downloads"
 msgstr ""
 
-#: paid-membership.php:1742
+#: paid-membership.php:1744
 msgctxt "Post Type Singular Name"
 msgid "Download"
 msgstr ""
 
-#: paid-membership.php:1744
+#: paid-membership.php:1746
 msgid "Parent Download:"
 msgstr ""
 
-#: paid-membership.php:1745
+#: paid-membership.php:1747
 msgid "All Downloads"
 msgstr ""
 
-#: paid-membership.php:1746
+#: paid-membership.php:1748
 msgid "View Download"
 msgstr ""
 
-#: paid-membership.php:1747
+#: paid-membership.php:1749
 msgid "Add New Download"
 msgstr ""
 
-#: paid-membership.php:1748
+#: paid-membership.php:1750
 msgid "New Download"
 msgstr ""
 
-#: paid-membership.php:1749
+#: paid-membership.php:1751
 msgid "Edit Download"
 msgstr ""
 
-#: paid-membership.php:1750
+#: paid-membership.php:1752
 msgid "Update Download"
 msgstr ""
 
-#: paid-membership.php:1751
+#: paid-membership.php:1753
 msgid "Search Downloads"
 msgstr ""
 
-#: paid-membership.php:1752
+#: paid-membership.php:1754
 msgid "No Downloads found"
 msgstr ""
 
-#: paid-membership.php:1753
+#: paid-membership.php:1755
 msgid "No Downloads found in Trash"
 msgstr ""
 
-#: paid-membership.php:1756
+#: paid-membership.php:1758
 msgid "New download published"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL.
-#: paid-membership.php:1759
+#: paid-membership.php:1761
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL, 3: Site name.
-#: paid-membership.php:1761
+#: paid-membership.php:1763
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>, on the site %3$s"
 msgstr ""
 
-#: paid-membership.php:1766
+#: paid-membership.php:1768
 msgid "download"
 msgstr ""
 
-#: paid-membership.php:1802
+#: paid-membership.php:1804
 msgctxt "taxonomy general name"
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1803
+#: paid-membership.php:1805
 msgctxt "taxonomy singular name"
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:1804
+#: paid-membership.php:1806
 msgid "Search Collections"
 msgstr ""
 
-#: paid-membership.php:1805
+#: paid-membership.php:1807
 msgid "All Collections"
 msgstr ""
 
-#: paid-membership.php:1806
+#: paid-membership.php:1808
 msgid "Parent Collection"
 msgstr ""
 
-#: paid-membership.php:1807
+#: paid-membership.php:1809
 msgid "Parent Collection:"
 msgstr ""
 
-#: paid-membership.php:1808
+#: paid-membership.php:1810
 msgid "Edit Collection"
 msgstr ""
 
-#: paid-membership.php:1809
+#: paid-membership.php:1811
 msgid "Update Collection"
 msgstr ""
 
-#: paid-membership.php:1810
+#: paid-membership.php:1812
 msgid "Add New Collection"
 msgstr ""
 
-#: paid-membership.php:1811
+#: paid-membership.php:1813
 msgid "New Collection Name"
 msgstr ""
 
-#: paid-membership.php:1812
+#: paid-membership.php:1814
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1944
+#: paid-membership.php:1946
 msgid "One time"
 msgstr ""
 
-#: paid-membership.php:1947
+#: paid-membership.php:1949
 msgid "Weekly"
 msgstr ""
 
-#: paid-membership.php:1950
+#: paid-membership.php:1952
 msgid "Biweekly"
 msgstr ""
 
-#: paid-membership.php:1953
+#: paid-membership.php:1955
 msgid "Monthly"
 msgstr ""
 
-#: paid-membership.php:1956
+#: paid-membership.php:1958
 msgid "Yearly"
 msgstr ""
 
-#: paid-membership.php:1967
+#: paid-membership.php:1969
 msgid "1 Week"
 msgstr ""
 
-#: paid-membership.php:1970
+#: paid-membership.php:1972
 msgid "2 Weeks"
 msgstr ""
 
-#: paid-membership.php:1973
+#: paid-membership.php:1975
 msgid "1 Month"
 msgstr ""
 
-#: paid-membership.php:1976
+#: paid-membership.php:1978
 msgid "1 Year"
 msgstr ""
 
-#: paid-membership.php:1986
+#: paid-membership.php:1988
 msgid "lifetime"
 msgstr ""
 
-#: paid-membership.php:1988
+#: paid-membership.php:1990
 msgid "hours"
 msgstr ""
 
-#: paid-membership.php:2007
+#: paid-membership.php:2009
 msgid "As content owner, you can add unlimited comments."
 msgstr ""
 
-#: paid-membership.php:2024
+#: paid-membership.php:2026
 msgid "You can not add more comments. Comments limit:"
 msgstr ""
 
-#: paid-membership.php:2038
+#: paid-membership.php:2040
 msgid "Comments are shown."
 msgstr ""
 
-#: paid-membership.php:2043
+#: paid-membership.php:2045
 msgid "Comments are also hidden, with content."
 msgstr ""
 
-#: paid-membership.php:2210
+#: paid-membership.php:2212
 msgid "Author"
 msgstr ""
 
-#: paid-membership.php:2224
+#: paid-membership.php:2226
 msgid "You removed yourself from coauthors."
 msgstr ""
 
-#: paid-membership.php:2256
+#: paid-membership.php:2258
 msgid "Remove me as coauthor"
 msgstr ""
 
-#: paid-membership.php:2287
+#: paid-membership.php:2289
 msgid "You are the owner of this content."
 msgstr ""
 
-#: paid-membership.php:2315
+#: paid-membership.php:2317
 msgid "You have access to this content, by subscription."
 msgstr ""
 
-#: paid-membership.php:2336
+#: paid-membership.php:2338
 msgid "This content is available with author subscription."
 msgstr ""
 
-#: paid-membership.php:2344
+#: paid-membership.php:2346
 msgid "See Subscriptions"
 msgstr ""
 
-#: paid-membership.php:2378
-#: paid-membership.php:2410
-#: paid-membership.php:2481
-#: paid-membership.php:2484
+#: paid-membership.php:2380
+#: paid-membership.php:2412
+#: paid-membership.php:2483
 #: paid-membership.php:2486
-#: paid-membership.php:2502
-#: paid-membership.php:2518
+#: paid-membership.php:2488
+#: paid-membership.php:2504
+#: paid-membership.php:2520
 msgid "Access Price"
 msgstr ""
 
-#: paid-membership.php:2392
+#: paid-membership.php:2394
 msgid "Buyer features are not enabled for your role."
 msgstr ""
 
-#: paid-membership.php:2394
-#: paid-membership.php:2432
+#: paid-membership.php:2396
 #: paid-membership.php:2434
 #: paid-membership.php:2436
-#: paid-membership.php:2441
-#: paid-membership.php:2950
-#: paid-membership.php:2956
-#: paid-membership.php:3016
+#: paid-membership.php:2438
+#: paid-membership.php:2443
+#: paid-membership.php:2952
+#: paid-membership.php:2958
+#: paid-membership.php:3018
 msgid "Payment could not be confirmed. Contact the site administrator before trying again."
 msgstr ""
 
-#: paid-membership.php:2410
+#: paid-membership.php:2412
 msgid "You already purchased this content."
 msgstr ""
 
-#: paid-membership.php:2418
+#: paid-membership.php:2420
 msgid "Insufficient funds!"
 msgstr ""
 
-#: paid-membership.php:2470
+#: paid-membership.php:2472
 msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
 msgstr ""
 
-#: paid-membership.php:2481
+#: paid-membership.php:2483
 msgid "Accessing as content owner."
 msgstr ""
 
-#: paid-membership.php:2481
-#: paid-membership.php:2484
+#: paid-membership.php:2483
 #: paid-membership.php:2486
+#: paid-membership.php:2488
 msgid "Other users can see this content after purchasing access."
 msgstr ""
 
-#: paid-membership.php:2484
-#: paid-membership.php:2562
-#: paid-membership.php:2573
-msgid "Accessing as moderator."
-msgstr ""
-
 #: paid-membership.php:2486
 #: paid-membership.php:2564
 #: paid-membership.php:2575
+msgid "Accessing as moderator."
+msgstr ""
+
+#: paid-membership.php:2488
+#: paid-membership.php:2566
+#: paid-membership.php:2577
 msgid "Accessing as coauthor."
 msgstr ""
 
-#: paid-membership.php:2502
+#: paid-membership.php:2504
 msgid "You purchased this content."
 msgstr ""
 
-#: paid-membership.php:2510
+#: paid-membership.php:2512
 msgid "Insufficient Funds"
 msgstr ""
 
-#: paid-membership.php:2512
+#: paid-membership.php:2514
 msgid "Purchase Access"
 msgstr ""
 
-#: paid-membership.php:2535
-#: paid-membership.php:2541
+#: paid-membership.php:2537
+#: paid-membership.php:2543
 msgid "View Product"
 msgstr ""
 
-#: paid-membership.php:2541
+#: paid-membership.php:2543
 msgid "Other users can see your content after purchasing access product."
 msgstr ""
 
-#: paid-membership.php:2549
+#: paid-membership.php:2551
 msgid "You purchased this content product."
 msgstr ""
 
-#: paid-membership.php:2553
+#: paid-membership.php:2555
 msgid "Buy Product"
 msgstr ""
 
-#: paid-membership.php:2562
 #: paid-membership.php:2564
+#: paid-membership.php:2566
 msgid "Other users can see this content with subscription."
 msgstr ""
 
-#: paid-membership.php:2573
 #: paid-membership.php:2575
+#: paid-membership.php:2577
 msgid "This content is free."
 msgstr ""
 
-#: paid-membership.php:2939
-#: paid-membership.php:2943
+#: paid-membership.php:2941
+#: paid-membership.php:2945
 msgid "Transfer to"
 msgstr ""
 
-#: paid-membership.php:2950
+#: paid-membership.php:2952
 msgid "Transferred to active balance."
 msgstr ""
 
-#: paid-membership.php:2956
+#: paid-membership.php:2958
 msgid "Transferred to secondary balance."
 msgstr ""
 
-#: paid-membership.php:2994
+#: paid-membership.php:2996
 msgid "Choose two different wallets for a transfer."
 msgstr ""
 
-#: paid-membership.php:3003
+#: paid-membership.php:3005
 msgid "The transfer balance could not be confirmed."
 msgstr ""
 
-#: paid-membership.php:3005
+#: paid-membership.php:3007
 msgid "Wallet balance transfer"
 msgstr ""
 
