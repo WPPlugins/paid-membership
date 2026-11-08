@@ -5,15 +5,20 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 final class Creator_Media {
  public static function boot() {
+  add_action( 'init', array( __CLASS__, 'approval' ), 99 );
   add_filter( 'videowhisper_creator_media_providers_v1', array( __CLASS__, 'register' ) );
   add_shortcode( 'videowhisper_create_content', array( __CLASS__, 'shortcode' ) );
+ }
+ public static function mode() { $o = \VWpaidMembership::getOptions(); return \VideoWhisper\Media\Approval_V1::mode( get_current_user_id(), 'direct' === ( $o['creatorPublishMode'] ?? '' ) ? 'direct' : 'review' ); }
+ public static function approval() {
+  $o = \VWpaidMembership::getOptions(); \VideoWhisper\Media\Approval_V1::register( 'paid-membership', $o['custom_post'] ?? 'download', static function( $post ) { return self::allowed(); }, static function( $post ) { return ! get_post_meta( $post->ID, '_vwpm_private_origin_v1', true ) || is_array( Audio_Download::descriptor( $post->ID ) ); }, null, array( __CLASS__, 'mode' ) );
  }
  private static function error() { return new \WP_Error( 'vwpm_creator_media', __( 'This audio is unavailable for the selected content workflow. Existing media and attempts are retained.', 'paid-membership' ) ); }
  public static function allowed() { return Recorder_Draft::allowed() && current_user_can( 'upload_files' ); }
  public static function register( $providers ) {
   if ( ! is_array( $providers ) ) { return array(); }
   $o = \VWpaidMembership::getOptions(); $type = get_post_type_object( $o['custom_post'] ?? 'download' ); if ( ! $type ) { return $providers; }
-  $providers['paid-membership'] = array( 'label' => __( 'Audio download', 'paid-membership' ), 'kind' => 'audio', 'post_type' => $type->name, 'publish_mode' => 'direct' === ( $o['creatorPublishMode'] ?? '' ) ? 'direct' : 'review', 'allowed' => array( __CLASS__, 'allowed' ), 'create' => array( __CLASS__, 'create' ), 'resolve' => array( __CLASS__, 'resolve' ), 'publish' => array( __CLASS__, 'publish' ), 'settings_url' => Creator_Setup::url(), 'upload_url' => self::page_url( 'p_videowhisper_content_upload' ) );
+  $providers['paid-membership'] = array( 'label' => __( 'Audio download', 'paid-membership' ), 'kind' => 'audio', 'private_origin' => (bool) \VideoWhisper\Media\Private_Origin_V1::root(), 'post_type' => $type->name, 'publish_mode' => self::mode(), 'allowed' => array( __CLASS__, 'allowed' ), 'create' => array( __CLASS__, 'create' ), 'resolve' => array( __CLASS__, 'resolve' ), 'publish' => array( __CLASS__, 'publish' ), 'settings_url' => Creator_Setup::url(), 'upload_url' => self::page_url( 'p_videowhisper_content_upload' ) );
   return $providers;
  }
  public static function context( $attachment, $ctx ) {
@@ -44,7 +49,7 @@ final class Creator_Media {
   $result = self::resolve( $ctx['attachment_id'], $ctx );
   if ( is_wp_error( $result ) || ! is_array( $result ) || (string) $id !== (string) $result['post_id'] ) { return self::error(); }
   $p = get_post( $id ); $type = get_post_type_object( $p->post_type ); $o = \VWpaidMembership::getOptions();
-  if ( ! $type || ! current_user_can( $type->cap->publish_posts ) || ! current_user_can( 'edit_post', $id ) || 'direct' !== $ctx['publish_mode'] || 'direct' !== ( $o['creatorPublishMode'] ?? '' ) || 'direct' !== get_post_meta( $id, '_vw_creator_media_publish_mode', true ) || ! in_array( $p->post_status, array( 'draft', 'publish' ), true ) ) { return new \WP_Error( 'vwpm_creator_review', __( 'Your audio draft is retained for review. This account or publication setting does not permit direct publication.', 'paid-membership' ), array( 'review_needed' => true, 'result' => $result ) ); }
+  if ( ! $type || ! current_user_can( $type->cap->publish_posts ) || ! current_user_can( 'edit_post', $id ) || 'direct' !== $ctx['publish_mode'] || 'direct' !== self::mode() || 'direct' !== get_post_meta( $id, '_vw_creator_media_publish_mode', true ) || ! in_array( $p->post_status, array( 'draft', 'publish' ), true ) ) { return new \WP_Error( 'vwpm_creator_review', __( 'Your audio draft is retained for review. This account or publication setting does not permit direct publication.', 'paid-membership' ), array( 'review_needed' => true, 'result' => $result ) ); }
   if ( 'publish' !== $p->post_status ) { $updated = wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ), true ); if ( is_wp_error( $updated ) ) { return $updated; } }
   return self::resolve( $ctx['attachment_id'], $ctx );
  }

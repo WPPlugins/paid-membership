@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Sell digital content and creator subscriptions, manage buyer and creator workspaces, and accept payments through supported site wallets.
-Version: 4.4.0
+Version: 4.9.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -19,6 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-private-origin-v1.php';
+require_once __DIR__ . '/inc/class-media-approval-v1.php';
+require_once __DIR__ . '/inc/class-media-jobs-v1.php';
+require_once __DIR__ . '/inc/class-media-privacy-v1.php';
+require_once __DIR__ . '/inc/class-media-privacy-admin.php';
+require_once __DIR__ . '/inc/class-media-workflow-admin.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-commerce-context.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-commerce-review.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-library-poster.php';
@@ -29,7 +35,12 @@ require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-workspace.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-catalog.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-policy.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-setup.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-storefront.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-access.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-series.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-reader-state.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-audio-download.php';
+require_once plugin_dir_path( __FILE__ ) . '/inc/class-audio-delivery.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-recorder-draft.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-recorder-recovery.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-media.php';
@@ -3220,6 +3231,9 @@ if ( class_exists( 'VWpaidMembership' ) ) {
 	PaidContent\Commerce_Review::register();
 	PaidContent\Library_Poster::register();
 	PaidContent\Creator_Setup::boot();
+	PaidContent\Creator_Storefront::boot();
+	PaidContent\Series::boot();
+	PaidContent\Reader_State::boot();
 	PaidContent\Audio_Download::boot();
 	PaidContent\Recorder_Draft::boot();
 	PaidContent\Creator_Media::boot();

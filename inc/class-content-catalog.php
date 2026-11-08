@@ -27,6 +27,9 @@ final class Content_Catalog {
 		} ) );
 	}
 
+	/** Public presentation types use the same native catalog allowlist. */
+	public static function public_types() { return self::types( self::options() ); }
+
 	/** Normalize only documented read parameters; no post status or actor selector. */
 	public static function normalize( $input, $options, $scope = 'public' ) {
 		$input = is_array( $input ) ? $input : array();
@@ -93,13 +96,14 @@ final class Content_Catalog {
 	private static function page_url( $value = '' ) {
 		global $wp;
 		$fallback = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( '/' . ( $wp->request ?? '' ) );
-		$routing = array( 'page_id', 'p', 'lang', 's', 'post_type', 'author', 'author_name', 'cat', 'category_name', 'tag', 'tag_id', 'taxonomy', 'term', 'year', 'monthnum', 'day', 'm', 'w', 'paged' );
+		$routing = array( 'page_id', 'p', 'lang', 's', 'post_type', 'author', 'author_name', 'cat', 'category_name', 'tag', 'tag_id', 'taxonomy', 'term', 'year', 'monthnum', 'day', 'm', 'w', 'paged', 'vwpm_creator' );
 		if ( '' === self::scalar( $value ) && ! wp_doing_ajax() ) {
 			$route = array();
 			foreach ( $routing as $key ) {
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Preserve bounded native read-only routing, never purchase/action parameters.
 				if ( isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ) { $route[ $key ] = sanitize_text_field( substr( (string) wp_unslash( $_GET[ $key ] ), 0, 200 ) ); }
 			}
+			if ( isset( $route['vwpm_creator'] ) && ! preg_match( '/^[1-9][0-9]{0,9}$/D', $route['vwpm_creator'] ) ) { unset( $route['vwpm_creator'] ); }
 			$value = add_query_arg( $route, $fallback ?: home_url( '/' ) );
 		}
 		$url = wp_validate_redirect( self::scalar( $value ), $fallback ?: home_url( '/' ) );
@@ -108,6 +112,7 @@ final class Content_Catalog {
 		$query = array(); parse_str( $parts['query'] ?? '', $query );
 		$keep = array();
 		foreach ( $routing as $key ) { if ( isset( $query[ $key ] ) && is_scalar( $query[ $key ] ) ) { $keep[ $key ] = sanitize_text_field( substr( (string) $query[ $key ], 0, 200 ) ); } }
+		if ( isset( $keep['vwpm_creator'] ) && ! preg_match( '/^[1-9][0-9]{0,9}$/D', $keep['vwpm_creator'] ) ) { unset( $keep['vwpm_creator'] ); }
 		$state = isset( $query['vwpm_catalog'] ) && is_array( $query['vwpm_catalog'] ) ? $query['vwpm_catalog'] : array();
 		foreach ( array_slice( $state, 0, 20, true ) as $id => $fields ) {
 			if ( ! is_array( $fields ) ) { continue; }

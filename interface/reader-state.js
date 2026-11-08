@@ -1,0 +1,29 @@
+/* Private, opted-in state for marked full players. No media URL or localStorage history. */
+(function(){'use strict';
+ const config=window.vwpmReader;if(!config)return;const contexts=[];const controllers=new Set();let disposed=false;
+ const dispose=()=>{disposed=true;controllers.forEach(c=>c.abort());controllers.clear();contexts.forEach(c=>{c.alive=false;c.state=null;if(c.ui)c.ui.hidden=true;});};
+ window.addEventListener('pagehide',dispose);window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});document.addEventListener('vwpm-reader-context-change',dispose);
+ document.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(a){try{if(new URL(a.href,location.href).searchParams.get('action')==='logout')dispose();}catch(error){}}},true);
+ document.querySelectorAll('.vwpm-reader-form').forEach(form=>form.addEventListener('submit',()=>{if(['preference','clear_progress'].includes(form.querySelector('[name=op]')?.value))dispose();}));
+ async function request(id,nonce,op,extra={}){
+  if(disposed)throw Error('context');const controller=new AbortController();controllers.add(controller);const timer=setTimeout(()=>controller.abort(),15000);
+  try{const body=new URLSearchParams({action:'vwpm_reader',post_id:String(id),nonce,op,...extra});const response=await fetch(config.url,{method:'POST',credentials:'same-origin',body,signal:controller.signal});const result=await response.json();if(disposed||!response.ok||!result.success)throw Error('state');return result.data;}finally{clearTimeout(timer);controllers.delete(controller);}
+ }
+ const time=value=>{const seconds=Math.max(0,Math.floor(value));const m=Math.floor(seconds/60),s=String(seconds%60).padStart(2,'0');return m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+':'+s:m+':'+s;};
+ document.querySelectorAll('[data-reader-player]').forEach(async wrapper=>{
+  const id=wrapper.dataset.readerPlayer;const control=Array.from(document.querySelectorAll('[data-reader-post]')).find(el=>el.dataset.readerPost===id);if(!control||!wrapper.dataset.readerMarker||wrapper.dataset.readerMarker!==control.dataset.readerMarker)return;
+  const kind=wrapper.dataset.readerKind||'video';if(!['video','audio'].includes(kind))return;if(kind==='audio'||wrapper.classList.contains('vwpm-full-playback'))wrapper.insertAdjacentElement('afterend',control);const preference=control.querySelector(kind==='audio'?'[name=audio_enabled]':'[name=enabled]');if(!preference?.checked)return;
+  const players=Array.from(wrapper.querySelectorAll('video,audio')).filter(v=>!v.matches('.vwpm-hover-preview,.videowhisperPreviewVideo')&&!v.closest('.vwpm-audio-sample'));if(players.length!==1||players[0].tagName.toLowerCase()!==kind)return;
+  const media=players[0],ui=control.querySelector('.vwpm-reader-resume'),feedback=control.querySelector('.vwpm-reader-feedback'),seek=control.querySelector('.vwpm-reader-seek'),reset=control.querySelector('.vwpm-reader-reset');if(!ui||!seek||!reset)return;
+  const ctx={alive:true,state:null,ui,pending:false,lastTime:0,lastPosition:-1};contexts.push(ctx);
+  const failed=()=>{ctx.alive=false;ctx.state=null;ui.hidden=true;if(feedback&&!disposed)feedback.textContent=config.failure||'Playback memory could not be verified. Reload this item to try again.';};
+  try{const state=await request(id,control.dataset.readerNonce,'state');if(disposed||!wrapper.isConnected||Number(state.actor_id)!==Number(config.actor)||Number(state.site_id)!==Number(config.site)||!state.enabled||!state.media)return;if(state.media.kind!==kind||state.media.key!==control.dataset.readerMediaKey)throw Error('media');ctx.state=state;
+   const offer=()=>{if(!ctx.alive||!ctx.state)return;const duration=Number.isFinite(media.duration)?media.duration:ctx.state.media.duration;const p=ctx.state.progress;if(p&&!p.completed&&p.position>=1&&p.position<duration-0.1){seek.textContent=(config.resume||'Resume at %1$s').replace('%1$s',time(p.position));ui.hidden=false;}};
+   offer();media.addEventListener('loadedmetadata',offer);
+   seek.addEventListener('click',()=>{if(!ctx.alive||!ctx.state?.progress)return;const apply=()=>{if(ctx.alive&&!disposed&&Number.isFinite(media.duration)){media.currentTime=Math.min(ctx.state.progress.position,Math.max(0,media.duration-0.1));ui.hidden=true;seek.disabled=false;}};if(Number.isFinite(media.duration))apply();else{seek.disabled=true;media.addEventListener('loadedmetadata',apply,{once:true});media.preload='metadata';media.load();}});
+   reset.addEventListener('click',async()=>{if(!ctx.alive||ctx.pending)return;ctx.pending=true;try{const result=await request(id,control.dataset.readerNonce,'reset');if(!ctx.alive||disposed)return;ctx.state.generation=result.generation;ctx.state.progress=null;ctx.lastPosition=0;media.currentTime=0;ui.hidden=true;}catch(error){failed();}finally{ctx.pending=false;}});
+   const save=async force=>{if(disposed||!ctx.alive||ctx.pending||!ctx.state||!wrapper.isConnected||!Number.isFinite(media.duration)||!Number.isFinite(media.currentTime)||media.currentTime<1)return;const now=Date.now();if(!force&&now-ctx.lastTime<30000)return;if(Math.abs(media.currentTime-ctx.lastPosition)<.5&&!media.ended)return;ctx.pending=true;const position=media.currentTime;try{await request(id,control.dataset.readerNonce,'progress',{media_key:ctx.state.media.key,generation:ctx.state.generation,position:position.toFixed(3),duration:media.duration.toFixed(3)});if(!disposed&&ctx.alive){ctx.lastTime=now;ctx.lastPosition=position;if(feedback)feedback.textContent=config.saved||'Position saved privately.';}}catch(error){failed();}finally{ctx.pending=false;}};
+   media.addEventListener('timeupdate',()=>{if(!media.paused&&!media.seeking)save(false);});media.addEventListener('pause',()=>save(true));media.addEventListener('ended',()=>save(true));media.addEventListener('error',failed);
+  }catch(error){failed();}
+ });
+}());

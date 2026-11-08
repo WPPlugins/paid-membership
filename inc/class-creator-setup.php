@@ -195,29 +195,8 @@ final class Creator_Setup {
 		if ( post_type_exists( 'wp_navigation' ) && get_posts( array( 'post_type' => 'wp_navigation', 'post_status' => 'any', 'posts_per_page' => 1, 'fields' => 'ids' ) ) ) { return true; }
 		return (bool) get_posts( array( 'post_type' => 'nav_menu_item', 'post_status' => 'any', 'posts_per_page' => 1, 'fields' => 'ids', 'meta_key' => '_menu_item_object_id', 'meta_value' => (int) $id ) );
 	}
-	public static function navigation() {
-		$config = self::config(); $options = \VWpaidMembership::getOptions(); $links = array();
-		$ids = array( (int) ( $config['home_id'] ?? 0 ) => __( 'Browse content', 'paid-membership' ), (int) ( $options['p_videowhisper_content'] ?? 0 ) => __( 'My purchases', 'paid-membership' ), (int) ( $options['p_videowhisper_client_subscriptions'] ?? 0 ) => __( 'My subscriptions', 'paid-membership' ) );
-		if ( Content_Workspace::allowed( 'creator', $options ) ) { $ids[ (int) ( $options['p_videowhisper_content_seller'] ?? 0 ) ] = __( 'My content studio', 'paid-membership' ); }
-		foreach ( $ids as $id => $label ) { $page = $id ? get_post( $id ) : null; if ( $page && 'page' === $page->post_type && 'publish' === $page->post_status && ! $page->post_password ) { $links[] = '<a class="ui tiny button" href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( $label ) . '</a>'; } }
-		return '<nav class="vwpm-creator-navigation" aria-label="' . esc_attr__( 'Creator site navigation', 'paid-membership' ) . '">' . implode( ' ', $links ) . '</nav>';
-	}
-	public static function home() {
-		$config = self::config(); $options = \VWpaidMembership::getOptions();
-		if ( empty( $config['mode'] ) ) { return '<p>' . esc_html__( 'Creator site setup is not active.', 'paid-membership' ) . '</p>'; }
-		$atts = array( 'layout' => Content_Catalog::layout( $config['layout'] ?? 'legacy' ), 'select_layout' => (int) ( $config['selector'] ?? 1 ), 'id' => 'creator-home' );
-		$title = __( 'Discover creators and content', 'paid-membership' );
-		if ( 'single' === $config['mode'] ) {
-			$creator = (int) ( $config['creator'] ?? 0 );
-			if ( ! self::seller( $creator, $options ) ) { return '<p>' . esc_html__( 'This creator page is unavailable. Existing purchases remain in your purchase library.', 'paid-membership' ) . '</p>' . self::navigation(); }
-			$atts['author_id'] = $creator; $title = get_the_author_meta( 'display_name', $creator );
-		}
-		if ( in_array( $config['emphasis'] ?? '', array( 'video', 'picture', 'download' ), true ) ) { $atts['type'] = self::content_type( $config['emphasis'], $options ); }
-		Content_Catalog::navigation_assets();
-		$html = '<section class="vwpm-creator-home"><h2>' . esc_html( $title ) . '</h2>' . self::navigation() . Content_Catalog::shortcode( $atts );
-		// Offer editing remains the native creator workflow; browsing never processes a purchase.
-		return $html . '</section>';
-	}
+	public static function navigation() { return Creator_Storefront::navigation(); }
+	public static function home() { return Creator_Storefront::home(); }
 	private static function hidden( $choices ) {
 		foreach ( $choices as $key => $value ) { echo '<input type="hidden" name="choices[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '">'; }
 	}
@@ -306,6 +285,11 @@ final class Creator_Setup {
 		echo '<section class="card" style="max-width:900px"><h2>' . esc_html__( 'Complete your creator journey', 'paid-membership' ) . '</h2><p>' . esc_html__( 'Existing publishing and seller approval rules still apply. Review creator permissions, content types, wallet/provider configuration and the initial offer before inviting buyers. Setup does not create prices or enable payments.', 'paid-membership' ) . '</p><p>';
 		$links = array( 'admin.php?page=paid-membership&tab=content' => __( 'Review content and creator settings', 'paid-membership' ), 'admin.php?page=paid-membership&tab=pages' => __( 'Review pages', 'paid-membership' ), 'admin.php?page=paid-membership&tab=billing' => __( 'Review wallet setup', 'paid-membership' ), 'admin.php?page=paid-membership&tab=downloads' => __( 'Review audio formats and download storage', 'paid-membership' ), 'admin.php?page=paid-membership&tab=share' => __( 'Review download-sharing permissions', 'paid-membership' ), 'options-reading.php' => __( 'Choose the site homepage', 'paid-membership' ) );
 		foreach ( $links as $path => $label ) { echo '<a class="button" href="' . esc_url( admin_url( $path ) ) . '">' . esc_html( $label ) . '</a> '; }
+		echo '</p><h3>' . esc_html__( 'Prepare the first buyer journey', 'paid-membership' ) . '</h3><ol><li>' . esc_html__( 'Publish a public creator profile and choose an approved promotional cover.', 'paid-membership' ) . ' ' . wp_kses( Creator_Storefront::workspace_link(), array( 'a' => array( 'href' => true ) ) ) . '</li><li>' . esc_html__( 'Create and review the first content item in the native studio, including its price or membership tier.', 'paid-membership' ) . '</li><li>' . esc_html__( 'Review the membership offer, then use a separate buyer account to verify checkout, access and the purchase library.', 'paid-membership' ) . '</li></ol>';
+		$options = \VWpaidMembership::getOptions();
+		foreach ( array( 'p_videowhisper_content_seller' => __( 'Open content studio', 'paid-membership' ), 'p_videowhisper_provider_subscriptions' => __( 'Review membership offers', 'paid-membership' ), 'p_videowhisper_content' => __( 'Open buyer library', 'paid-membership' ) ) as $key => $label ) {
+			$url = Creator_Storefront::page_url( $options[ $key ] ?? 0 ); if ( $url ) { echo '<a class="button" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a> '; }
+		}
 		echo '</p>' . wp_kses( self::navigation(), array( 'nav' => array( 'class' => true, 'aria-label' => true ), 'a' => array( 'class' => true, 'href' => true ) ) ) . '</section>';
 	}
 }

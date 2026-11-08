@@ -375,14 +375,18 @@ HTMLCODE;
 
 			$htmlCode .= '<div class="ui ' . esc_attr( $options['interfaceClass'] ) . ' segment">';
 
+			if ( is_string( $thumbPath ) && '' !== trim( $thumbPath ) ) {
 			$htmlCode .= '<img class="ui left floated image" src="' . esc_url( self::path2url( $thumbPath ) ) . '" width="' . intval( $options['thumbWidth'] ) . 'px" height="' . intval( $options['thumbHeight'] ) . 'px" alt="' . esc_attr( $download->post_title ) . '" />';
+			}
 			$htmlCode .= '<p>' . wp_kses_post( $download->post_content ) . '</p>';
 
+			/** Optional delivery adapters retain native access checks and the original source record. */
+			$downloadURL = apply_filters( 'videowhisper_download_url_v1', $downloadURL ?? '', $download, $options );
 			$htmlCode .= '<div class="ui divider"></div> <A class="ui button primary" HREF="' . esc_url( $downloadURL ) . '"> <i class="cloud download icon"></i>' . esc_html__( 'Download', 'paid-membership' ) . '</A>';
 
 			$htmlCode .= '</div>';
 
-			return $htmlCode;
+			return apply_filters( 'videowhisper_download_markup_v1', $htmlCode, $download, $options );
 		}
 
 		static function videowhisper_download_preview( $atts ) {
@@ -5337,7 +5341,7 @@ HTMLCODE;
 		self::packages_process( $current_user->ID );
 
 		$htmlCode = '
-<a class="ui ' . esc_attr( $options['interfaceClass'] ) . ' labeled button tiny compact" tabindex="0" href="' . get_permalink( $options['p_videowhisper_my_wallet'] ) . '">
+<a class="ui ' . esc_attr( $options['interfaceClass'] ) . ' labeled button tiny compact" tabindex="0" href="' . esc_url( get_permalink( $options['p_videowhisper_my_wallet'] ?? 0 ) ) . '">
   <div class="ui green button tiny compact">
     <i class="money bill alternate icon"></i>
   </div>

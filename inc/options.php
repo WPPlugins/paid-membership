@@ -832,7 +832,7 @@ vw_micropay_transactions
 			'userName'            => 'user_nicename',
 
 			'downloads'           => '',
-			'download_extensions' => 'pdf,doc,docx,odt,rtf,tex,txt,ppt,pptx,key,odp,xls,xlsx,csv,sql,zip,tar,gz,rar,psd,ttf,otf,fon,fnt,mp3,ogg,wav',
+			'download_extensions' => 'pdf,doc,docx,odt,rtf,tex,txt,ppt,pptx,key,odp,xls,xlsx,csv,sql,zip,tar,gz,rar,psd,ttf,otf,fon,fnt,mp3,ogg,wav,webm',
 			'custom_post'         => 'download',
 			'custom_taxonomy'     => 'collection',
 
@@ -863,6 +863,7 @@ vw_micropay_transactions
 			'publishList'         => 'Super Admin, Administrator, Editor, Author',
 
 			'role_collection'     => '1',
+			'audioFullPlayer'     => '0',
 
 			'watchList'           => 'Super Admin, Administrator, Editor, Author, Contributor, Subscriber, Guest',
 			'accessDenied'        => '<h3>Access Denied</h3>
@@ -1197,7 +1198,7 @@ z-index: 10;
 				foreach ( $options as $key => $value ) {
 						if ( isset( $posted_options[ $key ] ) ) {
 						// Different sanitization based on field type
-						if ( in_array( $key, array( 'catalogLayoutSelector', 'listingStars', 'listingLikes', 'listingHoverPreview' ), true ) ) {
+						if ( in_array( $key, array( 'catalogLayoutSelector', 'listingStars', 'listingLikes', 'listingHoverPreview', 'audioFullPlayer' ), true ) ) {
 							$options[ $key ] = is_scalar( $posted_options[ $key ] ) && '1' === (string) $posted_options[ $key ] ? '1' : '0';
 						} else if ( in_array( $key, array( 'catalogLayout', 'workspaceLayout' ), true ) ) {
 							$options[ $key ] = Content_Catalog::layout( $posted_options[ $key ] );
@@ -2059,6 +2060,12 @@ Downloads feature enables upload and management of additional file types, not ha
 				echo esc_html( $username = $current_user->$userName );
 				?>
 
+<h4 id="vwpm-full-audio"><?php esc_html_e( 'Full audio player', 'paid-membership' ); ?></h4>
+<select name="audioFullPlayer" id="audioFullPlayer">
+<option value="0" <?php selected( $options['audioFullPlayer'] ?? '0', '0' ); ?>><?php esc_html_e( 'Disabled', 'paid-membership' ); ?></option>
+<option value="1" <?php selected( $options['audioFullPlayer'] ?? '0', '1' ); ?>><?php esc_html_e( 'Enable access-checked full audio for signed-in users', 'paid-membership' ); ?></option>
+</select>
+<p class="description"><?php esc_html_e( 'Uses the verified local audio download and its existing payment, membership, collection and channel rules. Public samples remain separate. Turning this on does not move files or protect an original URL that your hosting already serves publicly.', 'paid-membership' ); ?></p>
 <h4><?php esc_html_e( 'Uploads Path', 'paid-membership' ); ?></h4>
 <p><?php esc_html_e( 'Path where video files will be stored. Make sure you use a location outside plugin folder to avoid losing files on updates and plugin uninstallation.', 'paid-membership' ); ?></p>
 <input name="uploadsPath" type="text" id="uploadsPath" size="80" maxlength="256" value="<?php echo esc_attr( $options['uploadsPath'] ); ?>"/>

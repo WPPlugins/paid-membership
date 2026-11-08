@@ -35,10 +35,10 @@ final class Recorder_Draft {
 		$id = self::id( $attachment_id );
 		$options = \VWpaidMembership::getOptions();
 		if ( ! $id || ! self::allowed( $options ) ) { return self::error(); }
-		$post = get_post( $id );
+		$post = get_post( $id ); $private = \VideoWhisper\Media\Private_Origin_V1::attachment( $id );
 		$owner = get_post_meta( $id, '_vw_recorder_owner', true );
 		$integration = get_post_meta( $id, '_vw_recorder_integration', true );
-		if ( ! $post instanceof \WP_Post || 'attachment' !== $post->post_type || 'inherit' !== $post->post_status || (int) $post->post_author !== get_current_user_id() || ! current_user_can( 'edit_post', $id ) || (int) $post->post_parent || $post->post_password || ! is_array( $owner ) || self::id( $owner['user_id'] ?? 0 ) !== get_current_user_id() || ! in_array( $integration, array( 'video-posts-webcam-recorder', 'video-comments-webcam-recorder' ), true ) ) { return self::error(); }
+		if ( ! $post instanceof \WP_Post || 'attachment' !== $post->post_type || ( 'inherit' !== $post->post_status && ! $private ) || (int) $post->post_author !== get_current_user_id() || ! current_user_can( 'edit_post', $id ) || (int) $post->post_parent || $post->post_password || ! is_array( $owner ) || self::id( $owner['user_id'] ?? 0 ) !== get_current_user_id() || ! in_array( $integration, array( 'video-posts-webcam-recorder', 'video-comments-webcam-recorder' ), true ) ) { return self::error(); }
 		// Existing comment/form/activity recordings keep their own publication and delivery owner.
 		foreach ( array( '_vw_recorder_comment_id', '_vw_recorder_buddypress_activity_id' ) as $key ) {
 			if ( metadata_exists( 'post', $id, $key ) ) { return self::error(); }
@@ -47,14 +47,14 @@ final class Recorder_Draft {
 		$root = realpath( $uploads['basedir'] ?? '' );
 		$raw = get_attached_file( $id, true );
 		$path = is_string( $raw ) && strlen( $raw ) < 4096 && ! str_contains( $raw, chr( 0 ) ) ? realpath( $raw ) : false;
-		if ( ! $root || ! $path || ! is_file( $path ) || is_link( $raw ) || 0 !== strpos( wp_normalize_path( $path ), untrailingslashit( wp_normalize_path( $root ) ) . '/' ) ) { return self::error(); }
+		if ( ! $path || ! is_file( $path ) || is_link( $raw ) || ( ! $private && ( ! $root || 0 !== strpos( wp_normalize_path( $path ), untrailingslashit( wp_normalize_path( $root ) ) . '/' ) ) ) ) { return self::error(); }
 		if ( ! class_exists( __NAMESPACE__ . '\\Audio_Download' ) || ! is_callable( array( __NAMESPACE__ . '\\Audio_Download', 'inspect_local_file' ) ) ) { return self::error( __( 'Audio metadata inspection is unavailable.', 'paid-membership' ) ); }
 		$audio = Audio_Download::inspect_local_file( $path, self::MAX_BYTES );
 		if ( ! is_array( $audio ) || empty( $audio['bytes'] ) || $audio['bytes'] > self::MAX_BYTES || empty( $audio['duration'] ) ) { return self::error(); }
 		$extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
 		$extensions = is_string( $options['download_extensions'] ?? null ) ? array_map( 'trim', explode( ',', strtolower( $options['download_extensions'] ) ) ) : array();
 		if ( ! in_array( $extension, $extensions, true ) ) { return self::error( __( 'This audio format is not enabled in the download settings.', 'paid-membership' ) ); }
-		return array( 'attachment_id' => $id, 'title' => $post->post_title, 'integration' => $integration, 'path' => $path, 'audio' => $audio, 'extension' => $extension, 'receipt_key' => self::RECEIPT_PREFIX . get_current_user_id() . '_' . $id );
+		return array( 'private' => (bool) $private, 'attachment_id' => $id, 'title' => $post->post_title, 'integration' => $integration, 'path' => $path, 'audio' => $audio, 'extension' => $extension, 'receipt_key' => self::RECEIPT_PREFIX . get_current_user_id() . '_' . $id );
 	}
 
 	private static function existing( $review ) {
@@ -79,14 +79,15 @@ final class Recorder_Draft {
 		$title = sanitize_text_field( $title );
 		if ( '' === $title ) { return self::error( __( 'Enter a title before creating the draft.', 'paid-membership' ) ); }
 		$options = \VWpaidMembership::getOptions();
-		$directory = self::directory( $options );
+		$directory = self::directory( $options, ! empty( $review['private'] ) );
 		if ( ! $directory ) { return self::error( __( 'The download storage directory is unavailable. Ask an administrator to review the download settings.', 'paid-membership' ) ); }
 		$claim = array( 'state' => 'creating', 'attachment_id' => $id, 'owner_id' => get_current_user_id(), 'created_at' => time(), 'token' => wp_generate_uuid4() );
 		if ( ! add_option( $review['receipt_key'], $claim, '', false ) ) { return self::existing( $review ) ?: self::error(); }
 		$destination = $directory . '/' . $claim['token'] . '.' . $review['extension'];
 		$hash = hash_file( 'sha256', $review['path'] );
 		$filesystem = \VWpaidMembership::filesystem();
-		if ( ! $hash || ! $filesystem || ! $filesystem->copy( $review['path'], $destination, false ) || ! is_file( $destination ) || is_link( $destination ) || ! hash_equals( $hash, (string) hash_file( 'sha256', $destination ) ) ) {
+		$copied = ! empty( $review['private'] ) ? \VideoWhisper\Media\Private_Origin_V1::copy( $review['path'], $destination ) : ( $filesystem && $filesystem->copy( $review['path'], $destination, false ) );
+		if ( ! $hash || ! $copied || ! is_file( $destination ) || is_link( $destination ) || ! hash_equals( $hash, (string) hash_file( 'sha256', $destination ) ) ) {
 			$claim['state'] = 'interrupted'; update_option( $review['receipt_key'], $claim, false );
 			return self::error( __( 'The audio copy could not be confirmed. The original is retained; ask an administrator to review this attempt.', 'paid-membership' ) );
 		}
@@ -95,6 +96,7 @@ final class Recorder_Draft {
 			return self::error( __( 'The audio copy could not be confirmed. The original is retained; ask an administrator to review this attempt.', 'paid-membership' ) );
 		}
 		$meta = array( 'download-source-file' => $destination, '_vwpm_recorder_attachment' => $id, '_vwpm_recorder_claim' => $claim['token'] );
+		if ( ! empty( $review['private'] ) ) { $meta['_vwpm_private_origin_v1'] = array( 'v' => 1, 'site_id' => get_current_blog_id(), 'owner_id' => get_current_user_id(), 'attachment_id' => $id ); }
 		if ( is_array( $creator_context ) ) { $meta['_vw_creator_media_token'] = $creator_context['token']; $meta['_vw_creator_media_attachment'] = $id; $meta['_vw_creator_media_publish_mode'] = $creator_context['publish_mode']; $meta['_vw_creator_media_source'] = $creator_context['source']; }
 		$post_id = wp_insert_post( array( 'post_type' => $options['custom_post'], 'post_status' => 'draft', 'post_title' => $title, 'post_author' => get_current_user_id(), 'post_content' => sanitize_textarea_field( $description ), 'meta_input' => $meta ), true );
 		if ( is_wp_error( $post_id ) || ! $post_id ) {
@@ -107,7 +109,8 @@ final class Recorder_Draft {
 	}
 
 	/** Use the configured site-local store, without following symlinked segments. */
-	private static function directory( $options ) {
+	private static function directory( $options, $private = false ) {
+		if ( $private ) { $scope = \VideoWhisper\Media\Private_Origin_V1::scope( get_current_user_id(), true ); $dir = $scope ? $scope . '/recorder-drafts' : ''; return $dir && ! is_link( $dir ) && ( is_dir( $dir ) || wp_mkdir_p( $dir ) ) && wp_normalize_path( (string) realpath( $dir ) ) === $dir ? $dir : false; }
 		$uploads = wp_get_upload_dir();
 		$root = realpath( $uploads['basedir'] ?? '' );
 		$configured = $options['uploadsPath'] ?? '';

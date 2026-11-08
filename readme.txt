@@ -17,6 +17,13 @@ Sell digital content and creator subscriptions with site wallets, searchable cat
 
 == Description ==
 
+= Creator publishing and returning fans =
+
+* Creator storefronts and creator-owned series connect videos, pictures and downloads in one library while each item keeps its native access rules.
+* Optional full-audio listening and separate audio/video resume preferences help returning fans continue their content. Public samples remain independently approved.
+* Shared creator publishing supports explicit site approval modes, individual approval and revocation, background private-media preparation, native privacy exports and metadata minimization.
+
+
 Build a digital content storefront for one creator or a community of creators. MicroPayments - Fans Paysite brings together creator subscriptions, paid posts and downloads, site memberships, wallet credits, and frontend content management.
 
 Use Styled tiles, Cards, List, Creator feed and Justified presentations for public catalogs and signed-in workspaces. Included with subscriptions shows supported content currently included by the signed-in buyer's MicroPayments creator subscriptions, separately from purchase records and completed orders. One creator and multiple creators use the same features. The plugin works with other WordPress themes; FansPaysite is an optional companion theme.
@@ -27,7 +34,7 @@ Open Creator setup for single-creator or multi-creator presentation, a concrete 
 
 With the optional Media Capture plugin active, the Create content page combines uploads with video, audio, webcam photos and screenshots. Choose Video Share VOD for video, Picture Gallery for images or MicroPayments for audio downloads when those destinations are enabled and your account is allowed to create that content. Documents and other downloads retain the native content-upload form. Each content plugin also works independently.
 
-New audio in this shared workflow is saved as a draft by default, with the original retained in Media Library and a separate managed audio copy. An administrator can select direct publishing for testing or a reviewed site policy; the creator still needs native publication permission. The first attempt retains its selected destination and review mode. Retrying checks the saved item and does not automatically create or publish another copy. Prices, samples, subscriptions and access remain separate explicit choices in the native editor. Public audio samples still need their own approval.
+New audio in this shared workflow is saved as a draft by default, with an owner attachment and a separate managed audio copy retained in the selected storage. An administrator can select direct publishing for testing or a reviewed site policy; the creator still needs native publication permission. The first attempt retains its selected destination and review mode. Retrying checks the saved item and does not automatically create or publish another copy. Prices, samples, subscriptions and access remain separate explicit choices in the native editor. Public audio samples still need their own approval.
 
 = Included catalog and workspace options =
 
@@ -134,6 +141,42 @@ Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https
 10. Sign in as a test buyer in a modern workspace and open Included with subscriptions. Check an allowed item, an expired subscription and an item declined by its media provider. Purchase history and completed orders remain separate. Verify the hosting/provider requirements below, native navigation without JavaScript and that private workspace responses are not cached publicly.
 
 == Frequently Asked Questions ==
+
+= Full audio and private playback memory =
+
+In MicroPayments settings, open Downloads and enable the optional full-audio player. Existing verified local audio downloads can then play for signed-in users whose current native purchase, membership, collection and paid-channel checks allow access. Full audio uses an access-checked endpoint; separately approved promotional samples remain public.
+
+Each fan chooses video memory and audio memory separately. Both default off. A prior video-memory choice does not enable audio history. Continue playing links to native item pages; Resume seeks only after the fan presses it and does not autoplay. Clear/reset and WordPress personal-data export/erasure cover private reader state while retaining purchases and other sites' records.
+
+The endpoint supports local files up to the existing audio metadata limit, GET/HEAD and single byte ranges. External storage/player adapters, queues and DRM are not included. Existing files are not relocated: configure private origins on your host before treating an original URL as private. An already public source URL or previously downloaded bytes cannot be revoked by this feature. Detected source changes invalidate old player URLs and positions; refresh audio metadata after replacing a file.
+
+= Private audio and video workflow =
+
+Use Add media, Review and Save in the optional shared creator workspace. Video and audio can use private originals when hosting is configured; photos and screenshots retain the native image workflow with an explicit standard-storage choice. Choose a title and content type, preview your accepted audio/video, save for native review, then set the price and audience in the destination editor. Review mode remains the default. Direct publishing still requires existing native permissions and a playback-ready source.
+
+Private storage requires VIDEOWHISPER_PRIVATE_MEDIA_ROOT to name a readable, writable folder outside every public web root. The plugin rejects known public roots and keeps separate site/creator folders. Hosting must also ensure that no web-server alias exposes that folder. Permit WebM in native Downloads file extensions and WordPress upload settings before recording audio. WebM is included for new MicroPayments installations; existing extension restrictions are retained. For recorder WebM, configure VIDEOWHISPER_FFMPEG_BINARY and VIDEOWHISPER_FFPROBE_BINARY as trusted local executables. A stream-copy remux supplies duration/seek metadata without transcoding. Missing preparation tools retain the original privately and block handoff until it can be prepared and reviewed.
+
+Creators and authorized staff can preview private drafts using native read/edit permissions; this does not allow staff to claim another creator’s original. Draft review is excluded from playback history. Private delivery supports qualified local progressive media using current native item access on each GET/HEAD or byte-range request. Public samples and posters require their own separate, approved files. Existing public originals are not moved, removed or made private by enabling this feature. Private HLS, CDN/remote delivery, older-source migration and universal browser/codec support are not included. Files already received cannot be recalled.
+
+
+
+= What happens to media workflow data in a privacy request? =
+
+Use WordPress Tools > Export Personal Data or Erase Personal Data. Exports include your site-local job and approval details without server paths, credentials, source tokens or other people’s content. Erasure minimizes redundant workflow titles/descriptions and actor references, revokes individual future-publishing approval and stops pending work. Minimal ownership/source references and necessary public-approval evidence remain. Physical originals, prepared media, native posts, prices, purchases and access grants are retained for separate native ownership and retention review.
+
+Settings > Media workflow links to these tools and the privacy policy guide. Workflow details are kept by default. Administrators can review and enable minimization of finished-job details after 30, 90 or 365 days. Active jobs are excluded. A retained job cannot retry or recreate a publication; use its native item or retained original for further review.
+
+= What does private media hosting require? =
+
+The host must configure VIDEOWHISPER_PRIVATE_MEDIA_ROOT outside all public web roots and aliases. WebM preparation and video promotional generation require host-configured local FFmpeg and FFprobe executables. Durable jobs need WordPress cron or a hosting scheduler; the settings show an action notice when automatic WordPress cron is disabled. Server quotas, current creator permissions and native content access still apply. Existing public originals are not migrated by enabling private storage. Browser codec support varies; a native download remains available where appropriate.
+
+
+= How do media approval and background preparation work? =
+
+Open Settings > Media workflow to review approval modes. Existing plugin review settings remain effective until an administrator explicitly saves a shared mode. Recommended selected roles are administrators and editors. An administrator with user-management permission can approve a creator's future publishing and revoke that approval from the user's profile. Existing drafts are not automatically published. Native capabilities, seller/upload lists and content access rules still apply.
+
+Private video/audio intake through the optional shared creator workspace is saved as a durable job. WordPress cron runs preparation; configure a hosting cron when automatic WordPress cron is disabled. Results and errors survive navigation. Check Preparation in the workspace, the native editor or Settings > Media workflow before retrying. Originals are retained. Interrupted native creation or public-copy approval may require manual review rather than repeated creation.
+
 
 = What does Creator setup change? =
 
@@ -260,8 +303,64 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 14. An accepted recording is explicitly reviewed before creating an unpublished, unpriced download draft.
 15. An administrator reviews a retained recorder attempt and its verified existing draft before explicitly reconnecting the receipt.
 16. Capture and listing quick setup with reviewed presets, native publication permissions and advanced integration links.
+17. Privacy and retention controls link native WordPress data requests and show reviewed, non-destructive workflow retention choices.
+18. A creator-owned mixed-media series links native videos, pictures and downloads while retaining each item’s access rules.
+
+= Opt-in creator storefronts =
+
+Creators can publish a site-specific introduction from their studio or **Public profile** screen. Select a published item with an approved, independent public library poster for the cover; withdrawing poster approval also removes it from the storefront. Public profiles show existing membership offers and link to the native subscription confirmation flow. Browsing never processes a purchase or renewal.
+
+Profile preferences are stored in user metadata separately for each WordPress site. Uncheck the public-profile option to hide the profile and remove its directory listing; this retains your saved draft fields and existing content. This feature adds no external service, telemetry or account registration.
+
+The existing creator home supports a pinned single creator or an opt-in creator directory with mixed content. Single-creator sites retain the basic creator name and catalog before profile opt-in. Directory pages examine up to 12 indexed profiles and the latest 8 public candidates per profile; a creator whose recent candidates are all hidden may be omitted. The cover picker includes the latest 50 published items and the retained selection. Existing content, page assignments, wallet balances and access grants are unchanged.
+
+Shortcodes: `[videowhisper_creator_storefront creator="123"]`, `[videowhisper_creators]`, `[videowhisper_creator_storefront_edit]`. The existing `[videowhisper_creator_home]` and navigation shortcodes remain supported. Optional FansPaysite mobile navigation uses a versioned read-only navigation contract; other themes work independently.
+
+= Curated collections and returning readers =
+
+Build creator-owned collections or ordered series from existing videos, pictures, downloads and posts. Open **Series editor** or use `[videowhisper_series_editor]`; storefronts show published collections automatically. Select existing items, move them up/down, choose an already approved public library poster and review publication. Contributors can submit for review; native publishers can approve the container. Each item retains its own publication, purchase, membership and provider checks. No file, product, price or entitlement is duplicated. Existing shared collection tags and URLs are unchanged.
+
+Use `[videowhisper_series id="123"]` to embed an existing series or `[videowhisper_series_directory]` for discovery. A collection holds up to 200 distinct references owned by one creator, with twenty rows per page. Hidden, removed or reassigned items show an anonymous unavailable placeholder. Only explicitly approved independent promotional posters are used. Creator marketplaces and pinned single-creator sites share the same records and interfaces.
+
+Signed-in readers can **Save for later**, including public paid items before purchase. The buyer workspace links **Saved for later** and **Continue watching**, or use `[videowhisper_saved_content]`. Bookmarks never unlock content. Up to 500 bookmarks and 500 playback positions are retained per user/site; pages inspect twelve records and can have gaps when access or media changes.
+
+Playback memory is off until a user explicitly enables it. With the matching Video Share VOD adapter, supported full HTML5 videos can remember position and offer a **Resume at…** button. Seeking requires a click and does not autoplay. Public audio samples, hover previews, embedded/foreign players and ads/Video.js timelines are excluded. Full-audio listening resume is not added by exposing a download. Unknown duration, unavailable providers, changed media identity or expired access suppress resume. Position saves are throttled while playing and also attempted on pause/end; navigation may lose the latest unsaved interval.
+
+Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.9.0 =
+* Creator storefront layout links, search forms and pagination retain the selected creator route.
+* Added native WordPress privacy export/erasure, reviewed retention settings and stopped-job safeguards. Originals, native content and existing purchase/access records are retained.
+* Added explicit site approval modes and revocable per-user approval for registered media destinations. Native publishing, seller and audience permissions remain required.
+* Added durable private audio preparation status, retry and native draft links through the optional Media Capture integration. Retained originals and separate public samples are preserved.
+* Added shared approval settings, reviewed changes before saving and native editor/user-profile controls.
+
+= 4.8.0 =
+* Add optional private-origin audio intake and protected native download delivery, with retained originals and separate approved public samples.
+* Share Add media, Review and Save with recorder/video destinations, permission-checked previews and explicit storage choices.
+* Add private-storage and recorder WebM preparation status to quick setup.
+
+
+= 4.7.0 =
+* Optional access-checked full-audio player for verified native downloads, disabled until a site administrator enables it.
+* Session-bound local GET/HEAD delivery and single byte ranges retain current purchase, membership, collection and paid-channel decisions. Existing source records and public samples stay separate.
+* Separate default-off audio playback memory, manual resume and mixed Continue playing library; existing video consent does not enable audio history.
+* Per-site privacy export/erasure, clear/reset generation checks and source/access revalidation retain native financial records.
+
+
+= 4.6.0 =
+* Add creator-owned curated collections/series over existing content, with ordering, approved covers and native publication review.
+* Add private saved-content lists and explicit opt-in full-video playback memory through a versioned VOD adapter.
+* Recheck item/provider access and media identity; retain purchases, files and existing collection taxonomy behavior.
+* Add bounded private records, stale-writer invalidation and native privacy export/erasure callbacks.
+
+
+= 4.5.0 =
+* Add opt-in, site-scoped creator profiles, approved promotional covers and a bounded creator directory.
+* Present existing membership offers with links to native confirmation; retain single/multi-creator catalogs and purchases.
+* Add a public-profile studio link and first buyer journey setup checklist.
 
 = 4.4.0 =
 * Add a shared Create content workspace with optional Media Capture, Video Share VOD and Picture Gallery destinations, alongside native document uploads.
@@ -430,6 +529,16 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 * Original release
 
 == Upgrade Notice ==
+
+= 4.9.0 =
+Shared media approval and durable preparation. Review hosting cron and media approval settings before enabling the new workflows.
+
+= 4.6.0 =
+Review collection publication and optional reader controls. Playback memory starts disabled; existing content, purchases and shared collection tags are retained.
+
+
+= 4.5.0 =
+Review the new presentation options. Existing content, permissions and commerce records are retained.
 
 = 4.4.0 =
 New shared media creation is review-first. Direct publication requires an explicit administrator setting and native creator permission. Review quick setup before saving; existing content, commerce and access are retained.

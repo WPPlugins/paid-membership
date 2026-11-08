@@ -55,7 +55,7 @@ final class Content_Cards {
 		$name = $user ? $user->display_name : __( 'Creator unavailable', 'paid-membership' );
 		$initial = function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 1 ) : substr( $name, 0, 1 );
 		echo '<div class="vwpm-card__creator"><span class="vwpm-card__avatar" aria-hidden="true">' . esc_html( $initial ) . '</span><span>';
-		if ( $user ) { echo '<a class="vwpm-card__creator-name" href="' . esc_url( get_author_posts_url( $user->ID ) ) . '">' . esc_html( $name ) . '</a>'; }
+		if ( $user ) { echo '<a class="vwpm-card__creator-name" href="' . esc_url( Creator_Storefront::profile_url( $user->ID ) ?: get_author_posts_url( $user->ID ) ) . '">' . esc_html( $name ) . '</a>'; }
 		else { echo esc_html( $name ); }
 		$date = get_the_date( '', $post );
 		if ( $owner ) {

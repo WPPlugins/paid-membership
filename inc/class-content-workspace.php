@@ -17,6 +17,8 @@ final class Content_Workspace {
 	/** Null leaves the complete original mutation/announcement workflow in charge. */
 	public static function maybe_render( $scope, $atts, &$legacy_context = array() ) {
 		$legacy_context = array();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Private current-user view only; no actor selection.
+		if ( 'buyer' === $scope && isset( $_GET['vwpm_library'] ) && in_array( $_GET['vwpm_library'], array( 'saved', 'continue' ), true ) ) { return Reader_State::library(); }
 		$options = \VWpaidMembership::getOptions();
 		$options = is_array( $options ) ? $options : \VWpaidMembership::adminOptionsDefault();
 		$atts = is_array( $atts ) ? $atts : array();
@@ -96,8 +98,11 @@ final class Content_Workspace {
 			self::page_link( 'p_videowhisper_provider_subscriptions', __( 'Setup Subscriptions', 'paid-membership' ), $options );
 		}
 		if ( $creator ) { echo '<a href="' . esc_url( Content_Catalog::link( $base, $p, array( 'layout' => 'legacy' ) ) ) . '">' . esc_html__( 'Bulk management and announcements', 'paid-membership' ) . '</a>'; }
+		if ( $creator ) { echo wp_kses( Creator_Storefront::workspace_link(), array( 'a' => array( 'href' => true ) ) ); }
 		if ( $creator ) { echo Recorder_Draft::workspace_link( $options ); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped, owner-policy checked link.
 		if ( $creator ) { echo wp_kses( Creator_Media::workspace_link(), array( 'a' => array( 'class' => true, 'href' => true ) ) ); }
+		echo wp_kses( Reader_State::workspace_links(), array( 'a' => array( 'href' => true, 'class' => true ) ) );
+		if ( $creator ) { echo wp_kses( Series::workspace_link(), array( 'a' => array( 'href' => true ) ) ); }
 		echo '</nav></header>';
 	}
 

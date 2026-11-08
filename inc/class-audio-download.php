@@ -54,7 +54,7 @@ final class Audio_Download {
 		if ( ! is_string( $base ) || strlen( $base ) > 4096 || str_contains( $base, chr( 0 ) ) ) { return false; }
 		$root = realpath( $base ); $owner = self::id( $post->post_author );
 		$path = self::canonical( get_post_meta( $post->ID, 'download-source-file', true ) );
-		if ( ! $owner || ! $root || ! $path || ! str_starts_with( $path, untrailingslashit( wp_normalize_path( $root ) ) . '/' . $owner . '/' ) ) { return false; }
+		if ( ! $owner || ! $path || ( ! \VideoWhisper\Media\Private_Origin_V1::file( $path, $owner ) && ( ! $root || ! str_starts_with( $path, untrailingslashit( wp_normalize_path( $root ) ) . '/' . $owner . '/' ) ) ) ) { return false; }
 		$bytes = filesize( $path );
 		return $bytes > 0 && $bytes <= self::MAX_SOURCE_BYTES ? array( 'path' => $path, 'bytes' => $bytes, 'mtime' => filemtime( $path ) ) : false;
 	}
