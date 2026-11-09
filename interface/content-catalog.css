@@ -9,7 +9,7 @@
 .vwpm-catalog[data-catalog-theme="dark"] { color:#fff; background:#333; padding:.75rem; }
 .vwpm-catalog[data-catalog-theme="dark"] .vwpm-catalog-filters select { color:#fff; background:#333; }
 .vwpm-catalog .vwpm-catalog-filters { margin-block:1rem; }
-.vwpm-catalog .vwpm-catalog-main-filters { display:flex; flex-wrap:wrap; align-items:end; gap:.75rem; margin-block-end:1rem; }
+.vwpm-catalog .vwpm-catalog-main-filters { position:relative; z-index:20; display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; margin-block-end:.5rem; }
 .vwpm-catalog .vwItemsWrapper { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr) 12rem; grid-template-areas:"content sidebar"; }
 .vwpm-catalog .vwItemsSidebar { grid-area:sidebar; display:block; }
 .vwpm-catalog .vwItemsSidebar .field { display:block; margin-block-end:1rem; }
@@ -17,7 +17,7 @@
 .vwpm-catalog .vwpm-catalog-filters .field { margin:0; min-width:8rem; flex:1 1 9rem; }
 .vwpm-catalog .vwpm-catalog-filters input,.vwpm-catalog .vwpm-catalog-filters select { width:100%; }
 .vwpm-catalog .vwpm-catalog-tabs { flex-wrap:wrap; }
-.vwpm-catalog .vwpm-catalog-items { display:flex; flex-wrap:wrap; gap:.5rem; }
+.vwpm-catalog .vwpm-catalog-items { position:relative; z-index:0; display:flex; flex-wrap:wrap; gap:.5rem; }
 .vwpm-catalog .vwpm-catalog-items[style] { display:grid; grid-template-columns:repeat(var(--vwpm-columns),minmax(0,1fr)); }
 .vwpm-catalog .vwpm-catalog-items[style] .videowhisperContent { width:auto; }
 .vwpm-catalog .vwpm-catalog-pagination { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-block:1rem; }
@@ -127,6 +127,7 @@
 .vwpm-catalog .vwpm-catalog-filters .field input[type="search"] { min-height:0; padding:.65em .8em; }
 .vwpm-catalog .vwpm-catalog-filters .field>select,.vwpm-catalog .vwpm-catalog-filters .field>.ui.dropdown { min-width:0; width:100%; margin-block-start:.25rem; }
 .vwpm-catalog .vwpm-catalog-filters .ui.dropdown>.text { max-width:calc(100% - 1rem); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; vertical-align:middle; }
+.vwpm-catalog .vwpm-catalog-filters .ui.dropdown.active { z-index:21; }
 .vwpm-catalog .vwpm-catalog-filters .ui.dropdown>.menu { min-width:100%; max-width:min(28rem,90vw); }
 .vwpm-catalog .vwpm-catalog-filters .ui.dropdown>.menu>.item { white-space:normal; }
 .vwpm-catalog .vwpm-catalog-main-filters>.button { margin:0; }

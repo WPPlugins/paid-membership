@@ -18,8 +18,24 @@ final class Creator_Media {
  public static function register( $providers ) {
   if ( ! is_array( $providers ) ) { return array(); }
   $o = \VWpaidMembership::getOptions(); $type = get_post_type_object( $o['custom_post'] ?? 'download' ); if ( ! $type ) { return $providers; }
-  $providers['paid-membership'] = array( 'label' => __( 'Audio download', 'paid-membership' ), 'kind' => 'audio', 'private_origin' => (bool) \VideoWhisper\Media\Private_Origin_V1::root(), 'post_type' => $type->name, 'publish_mode' => self::mode(), 'allowed' => array( __CLASS__, 'allowed' ), 'create' => array( __CLASS__, 'create' ), 'resolve' => array( __CLASS__, 'resolve' ), 'publish' => array( __CLASS__, 'publish' ), 'settings_url' => Creator_Setup::url(), 'upload_url' => self::page_url( 'p_videowhisper_content_upload' ) );
+  $providers['paid-membership'] = array( 'label' => __( 'Audio download', 'paid-membership' ), 'kind' => 'audio', 'private_origin' => (bool) \VideoWhisper\Media\Private_Origin_V1::root(), 'post_type' => $type->name, 'publish_mode' => self::mode(), 'preflight_v1' => array( __CLASS__, 'preflight' ), 'requirements_v1' => self::requirements(), 'allowed' => array( __CLASS__, 'allowed' ), 'create' => array( __CLASS__, 'create' ), 'resolve' => array( __CLASS__, 'resolve' ), 'publish' => array( __CLASS__, 'publish' ), 'settings_url' => Creator_Setup::url(), 'upload_url' => self::page_url( 'p_videowhisper_content_upload' ) );
   return $providers;
+ }
+ /** Read-only advice; native source and publishing checks remain authoritative. */
+ public static function requirements() {
+  $o = \VWpaidMembership::getOptions(); $formats = is_string( $o['download_extensions'] ?? null ) ? substr( sanitize_text_field( $o['download_extensions'] ), 0, 300 ) : '';
+  /* translators: %1$s: Native enabled download extensions. */
+  return sprintf( __( 'Enabled download formats: %1$s. Your audio must also pass the native media and ownership checks.', 'paid-membership' ), $formats );
+ }
+ public static function preflight( $attachment, $ctx, $phase = 'dispatch' ) {
+  if ( ! self::context( $attachment, $ctx ) ) { return self::error(); }
+  $post = get_post( $attachment );
+  if ( ! $post instanceof \WP_Post || 'attachment' !== $post->post_type || (int) $post->post_author !== get_current_user_id() || ! current_user_can( 'edit_post', $post->ID ) ) { return self::error(); }
+  $path = get_attached_file( $post->ID, true ); $o = \VWpaidMembership::getOptions();
+  $formats = is_string( $o['download_extensions'] ?? null ) ? array_map( 'trim', explode( ',', strtolower( $o['download_extensions'] ) ) ) : array();
+  if ( ! is_string( $path ) || ! in_array( strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ), $formats, true ) ) { return new \WP_Error( 'vwpm_creator_format', __( 'This audio format is not enabled in the download settings.', 'paid-membership' ) ); }
+  if ( 'dispatch' === $phase ) { $review = Recorder_Draft::review( $attachment ); if ( is_wp_error( $review ) ) { return $review; } }
+  return true;
  }
  public static function context( $attachment, $ctx ) {
   return self::allowed() && ( is_int( $attachment ) || is_string( $attachment ) ) && is_array( $ctx ) && 1 === ( $ctx['schema'] ?? null ) && get_current_user_id() === ( $ctx['owner_id'] ?? null ) && get_current_blog_id() === ( $ctx['blog_id'] ?? null ) && is_int( $ctx['attachment_id'] ?? null ) && $ctx['attachment_id'] > 0 && (string) $attachment === (string) $ctx['attachment_id'] && 'audio' === ( $ctx['kind'] ?? '' ) && 'paid-membership' === ( $ctx['provider'] ?? 'paid-membership' ) && in_array( $ctx['source'] ?? '', array( 'upload', 'recording' ), true ) && in_array( $ctx['publish_mode'] ?? '', array( 'review', 'direct' ), true ) && is_string( $ctx['token'] ?? null ) && 1 === preg_match( '/\A[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\z/', $ctx['token'] );

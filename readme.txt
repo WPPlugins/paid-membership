@@ -17,6 +17,10 @@ Sell digital content and creator subscriptions with site wallets, searchable cat
 
 == Description ==
 
+= Destination checks before saving =
+
+With the current Media Capture plugin, Before saving shows the enabled download formats and an explicit Check destination action. Correct unmet destination settings and retry the same retained source before its first native handoff. Native media checks, review, prices and access still apply; an earlier uncertain handoff requires recovery rather than another automatic creation.
+
 = Creator publishing and returning fans =
 
 * Creator storefronts and creator-owned series connect videos, pictures and downloads in one library while each item keeps its native access rules.
@@ -305,6 +309,8 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 16. Capture and listing quick setup with reviewed presets, native publication permissions and advanced integration links.
 17. Privacy and retention controls link native WordPress data requests and show reviewed, non-destructive workflow retention choices.
 18. A creator-owned mixed-media series links native videos, pictures and downloads while retaining each item’s access rules.
+19. Guidance below media preparation settings explains publishing approval, privacy, recorder and destination settings.
+20. Shared audio creation shows current destination requirements before saving a retained original.
 
 = Opt-in creator storefronts =
 
@@ -329,6 +335,13 @@ Playback memory is off until a user explicitly enables it. With the matching Vid
 Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.10.0 =
+* Check destination requirements before the first save attempt, retain originals when setup needs attention, and retry after correcting settings without re-creating uncertain earlier attempts.
+
+= 4.9.1 =
+* Find creator setup, media approval, preparation jobs and related integration settings from the VideoWhisper toolbar; contextual guidance explains workflow ownership.
+* Compact filter controls share a responsive row, dropdown menus stay above listing overlays, and decorative icons clarify navigation.
 
 = 4.9.0 =
 * Creator storefront layout links, search forms and pagination retain the selected creator route.
@@ -529,6 +542,9 @@ Private bookmark/position/preferences records stay in WordPress user metadata sc
 * Original release
 
 == Upgrade Notice ==
+
+= 4.9.1 =
+Compact filter controls share a responsive row, dropdown menus stay above listing overlays, and decorative icons clarify navigation.
 
 = 4.9.0 =
 Shared media approval and durable preparation. Review hosting cron and media approval settings before enabling the new workflows.
