@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.10.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-08T21:56:16+00:00\n"
+"POT-Creation-Date: 2026-11-09T16:38:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -1376,195 +1376,215 @@ msgstr ""
 msgid "Open buyer library"
 msgstr ""
 
-#: inc/class-creator-storefront.php:21
-#: inc/class-creator-storefront.php:29
+#: inc/class-creator-storefront.php:23
+msgid "Public creator introductions"
+msgstr ""
+
+#: inc/class-creator-storefront.php:47
+msgid "Creator biography"
+msgstr ""
+
+#: inc/class-creator-storefront.php:47
+msgid "Creator introduction"
+msgstr ""
+
+#: inc/class-creator-storefront.php:60
+msgid "Writing language"
+msgstr ""
+
+#: inc/class-creator-storefront.php:67
+#: inc/class-creator-storefront.php:75
 msgid "Public creator profile"
 msgstr ""
 
-#: inc/class-creator-storefront.php:21
+#: inc/class-creator-storefront.php:67
 msgid "Public profile"
 msgstr ""
 
-#: inc/class-creator-storefront.php:78
+#: inc/class-creator-storefront.php:124
 msgid "Browse"
 msgstr ""
 
-#: inc/class-creator-storefront.php:79
+#: inc/class-creator-storefront.php:125
 msgid "My library"
 msgstr ""
 
-#: inc/class-creator-storefront.php:80
+#: inc/class-creator-storefront.php:126
 #: inc/shortcodes.php:1687
 msgid "Subscriptions"
 msgstr ""
 
-#: inc/class-creator-storefront.php:82
+#: inc/class-creator-storefront.php:128
 msgid "Studio"
 msgstr ""
 
-#: inc/class-creator-storefront.php:90
+#: inc/class-creator-storefront.php:136
 #: inc/class-reader-state.php:157
 msgid "Sign in"
 msgstr ""
 
-#: inc/class-creator-storefront.php:95
+#: inc/class-creator-storefront.php:141
 msgid "Creator site navigation"
 msgstr ""
 
-#: inc/class-creator-storefront.php:139
+#: inc/class-creator-storefront.php:185
 msgid "Creator"
 msgstr ""
 
-#: inc/class-creator-storefront.php:142
+#: inc/class-creator-storefront.php:188
 msgid "Edit public profile"
 msgstr ""
 
-#: inc/class-creator-storefront.php:150
+#: inc/class-creator-storefront.php:196
 msgid "Creator membership offers"
 msgstr ""
 
-#: inc/class-creator-storefront.php:150
+#: inc/class-creator-storefront.php:196
 msgid "Membership options"
 msgstr ""
 
-#: inc/class-creator-storefront.php:150
+#: inc/class-creator-storefront.php:196
 msgid "Review current terms and confirm your choice on the subscription page."
 msgstr ""
 
-#: inc/class-creator-storefront.php:152
+#: inc/class-creator-storefront.php:198
 #: inc/shortcodes.php:5294
 #: paid-membership.php:1978
 msgid "Lifetime"
 msgstr ""
 
-#: inc/class-creator-storefront.php:152
+#: inc/class-creator-storefront.php:198
 msgid "1 week"
 msgstr ""
 
-#: inc/class-creator-storefront.php:152
+#: inc/class-creator-storefront.php:198
 msgid "2 weeks"
 msgstr ""
 
-#: inc/class-creator-storefront.php:152
+#: inc/class-creator-storefront.php:198
 msgid "1 month"
 msgstr ""
 
-#: inc/class-creator-storefront.php:152
+#: inc/class-creator-storefront.php:198
 msgid "1 year"
 msgstr ""
 
-#: inc/class-creator-storefront.php:153
+#: inc/class-creator-storefront.php:199
 msgid "View membership options"
 msgstr ""
 
-#: inc/class-creator-storefront.php:172
+#: inc/class-creator-storefront.php:218
 msgid "Creator site setup is not active."
 msgstr ""
 
-#: inc/class-creator-storefront.php:186
+#: inc/class-creator-storefront.php:232
 msgid "Discover creators and content"
 msgstr ""
 
-#: inc/class-creator-storefront.php:189
+#: inc/class-creator-storefront.php:235
 msgid "This creator page is unavailable. Existing purchases remain in your purchase library."
 msgstr ""
 
-#: inc/class-creator-storefront.php:216
+#: inc/class-creator-storefront.php:262
 msgid "Explore creators"
 msgstr ""
 
-#: inc/class-creator-storefront.php:217
+#: inc/class-creator-storefront.php:263
 msgid "Creators can publish a public profile from their content studio."
 msgstr ""
 
-#: inc/class-creator-storefront.php:218
+#: inc/class-creator-storefront.php:264
 msgid "Creator directory pages"
 msgstr ""
 
-#: inc/class-creator-storefront.php:219
+#: inc/class-creator-storefront.php:265
 msgid "Previous creators"
 msgstr ""
 
-#: inc/class-creator-storefront.php:220
+#: inc/class-creator-storefront.php:266
 msgid "More creators"
 msgstr ""
 
-#: inc/class-creator-storefront.php:235
+#: inc/class-creator-storefront.php:281
 msgid "You cannot change this creator profile. Sign in and reload the editor."
 msgstr ""
 
-#: inc/class-creator-storefront.php:236
+#: inc/class-creator-storefront.php:282
 msgid "The profile changed in another session. Reload it before saving."
 msgstr ""
 
-#: inc/class-creator-storefront.php:237
-#: inc/class-creator-storefront.php:238
+#: inc/class-creator-storefront.php:283
+#: inc/class-creator-storefront.php:284
 msgid "Review the profile fields and try again."
 msgstr ""
 
-#: inc/class-creator-storefront.php:240
+#: inc/class-creator-storefront.php:286
 msgid "Choose one of your published items with an approved public library poster, or leave the cover empty."
 msgstr ""
 
-#: inc/class-creator-storefront.php:243
+#: inc/class-creator-storefront.php:290
+msgid "Choose an available writing language."
+msgstr ""
+
+#: inc/class-creator-storefront.php:293
 msgid "The profile could not be saved. Reload it and try again."
 msgstr ""
 
-#: inc/class-creator-storefront.php:249
+#: inc/class-creator-storefront.php:300
 msgid "Use the profile form to save changes."
 msgstr ""
 
-#: inc/class-creator-storefront.php:259
+#: inc/class-creator-storefront.php:310
 msgid "Sign in with an enabled creator account to edit your public profile."
 msgstr ""
 
-#: inc/class-creator-storefront.php:261
+#: inc/class-creator-storefront.php:312
 msgid "Your public creator profile"
 msgstr ""
 
-#: inc/class-creator-storefront.php:261
+#: inc/class-creator-storefront.php:312
 msgid "Publishing this profile makes your introduction, approved cover and membership offers visible to visitors. Your account email and private content are not included."
 msgstr ""
 
-#: inc/class-creator-storefront.php:262
+#: inc/class-creator-storefront.php:313
 msgid "On a single-creator site, turning this off hides the introduction, cover and membership offers. The existing basic creator home and content catalog remain available."
 msgstr ""
 
-#: inc/class-creator-storefront.php:264
+#: inc/class-creator-storefront.php:315
 msgid "Profile saved. Review the public page to check its presentation."
 msgstr ""
 
-#: inc/class-creator-storefront.php:266
+#: inc/class-creator-storefront.php:317
 msgid "Publish my creator profile and list it in the creator directory"
 msgstr ""
 
-#: inc/class-creator-storefront.php:267
+#: inc/class-creator-storefront.php:319
 msgid "Short introduction"
 msgstr ""
 
-#: inc/class-creator-storefront.php:268
+#: inc/class-creator-storefront.php:320
 msgid "About your work"
 msgstr ""
 
-#: inc/class-creator-storefront.php:269
+#: inc/class-creator-storefront.php:321
 msgid "Promotional cover"
 msgstr ""
 
-#: inc/class-creator-storefront.php:269
+#: inc/class-creator-storefront.php:321
 #: inc/class-series.php:100
 #: inc/class-series.php:178
 msgid "No cover"
 msgstr ""
 
-#: inc/class-creator-storefront.php:275
+#: inc/class-creator-storefront.php:327
 msgid "Covers use approved public library posters from your latest 50 published items. Approve a poster in the native content editor before choosing it here."
 msgstr ""
 
-#: inc/class-creator-storefront.php:275
+#: inc/class-creator-storefront.php:327
 msgid "Save public profile"
 msgstr ""
 
-#: inc/class-creator-storefront.php:276
+#: inc/class-creator-storefront.php:328
 msgid "View creator page"
 msgstr ""
 

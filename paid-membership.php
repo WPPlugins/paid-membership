@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Sell digital content and creator subscriptions, manage buyer and creator workspaces, and accept payments through supported site wallets.
-Version: 4.10.0
+Version: 4.11.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com

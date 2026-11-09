@@ -131,6 +131,13 @@ The bundled Fomantic UI 2.8.8 JavaScript/CSS is MIT-licensed. Human-readable sou
 
 Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https://github.com/Semantic-Org/Semantic-UI/tree/2.3.3/dist/themes/default/assets/fonts), with Font Awesome copyright notices and the SIL Open Font License 1.1 included alongside the font files. The UI code's MIT license does not replace the font license. The bundled jQuery UI theme retains its MIT notice; the Plupload UI widget retains its GPL notice, readable JavaScript source and local text-rendering maintenance notice. Rebuild its matching minified file with the pinned Terser command in that source header.
 
+
+= Public text translations =
+
+With Agentic Multilingual Translator active and the relevant public text providers enabled, agents with Site Manager access can draft and separately publish translations of supported public fields. Enable drafting/publication in Translator and retain the appropriate Site Manager role, personal and connection permissions. Translating does not publish the original, change commercial access or unlock manual corrections.
+
+Public creator profiles expose only the opted-in short introduction and biography on an unrestricted configured creator home. Authors choose a writing language from the site languages. Private account biographies, covers, offers and purchase details are excluded. The native profile publication choice and owner identity remain authoritative.
+
 == Installation ==
 
 1. Install and activate MicroPayments on WordPress 6.9 or newer with PHP 8.2 or newer. Prefer a currently supported newer PHP hosting branch where available.
@@ -289,7 +296,7 @@ Not in this English-first package. The Spanish PO/MO files are preserved separat
 
 == Screenshots ==
 
-Screenshots use fictional creators and synthetic demo media. The optional FansPaysite theme is shown; catalog and workspace features also work with other themes.
+Screenshots use fictional creators, public demo accounts and synthetic demo media. The optional FansPaysite theme is shown; catalog and workspace features also work with other themes.
 
 1. Public Cards catalog with creator identity, varied promotional previews and current offers.
 2. Single-creator Feed presentation for videos, pictures and documents.
@@ -311,6 +318,7 @@ Screenshots use fictional creators and synthetic demo media. The optional FansPa
 18. A creator-owned mixed-media series links native videos, pictures and downloads while retaining each item’s access rules.
 19. Guidance below media preparation settings explains publishing approval, privacy, recorder and destination settings.
 20. Shared audio creation shows current destination requirements before saving a retained original.
+21. An explicitly public creator introduction keeps its writing language, ownership and publication choice when optional translations are enabled.
 
 = Opt-in creator storefronts =
 
@@ -335,6 +343,9 @@ Playback memory is off until a user explicitly enables it. With the matching Vid
 Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.11.0 =
+* Add optional public creator bio/introduction translations with stored writing-language choices. Registered sources retain opt-in profile visibility, ownership and native publication rules.
 
 = 4.10.0 =
 * Check destination requirements before the first save attempt, retain originals when setup needs attention, and retry after correcting settings without re-creating uncertain earlier attempts.

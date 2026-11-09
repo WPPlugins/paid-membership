@@ -15,6 +15,52 @@ final class Creator_Storefront {
 		add_action( 'admin_post_vwpm_storefront_profile', array( __CLASS__, 'handle_save' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'page_assets' ), 20 );
 		add_action( 'template_redirect', array( __CLASS__, 'private_editor' ), 1 );
+		add_filter( 'vwml_text_providers_v1', array( __CLASS__, 'translation_providers' ) );
+	}
+
+	/** Only opted-in public profile fields on an unrestricted creator home are sources. */
+	public static function translation_providers( $providers ) {
+		$providers['paid-membership-creators'] = array( 'label' => __( 'Public creator introductions', 'paid-membership' ), 'plugin' => 'paid-membership', 'scope' => 'user', 'format' => 'plain', 'contract' => 1, 'source' => array( __CLASS__, 'translation_source' ), 'permission' => array( __CLASS__, 'translation_permission' ) );
+		return $providers;
+	}
+	public static function writing_languages() {
+		$rows = apply_filters( 'vwml_available_languages_v1', array(), 'writing' ); $valid = array();
+		foreach ( is_array( $rows ) ? array_slice( $rows, 0, 100, true ) : array() as $locale => $row ) {
+			if ( is_string( $locale ) && preg_match( '/^[a-z]{2,8}(?:-[A-Za-z0-9]{2,8})*$/D', $locale ) && is_array( $row ) && is_string( $row['native_name'] ?? null ) ) { $valid[ $locale ] = $row; }
+		}
+		return $valid;
+	}
+	private static function source_language( $p ) {
+		if ( is_string( $p['source_locale'] ?? null ) && '' !== $p['source_locale'] ) { return $p['source_locale']; }
+		foreach ( self::writing_languages() as $locale => $row ) { if ( ! empty( $row['is_source'] ) ) { return $locale; } }
+		return '';
+	}
+	public static function translation_source( $key ) {
+		if ( ! is_string( $key ) || ! preg_match( '/^(bio|tagline):([1-9][0-9]{0,9})$/D', $key, $m ) ) { return null; }
+		wp_cache_delete( 'VWpaidMembershipOptions', 'options' ); wp_cache_delete( 'alloptions', 'options' );
+		$id = (int) $m[2]; clean_user_cache( $id ); wp_cache_delete( $id, 'user_meta' );
+		$p = self::profile( $id ); $config = Creator_Setup::config(); $home = (int) ( $config['home_id'] ?? 0 );
+		if ( $home > 0 ) { clean_post_cache( $home ); }
+		if ( ! $home || ! self::page_url( $home ) || \VWpaidMembership::post_is_restricted( $home ) || ! self::profile_url( $id ) || true !== apply_filters( 'vwpm_public_creator_text_allowed_v1', true, $id, $home ) ) { return null; }
+		$text = is_string( $p[ $m[1] ] ?? null ) ? $p[ $m[1] ] : '';
+		$text = 'bio' === $m[1] ? sanitize_textarea_field( mb_substr( $text, 0, 2000 ) ) : sanitize_text_field( mb_substr( $text, 0, 160 ) );
+		return array( 'text' => $text, 'owner_id' => $id, 'source_locale' => self::source_language( $p ), 'label' => 'bio' === $m[1] ? __( 'Creator biography', 'paid-membership' ) : __( 'Creator introduction', 'paid-membership' ) );
+	}
+	public static function translation_permission( $operation, $key, $source, $admin ) {
+		$fresh = self::translation_source( $key );
+		return $fresh && $fresh['owner_id'] === $source['owner_id'] && current_user_can( 'edit_user', $source['owner_id'] ) && ( $admin ? current_user_can( 'manage_options' ) : get_current_user_id() === $source['owner_id'] && self::eligible( $source['owner_id'] ) );
+	}
+	private static function translated_field( $text, $field, $id ) {
+		return apply_filters( 'vwml_translate_text_v1', $text, 'paid-membership-creators', $field . ':' . $id );
+	}
+	private static function language_editor( $p ) {
+		$choices = self::writing_languages(); if ( ! $choices ) { return ''; }
+		$saved = self::source_language( $p );
+		$selected = isset( $p['schema'] ) ? $saved : apply_filters( 'vwml_writing_language_v1', '' );
+		$html = '<p><label for="vwpm-storefront-language">' . esc_html__( 'Writing language', 'paid-membership' ) . '</label><select id="vwpm-storefront-language" name="source_locale">';
+		if ( $saved && ! isset( $choices[ $saved ] ) ) { $html .= '<option value="' . esc_attr( $saved ) . '" selected>' . esc_html( $saved ) . '</option>'; }
+		foreach ( $choices as $locale => $row ) { $html .= '<option value="' . esc_attr( $locale ) . '" ' . selected( $locale, $selected, false ) . '>' . esc_html( $row['native_name'] ) . '</option>'; }
+		return $html . '</select></p>';
 	}
 
 	public static function menu() {
@@ -137,8 +183,8 @@ final class Creator_Storefront {
 
 	private static function hero( $d ) {
 		$html = '<header class="vwpm-storefront-hero"><div class="vwpm-storefront-intro"><span class="vwpm-storefront-avatar" aria-hidden="true">' . esc_html( mb_substr( $d['name'], 0, 1 ) ) . '</span><span class="vwpm-storefront-eyebrow">' . esc_html__( 'Creator', 'paid-membership' ) . '</span><h2>' . esc_html( $d['name'] ) . '</h2>';
-		if ( $d['tagline'] ) { $html .= '<p class="vwpm-storefront-tagline">' . esc_html( $d['tagline'] ) . '</p>'; }
-		if ( $d['bio'] ) { $html .= '<p class="vwpm-storefront-bio">' . nl2br( esc_html( $d['bio'] ) ) . '</p>'; }
+		if ( $d['tagline'] ) { $html .= '<p class="vwpm-storefront-tagline">' . esc_html( self::translated_field( $d['tagline'], 'tagline', $d['creator_id'] ) ) . '</p>'; }
+		if ( $d['bio'] ) { $html .= '<p class="vwpm-storefront-bio">' . nl2br( esc_html( self::translated_field( $d['bio'], 'bio', $d['creator_id'] ) ) ) . '</p>'; }
 		if ( get_current_user_id() === $d['creator_id'] && self::url( $d['creator_id'] ) ) { $html .= '<a class="ui tiny button" href="' . esc_url( add_query_arg( 'vwpm_profile', 'edit', self::url( $d['creator_id'] ) ) ) . '">' . esc_html__( 'Edit public profile', 'paid-membership' ) . '</a>'; }
 		$html .= '</div>';
 		if ( ! empty( $d['cover']['url'] ) ) { $html .= '<img class="vwpm-storefront-cover" src="' . esc_url( $d['cover']['url'] ) . '" width="' . esc_attr( $d['cover']['width'] ) . '" height="' . esc_attr( $d['cover']['height'] ) . '" alt="" decoding="async">'; }
@@ -211,7 +257,7 @@ final class Creator_Storefront {
 			if ( ! $visible ) { continue; }
 			$html .= '<article class="vwpm-creator-card">';
 			if ( ! empty( $d['cover']['url'] ) ) { $html .= '<img src="' . esc_url( $d['cover']['url'] ) . '" width="' . esc_attr( $d['cover']['width'] ) . '" height="' . esc_attr( $d['cover']['height'] ) . '" alt="" loading="lazy" decoding="async">'; }
-			$html .= '<h3><a href="' . esc_url( $d['url'] ) . '">' . esc_html( $d['name'] ) . '</a></h3><p>' . esc_html( $d['tagline'] ) . '</p></article>';
+			$html .= '<h3><a href="' . esc_url( $d['url'] ) . '">' . esc_html( $d['name'] ) . '</a></h3><p>' . esc_html( self::translated_field( $d['tagline'], 'tagline', $d['creator_id'] ) ) . '</p></article>';
 		}
 		$out = '<section class="vwpm-creator-directory"><h3>' . esc_html__( 'Explore creators', 'paid-membership' ) . '</h3><div class="vwpm-creator-grid">' . $html . '</div>';
 		if ( '' === $html ) { $out .= '<p>' . esc_html__( 'Creators can publish a public profile from their content studio.', 'paid-membership' ) . '</p>'; }
@@ -239,9 +285,14 @@ final class Creator_Storefront {
 		$cover_id = (int) $input['cover_post']; $cover = $cover_id ? get_post( $cover_id ) : null;
 		if ( $cover_id && ( ! $cover || (int) $cover->post_author !== $id || ! Content_Cards::public_summary( $cover, self::options() ) || ! Library_Poster::resolve( $cover_id ) ) ) { return new \WP_Error( 'vwpm_storefront_cover', __( 'Choose one of your published items with an approved public library poster, or leave the cover empty.', 'paid-membership' ) ); }
 		$before = get_user_meta( $id, self::key(), true );
+		$previous_language = self::source_language( is_array( $before ) ? $before : array() );
+		$language = $input['source_locale'] ?? $previous_language;
+		if ( ! is_string( $language ) || strlen( $language ) > 35 || ( $language !== $previous_language && ! isset( self::writing_languages()[ $language ] ) ) ) { return new \WP_Error( 'vwpm_storefront_input', __( 'Choose an available writing language.', 'paid-membership' ) ); }
 		$p = array( 'schema' => 1, 'public' => '1' === ( $input['public'] ?? '' ) ? 1 : 0, 'tagline' => sanitize_text_field( $input['tagline'] ), 'bio' => sanitize_textarea_field( $input['bio'] ), 'cover_post' => $cover_id );
+		if ( $language ) { $p['source_locale'] = $language; }
 		if ( $before !== $p && ! update_user_meta( $id, self::key(), wp_slash( $p ), $before ) ) { return new \WP_Error( 'vwpm_storefront_save', __( 'The profile could not be saved. Reload it and try again.', 'paid-membership' ) ); }
 		if ( $p['public'] ) { update_user_meta( $id, self::index_key(), 1 ); } else { delete_user_meta( $id, self::index_key() ); }
+		foreach ( array( 'bio', 'tagline' ) as $field ) { do_action( 'vwml_text_source_changed_v1', 'paid-membership-creators', $field . ':' . $id ); }
 		return true;
 	}
 
@@ -264,6 +315,7 @@ final class Creator_Storefront {
 		if ( '1' === self::query( 'vwpm_saved' ) ) { $html .= '<p role="status">' . esc_html__( 'Profile saved. Review the public page to check its presentation.', 'paid-membership' ) . '</p>'; }
 		$html .= '<form class="ui form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="vwpm_storefront_profile">' . wp_nonce_field( 'vwpm_storefront_' . get_current_blog_id() . '_' . $id, '_wpnonce', true, false ) . '<input type="hidden" name="revision" value="' . esc_attr( self::fingerprint( $id ) ) . '">';
 		$html .= '<p><label><input type="checkbox" name="public" value="1" ' . checked( 1, $p['public'] ?? 0, false ) . '> ' . esc_html__( 'Publish my creator profile and list it in the creator directory', 'paid-membership' ) . '</label></p>';
+		$html .= self::language_editor( $p );
 		$html .= '<p><label for="vwpm-storefront-tagline">' . esc_html__( 'Short introduction', 'paid-membership' ) . '</label><input id="vwpm-storefront-tagline" name="tagline" maxlength="160" value="' . esc_attr( is_string( $p['tagline'] ?? null ) ? $p['tagline'] : '' ) . '"></p>';
 		$html .= '<p><label for="vwpm-storefront-bio">' . esc_html__( 'About your work', 'paid-membership' ) . '</label><textarea id="vwpm-storefront-bio" name="bio" maxlength="2000" rows="5">' . esc_textarea( is_string( $p['bio'] ?? null ) ? $p['bio'] : '' ) . '</textarea></p>';
 		$html .= '<p><label for="vwpm-storefront-cover">' . esc_html__( 'Promotional cover', 'paid-membership' ) . '</label><select id="vwpm-storefront-cover" name="cover_post"><option value="0">' . esc_html__( 'No cover', 'paid-membership' ) . '</option>';
