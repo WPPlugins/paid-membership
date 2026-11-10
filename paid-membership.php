@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Creator memberships and paid content with frontend accounts, public profiles, private following feeds, wallets and content workspaces.
-Version: 4.12.0
+Version: 4.13.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -39,6 +39,9 @@ require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-setup.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-storefront.php';
 require_once __DIR__ . '/inc/class-frontend-accounts.php';
 require_once __DIR__ . '/inc/class-creator-community.php';
+require_once __DIR__ . '/inc/class-role-registration.php';
+require_once __DIR__ . '/inc/class-setup-readiness.php';
+require_once __DIR__ . '/inc/class-membership-review.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-access.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-series.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-reader-state.php';

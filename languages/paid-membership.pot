@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.12.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.13.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10T11:09:11+00:00\n"
+"POT-Creation-Date: 2026-11-10T13:02:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -356,6 +356,7 @@ msgid "Legacy key"
 msgstr ""
 
 #: inc/class-commerce-review.php:466
+#: inc/class-membership-review.php:27
 #: inc/class-recorder-recovery.php:168
 #: inc/shortcodes.php:4497
 msgid "Review"
@@ -365,7 +366,7 @@ msgstr ""
 #: inc/class-content-catalog.php:321
 #: inc/class-content-catalog.php:347
 #: inc/class-subscription-library.php:268
-#: paid-membership.php:1049
+#: paid-membership.php:1052
 msgid "Previous"
 msgstr ""
 
@@ -373,7 +374,7 @@ msgstr ""
 #: inc/class-content-catalog.php:324
 #: inc/class-content-catalog.php:350
 #: inc/class-subscription-library.php:273
-#: paid-membership.php:1056
+#: paid-membership.php:1059
 msgid "Next"
 msgstr ""
 
@@ -438,7 +439,7 @@ msgstr ""
 #: inc/class-content-cards.php:159
 #: inc/class-content-catalog.php:410
 #: inc/shortcodes.php:3777
-#: paid-membership.php:2295
+#: paid-membership.php:2298
 msgid "Edit"
 msgstr ""
 
@@ -467,7 +468,7 @@ msgid "Popular"
 msgstr ""
 
 #: inc/class-content-catalog.php:260
-#: paid-membership.php:911
+#: paid-membership.php:914
 msgid "All"
 msgstr ""
 
@@ -480,22 +481,22 @@ msgid "Added Recently"
 msgstr ""
 
 #: inc/class-content-catalog.php:263
-#: paid-membership.php:931
+#: paid-membership.php:934
 msgid "Random"
 msgstr ""
 
 #: inc/class-content-catalog.php:264
-#: paid-membership.php:926
+#: paid-membership.php:929
 msgid "Rating"
 msgstr ""
 
 #: inc/class-content-catalog.php:264
-#: paid-membership.php:927
+#: paid-membership.php:930
 msgid "Ratings Number"
 msgstr ""
 
 #: inc/class-content-catalog.php:264
-#: paid-membership.php:928
+#: paid-membership.php:931
 msgid "Rate Popularity"
 msgstr ""
 
@@ -524,8 +525,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:300
 #: inc/class-content-catalog.php:302
-#: paid-membership.php:686
-#: paid-membership.php:920
+#: paid-membership.php:689
+#: paid-membership.php:923
 msgid "Order By"
 msgstr ""
 
@@ -539,19 +540,19 @@ msgstr ""
 #: inc/shortcodes.php:497
 #: inc/shortcodes.php:647
 #: inc/shortcodes.php:4612
-#: paid-membership.php:940
+#: paid-membership.php:943
 msgid "Tags"
 msgstr ""
 
 #: inc/class-content-catalog.php:309
 #: inc/shortcodes.php:1995
 #: inc/shortcodes.php:1996
-#: paid-membership.php:945
+#: paid-membership.php:948
 msgid "Name"
 msgstr ""
 
 #: inc/class-content-catalog.php:314
-#: paid-membership.php:954
+#: paid-membership.php:957
 msgid "Search"
 msgstr ""
 
@@ -651,9 +652,9 @@ msgstr ""
 #: inc/shortcodes.php:5270
 #: inc/shortcodes.php:5386
 #: inc/shortcodes.php:5509
-#: paid-membership.php:2394
-#: paid-membership.php:2551
-#: paid-membership.php:2617
+#: paid-membership.php:2397
+#: paid-membership.php:2554
+#: paid-membership.php:2620
 msgid "Login"
 msgstr ""
 
@@ -742,8 +743,8 @@ msgstr ""
 
 #: inc/class-content-workspace.php:114
 #: inc/class-creator-storefront.php:154
-#: inc/class-frontend-accounts.php:246
-#: inc/class-frontend-accounts.php:260
+#: inc/class-frontend-accounts.php:269
+#: inc/class-frontend-accounts.php:286
 msgid "Account"
 msgstr ""
 
@@ -1297,6 +1298,7 @@ msgid "Home catalog layout"
 msgstr ""
 
 #: inc/class-creator-setup.php:211
+#: inc/class-role-registration.php:126
 msgid "Review before applying"
 msgstr ""
 
@@ -1331,7 +1333,7 @@ msgid "No"
 msgstr ""
 
 #: inc/class-creator-setup.php:220
-#: paid-membership.php:1052
+#: paid-membership.php:1055
 msgid "Page"
 msgstr ""
 
@@ -1507,6 +1509,9 @@ msgstr ""
 
 #: inc/class-creator-storefront.php:47
 #: inc/class-creator-storefront.php:107
+#: inc/class-frontend-accounts.php:272
+#: inc/class-role-registration.php:120
+#: inc/class-role-registration.php:128
 msgid "Creator introduction"
 msgstr ""
 
@@ -1550,10 +1555,11 @@ msgid "Studio"
 msgstr ""
 
 #: inc/class-creator-storefront.php:155
-#: inc/class-frontend-accounts.php:197
-#: inc/class-frontend-accounts.php:246
-#: inc/class-frontend-accounts.php:260
+#: inc/class-frontend-accounts.php:209
+#: inc/class-frontend-accounts.php:269
+#: inc/class-frontend-accounts.php:286
 #: inc/class-reader-state.php:157
+#: inc/class-role-registration.php:14
 msgid "Sign in"
 msgstr ""
 
@@ -1562,7 +1568,7 @@ msgid "Creator site navigation"
 msgstr ""
 
 #: inc/class-creator-storefront.php:211
-#: inc/class-frontend-accounts.php:202
+#: inc/class-frontend-accounts.php:216
 msgid "Creator"
 msgstr ""
 
@@ -1585,7 +1591,7 @@ msgstr ""
 
 #: inc/class-creator-storefront.php:227
 #: inc/shortcodes.php:5294
-#: paid-membership.php:1980
+#: paid-membership.php:1983
 msgid "Lifetime"
 msgstr ""
 
@@ -1626,7 +1632,7 @@ msgid "Content"
 msgstr ""
 
 #: inc/class-creator-storefront.php:267
-#: paid-membership.php:1828
+#: paid-membership.php:1831
 msgid "Collections"
 msgstr ""
 
@@ -1753,460 +1759,522 @@ msgstr ""
 msgid "View creator page"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:123
-#: inc/class-frontend-accounts.php:125
+#: inc/class-frontend-accounts.php:124
+#: inc/class-frontend-accounts.php:126
 msgid "Reload the account page and try again."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:126
+#: inc/class-frontend-accounts.php:127
 msgid "This account feature is disabled. Use the site’s existing account system."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:127
+#: inc/class-frontend-accounts.php:128
 msgid "Too many requests. Please wait before trying again."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:129
+#: inc/class-frontend-accounts.php:130
+#: inc/class-frontend-accounts.php:199
 msgid "This site is not accepting new creator applications."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:131
+#: inc/class-frontend-accounts.php:132
 msgid "Creator access is already available or under review. Contact the site administrator for changes."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:134
+#: inc/class-frontend-accounts.php:135
 msgid "Account verification could not be completed. Reload the page or contact the site administrator."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:137
+#: inc/class-frontend-accounts.php:138
 msgid "Enter your username or email and password."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:139
+#: inc/class-frontend-accounts.php:140
 msgid "Sign-in failed. Check your details or request a password reset."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:148
+#: inc/class-frontend-accounts.php:149
 msgid "Registration uses the site’s existing registration system or is currently closed."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:150
+#: inc/class-frontend-accounts.php:151
 msgid "Review the account type, username and email, or contact the administrator about registration settings."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:151
+#: inc/class-frontend-accounts.php:152
 msgid "Please wait before requesting another account email."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:158
-#: inc/class-frontend-accounts.php:161
+#: inc/class-frontend-accounts.php:159
+#: inc/class-frontend-accounts.php:162
 msgid "The account could not be created. Check your details, sign in to an existing account or contact the site administrator."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:169
-#: inc/class-frontend-accounts.php:254
+#: inc/class-frontend-accounts.php:170
+#: inc/class-frontend-accounts.php:280
 msgid "Use the account form to continue."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:184
+#: inc/class-frontend-accounts.php:187
 msgid "Check your email to set your password, then sign in. Creator requests may still require review."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:184
+#: inc/class-frontend-accounts.php:187
 msgid "If an account matches, a password reset email has been requested. Check your inbox and spam folder."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:184
+#: inc/class-frontend-accounts.php:187
 msgid "Your creator request is waiting for site review. Content publishing rules remain separate."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:188
+#: inc/class-frontend-accounts.php:191
+#: inc/class-role-registration.php:14
 msgid "Your account"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:188
+#: inc/class-frontend-accounts.php:191
 msgid "Open my dashboard"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:188
+#: inc/class-frontend-accounts.php:191
 msgid "Sign out"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:189
+#: inc/class-frontend-accounts.php:192
 msgid "Your creator application is pending review."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:189
+#: inc/class-frontend-accounts.php:192
 msgid "Your creator application was approved. Current content and publishing permissions still apply."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:189
+#: inc/class-frontend-accounts.php:192
 msgid "Contact the site administrator about your creator application."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:190
+#: inc/class-frontend-accounts.php:193
 msgid "Already a fan? Request creator access with the same account."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:190
+#: inc/class-frontend-accounts.php:193
 msgid "Request creator access"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:191
+#: inc/class-frontend-accounts.php:194
 msgid "Your WordPress account is signed in, but membership of this site is managed by its administrator."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:195
+#: inc/class-frontend-accounts.php:198
 msgid "Use the site’s existing account system. This frontend account feature is disabled."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:196
+#: inc/class-frontend-accounts.php:201
+#: inc/class-role-registration.php:14
+msgid "Choose your account"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:202
+#: inc/class-frontend-accounts.php:206
+#: inc/class-frontend-accounts.php:210
+#: inc/class-role-registration.php:14
+msgid "Join as a fan"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:202
+#: inc/class-frontend-accounts.php:206
+#: inc/class-frontend-accounts.php:210
+#: inc/class-role-registration.php:15
+msgid "Become a creator"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:207
 msgid "New accounts use the network registration system or registration is currently closed."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:196
+#: inc/class-frontend-accounts.php:207
 msgid "Open network registration"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:197
+#: inc/class-frontend-accounts.php:209
 msgid "Create your account"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:197
+#: inc/class-frontend-accounts.php:209
+#: inc/class-role-registration.php:14
 msgid "Reset your password"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:199
+#: inc/class-frontend-accounts.php:212
 msgid "Enter your username or email to request a reset link. Use the email link to choose a password, then return here to sign in."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:201
+#: inc/class-frontend-accounts.php:214
+msgid "We email a link to set your password. Registration does not purchase content or approve publishing."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:215
 msgid "Use one account as a fan or creator. We email a link to set your password; registration does not purchase content or approve publishing."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:201
+#: inc/class-frontend-accounts.php:215
 msgid "Create a fan account. We email a link to set your password; registration does not purchase content."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:202
+#: inc/class-frontend-accounts.php:216
 msgid "I want to join as"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:202
+#: inc/class-frontend-accounts.php:216
 msgid "Fan"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:205
+#: inc/class-frontend-accounts.php:219
 msgid "Username"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:205
+#: inc/class-frontend-accounts.php:219
 msgid "Username or email"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:206
+#: inc/class-frontend-accounts.php:220
 #: inc/shortcodes.php:4313
 msgid "Email"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:207
+#: inc/class-frontend-accounts.php:221
 msgid "Password"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:207
+#: inc/class-frontend-accounts.php:221
 msgid "Keep me signed in"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:208
+#: inc/class-frontend-accounts.php:222
 msgid "Read the site privacy policy"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:210
+#: inc/class-frontend-accounts.php:224
 msgid "Use Google reCAPTCHA to verify this request. Google receives browser and interaction data."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:210
+#: inc/class-frontend-accounts.php:224
 msgid "Google Privacy"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:210
+#: inc/class-frontend-accounts.php:224
 msgid "Google Terms"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:212
+#: inc/class-frontend-accounts.php:226
 msgid "Google verification is unavailable. Try again or contact the site administrator."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:212
+#: inc/class-frontend-accounts.php:226
 msgid "Verifying your request…"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:214
+#: inc/class-frontend-accounts.php:228
 msgid "Account pages"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:227
-#: inc/class-frontend-accounts.php:229
-#: inc/class-frontend-accounts.php:232
+#: inc/class-frontend-accounts.php:238
+msgid "Share your videos, pictures, audio and downloads, introduce your work and manage your creator studio. After any required review, use the content tools and monetization options enabled by this site. Publishing and paid access keep their own permissions."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:238
+msgid "Discover creators, browse their public content and previews, and return to your purchases and memberships from your library. On participating multi-creator sites, follow your favorite creators for a personal feed. Paid content requires its own purchase or membership."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:245
+#: inc/class-frontend-accounts.php:247
+#: inc/class-frontend-accounts.php:255
 msgid "Accounts and creators"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:232
+#: inc/class-frontend-accounts.php:255
 msgid "Keep these features disabled when another plugin manages accounts. Enabling them does not open WordPress registration or change existing users, content approvals or paid access."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:233
+#: inc/class-frontend-accounts.php:256
 msgid "Quick choices"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:234
+#: inc/class-frontend-accounts.php:257
 msgid "Enable frontend sign-in and password recovery"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:234
+#: inc/class-frontend-accounts.php:257
 msgid "Enable frontend registration and creator requests"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:234
+#: inc/class-frontend-accounts.php:257
 msgid "Accept new creator applications (turn off for fan-only registration)"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:234
+#: inc/class-frontend-accounts.php:257
 msgid "Review creator applications before granting the configured creator role"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:234
+#: inc/class-frontend-accounts.php:257
 msgid "Enable following and a private followed-creators feed on multi-creator sites"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:234
+#: inc/class-frontend-accounts.php:257
 msgid "Require optional Google reCAPTCHA v3 on these guest account forms"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:235
+#: inc/class-frontend-accounts.php:258
 msgid "Frontend registration is enabled, but WordPress currently blocks new accounts."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:235
+#: inc/class-frontend-accounts.php:258
 msgid "Review WordPress registration"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:237
+#: inc/class-frontend-accounts.php:260
 msgid "The configured fan role already has native creator tools. Application review adds the selected role; it does not restrict permissions already allowed by your seller policy."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:239
+#: inc/class-frontend-accounts.php:262
 msgid "Registration roles and public profiles"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:239
+#: inc/class-frontend-accounts.php:262
 msgid "Only roles limited to reading, own draft editing and uploads can be selected for registration. Pending creators receive the fan role. Review remains separate from future content publishing approval."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:240
+#: inc/class-frontend-accounts.php:263
 msgid "Fan role"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:240
+#: inc/class-frontend-accounts.php:263
 msgid "Creator role after approval"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:243
+#: inc/class-frontend-accounts.php:266
 msgid "Profile-eligible roles: leave all unchecked to retain the existing seller-role policy. Choosing roles changes public profile eligibility only; it grants no selling or publishing permission."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:245
+#: inc/class-frontend-accounts.php:268
 msgid "Pages and after-login destinations"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:245
+#: inc/class-frontend-accounts.php:268
 msgid "Choose existing published pages, or create the missing account pages below. A requested safe content destination takes precedence after sign-in. Otherwise the current capability-based dashboard is used."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:246
-#: inc/class-frontend-accounts.php:260
-#: inc/shortcodes.php:328
-#: inc/shortcodes.php:1501
-#: inc/shortcodes.php:1924
-#: inc/shortcodes.php:2174
-#: inc/shortcodes.php:2872
-#: inc/shortcodes.php:3397
-#: inc/shortcodes.php:3950
-#: inc/shortcodes.php:5270
-#: inc/shortcodes.php:5386
-#: inc/shortcodes.php:5509
-#: paid-membership.php:2394
-#: paid-membership.php:2551
-#: paid-membership.php:2617
-msgid "Register"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:246
-#: inc/class-frontend-accounts.php:260
-msgid "Password recovery"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:246
-#: inc/class-frontend-accounts.php:260
-msgid "Following feed"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:246
-msgid "Fan dashboard"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:246
-msgid "Creator dashboard"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:246
-msgid "Moderator dashboard"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:246
-msgid "Administrator dashboard"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:247
-msgid "Automatic / not assigned"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:248
-msgid "Google verification settings"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:248
-msgid "Google is contacted only after the visitor checks the form consent and submits. Without configured keys, enabled verification fails closed. Other account systems and core login are not protected by this switch."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:249
-msgid "Site key"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:249
-msgid "Secret key"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:249
-msgid "Minimum score (0–1)"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Leave the secret blank to retain it."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Save these settings"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Create missing published Sign in, Register, Password recovery, Account and Following feed pages using their dedicated shortcodes. Existing assigned pages are retained; this does not enable any feature."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Create missing account and feed pages"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Related setup and application review"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "WordPress registration settings"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Review creator applications in user profiles"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Creator setup and native permissions"
-msgstr ""
-
-#: inc/class-frontend-accounts.php:250
-msgid "Network sites retain native network signup and activation. Profile opt-in, follow lists and creator requests are scoped to this site. Followed content retains its native prices and audience checks. Application review does not approve future publishing. Turn off creator applications for fan-only registration on a single-creator site."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:255
-msgid "You cannot change account settings."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:257
-msgid "Settings changed. Reload before saving."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:259
-msgid "You cannot publish account pages."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:264
-msgid "Choose a registration role without administrative or publishing capabilities."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:265
-#: inc/class-frontend-accounts.php:266
-msgid "Review the selected profile roles."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:267
-msgid "Choose an available published page."
-msgstr ""
-
-#: inc/class-frontend-accounts.php:268
-msgid "Review the Google verification keys."
+#: inc/class-frontend-accounts.php:269
+#: inc/class-frontend-accounts.php:286
+msgid "Registration chooser"
 msgstr ""
 
 #: inc/class-frontend-accounts.php:269
-msgid "Choose a minimum score between zero and one."
+#: inc/class-frontend-accounts.php:286
+msgid "Fan registration"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:269
+#: inc/class-frontend-accounts.php:286
+msgid "Creator registration"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:269
+#: inc/class-frontend-accounts.php:286
+msgid "Password recovery"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:269
+#: inc/class-frontend-accounts.php:286
+msgid "Following feed"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:269
+msgid "Fan dashboard"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:269
+msgid "Creator dashboard"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:269
+msgid "Moderator dashboard"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:269
+msgid "Administrator dashboard"
 msgstr ""
 
 #: inc/class-frontend-accounts.php:270
+msgid "Automatic / not assigned"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:271
+msgid "Registration introductions"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:271
+msgid "These introductions appear on the separate role signup pages. Use plain text. Select the default checkbox to reset a role introduction when saving."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:272
+#: inc/class-role-registration.php:120
+#: inc/class-role-registration.php:128
+msgid "Fan introduction"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:272
+msgid "Use the default introduction"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:273
+msgid "Administrator and moderator accounts are managed only in the WordPress backend. No staff registration page is created."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:273
+msgid "Manage staff accounts"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:274
+msgid "Google verification settings"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:274
+msgid "Google is contacted only after the visitor checks the form consent and submits. Without configured keys, enabled verification fails closed. Other account systems and core login are not protected by this switch."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:275
+msgid "Site key"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:275
+msgid "Secret key"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:275
+msgid "Minimum score (0–1)"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Leave the secret blank to retain it."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Save these settings"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Create missing published Sign in, Register, Password recovery, Account and Following feed pages using their dedicated shortcodes. Existing assigned pages are retained; this does not enable any feature."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Create missing account and feed pages"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Related setup and application review"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "WordPress registration settings"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Review creator applications in user profiles"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Creator setup and native permissions"
+msgstr ""
+
+#: inc/class-frontend-accounts.php:276
+msgid "Network sites retain native network signup and activation. Profile opt-in, follow lists and creator requests are scoped to this site. Followed content retains its native prices and audience checks. Application review does not approve future publishing. Turn off creator applications for fan-only registration on a single-creator site."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:281
+msgid "You cannot change account settings."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:283
+msgid "Settings changed. Reload before saving."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:285
+msgid "You cannot publish account pages."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:290
+msgid "Choose a registration role without administrative or publishing capabilities."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:291
+#: inc/class-frontend-accounts.php:292
+msgid "Review the selected profile roles."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:293
+msgid "Choose an available published page."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:294
+msgid "Review the Google verification keys."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:295
+#: inc/class-role-registration.php:23
+msgid "Keep each introduction within 1,500 characters."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:296
+msgid "Choose a minimum score between zero and one."
+msgstr ""
+
+#: inc/class-frontend-accounts.php:297
 msgid "Choose a valid settings action."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:275
+#: inc/class-frontend-accounts.php:302
 msgid "Creator application"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:275
+#: inc/class-frontend-accounts.php:302
 msgid "This application is separate from content and future-publishing approval. Approval adds the current configured low-privilege creator role; existing roles remain."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:275
+#: inc/class-frontend-accounts.php:302
 msgid "Pending review"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:275
+#: inc/class-frontend-accounts.php:302
 msgid "Previously reviewed"
 msgstr ""
 
 #. translators: %1$s: configured creator role identifier.
-#: inc/class-frontend-accounts.php:277
+#: inc/class-frontend-accounts.php:304
 #, php-format
 msgid "Proposed role to add on approval: %1$s."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:278
+#: inc/class-frontend-accounts.php:305
 msgid "Application decision"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:278
+#: inc/class-frontend-accounts.php:305
 msgid "Keep current status"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:278
+#: inc/class-frontend-accounts.php:305
 msgid "Approve creator role"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:278
+#: inc/class-frontend-accounts.php:305
 msgid "Decline application"
 msgstr ""
 
-#: inc/class-frontend-accounts.php:278
+#: inc/class-frontend-accounts.php:305
 msgid "Use the native role controls and publishing approval controls to revoke permissions. Declining an application alone does not remove previously granted roles."
 msgstr ""
 
-#: inc/class-frontend-accounts.php:285
+#: inc/class-frontend-accounts.php:312
 msgid "The application, role policy or your review permission changed. Reload this user before reviewing the application."
 msgstr ""
 
@@ -2591,6 +2659,150 @@ msgstr ""
 msgid "The approval changed or could not be saved. Reload the user’s profile and review it again."
 msgstr ""
 
+#: inc/class-membership-review.php:8
+msgid "You cannot review membership sources."
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Membership sources and migration preview"
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Read-only inventory of native site membership definitions, current site membership records and creator tier definitions. Nothing is migrated, charged, renewed, granted or revoked. Wallet balances, purchase history, orders and originals are not changed."
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Keep these offers distinct"
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Fan site membership: access to configured site-level content."
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Creator subscription: a fan’s access to one creator’s configured tiers."
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Creator business plan: permission or services for a creator to operate; this is separate from fan access."
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Wallet commissions and individual content purchases: existing transactions with their own access sources."
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Current site membership definitions"
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Plan"
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Native role"
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Wallet price"
+msgstr ""
+
+#: inc/class-membership-review.php:27
+msgid "Native duration in days"
+msgstr ""
+
+#: inc/class-membership-review.php:28
+msgid "Review missing role or malformed definition"
+msgstr ""
+
+#: inc/class-membership-review.php:28
+msgid "Native wallet renewal; not recurring card billing"
+msgstr ""
+
+#: inc/class-membership-review.php:28
+msgid "Native one-time membership"
+msgstr ""
+
+#: inc/class-membership-review.php:29
+msgid "Up to 100 definitions are displayed. A role name is not proof of an owned payment grant. Zero, negative, missing or unusual duration/price values need review in the native editor; no lifetime or recurring-card conversion is inferred."
+msgstr ""
+
+#: inc/class-membership-review.php:29
+msgid "Site-local source records"
+msgstr ""
+
+#: inc/class-membership-review.php:29
+msgid "Twenty site members per page. Creator offers are bounded to fifty per creator. These are source definitions and records, not a complete audit of subscribers, purchases or commerce providers."
+msgstr ""
+
+#: inc/class-membership-review.php:29
+msgid "Site member"
+msgstr ""
+
+#: inc/class-membership-review.php:29
+msgid "Site membership source"
+msgstr ""
+
+#: inc/class-membership-review.php:29
+msgid "Creator offer sources"
+msgstr ""
+
+#: inc/class-membership-review.php:30
+msgid "Expiry needs review"
+msgstr ""
+
+#: inc/class-membership-review.php:30
+msgid "Native record has a future expiry"
+msgstr ""
+
+#: inc/class-membership-review.php:30
+msgid "Native record is expired or needs review"
+msgstr ""
+
+#: inc/class-membership-review.php:30
+msgid "No native site membership record"
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Previous page"
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Next page"
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Proposed migration contract — no changes applied"
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Map each new plan to its scope, existing source and native content rules. Preserve old grants and avoid duplicate access or charges."
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Confirm when paid access starts and ends, how overlapping sources combine, and what full or partial refunds, cancellations and rejoining mean. Never remove a role owned by another integration."
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Qualify the chosen WooCommerce one-time checkout before adding recurring billing. Only authoritative owned paid-order events can create a new mapped grant; a browser return page is not payment proof."
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "WooCommerce is available. New membership checkout mapping is not activated by this report."
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "WooCommerce is not active. Existing native wallet workflows remain available."
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Review native site memberships"
+msgstr ""
+
+#: inc/class-membership-review.php:31
+msgid "Review wallet and payment integrations"
+msgstr ""
+
 #: inc/class-reader-state.php:58
 msgid "Sign in and reload this page before changing saved content."
 msgstr ""
@@ -2968,6 +3180,243 @@ msgstr ""
 msgid "Use the recovery review form."
 msgstr ""
 
+#: inc/class-role-registration.php:7
+msgid "Creator setup steps"
+msgstr ""
+
+#: inc/class-role-registration.php:8
+msgid "1. Creator model"
+msgstr ""
+
+#: inc/class-role-registration.php:8
+msgid "2. Registration pages"
+msgstr ""
+
+#: inc/class-role-registration.php:8
+msgid "3. Readiness"
+msgstr ""
+
+#: inc/class-role-registration.php:8
+msgid "4. Membership review"
+msgstr ""
+
+#: inc/class-role-registration.php:8
+msgid "Advanced accounts"
+msgstr ""
+
+#: inc/class-role-registration.php:20
+msgid "Choose valid account setup options."
+msgstr ""
+
+#: inc/class-role-registration.php:27
+msgid "Choose the single-creator or multi-creator model in step 1 first."
+msgstr ""
+
+#: inc/class-role-registration.php:28
+msgid "Single-creator setup offers fan registration. Choose a multi-creator model before setting up creator applications here."
+msgstr ""
+
+#: inc/class-role-registration.php:32
+msgid "You cannot configure account pages."
+msgstr ""
+
+#: inc/class-role-registration.php:34
+msgid "Review the current account settings before setup."
+msgstr ""
+
+#: inc/class-role-registration.php:37
+msgid "You cannot create and publish setup pages."
+msgstr ""
+
+#: inc/class-role-registration.php:40
+msgid "An assigned account page is unavailable. Review its assignment in Advanced accounts."
+msgstr ""
+
+#: inc/class-role-registration.php:45
+msgid "Several retained account pages match. Review them in Pages before continuing."
+msgstr ""
+
+#: inc/class-role-registration.php:46
+msgid "A retained account page has changed. Assign it explicitly or review it in Pages."
+msgstr ""
+
+#: inc/class-role-registration.php:61
+msgid "Reload and review account setup before saving."
+msgstr ""
+
+#: inc/class-role-registration.php:63
+msgid "Account setup is already running. Review the retained pages after an interrupted operation before retrying."
+msgstr ""
+
+#: inc/class-role-registration.php:66
+msgid "The setup choices, creator model, settings or pages changed. Review a fresh preview."
+msgstr ""
+
+#: inc/class-role-registration.php:73
+msgid "A page could not be created. Finished draft pages are retained; preview again to resume."
+msgstr ""
+
+#: inc/class-role-registration.php:79
+msgid "Account settings changed while saving. Draft pages were retained; review a new preview."
+msgstr ""
+
+#: inc/class-role-registration.php:80
+msgid "Settings were saved, but a page still needs publication. Review its assignment in Advanced accounts."
+msgstr ""
+
+#: inc/class-role-registration.php:85
+msgid "You cannot undo this setup."
+msgstr ""
+
+#: inc/class-role-registration.php:88
+msgid "No matching account setup can be undone."
+msgstr ""
+
+#: inc/class-role-registration.php:91
+msgid "Account setup was edited later. Review the current settings instead of overwriting them."
+msgstr ""
+
+#: inc/class-role-registration.php:94
+msgid "Settings changed during undo. Reload before retrying."
+msgstr ""
+
+#: inc/class-role-registration.php:106
+msgid "Choose a valid setup action."
+msgstr ""
+
+#: inc/class-role-registration.php:109
+#: inc/class-role-registration.php:116
+msgid "Registration pages"
+msgstr ""
+
+#: inc/class-role-registration.php:112
+msgid "Choose the creator model in step 1, then decide which account pages to set up. Staff accounts stay in the WordPress backend."
+msgstr ""
+
+#: inc/class-role-registration.php:112
+msgid "Single creator: fans can register; the creator is managed by an administrator."
+msgstr ""
+
+#: inc/class-role-registration.php:112
+msgid "Multiple creators: offer separate fan signup and creator application pages."
+msgstr ""
+
+#: inc/class-role-registration.php:112
+msgid "Select your creator model in step 1 before applying account setup."
+msgstr ""
+
+#: inc/class-role-registration.php:113
+msgid "Account setup saved. Existing users, staff, content permissions, payments and originals are unchanged."
+msgstr ""
+
+#: inc/class-role-registration.php:116
+msgid "Choose your account system"
+msgstr ""
+
+#: inc/class-role-registration.php:117
+msgid "Use an existing account system; no new pages"
+msgstr ""
+
+#: inc/class-role-registration.php:117
+msgid "Dedicated fan registration"
+msgstr ""
+
+#: inc/class-role-registration.php:117
+msgid "Separate fan and creator registration"
+msgstr ""
+
+#: inc/class-role-registration.php:118
+msgid "Use MicroPayments sign-in and password-recovery pages"
+msgstr ""
+
+#: inc/class-role-registration.php:118
+msgid "Choosing an existing account system disables MicroPayments signup and login. Dedicated signup still respects WordPress registration and native network signup; this wizard never opens public registration automatically."
+msgstr ""
+
+#: inc/class-role-registration.php:119
+msgid "Explain each account"
+msgstr ""
+
+#: inc/class-role-registration.php:120
+msgid "Use the default introduction (reset when applied)"
+msgstr ""
+
+#: inc/class-role-registration.php:121
+msgid "Preview account setup"
+msgstr ""
+
+#: inc/class-role-registration.php:121
+msgid "After setup"
+msgstr ""
+
+#: inc/class-role-registration.php:121
+msgid "Check account and creator readiness"
+msgstr ""
+
+#: inc/class-role-registration.php:121
+msgid "Manage administrator and moderator accounts"
+msgstr ""
+
+#: inc/class-role-registration.php:121
+msgid "Only fan and creator signup pages are provided. Creator role approval, public-profile eligibility and content publishing approval remain separate settings. Uncheck the default-introduction box to use your own plain text. Existing assigned pages and their content are retained; edit them in Pages when needed."
+msgstr ""
+
+#: inc/class-role-registration.php:122
+msgid "Undo the latest account setup"
+msgstr ""
+
+#: inc/class-role-registration.php:122
+msgid "Restore only unchanged settings from the last setup. Created pages, users and content are retained."
+msgstr ""
+
+#: inc/class-role-registration.php:122
+msgid "Restore previous account settings"
+msgstr ""
+
+#: inc/class-role-registration.php:126
+msgid "This applies only the account toggles, introductions and missing page assignments shown below. It does not change WordPress registration, roles, content approval, wallet settings or prices."
+msgstr ""
+
+#: inc/class-role-registration.php:126
+msgid "Account system:"
+msgstr ""
+
+#: inc/class-role-registration.php:126
+msgid "Existing system; MicroPayments signup/login disabled"
+msgstr ""
+
+#: inc/class-role-registration.php:126
+msgid "Separate fan and creator signup"
+msgstr ""
+
+#: inc/class-role-registration.php:126
+msgid "Fan signup only"
+msgstr ""
+
+#: inc/class-role-registration.php:126
+msgid "MicroPayments sign-in and recovery: enabled"
+msgstr ""
+
+#: inc/class-role-registration.php:126
+msgid "MicroPayments sign-in and recovery: disabled"
+msgstr ""
+
+#: inc/class-role-registration.php:127
+msgid "Retain assigned page"
+msgstr ""
+
+#: inc/class-role-registration.php:127
+msgid "Create and publish missing page"
+msgstr ""
+
+#: inc/class-role-registration.php:127
+msgid "Resume retained draft"
+msgstr ""
+
+#: inc/class-role-registration.php:129
+msgid "Apply this account setup"
+msgstr ""
+
 #: inc/class-series.php:25
 msgid "Creator series"
 msgstr ""
@@ -3132,8 +3581,8 @@ msgstr ""
 #: inc/shortcodes.php:4287
 #: inc/shortcodes.php:4290
 #: inc/shortcodes.php:4293
-#: paid-membership.php:674
-#: paid-membership.php:984
+#: paid-membership.php:677
+#: paid-membership.php:987
 msgid "Title"
 msgstr ""
 
@@ -3219,6 +3668,138 @@ msgstr ""
 
 #: inc/class-series.php:195
 msgid "More series"
+msgstr ""
+
+#: inc/class-setup-readiness.php:12
+msgid "You cannot review account readiness."
+msgstr ""
+
+#: inc/class-setup-readiness.php:15
+msgid "Registration roles"
+msgstr ""
+
+#: inc/class-setup-readiness.php:15
+msgid "Fan and creator registration roles must remain limited to reading, own drafts and uploads. Staff are managed in Users."
+msgstr ""
+
+#: inc/class-setup-readiness.php:16
+msgid "Creator studio"
+msgstr ""
+
+#: inc/class-setup-readiness.php:16
+msgid "The approved creator role must match the native seller-role policy to use the MicroPayments studio. This check reads role configuration only; individual account restrictions still apply."
+msgstr ""
+
+#: inc/class-setup-readiness.php:17
+msgid "Uploads for the creator role"
+msgstr ""
+
+#: inc/class-setup-readiness.php:17
+msgid "Shared recording and media upload require the native upload_files capability as well as destination permission. Add permissions only after reviewing the role and content plugin requirements."
+msgstr ""
+
+#: inc/class-setup-readiness.php:18
+msgid "Fan registration page"
+msgstr ""
+
+#: inc/class-setup-readiness.php:18
+msgid "Creator registration page"
+msgstr ""
+
+#: inc/class-setup-readiness.php:18
+msgid "Sign-in page"
+msgstr ""
+
+#: inc/class-setup-readiness.php:18
+msgid "Password-recovery page"
+msgstr ""
+
+#: inc/class-setup-readiness.php:21
+msgid "Use an available published page with its matching account shortcode. Existing page content is never replaced by setup."
+msgstr ""
+
+#: inc/class-setup-readiness.php:23
+msgid "Public registration policy"
+msgstr ""
+
+#: inc/class-setup-readiness.php:23
+msgid "Network signup and activation remain native. These role-specific pages do not create shared network users or grant site membership."
+msgstr ""
+
+#: inc/class-setup-readiness.php:23
+msgid "Frontend registration also requires WordPress to allow new accounts. This wizard does not change that setting."
+msgstr ""
+
+#: inc/class-setup-readiness.php:26
+msgid "Compare the approved creator role with the content plugin’s share/upload list. Named-user exceptions, per-item access, publication approval and hosting readiness require their own checks."
+msgstr ""
+
+#: inc/class-setup-readiness.php:28
+msgid "Recording must be enabled for members or explicitly include the approved creator role. Each recording destination still enforces its native permissions."
+msgstr ""
+
+#: inc/class-setup-readiness.php:29
+msgid "Google verification keys"
+msgstr ""
+
+#: inc/class-setup-readiness.php:29
+msgid "When Google verification is enabled, both keys must be configured for this hostname. A real consented form submission is still required to qualify service delivery."
+msgstr ""
+
+#: inc/class-setup-readiness.php:34
+msgid "Account and creator readiness"
+msgstr ""
+
+#: inc/class-setup-readiness.php:34
+msgid "Review the selected creator role against existing account and content settings. This report changes no capability, user, approval, content or payment setting. A configured match is advice, not an access grant or a complete live-user test."
+msgstr ""
+
+#: inc/class-setup-readiness.php:34
+msgid "Requirement"
+msgstr ""
+
+#: inc/class-setup-readiness.php:34
+msgid "Configuration"
+msgstr ""
+
+#: inc/class-setup-readiness.php:34
+msgid "Next step"
+msgstr ""
+
+#: inc/class-setup-readiness.php:35
+msgid "Configured match"
+msgstr ""
+
+#: inc/class-setup-readiness.php:35
+msgid "Review needed"
+msgstr ""
+
+#: inc/class-setup-readiness.php:35
+msgid "Review settings"
+msgstr ""
+
+#: inc/class-setup-readiness.php:36
+msgid "Before inviting users"
+msgstr ""
+
+#: inc/class-setup-readiness.php:36
+msgid "Exclude sign-in, signup, recovery, account, private library and Following pages from full-page caching. Check that personalized content and nonces are never shared between visitors."
+msgstr ""
+
+#: inc/class-setup-readiness.php:36
+msgid "Use an isolated mail sink to verify the native setup/reset email and its completion link before checking real hosting delivery. This report sends no email."
+msgstr ""
+
+#: inc/class-setup-readiness.php:36
+msgid "Test the complete fan and approved-creator journey with separate low-privilege accounts. Check uploads, pending content and a denied publishing attempt; role configuration alone cannot confirm every provider policy."
+msgstr ""
+
+#: inc/class-setup-readiness.php:36
+msgid "Review publishing approval and preparation"
+msgstr ""
+
+#: inc/class-setup-readiness.php:36
+msgid "Review creator model and integrations"
 msgstr ""
 
 #: inc/class-subscription-library.php:256
@@ -3419,7 +4000,7 @@ msgid "Manage Assets"
 msgstr ""
 
 #: inc/options.php:308
-#: paid-membership.php:270
+#: paid-membership.php:273
 msgid "Creator Stats"
 msgstr ""
 
@@ -3531,9 +4112,9 @@ msgid "Update Pages"
 msgstr ""
 
 #: inc/options.php:1985
-#: paid-membership.php:1759
-#: paid-membership.php:1773
-#: paid-membership.php:1783
+#: paid-membership.php:1762
+#: paid-membership.php:1776
+#: paid-membership.php:1786
 msgid "Downloads"
 msgstr ""
 
@@ -3666,6 +4247,22 @@ msgstr ""
 msgid "Loading downloads..."
 msgstr ""
 
+#: inc/shortcodes.php:328
+#: inc/shortcodes.php:1501
+#: inc/shortcodes.php:1924
+#: inc/shortcodes.php:2174
+#: inc/shortcodes.php:2872
+#: inc/shortcodes.php:3397
+#: inc/shortcodes.php:3950
+#: inc/shortcodes.php:5270
+#: inc/shortcodes.php:5386
+#: inc/shortcodes.php:5509
+#: paid-membership.php:2397
+#: paid-membership.php:2554
+#: paid-membership.php:2620
+msgid "Register"
+msgstr ""
+
 #: inc/shortcodes.php:385
 msgid "Download"
 msgstr ""
@@ -3676,13 +4273,13 @@ msgstr ""
 
 #: inc/shortcodes.php:444
 #: inc/shortcodes.php:598
-#: paid-membership.php:1085
+#: paid-membership.php:1088
 msgid "Downloads are disabled from plugin settings!"
 msgstr ""
 
 #: inc/shortcodes.php:448
 #: inc/shortcodes.php:602
-#: paid-membership.php:1253
+#: paid-membership.php:1256
 msgid "You do not have permissions to share downloads!"
 msgstr ""
 
@@ -3853,7 +4450,7 @@ msgstr ""
 #: inc/shortcodes.php:1646
 #: inc/shortcodes.php:1866
 #: inc/shortcodes.php:1877
-#: paid-membership.php:2354
+#: paid-membership.php:2357
 msgid "tier"
 msgstr ""
 
@@ -3978,7 +4575,7 @@ msgid "Premium content can be accessed by subscription."
 msgstr ""
 
 #: inc/shortcodes.php:1888
-#: paid-membership.php:2214
+#: paid-membership.php:2217
 msgid "Subscribe"
 msgstr ""
 
@@ -4001,16 +4598,16 @@ msgid "Price"
 msgstr ""
 
 #: inc/shortcodes.php:2003
-#: paid-membership.php:2394
-#: paid-membership.php:2426
-#: paid-membership.php:2451
-#: paid-membership.php:2476
-#: paid-membership.php:2484
-#: paid-membership.php:2497
+#: paid-membership.php:2397
+#: paid-membership.php:2429
+#: paid-membership.php:2454
+#: paid-membership.php:2479
+#: paid-membership.php:2487
 #: paid-membership.php:2500
-#: paid-membership.php:2502
-#: paid-membership.php:2518
-#: paid-membership.php:2534
+#: paid-membership.php:2503
+#: paid-membership.php:2505
+#: paid-membership.php:2521
+#: paid-membership.php:2537
 msgid "Duration"
 msgstr ""
 
@@ -4019,7 +4616,7 @@ msgstr ""
 #: inc/shortcodes.php:4903
 #: inc/shortcodes.php:4943
 #: inc/shortcodes.php:5070
-#: paid-membership.php:2298
+#: paid-membership.php:2301
 msgid "My Assets"
 msgstr ""
 
@@ -4237,7 +4834,7 @@ msgid "Set 720 for 30 days, 336 for 2 weeks, 168 for 1 week, 24 for 1 day, 0 for
 msgstr ""
 
 #: inc/shortcodes.php:3254
-#: paid-membership.php:2249
+#: paid-membership.php:2252
 msgid "Coauthors"
 msgstr ""
 
@@ -4395,18 +4992,18 @@ msgstr ""
 
 #: inc/shortcodes.php:3838
 #: inc/shortcodes.php:5077
-#: paid-membership.php:182
+#: paid-membership.php:185
 msgid "Share available content to activity feed"
 msgstr ""
 
 #: inc/shortcodes.php:3838
 #: inc/shortcodes.php:5077
-#: paid-membership.php:182
+#: paid-membership.php:185
 msgid "Share Content"
 msgstr ""
 
 #: inc/shortcodes.php:3842
-#: paid-membership.php:178
+#: paid-membership.php:181
 msgid "Upload New Content"
 msgstr ""
 
@@ -4547,8 +5144,8 @@ msgid "Login to manage wallet!"
 msgstr ""
 
 #: inc/shortcodes.php:5389
-#: paid-membership.php:3007
-#: paid-membership.php:3037
+#: paid-membership.php:3010
+#: paid-membership.php:3040
 msgid "This wallet requires administrator review before a payment can be made."
 msgstr ""
 
@@ -4572,514 +5169,514 @@ msgstr ""
 msgid "TeraWallet: Transactions"
 msgstr ""
 
-#: paid-membership.php:312
+#: paid-membership.php:315
 msgid "Author Content"
 msgstr ""
 
-#: paid-membership.php:316
+#: paid-membership.php:319
 msgid "Subscribe to Author"
 msgstr ""
 
-#: paid-membership.php:556
+#: paid-membership.php:559
 msgid "Made a Donation"
 msgstr ""
 
-#: paid-membership.php:562
+#: paid-membership.php:565
 msgid "Added a product"
 msgstr ""
 
-#: paid-membership.php:568
+#: paid-membership.php:571
 msgid "Added content"
 msgstr ""
 
-#: paid-membership.php:574
+#: paid-membership.php:577
 msgid "Subscribed to author "
 msgstr ""
 
-#: paid-membership.php:678
-#: paid-membership.php:1712
+#: paid-membership.php:681
+#: paid-membership.php:1715
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:682
+#: paid-membership.php:685
 msgid "Category ID"
 msgstr ""
 
-#: paid-membership.php:688
+#: paid-membership.php:691
 msgid "Date"
 msgstr ""
 
-#: paid-membership.php:689
-#: paid-membership.php:922
-#: paid-membership.php:984
+#: paid-membership.php:692
+#: paid-membership.php:925
+#: paid-membership.php:987
 msgid "Views"
 msgstr ""
 
-#: paid-membership.php:690
+#: paid-membership.php:693
 msgid "Recently Watched"
 msgstr ""
 
-#: paid-membership.php:693
+#: paid-membership.php:696
 msgid "Downloads per Page"
 msgstr ""
 
-#: paid-membership.php:697
+#: paid-membership.php:700
 msgid "Downloads per Row"
 msgstr ""
 
-#: paid-membership.php:701
+#: paid-membership.php:704
 msgid "Category Selector"
 msgstr ""
 
-#: paid-membership.php:707
+#: paid-membership.php:710
 msgid "Tags Selector"
 msgstr ""
 
-#: paid-membership.php:713
+#: paid-membership.php:716
 msgid "Name Selector"
 msgstr ""
 
-#: paid-membership.php:719
+#: paid-membership.php:722
 msgid "Order Selector"
 msgstr ""
 
-#: paid-membership.php:725
+#: paid-membership.php:728
 msgid "Page Selector"
 msgstr ""
 
-#: paid-membership.php:731
+#: paid-membership.php:734
 msgid "Include CSS"
 msgstr ""
 
-#: paid-membership.php:913
+#: paid-membership.php:916
 msgid "Loading category..."
 msgstr ""
 
-#: paid-membership.php:918
+#: paid-membership.php:921
 msgid "Ordering downloads..."
 msgstr ""
 
-#: paid-membership.php:921
+#: paid-membership.php:924
 msgid "Date Added"
 msgstr ""
 
-#: paid-membership.php:923
+#: paid-membership.php:926
 msgid "Viewed Recently"
 msgstr ""
 
-#: paid-membership.php:953
+#: paid-membership.php:956
 msgid "Searching downloads..."
 msgstr ""
 
-#: paid-membership.php:959
+#: paid-membership.php:962
 msgid "Reloading downloads..."
 msgstr ""
 
-#: paid-membership.php:960
+#: paid-membership.php:963
 msgid "Reload"
 msgstr ""
 
-#: paid-membership.php:984
+#: paid-membership.php:987
 msgid "Age"
 msgstr ""
 
-#: paid-membership.php:985
+#: paid-membership.php:988
 msgid "views"
 msgstr ""
 
-#: paid-membership.php:1010
+#: paid-membership.php:1013
 msgid "EDIT"
 msgstr ""
 
-#: paid-membership.php:1040
+#: paid-membership.php:1043
 msgid "No downloads."
 msgstr ""
 
-#: paid-membership.php:1048
+#: paid-membership.php:1051
 msgid "Loading previous page..."
 msgstr ""
 
-#: paid-membership.php:1055
+#: paid-membership.php:1058
 msgid "Loading next page..."
 msgstr ""
 
-#: paid-membership.php:1183
+#: paid-membership.php:1186
 msgid "The upload could not be written to the configured directory."
 msgstr ""
 
-#: paid-membership.php:1196
+#: paid-membership.php:1199
 msgid "No files were received."
 msgstr ""
 
-#: paid-membership.php:1216
+#: paid-membership.php:1219
 msgid "The uploaded file could not be saved."
 msgstr ""
 
-#: paid-membership.php:1364
+#: paid-membership.php:1367
 msgid "Download was submitted and is pending approval."
 msgstr ""
 
-#: paid-membership.php:1366
+#: paid-membership.php:1369
 msgid "Download was published"
 msgstr ""
 
-#: paid-membership.php:1704
-#: paid-membership.php:1705
+#: paid-membership.php:1707
+#: paid-membership.php:1708
 msgid "Channel"
 msgstr ""
 
-#: paid-membership.php:1708
+#: paid-membership.php:1711
 msgid "Paid Channel Item"
 msgstr ""
 
-#: paid-membership.php:1708
+#: paid-membership.php:1711
 msgid "This video is only accessible after paying for channel"
 msgstr ""
 
-#: paid-membership.php:1722
+#: paid-membership.php:1725
 msgid "Download Views"
 msgstr ""
 
-#: paid-membership.php:1728
+#: paid-membership.php:1731
 msgid "My Review"
 msgstr ""
 
-#: paid-membership.php:1730
+#: paid-membership.php:1733
 msgid "Warning: shortcodes missing. Plugin"
 msgstr ""
 
-#: paid-membership.php:1730
+#: paid-membership.php:1733
 msgid "Rate Star Review"
 msgstr ""
 
-#: paid-membership.php:1730
+#: paid-membership.php:1733
 msgid "should be installed and enabled or feature disabled."
 msgstr ""
 
-#: paid-membership.php:1734
+#: paid-membership.php:1737
 msgid "Reviews"
 msgstr ""
 
-#: paid-membership.php:1757
+#: paid-membership.php:1760
 msgctxt "Post Type General Name"
 msgid "Downloads"
 msgstr ""
 
-#: paid-membership.php:1758
+#: paid-membership.php:1761
 msgctxt "Post Type Singular Name"
 msgid "Download"
 msgstr ""
 
-#: paid-membership.php:1760
+#: paid-membership.php:1763
 msgid "Parent Download:"
 msgstr ""
 
-#: paid-membership.php:1761
+#: paid-membership.php:1764
 msgid "All Downloads"
 msgstr ""
 
-#: paid-membership.php:1762
+#: paid-membership.php:1765
 msgid "View Download"
 msgstr ""
 
-#: paid-membership.php:1763
+#: paid-membership.php:1766
 msgid "Add New Download"
 msgstr ""
 
-#: paid-membership.php:1764
+#: paid-membership.php:1767
 msgid "New Download"
 msgstr ""
 
-#: paid-membership.php:1765
+#: paid-membership.php:1768
 msgid "Edit Download"
 msgstr ""
 
-#: paid-membership.php:1766
+#: paid-membership.php:1769
 msgid "Update Download"
 msgstr ""
 
-#: paid-membership.php:1767
+#: paid-membership.php:1770
 msgid "Search Downloads"
 msgstr ""
 
-#: paid-membership.php:1768
+#: paid-membership.php:1771
 msgid "No Downloads found"
 msgstr ""
 
-#: paid-membership.php:1769
+#: paid-membership.php:1772
 msgid "No Downloads found in Trash"
 msgstr ""
 
-#: paid-membership.php:1772
+#: paid-membership.php:1775
 msgid "New download published"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL.
-#: paid-membership.php:1775
+#: paid-membership.php:1778
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL, 3: Site name.
-#: paid-membership.php:1777
+#: paid-membership.php:1780
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>, on the site %3$s"
 msgstr ""
 
-#: paid-membership.php:1782
+#: paid-membership.php:1785
 msgid "download"
 msgstr ""
 
-#: paid-membership.php:1818
+#: paid-membership.php:1821
 msgctxt "taxonomy general name"
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1819
+#: paid-membership.php:1822
 msgctxt "taxonomy singular name"
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:1820
+#: paid-membership.php:1823
 msgid "Search Collections"
 msgstr ""
 
-#: paid-membership.php:1821
+#: paid-membership.php:1824
 msgid "All Collections"
 msgstr ""
 
-#: paid-membership.php:1822
+#: paid-membership.php:1825
 msgid "Parent Collection"
 msgstr ""
 
-#: paid-membership.php:1823
+#: paid-membership.php:1826
 msgid "Parent Collection:"
 msgstr ""
 
-#: paid-membership.php:1824
+#: paid-membership.php:1827
 msgid "Edit Collection"
 msgstr ""
 
-#: paid-membership.php:1825
+#: paid-membership.php:1828
 msgid "Update Collection"
 msgstr ""
 
-#: paid-membership.php:1826
+#: paid-membership.php:1829
 msgid "Add New Collection"
 msgstr ""
 
-#: paid-membership.php:1827
+#: paid-membership.php:1830
 msgid "New Collection Name"
 msgstr ""
 
-#: paid-membership.php:1960
+#: paid-membership.php:1963
 msgid "One time"
 msgstr ""
 
-#: paid-membership.php:1963
+#: paid-membership.php:1966
 msgid "Weekly"
 msgstr ""
 
-#: paid-membership.php:1966
+#: paid-membership.php:1969
 msgid "Biweekly"
 msgstr ""
 
-#: paid-membership.php:1969
+#: paid-membership.php:1972
 msgid "Monthly"
 msgstr ""
 
-#: paid-membership.php:1972
+#: paid-membership.php:1975
 msgid "Yearly"
 msgstr ""
 
-#: paid-membership.php:1983
+#: paid-membership.php:1986
 msgid "1 Week"
 msgstr ""
 
-#: paid-membership.php:1986
+#: paid-membership.php:1989
 msgid "2 Weeks"
 msgstr ""
 
-#: paid-membership.php:1989
+#: paid-membership.php:1992
 msgid "1 Month"
 msgstr ""
 
-#: paid-membership.php:1992
+#: paid-membership.php:1995
 msgid "1 Year"
 msgstr ""
 
-#: paid-membership.php:2002
+#: paid-membership.php:2005
 msgid "lifetime"
 msgstr ""
 
-#: paid-membership.php:2004
+#: paid-membership.php:2007
 msgid "hours"
 msgstr ""
 
-#: paid-membership.php:2023
+#: paid-membership.php:2026
 msgid "As content owner, you can add unlimited comments."
 msgstr ""
 
-#: paid-membership.php:2040
+#: paid-membership.php:2043
 msgid "You can not add more comments. Comments limit:"
 msgstr ""
 
-#: paid-membership.php:2054
+#: paid-membership.php:2057
 msgid "Comments are shown."
 msgstr ""
 
-#: paid-membership.php:2059
+#: paid-membership.php:2062
 msgid "Comments are also hidden, with content."
 msgstr ""
 
-#: paid-membership.php:2226
+#: paid-membership.php:2229
 msgid "Author"
 msgstr ""
 
-#: paid-membership.php:2240
+#: paid-membership.php:2243
 msgid "You removed yourself from coauthors."
 msgstr ""
 
-#: paid-membership.php:2272
+#: paid-membership.php:2275
 msgid "Remove me as coauthor"
 msgstr ""
 
-#: paid-membership.php:2303
+#: paid-membership.php:2306
 msgid "You are the owner of this content."
 msgstr ""
 
-#: paid-membership.php:2331
+#: paid-membership.php:2334
 msgid "You have access to this content, by subscription."
 msgstr ""
 
-#: paid-membership.php:2352
+#: paid-membership.php:2355
 msgid "This content is available with author subscription."
 msgstr ""
 
-#: paid-membership.php:2360
+#: paid-membership.php:2363
 msgid "See Subscriptions"
 msgstr ""
 
-#: paid-membership.php:2394
-#: paid-membership.php:2426
-#: paid-membership.php:2497
+#: paid-membership.php:2397
+#: paid-membership.php:2429
 #: paid-membership.php:2500
-#: paid-membership.php:2502
-#: paid-membership.php:2518
-#: paid-membership.php:2534
+#: paid-membership.php:2503
+#: paid-membership.php:2505
+#: paid-membership.php:2521
+#: paid-membership.php:2537
 msgid "Access Price"
 msgstr ""
 
-#: paid-membership.php:2408
+#: paid-membership.php:2411
 msgid "Buyer features are not enabled for your role."
 msgstr ""
 
-#: paid-membership.php:2410
-#: paid-membership.php:2448
-#: paid-membership.php:2450
-#: paid-membership.php:2452
-#: paid-membership.php:2457
-#: paid-membership.php:2966
-#: paid-membership.php:2972
-#: paid-membership.php:3032
+#: paid-membership.php:2413
+#: paid-membership.php:2451
+#: paid-membership.php:2453
+#: paid-membership.php:2455
+#: paid-membership.php:2460
+#: paid-membership.php:2969
+#: paid-membership.php:2975
+#: paid-membership.php:3035
 msgid "Payment could not be confirmed. Contact the site administrator before trying again."
 msgstr ""
 
-#: paid-membership.php:2426
+#: paid-membership.php:2429
 msgid "You already purchased this content."
 msgstr ""
 
-#: paid-membership.php:2434
+#: paid-membership.php:2437
 msgid "Insufficient funds!"
 msgstr ""
 
-#: paid-membership.php:2486
+#: paid-membership.php:2489
 msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
 msgstr ""
 
-#: paid-membership.php:2497
+#: paid-membership.php:2500
 msgid "Accessing as content owner."
 msgstr ""
 
-#: paid-membership.php:2497
 #: paid-membership.php:2500
-#: paid-membership.php:2502
+#: paid-membership.php:2503
+#: paid-membership.php:2505
 msgid "Other users can see this content after purchasing access."
 msgstr ""
 
-#: paid-membership.php:2500
-#: paid-membership.php:2578
-#: paid-membership.php:2589
+#: paid-membership.php:2503
+#: paid-membership.php:2581
+#: paid-membership.php:2592
 msgid "Accessing as moderator."
 msgstr ""
 
-#: paid-membership.php:2502
-#: paid-membership.php:2580
-#: paid-membership.php:2591
+#: paid-membership.php:2505
+#: paid-membership.php:2583
+#: paid-membership.php:2594
 msgid "Accessing as coauthor."
 msgstr ""
 
-#: paid-membership.php:2518
+#: paid-membership.php:2521
 msgid "You purchased this content."
 msgstr ""
 
-#: paid-membership.php:2526
+#: paid-membership.php:2529
 msgid "Insufficient Funds"
 msgstr ""
 
-#: paid-membership.php:2528
+#: paid-membership.php:2531
 msgid "Purchase Access"
 msgstr ""
 
-#: paid-membership.php:2551
-#: paid-membership.php:2557
+#: paid-membership.php:2554
+#: paid-membership.php:2560
 msgid "View Product"
 msgstr ""
 
-#: paid-membership.php:2557
+#: paid-membership.php:2560
 msgid "Other users can see your content after purchasing access product."
 msgstr ""
 
-#: paid-membership.php:2565
+#: paid-membership.php:2568
 msgid "You purchased this content product."
 msgstr ""
 
-#: paid-membership.php:2569
+#: paid-membership.php:2572
 msgid "Buy Product"
 msgstr ""
 
-#: paid-membership.php:2578
-#: paid-membership.php:2580
+#: paid-membership.php:2581
+#: paid-membership.php:2583
 msgid "Other users can see this content with subscription."
 msgstr ""
 
-#: paid-membership.php:2589
-#: paid-membership.php:2591
+#: paid-membership.php:2592
+#: paid-membership.php:2594
 msgid "This content is free."
 msgstr ""
 
-#: paid-membership.php:2955
-#: paid-membership.php:2959
+#: paid-membership.php:2958
+#: paid-membership.php:2962
 msgid "Transfer to"
 msgstr ""
 
-#: paid-membership.php:2966
+#: paid-membership.php:2969
 msgid "Transferred to active balance."
 msgstr ""
 
-#: paid-membership.php:2972
+#: paid-membership.php:2975
 msgid "Transferred to secondary balance."
 msgstr ""
 
-#: paid-membership.php:3010
+#: paid-membership.php:3013
 msgid "Choose two different wallets for a transfer."
 msgstr ""
 
-#: paid-membership.php:3019
+#: paid-membership.php:3022
 msgid "The transfer balance could not be confirmed."
 msgstr ""
 
-#: paid-membership.php:3021
+#: paid-membership.php:3024
 msgid "Wallet balance transfer"
 msgstr ""
 

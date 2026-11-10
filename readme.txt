@@ -17,6 +17,12 @@ Creator memberships and paid content with frontend accounts, public profiles, pr
 
 == Description ==
 
+= Separate fan and creator signup, with reviewed setup =
+
+Use the Creator setup steps to choose a single-creator or multi-creator model, then preview dedicated fan registration and creator application pages, or keep an existing account system. Each signup page has its own introduction, editable by the administrator with a reset-to-default choice. Single-creator setup offers fan signup; the creator and all administrator/moderator accounts are managed in the backend. Existing assigned pages are retained.
+
+The readiness step compares the selected creator role with current seller/upload configuration and links the relevant plugin settings. It explains native registration, page, cache, mail and hosting checks without changing permissions. The membership review step provides a bounded, read-only inventory of native site membership definitions and creator tiers before any proposed billing migration. It creates no new paid grant, charge, automatic renewal or role change.
+
 = Frontend accounts, creator profiles and following =
 
 Help fans and creators find their next step with optional frontend sign-in, registration and password-recovery pages. Enable them separately under MicroPayments > Accounts and creators, or leave them disabled when another account system is in use. WordPress authentication, password storage and reset links remain native. Successful sign-in returns to a safe local content destination or the configured fan, creator, moderator or administrator dashboard.
@@ -121,7 +127,7 @@ No VideoWhisper hosting account is required for the included catalog and workspa
 
 For optional account pages, open MicroPayments > Accounts and creators. Review the toggles, low-privilege roles and after-login destinations. Create the missing account/feed pages or assign existing published pages. Enabling frontend registration does not change WordPress's registration setting. Keep the account toggles off when a community or membership plugin owns that workflow.
 
-Account shortcodes: `[videowhisper_login]`, `[videowhisper_register]`, `[videowhisper_recover]`, `[videowhisper_account]`. Password recovery requests a native email reset link; password selection/reset remains on WordPress's native screen. On a network installation, registration links to native network signup rather than creating another identity system.
+Account shortcodes: `[videowhisper_login]`, `[videowhisper_register_fan]`, `[videowhisper_register_creator]`, `[videowhisper_recover]`, `[videowhisper_account]`. The existing `[videowhisper_register]` becomes a chooser when dedicated pages are assigned and retains its legacy form otherwise. Password recovery requests a native email reset link; password selection/reset remains on WordPress's native screen. On a network installation, registration links to native network signup rather than creating another identity system.
 
 Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videowhisper_following_feed]`. Follow controls also appear on opted-in creator profiles and directory cards when multi-creator following is enabled. Configure the creator home first; following is omitted in single-creator mode.
 
@@ -342,11 +348,14 @@ Screenshots use fictional creators, public demo accounts and synthetic demo medi
 19. Guidance below media preparation settings explains publishing approval, privacy, recorder and destination settings.
 20. Shared audio creation shows current destination requirements before saving a retained original.
 21. An explicitly public creator introduction keeps its writing language, ownership and publication choice when optional translations are enabled.
-22. Optional frontend registration explains fan and creator accounts and native email password setup.
+22. Dedicated fan registration explains the account, paid-access boundaries and native email password setup.
 23. A public creator page combines the introduction, creative focus, follow control, section links and current membership offers.
 24. The signed-in fan's Following feed shows recent content from selected creators while keeping paid access separate.
 25. Accounts and creators settings expose feature toggles, eligible roles and page destinations without changing existing access.
 26. Frontend password recovery requests WordPress's native reset email without disclosing whether an account exists.
+27. Administrator setup previews dedicated account pages and supports editable, resettable role introductions.
+28. Separate creator application introduces publishing tools while retaining account and content review.
+29. Read-only account readiness links existing seller, upload, media and verification settings.
 
 = Opt-in creator storefronts =
 
@@ -371,6 +380,12 @@ Playback memory is off until a user explicitly enables it. With the matching Vid
 Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.13.0 =
+* Add separate fixed-role fan signup and creator application pages with configurable introductions and reset-to-default choices.
+* Link creator model, account-page preview/apply/undo, readiness and read-only membership-source review as setup steps.
+* Preserve staff backend management, native network signup, existing page content, roles, publishing approvals, commerce and originals.
+
 
 = 4.12.0 =
 * Add optional frontend registration, login, recovery and account pages with session-bound guest nonces, safe local returns and role-aware dashboard destinations.

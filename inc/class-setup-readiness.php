@@ -1,0 +1,38 @@
+<?php
+/** Read-only configuration advice; never simulates a user or changes permissions. */
+namespace VideoWhisper\PaidContent;
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+final class Setup_Readiness {
+ public static function role_match( $list, $role ) {
+  if ( ! is_string( $list ) || ! is_string( $role ) || ! get_role( $role ) ) { return false; }
+  $r = wp_roles()->roles[ $role ]; $names = array( strtolower( $role ), strtolower( $r['name'] ) );
+  return '' === trim( $list ) || (bool) array_intersect( $names, array_map( static function( $v ) { return strtolower( trim( $v ) ); }, explode( ',', $list ) ) );
+ }
+ public static function report() {
+  if ( ! current_user_can( 'manage_options' ) ) { return new \WP_Error( 'vwpm_readiness', __( 'You cannot review account readiness.', 'paid-membership' ) ); }
+  $c = Frontend_Accounts::config(); $o = \VWpaidMembership::getOptions(); $role = get_role( $c['creator_role'] ); $rows = array();
+  $add = static function( $label, $ok, $message, $path ) use ( &$rows ) { $rows[] = array( 'label' => $label, 'status' => $ok ? 'configured' : 'review', 'message' => $message, 'url' => admin_url( $path ) ); };
+  $add( __( 'Registration roles', 'paid-membership' ), Frontend_Accounts::safe_role( $c['fan_role'] ) && Frontend_Accounts::safe_role( $c['creator_role'] ), __( 'Fan and creator registration roles must remain limited to reading, own drafts and uploads. Staff are managed in Users.', 'paid-membership' ), 'admin.php?page=vwpm-accounts&tab=advanced' );
+  $add( __( 'Creator studio', 'paid-membership' ), self::role_match( $o['rolesSeller'] ?? null, $c['creator_role'] ), __( 'The approved creator role must match the native seller-role policy to use the MicroPayments studio. This check reads role configuration only; individual account restrictions still apply.', 'paid-membership' ), 'admin.php?page=paid-membership&tab=content' );
+  $add( __( 'Uploads for the creator role', 'paid-membership' ), $role && ! empty( $role->capabilities['upload_files'] ), __( 'Shared recording and media upload require the native upload_files capability as well as destination permission. Add permissions only after reviewing the role and content plugin requirements.', 'paid-membership' ), 'admin.php?page=vwpm-accounts&tab=advanced' );
+  foreach ( array( 'register_fan' => __( 'Fan registration page', 'paid-membership' ), 'register_creator' => __( 'Creator registration page', 'paid-membership' ), 'login' => __( 'Sign-in page', 'paid-membership' ), 'recover' => __( 'Password-recovery page', 'paid-membership' ) ) as $kind => $label ) {
+   if ( 'register_creator' === $kind && empty( $c['creator_requests'] ) ) { continue; }
+   $shortcode = 'videowhisper_' . $kind; $page = get_post( $c[ $kind . '_page' ] );
+   $add( $label, $page && Creator_Storefront::page_url( $page->ID ) && has_shortcode( $page->post_content, $shortcode ), __( 'Use an available published page with its matching account shortcode. Existing page content is never replaced by setup.', 'paid-membership' ), 'admin.php?page=vwpm-accounts&tab=setup' );
+  }
+  $add( __( 'Public registration policy', 'paid-membership' ), empty( $c['register'] ) || ( ! is_multisite() && (bool) get_option( 'users_can_register' ) ), is_multisite() ? __( 'Network signup and activation remain native. These role-specific pages do not create shared network users or grant site membership.', 'paid-membership' ) : __( 'Frontend registration also requires WordPress to allow new accounts. This wizard does not change that setting.', 'paid-membership' ), 'options-general.php' );
+  foreach ( array( array( 'VWvideoShare', 'VWvideoShareOptions', 'Video Share VOD', 'admin.php?page=video-share&tab=share' ), array( 'VWpictureGallery', 'VWpictureGalleryOptions', 'Picture Gallery', 'admin.php?page=picture-gallery&tab=share' ) ) as $p ) {
+   if ( ! class_exists( $p[0] ) ) { continue; } $settings = get_option( $p[1] );
+   $add( $p[2], is_array( $settings ) && self::role_match( $settings['shareList'] ?? null, $c['creator_role'] ), __( 'Compare the approved creator role with the content plugin’s share/upload list. Named-user exceptions, per-item access, publication approval and hosting readiness require their own checks.', 'paid-membership' ), $p[3] );
+  }
+  if ( class_exists( 'VWvideoPosts' ) ) { $r = get_option( 'VWvideoRecorderOptions' ); $mode = is_array( $r ) ? ( $r['canRecord'] ?? '' ) : ''; $ok = in_array( $mode, array( 'all', 'members' ), true ) || ( 'list' === $mode && self::role_match( $r['recordList'] ?? null, $c['creator_role'] ) ); $add( 'Media Capture', $ok, __( 'Recording must be enabled for members or explicitly include the approved creator role. Each recording destination still enforces its native permissions.', 'paid-membership' ), 'admin.php?page=recorder-setup' ); }
+  $add( __( 'Google verification keys', 'paid-membership' ), empty( $c['captcha'] ) || ( $c['site_key'] && $c['secret'] ), __( 'When Google verification is enabled, both keys must be configured for this hostname. A real consented form submission is still required to qualify service delivery.', 'paid-membership' ), 'admin.php?page=vwpm-accounts&tab=advanced' );
+  return array( 'schema' => 1, 'site_id' => get_current_blog_id(), 'creator_role' => $c['creator_role'], 'rows' => $rows, 'read_only' => true );
+ }
+ public static function screen() {
+  if ( ! current_user_can( 'manage_options' ) ) { return; } $r = self::report();
+  echo '<div class="wrap">'; Role_Registration::navigation( 'readiness' ); echo '<h1>' . esc_html__( 'Account and creator readiness', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Review the selected creator role against existing account and content settings. This report changes no capability, user, approval, content or payment setting. A configured match is advice, not an access grant or a complete live-user test.', 'paid-membership' ) . '</p><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Requirement', 'paid-membership' ) . '</th><th>' . esc_html__( 'Configuration', 'paid-membership' ) . '</th><th>' . esc_html__( 'Next step', 'paid-membership' ) . '</th></tr></thead><tbody>';
+  foreach ( $r['rows'] as $row ) { echo '<tr><th>' . esc_html( $row['label'] ) . '</th><td>' . esc_html( 'configured' === $row['status'] ? __( 'Configured match', 'paid-membership' ) : __( 'Review needed', 'paid-membership' ) ) . '</td><td>' . esc_html( $row['message'] ) . ' <a href="' . esc_url( $row['url'] ) . '">' . esc_html__( 'Review settings', 'paid-membership' ) . '</a></td></tr>'; }
+  echo '</tbody></table><h2>' . esc_html__( 'Before inviting users', 'paid-membership' ) . '</h2><ol><li>' . esc_html__( 'Exclude sign-in, signup, recovery, account, private library and Following pages from full-page caching. Check that personalized content and nonces are never shared between visitors.', 'paid-membership' ) . '</li><li>' . esc_html__( 'Use an isolated mail sink to verify the native setup/reset email and its completion link before checking real hosting delivery. This report sends no email.', 'paid-membership' ) . '</li><li>' . esc_html__( 'Test the complete fan and approved-creator journey with separate low-privilege accounts. Check uploads, pending content and a denied publishing attempt; role configuration alone cannot confirm every provider policy.', 'paid-membership' ) . '</li></ol><p><a href="' . esc_url( admin_url( 'options-general.php?page=vw-media-workflow' ) ) . '">' . esc_html__( 'Review publishing approval and preparation', 'paid-membership' ) . '</a> · <a href="' . esc_url( Creator_Setup::url() ) . '">' . esc_html__( 'Review creator model and integrations', 'paid-membership' ) . '</a></p></div>';
+ }
+}

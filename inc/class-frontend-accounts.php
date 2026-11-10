@@ -7,7 +7,7 @@ final class Frontend_Accounts {
  const OPTION = 'vwpm_frontend_accounts_v1';
  private static $guest = '';
  public static function boot() {
-  foreach ( array( 'login', 'register', 'recover', 'account' ) as $view ) { add_shortcode( 'videowhisper_' . $view, static function() use ( $view ) { return self::form( $view ); } ); }
+  foreach ( array( 'login', 'register', 'register_fan', 'register_creator', 'recover', 'account' ) as $view ) { add_shortcode( 'videowhisper_' . $view, static function() use ( $view ) { return self::form( $view ); } ); }
   add_action( 'template_redirect', array( __CLASS__, 'prepare' ), 0 );
   add_filter( 'nonce_user_logged_out', array( __CLASS__, 'nonce_actor' ), 10, 2 );
   add_action( 'admin_post_nopriv_vwpm_account', array( __CLASS__, 'handle' ) );
@@ -25,7 +25,7 @@ final class Frontend_Accounts {
  }
  public static function config() {
   $saved = get_option( self::OPTION, array() );
-  $defaults = array( 'login' => 0, 'register' => 0, 'captcha' => 0, 'site_key' => '', 'secret' => '', 'score' => '0.5', 'fan_role' => 'subscriber', 'creator_role' => 'contributor', 'creator_review' => 1, 'creator_requests' => 1, 'profile_roles' => array(), 'following' => 0, 'login_page' => 0, 'register_page' => 0, 'recover_page' => 0, 'account_page' => 0, 'feed_page' => 0, 'fan_page' => 0, 'creator_page' => 0, 'moderator_page' => 0, 'administrator_page' => 0 );
+  $defaults = array( 'login' => 0, 'register' => 0, 'captcha' => 0, 'site_key' => '', 'secret' => '', 'score' => '0.5', 'fan_role' => 'subscriber', 'creator_role' => 'contributor', 'creator_review' => 1, 'creator_requests' => 1, 'profile_roles' => array(), 'following' => 0, 'login_page' => 0, 'register_page' => 0, 'register_fan_page' => 0, 'register_creator_page' => 0, 'fan_intro' => '', 'creator_intro' => '', 'recover_page' => 0, 'account_page' => 0, 'feed_page' => 0, 'fan_page' => 0, 'creator_page' => 0, 'moderator_page' => 0, 'administrator_page' => 0 );
   $c = array_merge( $defaults, is_array( $saved ) ? array_intersect_key( $saved, $defaults ) : array() );
   foreach ( array( 'login', 'register', 'captcha', 'creator_review', 'creator_requests', 'following' ) as $key ) { $c[ $key ] = in_array( $c[ $key ], array( 1, '1' ), true ) ? 1 : 0; }
   foreach ( array_keys( $c ) as $key ) { if ( str_ends_with( $key, '_page' ) ) { $c[ $key ] = ( is_string( $c[ $key ] ) || is_int( $c[ $key ] ) ) && preg_match( '/^(?:0|[1-9][0-9]{0,9})$/D', (string) $c[ $key ] ) ? (int) $c[ $key ] : 0; } }
@@ -33,6 +33,7 @@ final class Frontend_Accounts {
   foreach ( array( 'fan_role', 'creator_role' ) as $key ) { $c[ $key ] = is_string( $c[ $key ] ) && strlen( $c[ $key ] ) <= 100 && get_role( $c[ $key ] ) ? $c[ $key ] : ''; }
   if ( ! is_string( $c['score'] ) || ! preg_match( '/^(?:0(?:\.[0-9]{1,3})?|1(?:\.0{1,3})?)$/D', $c['score'] ) ) { $c['score'] = '0.5'; }
   if ( ! is_array( $c['profile_roles'] ) || count( $c['profile_roles'] ) > 100 || array_filter( $c['profile_roles'], static function( $r ) { return ! is_string( $r ) || '' === $r || strlen( $r ) > 100; } ) ) { $c['profile_roles'] = array( '__invalid__' ); }
+  foreach ( array( 'fan_intro', 'creator_intro' ) as $key ) { $c[ $key ] = is_string( $c[ $key ] ) && strlen( $c[ $key ] ) <= 6000 ? sanitize_textarea_field( $c[ $key ] ) : ''; }
   return $c;
  }
  private static function revision() { return hash( 'sha256', maybe_serialize( get_option( self::OPTION, array() ) ) ); }
@@ -93,7 +94,7 @@ final class Frontend_Accounts {
  }
  public static function prepare() {
   $post = get_queried_object(); if ( ! $post instanceof \WP_Post ) { return; }
-  $found = false; foreach ( array( 'login', 'register', 'recover', 'account' ) as $view ) { if ( has_shortcode( $post->post_content, 'videowhisper_' . $view ) ) { $found = true; } }
+  $found = false; foreach ( array( 'login', 'register', 'register_fan', 'register_creator', 'recover', 'account' ) as $view ) { if ( has_shortcode( $post->post_content, 'videowhisper_' . $view ) ) { $found = true; } }
   if ( ! $found ) { return; }
   Content_Workspace::private_headers();
   $c = self::config(); if ( empty( $c['login'] ) && empty( $c['register'] ) ) { return; }
@@ -122,8 +123,8 @@ final class Frontend_Accounts {
  public static function process( $input ) {
   if ( ! is_array( $input ) ) { return self::error( __( 'Reload the account page and try again.', 'paid-membership' ) ); }
   $c = self::config(); $action = self::field( $input, 'account_action', 20 );
-  if ( ! in_array( $action, array( 'login', 'register', 'recover', 'apply' ), true ) || ! self::field( $input, '_wpnonce' ) || ( ! is_user_logged_in() && ! self::guest_token() ) || ! wp_verify_nonce( $input['_wpnonce'], 'vwpm_account_' . $action ) ) { return self::error( __( 'Reload the account page and try again.', 'paid-membership' ) ); }
-  if ( empty( $c[ in_array( $action, array( 'register', 'apply' ), true ) ? 'register' : 'login' ] ) ) { return self::error( __( 'This account feature is disabled. Use the site’s existing account system.', 'paid-membership' ) ); }
+  if ( ! in_array( $action, array( 'login', 'register', 'register_fan', 'register_creator', 'recover', 'apply' ), true ) || ! self::field( $input, '_wpnonce' ) || ( ! is_user_logged_in() && ! self::guest_token() ) || ! wp_verify_nonce( $input['_wpnonce'], 'vwpm_account_' . $action ) ) { return self::error( __( 'Reload the account page and try again.', 'paid-membership' ) ); }
+  if ( empty( $c[ in_array( $action, array( 'register', 'register_fan', 'register_creator', 'apply' ), true ) ? 'register' : 'login' ] ) ) { return self::error( __( 'This account feature is disabled. Use the site’s existing account system.', 'paid-membership' ) ); }
   if ( ! self::throttle( $action ) ) { return self::error( __( 'Too many requests. Please wait before trying again.', 'paid-membership' ) ); }
   if ( 'apply' === $action ) {
    if ( empty( $c['creator_requests'] ) ) { return self::error( __( 'This site is not accepting new creator applications.', 'paid-membership' ) ); }
@@ -146,7 +147,7 @@ final class Frontend_Accounts {
    return array( 'status' => 'recovery', 'redirect' => self::page( 'recover' ) ?: home_url( '/' ) );
   }
   if ( is_multisite() || ! get_option( 'users_can_register' ) ) { return self::error( __( 'Registration uses the site’s existing registration system or is currently closed.', 'paid-membership' ) ); }
-  $kind = self::field( $input, 'account_kind', 10 ); $email = self::field( $input, 'user_email', 254 ); $login = self::field( $input, 'user_login', 60 );
+  $kind = 'register_fan' === $action ? 'fan' : ( 'register_creator' === $action ? 'creator' : self::field( $input, 'account_kind', 10 ) ); $email = self::field( $input, 'user_email', 254 ); $login = self::field( $input, 'user_login', 60 );
   if ( ! in_array( $kind, array( 'fan', 'creator' ), true ) || ( 'creator' === $kind && empty( $c['creator_requests'] ) ) || ! is_email( $email ) || ! validate_username( $login ) || ! $login || ! self::safe_role( $c['fan_role'] ) || ! self::safe_role( $c['creator_role'] ) ) { return self::error( __( 'Review the account type, username and email, or contact the administrator about registration settings.', 'paid-membership' ) ); }
   if ( ! self::throttle( 'mail', strtolower( $email ) ) ) { return self::error( __( 'Please wait before requesting another account email.', 'paid-membership' ) ); }
   $role = 'creator' === $kind && empty( $c['creator_review'] ) ? $c['creator_role'] : $c['fan_role'];
@@ -172,8 +173,10 @@ final class Frontend_Accounts {
   if ( is_wp_error( $result ) ) { wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400, 'back_link' => true ) ); }
   wp_safe_redirect( add_query_arg( 'vwpm_account_notice', $result['status'], $result['redirect'] ) ); exit;
  }
- public static function assets() { Content_Catalog::navigation_assets(); wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.12.0' ); }
+ public static function assets() { Content_Catalog::navigation_assets(); wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.13.0' ); }
  public static function form( $view ) {
+  $registration_kind = in_array( $view, array( 'register_fan', 'register_creator' ), true ) ? substr( $view, 9 ) : '';
+  $form_action = $view; if ( $registration_kind ) { $view = 'register'; }
   Content_Workspace::private_headers(); Content_Catalog::navigation_assets(); $c = self::config();
   self::assets();
   $mode = function_exists( 'fanspaysite_get_current_theme_mode' ) ? fanspaysite_get_current_theme_mode() : ( \VWpaidMembership::getOptions()['themeMode'] ?? '' );
@@ -185,30 +188,41 @@ final class Frontend_Accounts {
   if ( isset( $messages[ $notice ] ) ) { $html .= '<p class="ui info message" role="status">' . esc_html( $messages[ $notice ] ) . '</p>'; }
   if ( is_user_logged_in() ) {
    $a = self::application( get_current_user_id() );
-   $html .= '<h2><i class="user circle icon" aria-hidden="true"></i>' . esc_html__( 'Your account', 'paid-membership' ) . '</h2><p><a class="ui primary button" href="' . esc_url( self::dashboard() ) . '"><i class="arrow right icon" aria-hidden="true"></i>' . esc_html__( 'Open my dashboard', 'paid-membership' ) . '</a> <a class="ui button" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">' . esc_html__( 'Sign out', 'paid-membership' ) . '</a></p>';
+  $html .= '<h2><i class="user circle icon" aria-hidden="true"></i>' . esc_html__( 'Your account', 'paid-membership' ) . '</h2><p><a class="ui primary button" href="' . esc_url( self::dashboard() ) . '"><i class="arrow right icon" aria-hidden="true"></i>' . esc_html__( 'Open my dashboard', 'paid-membership' ) . '</a> <a class="ui button" href="' . esc_url( wp_logout_url( home_url( '/' ) ) ) . '">' . esc_html__( 'Sign out', 'paid-membership' ) . '</a></p>';
    if ( $a ) { $html .= '<p>' . esc_html( 'pending' === ( $a['status'] ?? '' ) ? __( 'Your creator application is pending review.', 'paid-membership' ) : ( 'approved' === ( $a['status'] ?? '' ) ? __( 'Your creator application was approved. Current content and publishing permissions still apply.', 'paid-membership' ) : __( 'Contact the site administrator about your creator application.', 'paid-membership' ) ) ) . '</p>'; }
    elseif ( ! empty( $c['register'] ) && ! empty( $c['creator_requests'] ) && ( ! is_multisite() || is_user_member_of_blog( get_current_user_id() ) ) && ! Content_Workspace::allowed( 'creator', \VWpaidMembership::getOptions() ) ) { $html .= self::start_form( 'apply' ) . '<p>' . esc_html__( 'Already a fan? Request creator access with the same account.', 'paid-membership' ) . '</p><button class="ui button" type="submit">' . esc_html__( 'Request creator access', 'paid-membership' ) . '</button></form>'; }
    if ( is_multisite() && ! is_user_member_of_blog( get_current_user_id() ) ) { $html .= '<p>' . esc_html__( 'Your WordPress account is signed in, but membership of this site is managed by its administrator.', 'paid-membership' ) . '</p>'; }
    return $html . '</section>';
   }
-  if ( 'account' === $view ) { $view = 'login'; }
+  if ( 'account' === $view ) { $view = 'login'; $form_action = 'login'; }
   if ( empty( $c[ 'register' === $view ? 'register' : 'login' ] ) ) { return $html . '<p>' . esc_html__( 'Use the site’s existing account system. This frontend account feature is disabled.', 'paid-membership' ) . '</p></section>'; }
-  if ( 'register' === $view && ( is_multisite() || ! get_option( 'users_can_register' ) ) ) { return $html . '<p>' . esc_html__( 'New accounts use the network registration system or registration is currently closed.', 'paid-membership' ) . '</p>' . ( is_multisite() ? '<a class="ui button" href="' . esc_url( network_site_url( 'wp-signup.php' ) ) . '">' . esc_html__( 'Open network registration', 'paid-membership' ) . '</a>' : '' ) . '</section>'; }
+  if ( 'register' === $view && 'creator' === $registration_kind && empty( $c['creator_requests'] ) ) { return $html . '<p>' . esc_html__( 'This site is not accepting new creator applications.', 'paid-membership' ) . '</p></section>'; }
+  if ( 'register' === $view && ! $registration_kind && self::page( 'register_fan' ) ) {
+   $html .= '<h2>' . esc_html__( 'Choose your account', 'paid-membership' ) . '</h2>';
+   foreach ( array( 'fan', 'creator' ) as $kind ) { if ( 'creator' === $kind && empty( $c['creator_requests'] ) ) { continue; } $url = self::page( 'register_' . $kind ); if ( ! $url ) { continue; } $html .= '<p>' . esc_html( self::introduction( $kind ) ) . '</p><a class="ui primary button" href="' . esc_url( $url ) . '">' . esc_html( 'fan' === $kind ? __( 'Join as a fan', 'paid-membership' ) : __( 'Become a creator', 'paid-membership' ) ) . '</a>'; }
+   return $html . '</section>';
+  }
+  if ( 'register' === $view && ( is_multisite() || ! get_option( 'users_can_register' ) ) ) {
+   if ( $registration_kind ) { $html .= '<h2>' . esc_html( 'fan' === $registration_kind ? __( 'Join as a fan', 'paid-membership' ) : __( 'Become a creator', 'paid-membership' ) ) . '</h2><p>' . nl2br( esc_html( self::introduction( $registration_kind ) ) ) . '</p>'; }
+   return $html . '<p>' . esc_html__( 'New accounts use the network registration system or registration is currently closed.', 'paid-membership' ) . '</p>' . ( is_multisite() ? '<a class="ui button" href="' . esc_url( network_site_url( 'wp-signup.php' ) ) . '">' . esc_html__( 'Open network registration', 'paid-membership' ) . '</a>' : '' ) . '</section>';
+  }
   $titles = array( 'login' => __( 'Sign in', 'paid-membership' ), 'register' => __( 'Create your account', 'paid-membership' ), 'recover' => __( 'Reset your password', 'paid-membership' ) );
-  $html .= '<h2><i class="user circle icon" aria-hidden="true"></i>' . esc_html( $titles[ $view ] ) . '</h2>' . self::start_form( $view );
+  if ( $registration_kind ) { $titles['register'] = 'fan' === $registration_kind ? __( 'Join as a fan', 'paid-membership' ) : __( 'Become a creator', 'paid-membership' ); }
+  $html .= '<h2><i class="user circle icon" aria-hidden="true"></i>' . esc_html( $titles[ $view ] ) . '</h2>' . self::start_form( $form_action );
   if ( 'recover' === $view ) { $html .= '<p>' . esc_html__( 'Enter your username or email to request a reset link. Use the email link to choose a password, then return here to sign in.', 'paid-membership' ) . '</p>'; }
   if ( 'register' === $view ) {
-   $html .= '<p>' . esc_html( ! empty( $c['creator_requests'] ) ? __( 'Use one account as a fan or creator. We email a link to set your password; registration does not purchase content or approve publishing.', 'paid-membership' ) : __( 'Create a fan account. We email a link to set your password; registration does not purchase content.', 'paid-membership' ) ) . '</p>';
-   if ( ! empty( $c['creator_requests'] ) ) { $html .= '<div class="field"><label for="vwpm-account-kind">' . esc_html__( 'I want to join as', 'paid-membership' ) . '</label><select id="vwpm-account-kind" name="account_kind"><option value="fan">' . esc_html__( 'Fan', 'paid-membership' ) . '</option><option value="creator">' . esc_html__( 'Creator', 'paid-membership' ) . '</option></select></div>'; }
-   else { $html .= '<input type="hidden" name="account_kind" value="fan">'; }
+   if ( $registration_kind ) { $html .= '<p class="vwpm-role-introduction">' . nl2br( esc_html( self::introduction( $registration_kind ) ) ) . '</p><p>' . esc_html__( 'We email a link to set your password. Registration does not purchase content or approve publishing.', 'paid-membership' ) . '</p>'; }
+   else { $html .= '<p>' . esc_html( ! empty( $c['creator_requests'] ) ? __( 'Use one account as a fan or creator. We email a link to set your password; registration does not purchase content or approve publishing.', 'paid-membership' ) : __( 'Create a fan account. We email a link to set your password; registration does not purchase content.', 'paid-membership' ) ) . '</p>'; }
+   if ( ! $registration_kind && ! empty( $c['creator_requests'] ) ) { $html .= '<div class="field"><label for="vwpm-account-kind">' . esc_html__( 'I want to join as', 'paid-membership' ) . '</label><select id="vwpm-account-kind" name="account_kind"><option value="fan">' . esc_html__( 'Fan', 'paid-membership' ) . '</option><option value="creator">' . esc_html__( 'Creator', 'paid-membership' ) . '</option></select></div>'; }
+   else { $html .= '<input type="hidden" name="account_kind" value="' . esc_attr( $registration_kind ?: 'fan' ) . '">'; }
   }
-  $html .= '<div class="field"><label for="vwpm-account-login">' . esc_html( 'register' === $view ? __( 'Username', 'paid-membership' ) : __( 'Username or email', 'paid-membership' ) ) . '</label><input id="vwpm-account-login" name="user_login" type="text" autocomplete="username" maxlength="200" required></div>';
+  $html .= '<div class="field"><label for="vwpm-account-login">' . esc_html( 'register' === $view ? __( 'Username', 'paid-membership' ) : __( 'Username or email', 'paid-membership' ) ) . '</label><input id="vwpm-account-login" name="user_login" type="text" autocomplete="username" maxlength="' . ( 'register' === $view ? '60' : '200' ) . '" required></div>';
   if ( 'register' === $view ) { $html .= '<div class="field"><label for="vwpm-account-email">' . esc_html__( 'Email', 'paid-membership' ) . '</label><input id="vwpm-account-email" name="user_email" type="email" autocomplete="email" maxlength="254" required></div>'; }
   if ( 'login' === $view ) { $html .= '<div class="field"><label for="vwpm-account-password">' . esc_html__( 'Password', 'paid-membership' ) . '</label><input id="vwpm-account-password" name="user_password" type="password" autocomplete="current-password" maxlength="4096" required></div><label><input type="checkbox" name="remember" value="1"> ' . esc_html__( 'Keep me signed in', 'paid-membership' ) . '</label>'; }
   if ( 'register' === $view && get_privacy_policy_url() ) { $html .= '<p><a href="' . esc_url( get_privacy_policy_url() ) . '">' . esc_html__( 'Read the site privacy policy', 'paid-membership' ) . '</a></p>'; }
   if ( ! empty( $c['captcha'] ) ) {
    $html .= '<p><label><input type="checkbox" name="google_consent" value="1" required> ' . esc_html__( 'Use Google reCAPTCHA to verify this request. Google receives browser and interaction data.', 'paid-membership' ) . '</label> <a href="https://policies.google.com/privacy">' . esc_html__( 'Google Privacy', 'paid-membership' ) . '</a> · <a href="https://policies.google.com/terms">' . esc_html__( 'Google Terms', 'paid-membership' ) . '</a></p><input type="hidden" name="captcha_token" value=""><p class="vwpm-captcha-status" role="status"></p>';
-   wp_enqueue_script( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.js', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.12.0', true );
+   wp_enqueue_script( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.js', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.13.0', true );
    wp_localize_script( 'vwpm-accounts', 'vwpmAccounts', array( 'siteKey' => $c['site_key'], 'failure' => __( 'Google verification is unavailable. Try again or contact the site administrator.', 'paid-membership' ), 'working' => __( 'Verifying your request…', 'paid-membership' ) ) );
   }
   $html .= '<p><button class="ui primary button" type="submit"><i class="arrow right icon" aria-hidden="true"></i>' . esc_html( $titles[ $view ] ) . '</button></p></form><nav aria-label="' . esc_attr__( 'Account pages', 'paid-membership' ) . '">';
@@ -220,6 +234,10 @@ final class Frontend_Accounts {
   $return = isset( $_GET['return_to'] ) && is_string( $_GET['return_to'] ) ? self::local_url( wp_unslash( $_GET['return_to'] ) ) : '';
   return '<form class="ui form vwpm-account-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-account-action="' . esc_attr( $action ) . '"><input type="hidden" name="action" value="vwpm_account"><input type="hidden" name="account_action" value="' . esc_attr( $action ) . '"><input type="hidden" name="return_to" value="' . esc_attr( $return ) . '">' . wp_nonce_field( 'vwpm_account_' . $action, '_wpnonce', true, false );
  }
+ public static function default_introduction( $kind ) {
+  return 'creator' === $kind ? __( 'Share your videos, pictures, audio and downloads, introduce your work and manage your creator studio. After any required review, use the content tools and monetization options enabled by this site. Publishing and paid access keep their own permissions.', 'paid-membership' ) : __( 'Discover creators, browse their public content and previews, and return to your purchases and memberships from your library. On participating multi-creator sites, follow your favorite creators for a personal feed. Paid content requires its own purchase or membership.', 'paid-membership' );
+ }
+ public static function introduction( $kind ) { $c = self::config(); return $c[ $kind . '_intro' ] ?: self::default_introduction( $kind ); }
  public static function toolbar( $bar ) {
   if ( is_network_admin() || ! current_user_can( 'manage_options' ) ) { return; }
   if ( ! $bar->get_node( 'videowhisper' ) ) { $bar->add_node( array( 'id' => 'videowhisper', 'title' => 'VideoWhisper' ) ); }
@@ -228,8 +246,13 @@ final class Frontend_Accounts {
  }
  public static function menu() { add_submenu_page( 'paid-membership', __( 'Accounts and creators', 'paid-membership' ), __( 'Accounts and creators', 'paid-membership' ), 'manage_options', 'vwpm-accounts', array( __CLASS__, 'settings' ) ); }
  public static function settings() {
-  if ( ! current_user_can( 'manage_options' ) ) { return; } $c = self::config();
-  echo '<div class="wrap"><h1>' . esc_html__( 'Accounts and creators', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Keep these features disabled when another plugin manages accounts. Enabling them does not open WordPress registration or change existing users, content approvals or paid access.', 'paid-membership' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="vwpm_account_settings">';
+  if ( ! current_user_can( 'manage_options' ) ) { return; }
+  // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only fixed settings tab.
+  $tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'setup';
+  if ( 'advanced' !== $tab ) { Role_Registration::screen( $tab ); return; }
+  $c = self::config();
+  echo '<div class="wrap">'; Role_Registration::navigation( 'advanced' );
+  echo '<h1>' . esc_html__( 'Accounts and creators', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Keep these features disabled when another plugin manages accounts. Enabling them does not open WordPress registration or change existing users, content approvals or paid access.', 'paid-membership' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="vwpm_account_settings">';
   wp_nonce_field( 'vwpm_account_settings' ); echo '<input type="hidden" name="revision" value="' . esc_attr( self::revision() ) . '"><h2>' . esc_html__( 'Quick choices', 'paid-membership' ) . '</h2>';
   $labels = array( 'login' => __( 'Enable frontend sign-in and password recovery', 'paid-membership' ), 'register' => __( 'Enable frontend registration and creator requests', 'paid-membership' ), 'creator_requests' => __( 'Accept new creator applications (turn off for fan-only registration)', 'paid-membership' ), 'creator_review' => __( 'Review creator applications before granting the configured creator role', 'paid-membership' ), 'following' => __( 'Enable following and a private followed-creators feed on multi-creator sites', 'paid-membership' ), 'captcha' => __( 'Require optional Google reCAPTCHA v3 on these guest account forms', 'paid-membership' ) );
   if ( ! empty( $c['register'] ) && ! is_multisite() && ! get_option( 'users_can_register' ) ) { echo '<p class="notice notice-info">' . esc_html__( 'Frontend registration is enabled, but WordPress currently blocks new accounts.', 'paid-membership' ) . ' <a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'Review WordPress registration', 'paid-membership' ) . '</a></p>'; }
@@ -243,8 +266,11 @@ final class Frontend_Accounts {
   echo '<p>' . esc_html__( 'Profile-eligible roles: leave all unchecked to retain the existing seller-role policy. Choosing roles changes public profile eligibility only; it grants no selling or publishing permission.', 'paid-membership' ) . '</p>';
   foreach ( wp_roles()->roles as $role => $row ) { echo '<label style="display:inline-block;margin:0 18px 12px 0"><input type="checkbox" name="profile_roles[]" value="' . esc_attr( $role ) . '" ' . checked( in_array( $role, $c['profile_roles'], true ), true, false ) . '> ' . esc_html( translate_user_role( $row['name'] ) ) . '</label>'; }
   echo '<h2>' . esc_html__( 'Pages and after-login destinations', 'paid-membership' ) . '</h2><p>' . esc_html__( 'Choose existing published pages, or create the missing account pages below. A requested safe content destination takes precedence after sign-in. Otherwise the current capability-based dashboard is used.', 'paid-membership' ) . '</p>';
-  $pages = array( 'login' => __( 'Sign in', 'paid-membership' ), 'register' => __( 'Register', 'paid-membership' ), 'recover' => __( 'Password recovery', 'paid-membership' ), 'account' => __( 'Account', 'paid-membership' ), 'feed' => __( 'Following feed', 'paid-membership' ), 'fan' => __( 'Fan dashboard', 'paid-membership' ), 'creator' => __( 'Creator dashboard', 'paid-membership' ), 'moderator' => __( 'Moderator dashboard', 'paid-membership' ), 'administrator' => __( 'Administrator dashboard', 'paid-membership' ) );
+  $pages = array( 'login' => __( 'Sign in', 'paid-membership' ), 'register' => __( 'Registration chooser', 'paid-membership' ), 'register_fan' => __( 'Fan registration', 'paid-membership' ), 'register_creator' => __( 'Creator registration', 'paid-membership' ), 'recover' => __( 'Password recovery', 'paid-membership' ), 'account' => __( 'Account', 'paid-membership' ), 'feed' => __( 'Following feed', 'paid-membership' ), 'fan' => __( 'Fan dashboard', 'paid-membership' ), 'creator' => __( 'Creator dashboard', 'paid-membership' ), 'moderator' => __( 'Moderator dashboard', 'paid-membership' ), 'administrator' => __( 'Administrator dashboard', 'paid-membership' ) );
   foreach ( $pages as $key => $label ) { echo '<p><label>' . esc_html( $label ) . ' '; $dropdown = wp_dropdown_pages( array( 'echo' => false, 'name' => esc_attr( $key . '_page' ), 'selected' => absint( $c[ $key . '_page' ] ), 'show_option_none' => esc_html__( 'Automatic / not assigned', 'paid-membership' ), 'option_none_value' => 0 ) ); echo wp_kses( $dropdown, array( 'select' => array( 'name' => true, 'id' => true, 'class' => true ), 'option' => array( 'value' => true, 'selected' => true ) ) ); echo '</label></p>'; }
+  echo '<h2>' . esc_html__( 'Registration introductions', 'paid-membership' ) . '</h2><p>' . esc_html__( 'These introductions appear on the separate role signup pages. Use plain text. Select the default checkbox to reset a role introduction when saving.', 'paid-membership' ) . '</p>';
+  foreach ( array( 'fan' => __( 'Fan introduction', 'paid-membership' ), 'creator' => __( 'Creator introduction', 'paid-membership' ) ) as $kind => $label ) { echo '<p><label for="vwpm-' . esc_attr( $kind ) . '-intro">' . esc_html( $label ) . '</label><br><textarea id="vwpm-' . esc_attr( $kind ) . '-intro" name="' . esc_attr( $kind . '_intro' ) . '" rows="4" class="large-text" maxlength="1500">' . esc_textarea( self::introduction( $kind ) ) . '</textarea><label><input type="checkbox" name="' . esc_attr( $kind . '_default' ) . '" value="1" ' . checked( '' === $c[ $kind . '_intro' ], true, false ) . '> ' . esc_html__( 'Use the default introduction', 'paid-membership' ) . '</label></p>'; }
+  echo '<p>' . esc_html__( 'Administrator and moderator accounts are managed only in the WordPress backend. No staff registration page is created.', 'paid-membership' ) . ' <a href="' . esc_url( admin_url( 'users.php' ) ) . '">' . esc_html__( 'Manage staff accounts', 'paid-membership' ) . '</a></p>';
   echo '<details><summary>' . esc_html__( 'Google verification settings', 'paid-membership' ) . '</summary><p>' . esc_html__( 'Google is contacted only after the visitor checks the form consent and submits. Without configured keys, enabled verification fails closed. Other account systems and core login are not protected by this switch.', 'paid-membership' ) . '</p>';
   foreach ( array( 'site_key' => __( 'Site key', 'paid-membership' ), 'secret' => __( 'Secret key', 'paid-membership' ), 'score' => __( 'Minimum score (0–1)', 'paid-membership' ) ) as $key => $label ) { echo '<p><label>' . esc_html( $label ) . ' <input type="' . ( 'secret' === $key ? 'password' : 'text' ) . '" autocomplete="' . ( 'secret' === $key ? 'new-password' : 'off' ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( 'secret' === $key ? '' : $c[ $key ] ) . '"></label></p>'; }
   echo '<p>' . esc_html__( 'Leave the secret blank to retain it.', 'paid-membership' ) . '</p></details><p><button class="button button-primary" name="operation" value="save">' . esc_html__( 'Save these settings', 'paid-membership' ) . '</button></p><hr><p>' . esc_html__( 'Create missing published Sign in, Register, Password recovery, Account and Following feed pages using their dedicated shortcodes. Existing assigned pages are retained; this does not enable any feature.', 'paid-membership' ) . '</p><button class="button" name="operation" value="pages">' . esc_html__( 'Create missing account and feed pages', 'paid-membership' ) . '</button></form><h2>' . esc_html__( 'Related setup and application review', 'paid-membership' ) . '</h2><p><a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'WordPress registration settings', 'paid-membership' ) . '</a> · <a href="' . esc_url( admin_url( 'users.php' ) ) . '">' . esc_html__( 'Review creator applications in user profiles', 'paid-membership' ) . '</a> · <a href="' . esc_url( admin_url( 'admin.php?page=vwpm-creator-setup' ) ) . '">' . esc_html__( 'Creator setup and native permissions', 'paid-membership' ) . '</a></p><p>' . esc_html__( 'Network sites retain native network signup and activation. Profile opt-in, follow lists and creator requests are scoped to this site. Followed content retains its native prices and audience checks. Application review does not approve future publishing. Turn off creator applications for fan-only registration on a single-creator site.', 'paid-membership' ) . '</p></div>';
@@ -257,7 +283,7 @@ final class Frontend_Accounts {
   if ( ! is_string( $input['revision'] ?? null ) || ! hash_equals( self::revision(), $input['revision'] ) ) { wp_die( esc_html__( 'Settings changed. Reload before saving.', 'paid-membership' ) ); }
   if ( 'pages' === ( $input['operation'] ?? '' ) ) {
    if ( ! current_user_can( 'publish_pages' ) ) { wp_die( esc_html__( 'You cannot publish account pages.', 'paid-membership' ) ); }
-   $titles = array( 'login' => __( 'Sign in', 'paid-membership' ), 'register' => __( 'Register', 'paid-membership' ), 'recover' => __( 'Password recovery', 'paid-membership' ), 'account' => __( 'Account', 'paid-membership' ), 'feed' => __( 'Following feed', 'paid-membership' ) );
+   $titles = array( 'login' => __( 'Sign in', 'paid-membership' ), 'register' => __( 'Registration chooser', 'paid-membership' ), 'register_fan' => __( 'Fan registration', 'paid-membership' ), 'register_creator' => __( 'Creator registration', 'paid-membership' ), 'recover' => __( 'Password recovery', 'paid-membership' ), 'account' => __( 'Account', 'paid-membership' ), 'feed' => __( 'Following feed', 'paid-membership' ) );
    foreach ( $titles as $key => $title ) { if ( self::page( $key ) ) { continue; } $id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_content' => '[videowhisper_' . ( 'feed' === $key ? 'following_feed' : $key ) . ']' ), true ); if ( ! is_wp_error( $id ) ) { $c[ $key . '_page' ] = $id; } }
   } elseif ( 'save' === ( $input['operation'] ?? '' ) ) {
    foreach ( array( 'login', 'register', 'creator_review', 'creator_requests', 'following', 'captcha' ) as $key ) { $c[ $key ] = '1' === ( $input[ $key ] ?? '' ) ? 1 : 0; }
@@ -266,9 +292,10 @@ final class Frontend_Accounts {
    $c['profile_roles'] = array(); foreach ( $roles as $role ) { if ( ! is_string( $role ) || ! get_role( $role ) ) { wp_die( esc_html__( 'Review the selected profile roles.', 'paid-membership' ) ); } $c['profile_roles'][] = $role; }
    foreach ( array_keys( $c ) as $key ) { if ( str_ends_with( $key, '_page' ) ) { $v = $input[ $key ] ?? ''; if ( ! is_string( $v ) || ! preg_match( '/^(?:0|[1-9][0-9]{0,9})$/D', $v ) || ( '0' !== $v && ! Creator_Storefront::page_url( (int) $v ) ) ) { wp_die( esc_html__( 'Choose an available published page.', 'paid-membership' ) ); } $c[ $key ] = (int) $v; } }
    foreach ( array( 'site_key', 'secret' ) as $key ) { $v = self::field( $input, $key, 256 ); if ( $v && ! preg_match( '/^[A-Za-z0-9_-]+$/D', $v ) ) { wp_die( esc_html__( 'Review the Google verification keys.', 'paid-membership' ) ); } if ( 'secret' !== $key || $v ) { $c[ $key ] = $v; } }
+   foreach ( array( 'fan', 'creator' ) as $kind ) { $v = $input[ $kind . '_intro' ] ?? null; if ( ! is_string( $v ) || strlen( $v ) > 6000 || mb_strlen( $v ) > 1500 ) { wp_die( esc_html__( 'Keep each introduction within 1,500 characters.', 'paid-membership' ) ); } $c[ $kind . '_intro' ] = '1' === ( $input[ $kind . '_default' ] ?? '' ) ? '' : sanitize_textarea_field( $v ); }
    $score = self::field( $input, 'score', 5 ); if ( ! preg_match( '/^(?:0(?:\.[0-9]{1,3})?|1(?:\.0{1,3})?)$/D', $score ) ) { wp_die( esc_html__( 'Choose a minimum score between zero and one.', 'paid-membership' ) ); } $c['score'] = $score;
   } else { wp_die( esc_html__( 'Choose a valid settings action.', 'paid-membership' ) ); }
-  update_option( self::OPTION, $c, false ); wp_safe_redirect( admin_url( 'admin.php?page=vwpm-accounts' ) ); exit;
+  update_option( self::OPTION, $c, false ); wp_safe_redirect( admin_url( 'admin.php?page=vwpm-accounts&tab=advanced' ) ); exit;
  }
  public static function application_review( $user ) {
   if ( ! current_user_can( 'promote_users' ) || ! current_user_can( 'edit_user', $user->ID ) || ! self::application( $user->ID ) ) { return; }
