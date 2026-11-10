@@ -1829,6 +1829,7 @@ static function scriptThemeMode($options)
 				$selected = $available[ $selected_tier ];
 				$htmlCode .= '<p>' . esc_html( $selected['name'] ) . ' — ' . esc_html( $selected['price'] . ' ' . $options['currency'] ) . ' ' . self::durationLabel( $selected['duration'] ) . '</p><input type="hidden" name="tier" value="' . $selected_tier . '"><input type="hidden" name="recurring" value="' . ( empty( $_GET['recurring'] ) ? 0 : 1 ) . '">';
 			} else { $htmlCode .= '<input type="hidden" name="cancel_tier" value="' . $selected_cancel . '">'; }
+			if ( $selected_tier ) { $htmlCode .= \VideoWhisper\PaidContent\Purchase_Terms::render(); }
 			$htmlCode .= wp_nonce_field( ( $selected_tier ? 'subscribe' : 'cancel' ) . $author->ID, 'videowhisper', true, false ) . '<button class="ui primary button" type="submit">' . ( $selected_tier ? esc_html__( 'Confirm subscription', 'paid-membership' ) : esc_html__( 'Cancel renewal', 'paid-membership' ) ) . '</button></form>';
 		}
 
@@ -5574,6 +5575,7 @@ $jQ(".ui.accordion").accordion();
 					$htmlCode .= '<br>' . ( isset($membership['recurring']) && $membership['recurring'] ? 'Automated Renewal' : 'One Time' );
 					$htmlCode .= '<br>Price: ' . esc_html( $membership['price'] );
 					$htmlCode .= '<input id="membership_id" name="membership_id" type="hidden" value="' . $i . '">';
+					$htmlCode .= \VideoWhisper\PaidContent\Purchase_Terms::render();
 					$htmlCode .= wp_nonce_field( 'vwpm_membership_buy', 'vwpm_membership_nonce', true, false );
 					$htmlCode .= '<br><input class="ui button qbutton" id="submit" name="submit" type="submit" value="Buy Now">';
 					$htmlCode .= '</form>';

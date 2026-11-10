@@ -68,10 +68,24 @@ final class Site_Memberships {
    return get_post_meta( $p['plan']['product'], self::PRODUCT, true ) === $p['id'] ? true : new \WP_Error( 'vwpm_plans', __( 'The plan was saved, but its product assignment needs review. New membership checkout remains blocked.', 'paid-membership' ) );
   } finally { \VWpaidMembership::financial_unlock( $lock ); }
  }
- /** Only these native providers are qualified for the first rule adapter. */
- public static function types() { return array( 'post', 'page', 'download' ); }
+ /** Native providers explicitly advertise this paid-gate contract; their visibility/watch rules stay in charge. */
+ public static function media_types() {
+  $out = array();
+  foreach ( array( array( '\\VWvideoShare', 'VWvideoShareOptions', 'video' ), array( '\\VideoWhisper\\PictureGallery\\Image_Access', 'VWpictureGalleryOptions', 'picture' ) ) as $provider ) {
+   if ( ! is_callable( array( $provider[0], 'site_membership_adapter_v1' ) ) || 1 !== call_user_func( array( $provider[0], 'site_membership_adapter_v1' ) ) ) { continue; }
+   $o = get_option( $provider[1], array() ); $type = is_array( $o ) ? ( $o['custom_post'] ?? $provider[2] ) : null;
+   if ( is_string( $type ) && preg_match( '/^[a-z0-9_-]{1,20}$/D', $type ) && post_type_exists( $type ) && ! in_array( $type, array( 'post', 'page', 'download', 'product', 'attachment' ), true ) ) { $out[] = $type; }
+  }
+  return array_values( array_filter( $out, static function( $type ) use ( $out ) { return 1 === count( array_keys( $out, $type, true ) ); } ) );
+ }
+ public static function types() { return array_merge( array( 'post', 'page', 'download' ), self::media_types() ); }
+ /** Read-only paid-gate decision. Callers must first apply their complete native object/watch policies. */
+ public static function media_access_v1( $id ) {
+  $p = get_post( $id );
+  return $p && in_array( $p->post_type, self::media_types(), true ) && true === \VWpaidMembership::can_read_protected_post( $p->ID );
+ }
  public static function rule( $id ) {
-  $p = get_post( $id ); if ( ! $p || ! in_array( $p->post_type, self::types(), true ) ) { return array(); }
+  $p = get_post( $id ); if ( ! $p ) { return array(); }
   $v = get_post_meta( $id, self::RULE, true ); if ( '' === $v ) { return array(); }
   if ( ! is_array( $v ) || count( $v ) > 20 || array_filter( $v, static function( $x ) { return ! self::uuid( $x ); } ) ) { return array( '__invalid__' ); }
   return array_values( array_unique( $v ) );
@@ -81,7 +95,7 @@ final class Site_Memberships {
   $rules = self::rule( $id ); if ( ! $rules ) { return null; }
   $post = get_post( $id ); $u = wp_get_current_user();
   if ( $u->ID && ( (int) $post->post_author === $u->ID || \VWpaidMembership::isModerator( $u->ID, \VWpaidMembership::getOptions(), $u ) || \VWpaidMembership::isCoauthor( $u->ID, $id ) ) ) { return true; }
-  if ( 'publish' === $post->post_status && ! post_password_required( $post ) && Membership_Woo::actor() && array_intersect( $rules, Membership_Woo::active_plans() ) ) { return true; }
+  if ( in_array( $post->post_type, self::types(), true ) && 'publish' === $post->post_status && ! post_password_required( $post ) && Membership_Woo::actor() && array_intersect( $rules, Membership_Woo::active_plans() ) ) { return true; }
   return $has_native_restriction ? null : false;
  }
  public static function boxes() { foreach ( self::types() as $type ) { add_meta_box( 'vwpm-site-plans', __( 'Site membership access', 'paid-membership' ), array( __CLASS__, 'box' ), $type, 'side' ); } }
@@ -103,8 +117,12 @@ final class Site_Memberships {
   $v = $in['vwpm_site_plans'] ?? array(); if ( ! is_array( $v ) || count( $v ) > 20 || array_filter( $v, static function( $x ) { return ! self::uuid( $x ) || ! self::plan( $x ); } ) ) { return; }
   update_post_meta( $id, self::RULE, array_values( array_unique( $v ) ) );
  }
+ public static function has_native_restriction( $id ) {
+  $roles = get_post_meta( $id, 'vwpm_roles', true );
+  return (bool) get_post_meta( $id, 'micropayments_price', true ) || (bool) get_post_meta( $id, 'vw_subscription_tier', true ) || ( get_post_meta( $id, 'vw_micropay_productid', true ) && get_post_meta( $id, 'vw_micropay_price', true ) ) || ( is_array( $roles ) && ! empty( $roles ) );
+ }
  public static function content( $body ) {
-  $id = get_the_ID(); if ( ! self::rule( $id ) || \VWpaidMembership::can_read_protected_post( $id ) ) { return $body; }
+  $id = get_the_ID(); if ( ! self::rule( $id ) || self::has_native_restriction( $id ) || \VWpaidMembership::can_read_protected_post( $id ) ) { return $body; }
   return self::restricted_content( $id );
  }
  public static function restricted_content( $id ) { $p = get_post( $id ); return ( $p ? Audio_Download::render_sample( $p ) : '' ) . Membership_UI::offers( array( 'plans' => self::rule( $id ) ) ); }

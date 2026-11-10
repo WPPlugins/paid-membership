@@ -225,7 +225,7 @@ final class Creator_Storefront {
 		$html = '<section class="vwpm-storefront-offers" aria-label="' . esc_attr__( 'Creator membership offers', 'paid-membership' ) . '"><h3>' . esc_html__( 'Membership options', 'paid-membership' ) . '</h3><p>' . esc_html__( 'Review current terms and confirm your choice on the subscription page.', 'paid-membership' ) . '</p><div class="vwpm-storefront-offer-grid">';
 		foreach ( $offers as $offer ) {
 			$duration = array( 0 => __( 'Lifetime', 'paid-membership' ), 7 => __( '1 week', 'paid-membership' ), 14 => __( '2 weeks', 'paid-membership' ), 30 => __( '1 month', 'paid-membership' ), 365 => __( '1 year', 'paid-membership' ) );
-			$html .= '<article class="vwpm-storefront-offer"><h4>' . esc_html( $offer['name'] ) . '</h4><p><strong>' . esc_html( $offer['price'] . ' ' . $offer['currency'] ) . '</strong> <span>' . esc_html( $duration[ $offer['duration'] ] ) . '</span></p><a class="ui small primary button" href="' . esc_url( $offer['url'] ) . '">' . esc_html__( 'View membership options', 'paid-membership' ) . '</a></article>';
+			$html .= '<article class="vwpm-storefront-offer"><h4>' . esc_html( $offer['name'] ) . '</h4><p><strong>' . esc_html( $offer['price'] . ' ' . $offer['currency'] ) . '</strong> <span>' . esc_html( $duration[ $offer['duration'] ] ) . '</span></p>' . Purchase_Terms::render() . '<a class="ui small primary button" href="' . esc_url( $offer['url'] ) . '">' . esc_html__( 'View membership options', 'paid-membership' ) . '</a></article>';
 		}
 		return $html . '</div></section>';
 	}

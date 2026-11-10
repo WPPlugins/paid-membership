@@ -150,6 +150,14 @@ Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videow
 
 == Frequently Asked Questions ==
 
+= Can I customize purchase terms and help fans find their plans? =
+
+Open **MicroPayments > Purchase terms** for brief plain-text wording, expandable details and a public complete-terms page. A separate purchase page is optional; otherwise the selected site terms, existing WooCommerce terms or existing public terms page is used. Actual offer price, duration and renewal facts stay visible. The disclosure appears on site-plan offers, native wallet/creator-membership confirmations, Woo product pages and classic/Blocks checkout. Native checkout acceptance and existing purchase/access records remain unchanged.
+
+Signed-in account and buyer workspaces include separate expandable site-plan discovery and private membership history. Current access is identified before another purchase; the original source expiry remains visible. Creator subscriptions and item purchases keep their separate views. No account page, global role or billing migration is created automatically.
+
+
+
 = Full audio and private playback memory =
 
 In MicroPayments settings, open Downloads and enable the optional full-audio player. Existing verified local audio downloads can then play for signed-in users whose current native purchase, membership, collection and paid-channel checks allow access. Full audio uses an access-checked endpoint; separately approved promotional samples remain public.
@@ -333,7 +341,7 @@ Public creator profiles expose only the opted-in short introduction and biograph
 
 Yes. Site membership plans are optional and start paused. Create a published virtual simple product with individual sales enabled, then use MicroPayments > Site membership plans to preview its label, product, current price and duration before enabling sales. Add [videowhisper_site_memberships] for offers and [videowhisper_my_memberships] for the signed-in fan's source history. Existing wallet memberships and creator tiers remain separate.
 
-Administrators explicitly select eligible plans in the Site membership access box on a post, page or native download. A selected plan can provide an alternative to existing native paid access; on otherwise free content it restricts the body. No selection changes nothing. Dedicated Video Share VOD and Picture Gallery membership-rule adapters require separate qualification; this first adapter does not expose plan rules on their media types. Private download/audio delivery keeps its additional native policy and qualified storage requirements. Approved public samples stay separate.
+Administrators explicitly select eligible plans in the Site membership access box on a post, page or native download. A selected plan can provide an alternative to existing native paid access; on otherwise free content it restricts the body. No selection changes nothing. With Video Share VOD 3.9.0+ and Picture Gallery 1.11.0+, explicitly select site plans for their configured media types too. Native visibility, password, watch/gallery and paid-channel requirements remain in force. Unknown external paid restrictions are not unlocked by a site plan. Private download/audio delivery keeps its additional native policy and qualified storage requirements. Approved public samples stay separate.
 
 Each captured checkout grants one fixed term from the original paid date. Repurchases are independent and do not stack unused time; there is no automatic renewal. Current authoritative order/item ownership, paid status and refunds are checked locally when access is read. A line refund pauses that source; an unallocated order refund pauses membership sources on that order. Cancelled, failed and unpaid sources grant nothing. Other valid purchases/grants are retained, and no WordPress role or publishing approval is added or removed.
 
@@ -378,6 +386,7 @@ Screenshots use fictional creators, public demo accounts and synthetic demo medi
 31. Administrator reviews the membership term and sales status before applying a plan.
 32. Private fan membership history shows current status, the original end date and the fan’s own order link in dark mode.
 33. The membership offer adapts to a narrow mobile screen without unrelated demo-site navigation.
+34. Fan account offer discovery with customizable brief terms, expanded purchase details and the complete terms link.
 
 = Opt-in creator storefronts =
 
@@ -402,6 +411,13 @@ Playback memory is off until a user explicitly enables it. With the matching Vid
 Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.15.0 =
+* Add explicit Video Share VOD and Picture Gallery site-plan adapters while retaining native media visibility/viewing, independent purchases and originals.
+* Add administrator-configurable brief/expanded purchase disclosures and public complete-terms fallback for native and WooCommerce purchases.
+* Add fan account/workspace plan discovery and current-access messages; keep native item/tier confirmation available beside site plans.
+* Guard retained media-plan bodies, excerpts and REST projections when the membership provider is absent; require compatible provider contracts.
+
 
 = 4.14.0 =
 * Add optional paused-by-default one-time site plans, explicit native Woo product mapping and reviewed setup.

@@ -36,3 +36,5 @@ section.vwpm-account .ui.form input:user-invalid:not([type=checkbox]):not([type=
 
 .vwpm-site-memberships .ui.segment,.vwpm-my-memberships .ui.segment{background:var(--vwpm-account-bg,var(--background-color,#fff));color:inherit;border-color:#8886}
 .vwpm-site-memberships h3,.vwpm-my-memberships h3{color:inherit}
+
+.vwpm-purchase-terms{font-size:.94em;line-height:1.5;margin-block:1em}.vwpm-purchase-terms summary,.vwpm-membership-discovery summary{cursor:pointer;white-space:normal}.vwpm-terms-expanded{margin-block:.75em;padding-inline-start:1em;border-inline-start:2px solid currentColor;overflow-wrap:anywhere}.vwpm-membership-discovery{margin-block:1.25em}.vwpm-membership-discovery>details{margin-block:.65em}

@@ -173,7 +173,7 @@ final class Frontend_Accounts {
   if ( is_wp_error( $result ) ) { wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 400, 'back_link' => true ) ); }
   wp_safe_redirect( add_query_arg( 'vwpm_account_notice', $result['status'], $result['redirect'] ) ); exit;
  }
- public static function assets() { Content_Catalog::navigation_assets(); wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.13.0' ); }
+ public static function assets() { Content_Catalog::navigation_assets(); wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.15.0' ); }
  public static function form( $view ) {
   $registration_kind = in_array( $view, array( 'register_fan', 'register_creator' ), true ) ? substr( $view, 9 ) : '';
   $form_action = $view; if ( $registration_kind ) { $view = 'register'; }
@@ -192,6 +192,7 @@ final class Frontend_Accounts {
    if ( $a ) { $html .= '<p>' . esc_html( 'pending' === ( $a['status'] ?? '' ) ? __( 'Your creator application is pending review.', 'paid-membership' ) : ( 'approved' === ( $a['status'] ?? '' ) ? __( 'Your creator application was approved. Current content and publishing permissions still apply.', 'paid-membership' ) : __( 'Contact the site administrator about your creator application.', 'paid-membership' ) ) ) . '</p>'; }
    elseif ( ! empty( $c['register'] ) && ! empty( $c['creator_requests'] ) && ( ! is_multisite() || is_user_member_of_blog( get_current_user_id() ) ) && ! Content_Workspace::allowed( 'creator', \VWpaidMembership::getOptions() ) ) { $html .= self::start_form( 'apply' ) . '<p>' . esc_html__( 'Already a fan? Request creator access with the same account.', 'paid-membership' ) . '</p><button class="ui button" type="submit">' . esc_html__( 'Request creator access', 'paid-membership' ) . '</button></form>'; }
    if ( is_multisite() && ! is_user_member_of_blog( get_current_user_id() ) ) { $html .= '<p>' . esc_html__( 'Your WordPress account is signed in, but membership of this site is managed by its administrator.', 'paid-membership' ) . '</p>'; }
+   $html .= Membership_UI::discovery();
    return $html . '</section>';
   }
   if ( 'account' === $view ) { $view = 'login'; $form_action = 'login'; }

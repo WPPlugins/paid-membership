@@ -40,7 +40,7 @@ final class Content_Workspace {
 		$classic_action = 'creator' === $scope && ( ! empty( $_POST ) || isset( $_GET['bpID'] ) || isset( $_GET['peepsoID'] ) || isset( $_GET['announceID'] ) );
 		if ( 'legacy' === $layout || $classic_action ) {
 			$explicit_view = isset( $state['layout'] ) && is_string( $state['layout'] ) && in_array( $state['layout'], array( 'legacy', 'grid', 'list', 'feed', 'justified' ), true );
-			if ( self::allowed( $scope, $options ) && ( ! empty( $atts['select_layout'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) || 'legacy' !== $default_layout || $explicit_view || ! empty( Frontend_Accounts::config()['login'] ) || Creator_Community::enabled() ) ) {
+			if ( self::allowed( $scope, $options ) && ( ! empty( $atts['select_layout'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) || 'legacy' !== $default_layout || $explicit_view || ! empty( Frontend_Accounts::config()['login'] ) || Creator_Community::enabled() || ( 'buyer' === $scope && Membership_UI::has_plans() ) ) ) {
 				$legacy_context = Content_Catalog::navigation_context( array_merge( $atts, array( 'id' => $id, 'layout' => 'legacy' ) ), $scope, $id );
 				$legacy_context['p']['layout'] = 'legacy';
 			}
@@ -66,6 +66,7 @@ final class Content_Workspace {
 		if ( ! empty( $p['sl'] ) ) { Content_Catalog::layouts( $p, $context['base'], false ); }
 		echo self::account_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped native navigation.
 		echo '</div>';
+		if ( 'buyer' === $p['scope'] ) { echo Membership_UI::discovery(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped current-user native membership views.
 		return ob_get_clean();
 	}
 
@@ -189,7 +190,8 @@ final class Content_Workspace {
 		if ( function_exists( 'wc_get_orders' ) || 'orders' === $p['source'] ) { $sources['orders'] = __( 'Completed orders', 'paid-membership' ); }
 		$sources['subscriptions'] = __( 'Included with subscriptions', 'paid-membership' );
 		foreach ( $sources as $key => $label ) { echo '<a data-catalog-link' . ( $key === $p['source'] ? ' aria-current="true"' : '' ) . ' href="' . esc_url( Content_Catalog::link( $base, $p, array( 'source' => $key, 'page' => 1 ) ) ) . '">' . esc_html( $label ) . '</a>'; }
-		echo '</nav><div class="vwpm-catalog-items">';
+		echo '</nav>' . Membership_UI::discovery() . '<div class="vwpm-catalog-items">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped native membership views.
+
 		if ( 'subscriptions' === $p['source'] ) {
 			Subscription_Library::render_items( $library, $options );
 		} else { $next = 'orders' === $p['source'] ? self::orders( $p, $options ) : self::purchases( $p, $options ); }

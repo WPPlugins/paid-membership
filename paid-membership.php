@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Creator memberships and paid content with frontend accounts, public profiles, private following feeds, wallets and content workspaces.
-Version: 4.14.0
+Version: 4.15.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -45,6 +45,8 @@ require_once __DIR__ . '/inc/class-membership-review.php';
 require_once __DIR__ . '/inc/class-site-memberships.php';
 require_once __DIR__ . '/inc/class-membership-woo.php';
 require_once __DIR__ . '/inc/class-membership-ui.php';
+require_once __DIR__ . '/inc/class-purchase-terms.php';
+\VideoWhisper\PaidContent\Purchase_Terms::boot();
 \VideoWhisper\PaidContent\Site_Memberships::boot();
 add_action( 'before_woocommerce_init', array( '\\VideoWhisper\\PaidContent\\Membership_Woo', 'compatibility' ) );
 add_action( 'init', array( '\\VideoWhisper\\PaidContent\\Membership_Woo', 'boot' ), 5 );
@@ -2164,7 +2166,13 @@ CREATE TABLE `$table_transactions` (
 		}
 
 		static function the_content( $content ) {
-			if ( \VideoWhisper\PaidContent\Site_Memberships::rule( get_the_ID() ) ) { return self::can_read_protected_post( get_the_ID() ) ? $content : \VideoWhisper\PaidContent\Site_Memberships::restricted_content( get_the_ID() ); }
+			$site_offers = '';
+			if ( \VideoWhisper\PaidContent\Site_Memberships::rule( get_the_ID() ) ) {
+				if ( self::can_read_protected_post( get_the_ID() ) ) { return $content; }
+				$site_offers = \VideoWhisper\PaidContent\Site_Memberships::restricted_content( get_the_ID() );
+				if ( ! \VideoWhisper\PaidContent\Site_Memberships::has_native_restriction( get_the_ID() ) ) { return $site_offers; }
+			}
+
 			// ! content page
 
 			if ( ! is_single() && ! is_page() ) {
@@ -2176,7 +2184,7 @@ CREATE TABLE `$table_transactions` (
 
 			$options = self::getOptions();
 
-			$preContent  = '';
+			$preContent  = $site_offers;
 			$preContent2 = '';
 			$afterContent = '';
 
@@ -2539,7 +2547,7 @@ CREATE TABLE `$table_transactions` (
 					if ( self::balance( $current_user->ID ) < $mPrice ) {
 						$buttonCode = '<div class="ui label">' . esc_html__( 'Insufficient Funds', 'paid-membership' ) . '</div>';
 					} else {
-									$buttonCode = '<form method="post" action="' . esc_url( get_permalink( $postID ) ) . '"><input type="hidden" name="purchaseID" value="' . esc_attr( $postID ) . '">' . wp_nonce_field( 'purchase' . $postID, 'verifyPurchase', true, false ) . '<button class="ui button" type="submit"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</button></form>';
+									$buttonCode = '<form method="post" action="' . esc_url( get_permalink( $postID ) ) . '"><input type="hidden" name="purchaseID" value="' . esc_attr( $postID ) . '">' . wp_nonce_field( 'purchase' . $postID, 'verifyPurchase', true, false ) . \VideoWhisper\PaidContent\Purchase_Terms::render() . '<button class="ui button" type="submit"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</button></form>';
 					}
 					
 					if (! self::rolesUser( $options['rolesBuyer'], $current_user ) ) $buttonCode = 'Buyer features not enabled for your role!';

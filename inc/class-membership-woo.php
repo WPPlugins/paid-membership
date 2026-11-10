@@ -43,13 +43,13 @@ final class Membership_Woo {
  }
  public static function product_notice() {
   global $product; if ( ! $product ) { return; } $p = Site_Memberships::product_plan( (int) $product->get_id() ); if ( ! $p || is_wp_error( $p ) ) { if ( Site_Memberships::product_hint( $product->get_id() ) ) { echo '<p>' . esc_html__( 'This membership product needs administrator review before checkout.', 'paid-membership' ) . '</p>'; } return; }
-  echo '<section class="vwpm-membership-terms"><h3>' . esc_html__( 'One-time site membership', 'paid-membership' ) . '</h3><p>' . esc_html( Membership_UI::terms( $p['days'] ) ) . '</p><p>' . esc_html( Membership_UI::policy() ) . '</p>';
+  echo '<section class="vwpm-membership-terms"><h3>' . esc_html__( 'One-time site membership', 'paid-membership' ) . '</h3><p>' . esc_html( Membership_UI::terms( $p['days'] ) ) . '</p>' . wp_kses_post( Purchase_Terms::render( Membership_UI::policy() ) );
   if ( ! self::actor() ) { echo '<p><a href="' . esc_url( wp_login_url( get_permalink( $p['product'] ) ) ) . '">' . esc_html__( 'Sign in before adding this membership', 'paid-membership' ) . '</a></p>'; }
   if ( ! $p['active'] ) { echo '<p>' . esc_html__( 'New membership sales are paused.', 'paid-membership' ) . '</p>'; } echo '</section>';
  }
  public static function cart_labels( $labels, $row ) {
   $v = self::unpack( $row[ self::CART ] ?? null );
-  if ( $v ) { /* translators: %1$s: plan label, %2$d: duration in days. */ $labels[] = array( 'key' => __( 'One-time membership', 'paid-membership' ), 'value' => sprintf( _n( '%1$s: %2$d day from payment. Separate purchases do not stack unused time.', '%1$s: %2$d days from payment. Separate purchases do not stack unused time.', $v['days'], 'paid-membership' ), $v['label'], $v['days'] ) ); $labels[] = array( 'key' => __( 'Membership access policy', 'paid-membership' ), 'value' => Membership_UI::policy() ); }
+  if ( $v ) { /* translators: %1$s: plan label, %2$d: duration in days. */ $labels[] = array( 'key' => __( 'One-time membership', 'paid-membership' ), 'value' => sprintf( _n( '%1$s: %2$d day from payment. Separate purchases do not stack unused time.', '%1$s: %2$d days from payment. Separate purchases do not stack unused time.', $v['days'], 'paid-membership' ), $v['label'], $v['days'] ) ); $labels[] = array( 'key' => __( 'Membership access policy', 'paid-membership' ), 'value' => Purchase_Terms::brief() ); }
   return $labels;
  }
  public static function records( $user = null ) {
