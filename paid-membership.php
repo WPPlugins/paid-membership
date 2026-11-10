@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Creator memberships and paid content with frontend accounts, public profiles, private following feeds, wallets and content workspaces.
-Version: 4.13.0
+Version: 4.14.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -42,6 +42,13 @@ require_once __DIR__ . '/inc/class-creator-community.php';
 require_once __DIR__ . '/inc/class-role-registration.php';
 require_once __DIR__ . '/inc/class-setup-readiness.php';
 require_once __DIR__ . '/inc/class-membership-review.php';
+require_once __DIR__ . '/inc/class-site-memberships.php';
+require_once __DIR__ . '/inc/class-membership-woo.php';
+require_once __DIR__ . '/inc/class-membership-ui.php';
+\VideoWhisper\PaidContent\Site_Memberships::boot();
+add_action( 'before_woocommerce_init', array( '\\VideoWhisper\\PaidContent\\Membership_Woo', 'compatibility' ) );
+add_action( 'init', array( '\\VideoWhisper\\PaidContent\\Membership_Woo', 'boot' ), 5 );
+\VideoWhisper\PaidContent\Membership_UI::boot();
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-access.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-series.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-reader-state.php';
@@ -2065,7 +2072,8 @@ CREATE TABLE `$table_transactions` (
 		/** Whether a post carries a local access restriction. */
 		static function post_is_restricted( $post_id ) {
 			$roles = get_post_meta( $post_id, 'vwpm_roles', true );
-			return (bool) get_post_meta( $post_id, 'micropayments_price', true )
+			return (bool) \VideoWhisper\PaidContent\Site_Memberships::rule( $post_id )
+				|| (bool) get_post_meta( $post_id, 'micropayments_price', true )
 				|| (bool) get_post_meta( $post_id, 'vw_subscription_tier', true )
 				|| ( get_post_meta( $post_id, 'vw_micropay_productid', true ) && get_post_meta( $post_id, 'vw_micropay_price', true ) )
 				|| ( is_array( $roles ) && ! empty( $roles ) );
@@ -2086,6 +2094,8 @@ CREATE TABLE `$table_transactions` (
 			$paid = (bool) $price;
 			$woo = $product && $wc_price;
 			$restricted_roles = is_array( $roles ) && ! empty( $roles );
+			$site_decision = \VideoWhisper\PaidContent\Site_Memberships::decision( $post_id, $paid || $tier || $woo || $restricted_roles );
+			if ( null !== $site_decision ) return $site_decision;
 			if ( ! $paid && ! $tier && ! $woo && ! $restricted_roles ) return true;
 
 			$user = wp_get_current_user();
@@ -2154,6 +2164,7 @@ CREATE TABLE `$table_transactions` (
 		}
 
 		static function the_content( $content ) {
+			if ( \VideoWhisper\PaidContent\Site_Memberships::rule( get_the_ID() ) ) { return self::can_read_protected_post( get_the_ID() ) ? $content : \VideoWhisper\PaidContent\Site_Memberships::restricted_content( get_the_ID() ); }
 			// ! content page
 
 			if ( ! is_single() && ! is_page() ) {

@@ -17,6 +17,12 @@ Creator memberships and paid content with frontend accounts, public profiles, pr
 
 == Description ==
 
+= Optional one-time site memberships with WooCommerce =
+
+Sell fixed-term fan site memberships through native WooCommerce checkout, with explicit rules for posts, pages and native downloads. Review the product, price and duration before enabling sales. Both creator models are supported; dedicated VOD/Gallery rules and recurring billing are separate from this first adapter.
+
+Fans see checkout terms, current access status, the original end date and their own order link. Purchases have independent terms, without automatic renewal or stacking. Native order status, ownership, expiry and refunds control each source. Pausing sales retains valid issued terms. Existing purchases, wallets, creator subscriptions, publishing approval and roles remain independent. Qualify your selected merchant gateway; offline classic/Blocks checkout is tested without real charges.
+
 = Separate fan and creator signup, with reviewed setup =
 
 Use the Creator setup steps to choose a single-creator or multi-creator model, then preview dedicated fan registration and creator application pages, or keep an existing account system. Each signup page has its own introduction, editable by the administrator with a reset-to-default choice. Single-creator setup offers fan signup; the creator and all administrator/moderator accounts are managed in the backend. Existing assigned pages are retained.
@@ -27,7 +33,7 @@ The readiness step compares the selected creator role with current seller/upload
 
 Help fans and creators find their next step with optional frontend sign-in, registration and password-recovery pages. Enable them separately under MicroPayments > Accounts and creators, or leave them disabled when another account system is in use. WordPress authentication, password storage and reset links remain native. Successful sign-in returns to a safe local content destination or the configured fan, creator, moderator or administrator dashboard.
 
-Fans and creators share one WordPress account. Turn off creator applications for fan-only registration, including single-creator sites; existing creator accounts are retained. Creator requests receive the configured fan role while awaiting review by default; authorized staff review the request in the native user profile. Only low-privilege registration roles are selectable. Reviewing an application adds the configured role, without changing existing content moderation, future-publishing approval, purchases or subscription grants. Existing native permissions remain effective. WordPress registration must already be enabled; network sites retain native network signup and activation.
+Fans and creators share one WordPress account. Optional creator applications default to a low-privilege fan role while staff review the native user profile. Approval adds only the configured role; content moderation, future-publishing trust and purchases remain separate. Fan-only registration retains existing creators. Native registration must be enabled, and network sites keep native signup/activation.
 
 Choose roles eligible for public creator profiles independently of selling and publishing permissions. Existing seller-role eligibility remains the default until an administrator selects a different policy. Opted-in profiles include an introduction, biography, creative focus, public website, approved promotional cover, section links, native content, collections and current membership offers. Single-creator sites retain their basic catalog when profile presentation is disabled.
 
@@ -52,11 +58,11 @@ Use Styled tiles, Cards, List, Creator feed and Justified presentations for publ
 
 = Quick setup and shared media creation =
 
-Open Creator setup for single-creator or multi-creator presentation, a concrete page preview and quick listing settings. Review-first and Fast testing presets fill the form; Preview then Save applies only the reviewed settings. Existing pages, roles, wallet and payment settings are retained.
+Creator setup previews single-/multi-creator presentation, pages and listing settings. Review-first and Fast testing presets fill the form; Preview then Save applies reviewed settings while retaining existing pages, roles, wallets and payment configuration.
 
-With the optional Media Capture plugin active, the Create content page combines uploads with video, audio, webcam photos and screenshots. Choose Video Share VOD for video, Picture Gallery for images or MicroPayments for audio downloads when those destinations are enabled and your account is allowed to create that content. Documents and other downloads retain the native content-upload form. Each content plugin also works independently.
+The optional Media Capture integration combines uploads with video, audio, webcam photos and screenshots. Enabled destinations use Video Share VOD for video, Picture Gallery for images and MicroPayments for audio downloads, subject to native creator permissions. Documents keep their upload form; each content plugin also works independently.
 
-New audio in this shared workflow is saved as a draft by default, with an owner attachment and a separate managed audio copy retained in the selected storage. An administrator can select direct publishing for testing or a reviewed site policy; the creator still needs native publication permission. The first attempt retains its selected destination and review mode. Retrying checks the saved item and does not automatically create or publish another copy. Prices, samples, subscriptions and access remain separate explicit choices in the native editor. Public audio samples still need their own approval.
+Recorded audio defaults to a draft, retaining its owner attachment and separate managed copy. Direct publishing requires an administrator’s selected policy and the creator’s native permission. Retries check the retained destination/item rather than automatically publishing duplicates. Prices, access and public-sample approval remain explicit native-editor choices.
 
 = Included catalog and workspace options =
 
@@ -323,6 +329,18 @@ With Agentic Multilingual Translator active and the relevant public text provide
 
 Public creator profiles expose only the opted-in short introduction and biography on an unrestricted configured creator home. Authors choose a writing language from the site languages. Private account biographies, covers, offers and purchase details are excluded. The native profile publication choice and owner identity remain authoritative.
 
+= Can I sell one-time site memberships through WooCommerce? =
+
+Yes. Site membership plans are optional and start paused. Create a published virtual simple product with individual sales enabled, then use MicroPayments > Site membership plans to preview its label, product, current price and duration before enabling sales. Add [videowhisper_site_memberships] for offers and [videowhisper_my_memberships] for the signed-in fan's source history. Existing wallet memberships and creator tiers remain separate.
+
+Administrators explicitly select eligible plans in the Site membership access box on a post, page or native download. A selected plan can provide an alternative to existing native paid access; on otherwise free content it restricts the body. No selection changes nothing. Dedicated Video Share VOD and Picture Gallery membership-rule adapters require separate qualification; this first adapter does not expose plan rules on their media types. Private download/audio delivery keeps its additional native policy and qualified storage requirements. Approved public samples stay separate.
+
+Each captured checkout grants one fixed term from the original paid date. Repurchases are independent and do not stack unused time; there is no automatic renewal. Current authoritative order/item ownership, paid status and refunds are checked locally when access is read. A line refund pauses that source; an unallocated order refund pauses membership sources on that order. Cancelled, failed and unpaid sources grant nothing. Other valid purchases/grants are retained, and no WordPress role or publishing approval is added or removed.
+
+Native classic and Blocks checkout are supported through WooCommerce order APIs. Old/manual orders without a captured pre-payment source are not adopted. The native order action can recheck captured sources after a storage failure. Current-user history is bounded to twenty entries per page and five hundred source records; new membership checkout stops for administrator review at the ceiling without truncating history. Other ordinary WooCommerce purchases are unaffected.
+
+WooCommerce and its gateway extensions own payment credentials, taxes, coupons and transaction/refund execution. The adapter creates no gateway account or external request and does not move wallet balances. Back up the WordPress database, including the durable private membership-signing option and WooCommerce order data; rotating native login/nonce salts does not invalidate captured paid sources. Native privacy export includes access terms; erasure retains paid-access records for review under the commerce retention policy. Pausing/deactivation retains records. Exclude personalized account, plan and protected-content pages from full-page caching.
+
 == Screenshots ==
 
 Screenshots use fictional creators, public demo accounts and synthetic demo media. The optional FansPaysite theme is shown; catalog and workspace features also work with other themes.
@@ -356,6 +374,10 @@ Screenshots use fictional creators, public demo accounts and synthetic demo medi
 27. Administrator setup previews dedicated account pages and supports editable, resettable role introductions.
 28. Separate creator application introduces publishing tools while retaining account and content review.
 29. Read-only account readiness links existing seller, upload, media and verification settings.
+30. Optional one-time site membership offer with fixed terms and native product checkout (sandbox example).
+31. Administrator reviews the membership term and sales status before applying a plan.
+32. Private fan membership history shows current status, the original end date and the fan’s own order link in dark mode.
+33. The membership offer adapts to a narrow mobile screen without unrelated demo-site navigation.
 
 = Opt-in creator storefronts =
 
@@ -380,6 +402,12 @@ Playback memory is off until a user explicitly enables it. With the matching Vid
 Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.14.0 =
+* Add optional paused-by-default one-time site plans, explicit native Woo product mapping and reviewed setup.
+* Capture checkout terms before payment and retain source-owned fixed access without global role changes or historical-order adoption.
+* Add explicit post/page/download membership rules, fan source history, local status/refund checks and native privacy/retention handling.
+* Preserve independent paid access, original media and separately approved public samples.
 
 = 4.13.0 =
 * Add separate fixed-role fan signup and creator application pages with configurable introductions and reset-to-default choices.

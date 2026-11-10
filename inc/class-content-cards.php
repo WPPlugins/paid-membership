@@ -145,8 +145,10 @@ final class Content_Cards {
 		echo '</h3>';
 		echo Audio_Download::render_metadata( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped descriptor markup.
 		echo Audio_Download::render_sample( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Approved, escaped independent sample only.
-		$has_offers = $price || ( is_numeric( $tier ) && $tier > 0 ) || ( is_array( $roles ) && $roles ) || $owner;
+		$site_plans = Site_Memberships::rule( $post->ID );
+		$has_offers = $site_plans || $price || ( is_numeric( $tier ) && $tier > 0 ) || ( is_array( $roles ) && $roles ) || $owner;
 		if ( $has_offers ) { echo '<div class="vwpm-card__offers">'; }
+		if ( $site_plans ) { echo '<span class="vwpm-badge">' . esc_html__( 'Site membership', 'paid-membership' ) . '</span>'; }
 		if ( $price ) { echo '<span class="vwpm-badge vwpm-badge--price">' . esc_html( $price ) . '</span>'; }
 		if ( is_numeric( $tier ) && $tier > 0 ) { echo '<span class="vwpm-badge">' . esc_html__( 'Subscription', 'paid-membership' ) . '</span>'; }
 		if ( is_array( $roles ) && $roles ) { echo '<span class="vwpm-badge">' . esc_html__( 'Members only', 'paid-membership' ) . '</span>'; }

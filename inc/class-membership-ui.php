@@ -1,0 +1,88 @@
+<?php
+/** Native setup and fan views for explicit one-time site plans. */
+namespace VideoWhisper\PaidContent;
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+final class Membership_UI {
+ public static function boot() {
+  add_action( 'template_redirect', array( __CLASS__, 'prepare' ), 0 );
+  add_action( 'admin_menu', array( __CLASS__, 'menu' ), 21 );
+  add_action( 'admin_bar_menu', array( __CLASS__, 'toolbar' ), 140 );
+  add_shortcode( 'videowhisper_site_memberships', array( __CLASS__, 'offers' ) );
+  add_shortcode( 'videowhisper_my_memberships', array( __CLASS__, 'history' ) );
+ }
+ public static function prepare() {
+  $p = get_queried_object(); if ( ! $p instanceof \WP_Post ) { return; }
+  if ( Site_Memberships::rule( $p->ID ) || has_shortcode( $p->post_content, 'videowhisper_site_memberships' ) || has_shortcode( $p->post_content, 'videowhisper_my_memberships' ) || ( 'product' === $p->post_type && Site_Memberships::product_hint( $p->ID ) ) ) { Content_Workspace::private_headers(); }
+ }
+ private static function open( $class ) {
+  Content_Catalog::navigation_assets();
+  wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.14.0' );
+  $managed = function_exists( 'fanspaysite_get_current_theme_mode' ); $mode = $managed ? fanspaysite_get_current_theme_mode() : ( \VWpaidMembership::getOptions()['themeMode'] ?? '' );
+  $mode = in_array( $mode, array( 'light', 'dark', 'auto' ), true ) ? $mode : '';
+  return '<section class="vwpm-account ' . esc_attr( $class ) . '" data-theme-mode="' . esc_attr( $mode ) . '" data-theme-managed="' . ( $managed ? '1' : '0' ) . '">';
+ }
+ public static function menu() { add_submenu_page( 'paid-membership', __( 'Site membership plans', 'paid-membership' ), __( 'Site membership plans', 'paid-membership' ), 'manage_options', 'vwpm-site-memberships', array( __CLASS__, 'screen' ) ); }
+ public static function toolbar( $bar ) { if ( current_user_can( 'manage_options' ) && $bar->get_node( 'videowhisper' ) ) { $bar->add_node( array( 'id' => 'vwpm-site-memberships', 'parent' => 'videowhisper-micropayments', 'title' => __( 'Site membership plans', 'paid-membership' ), 'href' => admin_url( 'admin.php?page=vwpm-site-memberships' ) ) ); } }
+ public static function terms( $days ) { /* translators: %d: number of days. */ return sprintf( _n( 'One payment for %d day from payment. Separate purchases do not stack unused time. No automatic renewal.', 'One payment for %d days from payment. Separate purchases do not stack unused time. No automatic renewal.', $days, 'paid-membership' ), $days ); }
+ public static function policy() { return __( 'Any refund of a membership line pauses that source; an unallocated order refund pauses membership sources on that order. Cancelled, failed or unpaid orders provide no membership access. Independent native purchases and grants remain separate. Pausing a plan stops new sales and retains issued terms.', 'paid-membership' ); }
+ public static function screen() {
+  if ( ! current_user_can( 'manage_options' ) ) { return; }
+  $c = Site_Memberships::config(); echo '<div class="wrap"><h1>' . esc_html__( 'Site membership plans', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Sell a one-time fan site membership through native WooCommerce checkout. Start paused, review the product and terms, then explicitly enable new sales. Existing wallet memberships, creator subscriptions, item purchases, staff roles and originals stay separate.', 'paid-membership' ) . '</p>';
+  if ( ! function_exists( 'wc_get_product' ) ) { echo '<div class="notice notice-info"><p>' . esc_html__( 'Activate WooCommerce to configure these optional site plans. Existing native wallet and content workflows remain available.', 'paid-membership' ) . ' <a href="https://wordpress.org/plugins/woocommerce/">WooCommerce</a></p></div>'; }
+  if ( is_wp_error( $c ) ) { echo '<p>' . esc_html( $c->get_error_message() ) . '</p></div>'; return; }
+  // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only fixed plan editor selection.
+  $edit = isset( $_GET['plan'] ) && is_string( $_GET['plan'] ) ? sanitize_text_field( wp_unslash( $_GET['plan'] ) ) : '';
+  $id = Site_Memberships::uuid( $edit ) && isset( $c['plans'][ $edit ] ) ? $edit : wp_generate_uuid4(); $fields = array( 'plan' => $id, 'label' => $c['plans'][ $id ]['label'] ?? '', 'product' => (string) ( $c['plans'][ $id ]['product'] ?? '' ), 'days' => (string) ( $c['plans'][ $id ]['days'] ?? 30 ), 'active' => ! empty( $c['plans'][ $id ]['active'] ) ? '1' : '0' );
+  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Exact HTTP method comparison; native capability and action nonce are checked independently.
+  if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+   check_admin_referer( 'vwpm_site_plans' );
+   // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Native action nonce checked immediately above.
+   $in = wp_unslash( $_POST ); $p = Site_Memberships::proposal( $in );
+   if ( ! is_wp_error( $p ) ) { $fields = array_intersect_key( $in, $fields ); }
+   if ( ! is_wp_error( $p ) && 'apply' === ( $in['operation'] ?? null ) ) { $p = Site_Memberships::save( $in, $in['fingerprint'] ?? null, $in['_wpnonce'] ?? null ); }
+   if ( is_wp_error( $p ) ) { echo '<div class="notice notice-error"><p>' . esc_html( $p->get_error_message() ) . '</p></div>'; }
+   elseif ( true === $p ) { echo '<div class="notice notice-success"><p>' . esc_html__( 'Plan saved. Existing issued access and other permissions are retained.', 'paid-membership' ) . '</p></div>'; $c = Site_Memberships::config(); }
+   else {
+    /* translators: %1$d: WooCommerce product ID, %2$s: product name, %3$s: configured product price, %4$s: store currency code. */
+    $product_review = sprintf( __( 'Product %1$d: %2$s. Current price: %3$s %4$s before checkout adjustments.', 'paid-membership' ), $p['product']['id'], $p['product']['name'], $p['product']['price'], $p['product']['currency'] );
+    echo '<p>' . esc_html( $product_review ) . '</p>';
+    echo '<section class="card"><h2>' . esc_html__( 'Review this plan', 'paid-membership' ) . '</h2><p><strong>' . esc_html( $p['plan']['label'] ) . '</strong></p><p>' . esc_html( self::terms( $p['plan']['days'] ) ) . '</p><p>' . esc_html( $p['plan']['active'] ? __( 'New membership sales: enabled', 'paid-membership' ) : __( 'New membership sales: paused', 'paid-membership' ) ) . '</p><p>' . esc_html( self::policy() ) . '</p><form method="post">'; wp_nonce_field( 'vwpm_site_plans' );
+    foreach ( array( 'plan', 'label', 'product', 'days', 'active' ) as $k ) { echo '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $in[ $k ] ) . '">'; }
+    echo '<input type="hidden" name="fingerprint" value="' . esc_attr( $p['fingerprint'] ) . '"><button class="button button-primary" name="operation" value="apply">' . esc_html__( 'Apply reviewed plan', 'paid-membership' ) . '</button></form></section>';
+   }
+  }
+  echo '<h2>' . esc_html__( 'Configured plans', 'paid-membership' ) . '</h2><ul>';
+  foreach ( $c['plans'] as $key => $p ) { echo '<li><a href="' . esc_url( add_query_arg( array( 'page' => 'vwpm-site-memberships', 'plan' => $key ), admin_url( 'admin.php' ) ) ) . '">' . esc_html( $p['label'] ) . '</a> — ' . esc_html( self::terms( $p['days'] ) ) . ' ' . esc_html( $p['active'] ? __( 'Enabled', 'paid-membership' ) : __( 'Paused', 'paid-membership' ) ) . '</li>'; }
+  echo '</ul><h2>' . esc_html__( 'Create or edit a plan', 'paid-membership' ) . '</h2><form method="post">'; wp_nonce_field( 'vwpm_site_plans' );
+  echo '<input type="hidden" name="plan" value="' . esc_attr( $fields['plan'] ) . '"><p><label>' . esc_html__( 'Plan label', 'paid-membership' ) . ' <input name="label" maxlength="120" required value="' . esc_attr( $fields['label'] ) . '"></label></p><p><label>' . esc_html__( 'WooCommerce product ID', 'paid-membership' ) . ' <input name="product" inputmode="numeric" required value="' . esc_attr( $fields['product'] ) . '"></label></p><p><label>' . esc_html__( 'Duration in days', 'paid-membership' ) . ' <input name="days" type="number" min="1" max="3650" required value="' . esc_attr( $fields['days'] ) . '"></label></p><input type="hidden" name="active" value="0"><p><label><input name="active" type="checkbox" value="1" ' . checked( '1', $fields['active'], false ) . '> ' . esc_html__( 'Enable new sales for this plan', 'paid-membership' ) . '</label></p><button class="button button-primary" name="operation" value="preview">' . esc_html__( 'Preview plan', 'paid-membership' ) . '</button></form>';
+  echo '<h2>' . esc_html__( 'Connect checkout and content', 'paid-membership' ) . '</h2><ol><li>' . esc_html__( 'Create a published, virtual simple WooCommerce product with a positive price and individual sales enabled. Taxes, coupons and payment methods remain WooCommerce settings.', 'paid-membership' ) . '</li><li>' . esc_html__( 'Preview and enable its plan here. Use the Site membership access box on a post, page or native download to explicitly select eligible plans. Dedicated VOD/Gallery rules are not part of this first adapter.', 'paid-membership' ) . '</li><li>' . esc_html__( 'Add [videowhisper_site_memberships] for offers and [videowhisper_my_memberships] for the signed-in fan’s source history. Account pages and checkout must stay outside full-page caching.', 'paid-membership' ) . '</li><li>' . esc_html__( 'Check sign-in, terms, native classic/Blocks checkout, a confirmed test payment and a refund with separate test users before inviting fans. Old/manual orders are not adopted; the native order action can recheck only captured sources.', 'paid-membership' ) . '</li></ol><p>' . esc_html( self::policy() ) . '</p><p><a href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'WooCommerce products', 'paid-membership' ) . '</a> · <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=checkout' ) ) . '">' . esc_html__( 'Payment settings', 'paid-membership' ) . '</a> · <a href="' . esc_url( admin_url( 'admin.php?page=vwpm-accounts&tab=membership' ) ) . '">' . esc_html__( 'Review native membership sources', 'paid-membership' ) . '</a></p><details><summary>' . esc_html__( 'Access and retention details', 'paid-membership' ) . '</summary><p>' . esc_html__( 'This adapter requires WooCommerce. It uses native order APIs and a captured pre-payment plan snapshot, not a return-page claim. Grants have their own order/item, site/customer and fixed term; no global role is added or removed. Source status and refunds are rechecked locally when access is read. Records survive plan pause and plugin deactivation; erasure retains paid-access records for commerce-policy review. No new gateway credentials or external service are stored.', 'paid-membership' ) . '</p></details></div>';
+ }
+ public static function offers( $atts = array() ) {
+  Content_Workspace::private_headers(); Content_Catalog::navigation_assets(); $c = Site_Memberships::config(); if ( is_wp_error( $c ) ) { return '<p>' . esc_html__( 'Site memberships are currently unavailable.', 'paid-membership' ) . '</p>'; }
+  $only = is_array( $atts['plans'] ?? null ) ? $atts['plans'] : array(); $html = self::open( 'vwpm-site-memberships' ) . '<h2>' . esc_html__( 'Site memberships', 'paid-membership' ) . '</h2>';
+  foreach ( $c['plans'] as $id => $p ) {
+   if ( ! $p['active'] || ( $only && ! in_array( $id, $only, true ) ) || ! Site_Memberships::eligible_product( $p['product'] ) ) { continue; }
+   $product = wc_get_product( $p['product'] ); $url = Membership_Woo::actor() ? get_permalink( $p['product'] ) : wp_login_url( get_permalink( $p['product'] ) );
+   $html .= '<article class="ui segment"><h3><i class="id card outline icon" aria-hidden="true"></i>' . esc_html( $p['label'] ) . '</h3><p>' . esc_html( self::terms( $p['days'] ) ) . '</p><p>' . wp_kses_post( $product->get_price_html() ) . '</p><p>' . esc_html( self::policy() ) . '</p><a class="ui primary button" href="' . esc_url( $url ) . '"><i class="arrow right icon" aria-hidden="true"></i>' . esc_html( Membership_Woo::actor() ? __( 'Review product and checkout', 'paid-membership' ) : __( 'Sign in to review this offer', 'paid-membership' ) ) . '</a></article>';
+  }
+  return $html . '<p>' . esc_html__( 'Membership plans do not approve creator publishing or replace other content-provider requirements. Contact the site if no current offer is available.', 'paid-membership' ) . '</p></section>';
+ }
+ public static function history() {
+  Content_Workspace::private_headers(); if ( ! Membership_Woo::actor() ) { return '<p>' . esc_html__( 'Sign in to see your site memberships.', 'paid-membership' ) . '</p>'; }
+  $records = Membership_Woo::records(); if ( is_wp_error( $records ) ) { return '<p>' . esc_html( $records->get_error_message() ) . '</p>'; }
+  // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Bounded read-only current-user history pagination.
+  $raw = isset( $_GET['vwpm_membership_page'] ) && is_string( $_GET['vwpm_membership_page'] ) ? sanitize_text_field( wp_unslash( $_GET['vwpm_membership_page'] ) ) : '1'; $page = preg_match( '/^[1-9][0-9]?$/D', $raw ) ? min( 25, (int) $raw ) : 1;
+  $labels = array( 'active' => __( 'Active', 'paid-membership' ), 'paused' => __( 'Paused by order or refund status', 'paid-membership' ), 'expired' => __( 'Expired', 'paid-membership' ), 'review' => __( 'Source needs review', 'paid-membership' ) ); $html = self::open( 'vwpm-my-memberships' ) . '<h2>' . esc_html__( 'My site memberships', 'paid-membership' ) . '</h2>';
+  if ( ! $records ) { $html .= '<p>' . esc_html__( 'No captured site membership purchases yet. Your existing wallet memberships and item purchases keep their separate history.', 'paid-membership' ) . '</p>'; }
+  foreach ( array_slice( array_reverse( $records, true ), ( $page - 1 ) * 20, 20 ) as $r ) {
+   if ( ! is_array( $r ) ) { continue; } $status = Membership_Woo::status( $r, get_current_user_id() ); $html .= '<article class="ui segment"><h3>' . esc_html( is_string( $r['label'] ?? null ) ? $r['label'] : '' ) . '</h3><p>' . esc_html( $labels[ $status ] ) . '</p>';
+   if ( is_int( $r['ends'] ?? null ) ) { /* translators: %s: local date/time when access ends. */ $html .= '<p>' . esc_html( sprintf( __( 'Original term ends: %s', 'paid-membership' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $r['ends'] ) ) ) . '</p>'; }
+   $order = function_exists( 'wc_get_order' ) && is_int( $r['order'] ?? null ) ? wc_get_order( $r['order'] ) : null;
+   if ( $order instanceof \WC_Order && (int) $order->get_customer_id() === get_current_user_id() ) { $html .= '<a class="ui tiny button" href="' . esc_url( $order->get_view_order_url() ) . '">' . esc_html__( 'View your order', 'paid-membership' ) . '</a>'; }
+   $html .= '</article>';
+  }
+  if ( $page > 1 ) { $html .= '<a class="ui button" href="' . esc_url( add_query_arg( 'vwpm_membership_page', $page - 1 ) ) . '">' . esc_html__( 'Previous page', 'paid-membership' ) . '</a>'; }
+  if ( $page * 20 < count( $records ) ) { $html .= '<a class="ui button" href="' . esc_url( add_query_arg( 'vwpm_membership_page', $page + 1 ) ) . '">' . esc_html__( 'Next page', 'paid-membership' ) . '</a>'; }
+  return $html . '</section>';
+ }
+}
