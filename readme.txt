@@ -13,9 +13,21 @@ Requires PHP: 8.2
 Tested up to: 7.1
 Stable tag: trunk
 
-Sell digital content and creator subscriptions with site wallets, searchable catalogs, and buyer and creator workspaces.
+Creator memberships and paid content with frontend accounts, public profiles, private following feeds, wallets and content workspaces.
 
 == Description ==
+
+= Frontend accounts, creator profiles and following =
+
+Help fans and creators find their next step with optional frontend sign-in, registration and password-recovery pages. Enable them separately under MicroPayments > Accounts and creators, or leave them disabled when another account system is in use. WordPress authentication, password storage and reset links remain native. Successful sign-in returns to a safe local content destination or the configured fan, creator, moderator or administrator dashboard.
+
+Fans and creators share one WordPress account. Turn off creator applications for fan-only registration, including single-creator sites; existing creator accounts are retained. Creator requests receive the configured fan role while awaiting review by default; authorized staff review the request in the native user profile. Only low-privilege registration roles are selectable. Reviewing an application adds the configured role, without changing existing content moderation, future-publishing approval, purchases or subscription grants. Existing native permissions remain effective. WordPress registration must already be enabled; network sites retain native network signup and activation.
+
+Choose roles eligible for public creator profiles independently of selling and publishing permissions. Existing seller-role eligibility remains the default until an administrator selects a different policy. Opted-in profiles include an introduction, biography, creative focus, public website, approved promotional cover, section links, native content, collections and current membership offers. Single-creator sites retain their basic catalog when profile presentation is disabled.
+
+On multi-creator sites, enable Follow creator buttons and a private Following feed. Fans can follow up to 500 public creators, browse their recent published content, and manage follows in groups of twenty. Hidden or ineligible creators are omitted from content results. Following is free: it never purchases a subscription, grants full-content access or subscribes anyone to email notifications. Each item retains its current native audience and price checks.
+
+Optional Google reCAPTCHA v3 protects these guest account forms when explicitly configured. Google is loaded only after a visitor agrees to verification and submits the form. The server verifies the response action, hostname, age and score; unavailable verification fails closed. This does not protect other plugins' forms or replace site-wide authentication protections.
 
 = Destination checks before saving =
 
@@ -43,7 +55,7 @@ New audio in this shared workflow is saved as a draft by default, with an owner 
 = Included catalog and workspace options =
 
 * Public storefront: server-rendered content listings with title, featured preview, creator, media type, video duration, rating summary when available, and current offer information.
-* Styled tiles (the default), Cards, List, Creator feed and Justified layouts with compact Fomantic layout buttons and an optional frontend selector. Set separate public-catalog and workspace defaults in Listings settings. Feed is a one-column presentation of your selected content and ordering; it does not add follows or a recommendation algorithm.
+* Styled tiles (the default), Cards, List, Creator feed and Justified layouts with compact Fomantic layout buttons and an optional frontend selector. Set separate public-catalog and workspace defaults in Listings settings. Feed is a one-column presentation; the separate optional Following feed selects the signed-in fan's followed creators. No behavioral recommendation algorithm is added.
 * Justified rows preserve portrait/landscape picture and video proportions; documents and other content use a consistent preview shape.
 * Optional muted video previews on pointer hover use Video Share VOD's separately approved public promotional clips. Full videos and private sources are never substituted. No clip is loaded before hover; reduced-motion and data-saving preferences are respected.
 * Independently show stars, likes, or both with the current Rate Star Review plugin. Older providers retain available star summaries. Likes follow the provider's category and post-type configuration.
@@ -91,54 +103,27 @@ WooCommerce product sales follow WooCommerce checkout/order behavior; they do no
 
 Check the chosen wallet, commerce extension and payment processor's current supported countries, content categories, marketplace rules and merchant approval requirements. A working integration or content-agnostic plugin does not make every deployment eligible for every processor. This readme does not claim compatibility with every gateway or WooCommerce order-storage configuration.
 
-= Multisite commerce and retained legacy data =
-
-A regular single WordPress site keeps its existing wallet and purchase data model. One creator and multiple creators use the same catalog, access and commerce features.
-
-On WordPress multisite, MicroPayments internal balances, memberships, purchases, creator plans and subscriptions are scoped to each subsite. Shared WordPress user accounts are retained. Historical network commerce records without a reliable site assignment are preserved but unavailable until a network administrator reviews and adopts them for a specific site. A balance or grant is not automatically copied to every subsite, and this review does not automatically change user roles.
-
-A recognized native site-local myCRED account can be used in its site context. Confirmed network-shared myCRED and TeraWallet accounts require network-administrator approval for the specific site, provider account and credit/currency unit. Unknown or unavailable provider configurations remain unavailable. Approval allows the reviewed provider account to be used by that site; it does not split or isolate the external provider's own shared ledger. Changed account/unit settings require a new review.
-
-The native Network Admin legacy-review workflow requires network-active MicroPayments. Network administrators can preview the retained source, target site and proposed changes before adopting legacy records. Review provenance, ownership, access terms and credit units first; leave ambiguous records retained for further review.
-
-= Languages =
-
-This package is English-first. Spanish is retained separately as an incomplete review draft and is not bundled with the runtime plugin.
-
-Where supplied, bundled translations may be generated or reviewed by AI agents. They are provided as a starting point and should be reviewed for your site before use, especially billing, access and consent wording. Translation coverage and terminology may need adjustment for your setup.
-
-Existing WordPress community language packs and custom site translations are not removed or disabled, so some installations may continue to display translated or mixed-language text.
-
-= Optional credits and theme support =
-
-Public VideoWhisper credits are optional and disabled by default on a fresh installation. Existing explicitly saved credit-display choices are retained. A public credit link is not required to use the plugin.
-
-Modern views include their own styles and work without FansPaysite. When that theme is active, version 2.7.10 supplies matching palette tokens and corrected additive RTL styling. Selecting a plugin layout does not change your global theme menus, page templates or archive layout.
-
 = External services and privacy =
 
 Google reCAPTCHA is optional and is configured with the site's reCAPTCHA keys for the guest content-upload form. When enabled and that form is rendered, the visitor's browser loads Google's reCAPTCHA JavaScript from https://www.google.com/recaptcha/api.js . Google receives the browser connection information, including IP address, and processes browser/device and interaction information under its policies to assess abuse. When the visitor submits the form, this plugin sends the generated response token and the site's verification secret to Google's verification service at https://www.google.com/recaptcha/api/siteverify . The upload's content file, title, description and email fields are not included in that verification request. With no reCAPTCHA site key configured, the guest form does not load this Google integration.
 
 Service information: https://developers.google.com/recaptcha/ . Privacy policy: https://policies.google.com/privacy . Terms: https://policies.google.com/terms . Site owners should explain this optional service in their own privacy/consent notices before enabling it.
 
+Frontend account forms have their own disabled-by-default reCAPTCHA switch and keys under Accounts and creators. When enabled, the visitor explicitly checks the Google verification notice and submits before this integration loads Google. Verification sends the response token and server-held secret to the same fixed service; account passwords, email fields and profile text are not included in that verification request. The browser still sends connection and interaction information to Google. Configure keys for the site's hostname and review current Google service terms/limits. The plugin does not create a Google account automatically.
+
+Frontend forms use an essential, short-lived HttpOnly guest-session cookie to bind security nonces; native WordPress cookies maintain authenticated sessions. Temporary request limits use site-salted hashes and expire after fifteen minutes rather than storing raw addresses in plugin records. Creator applications retain a minimal current status/request/review timestamp. Public profile fields and private follows are scoped to the current WordPress site. Native privacy export/erasure includes these profile, application and follow records; erasure removes that presentation/community data without deleting original media, accounts, native roles, purchases, subscriptions or wallets. Deactivation retains data. WordPress controls password storage, account deletion and shared network users.
+
 Optional payment/wallet extensions communicate with the processors the administrator configures when their checkout, funding or billing features are used. Those extensions control the payment-data requests; review their documentation and privacy/terms for the actual provider. MicroPayments stores site content, user, wallet, subscription, purchase and transaction records in WordPress; third-party extensions may retain additional records.
 
 No VideoWhisper hosting account is required for the included catalog and workspace features. Media storage and streaming services are separate choices. Application paywalls and preview cards do not make an ordinary public media URL private; private media needs independently protected delivery at its storage/streaming origin.
 
-= Third-party assets and source =
-
-The bundled Fomantic UI 2.8.8 JavaScript/CSS is MIT-licensed. Human-readable source and build tools are available in the [tagged upstream repository](https://github.com/fomantic/Fomantic-UI/tree/2.8.8). The plugin removes its Google Fonts import and conditional Twemoji CDN image requests; typography uses available fallback fonts, and custom content can use native Unicode emoji text. Exact patch instructions, source links and hashes are included in `interface/semantic/README.txt` and `asset-provenance.json`.
-
-Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https://github.com/Semantic-Org/Semantic-UI/tree/2.3.3/dist/themes/default/assets/fonts), with Font Awesome copyright notices and the SIL Open Font License 1.1 included alongside the font files. The UI code's MIT license does not replace the font license. The bundled jQuery UI theme retains its MIT notice; the Plupload UI widget retains its GPL notice, readable JavaScript source and local text-rendering maintenance notice. Rebuild its matching minified file with the pinned Terser command in that source header.
-
-
-= Public text translations =
-
-With Agentic Multilingual Translator active and the relevant public text providers enabled, agents with Site Manager access can draft and separately publish translations of supported public fields. Enable drafting/publication in Translator and retain the appropriate Site Manager role, personal and connection permissions. Translating does not publish the original, change commercial access or unlock manual corrections.
-
-Public creator profiles expose only the opted-in short introduction and biography on an unrestricted configured creator home. Authors choose a writing language from the site languages. Private account biographies, covers, offers and purchase details are excluded. The native profile publication choice and owner identity remain authoritative.
-
 == Installation ==
+
+For optional account pages, open MicroPayments > Accounts and creators. Review the toggles, low-privilege roles and after-login destinations. Create the missing account/feed pages or assign existing published pages. Enabling frontend registration does not change WordPress's registration setting. Keep the account toggles off when a community or membership plugin owns that workflow.
+
+Account shortcodes: `[videowhisper_login]`, `[videowhisper_register]`, `[videowhisper_recover]`, `[videowhisper_account]`. Password recovery requests a native email reset link; password selection/reset remains on WordPress's native screen. On a network installation, registration links to native network signup rather than creating another identity system.
+
+Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videowhisper_following_feed]`. Follow controls also appear on opted-in creator profiles and directory cards when multi-creator following is enabled. Configure the creator home first; following is omitted in single-creator mode.
 
 1. Install and activate MicroPayments on WordPress 6.9 or newer with PHP 8.2 or newer. Prefer a currently supported newer PHP hosting branch where available.
 2. Open MicroPayments > Creator setup. Choose the creator mode and presentation, preview changes, then apply the reviewed setup or skip it. Configure the allowed creator, buyer and moderator roles, content types, wallet and monetization options for your site.
@@ -294,6 +279,44 @@ The original records are retained. They are not used as an automatic fallback fo
 
 Not in this English-first package. The Spanish PO/MO files are preserved separately as an unreviewed draft for a future localization release. Existing community language packs and custom translations are unaffected; the plugin does not force the site's language to English.
 
+
+= Multisite commerce and retained legacy data =
+
+A regular single WordPress site keeps its existing wallet and purchase data model. One creator and multiple creators use the same catalog, access and commerce features.
+
+On WordPress multisite, MicroPayments internal balances, memberships, purchases, creator plans and subscriptions are scoped to each subsite. Shared WordPress user accounts are retained. Historical network commerce records without a reliable site assignment are preserved but unavailable until a network administrator reviews and adopts them for a specific site. A balance or grant is not automatically copied to every subsite, and this review does not automatically change user roles.
+
+A recognized native site-local myCRED account can be used in its site context. Confirmed network-shared myCRED and TeraWallet accounts require network-administrator approval for the specific site, provider account and credit/currency unit. Unknown or unavailable provider configurations remain unavailable. Approval allows the reviewed provider account to be used by that site; it does not split or isolate the external provider's own shared ledger. Changed account/unit settings require a new review.
+
+The native Network Admin legacy-review workflow requires network-active MicroPayments. Network administrators can preview the retained source, target site and proposed changes before adopting legacy records. Review provenance, ownership, access terms and credit units first; leave ambiguous records retained for further review.
+
+= Languages =
+
+This package is English-first. Spanish is retained separately as an incomplete review draft and is not bundled with the runtime plugin.
+
+Where supplied, bundled translations may be generated or reviewed by AI agents. They are provided as a starting point and should be reviewed for your site before use, especially billing, access and consent wording. Translation coverage and terminology may need adjustment for your setup.
+
+Existing WordPress community language packs and custom site translations are not removed or disabled, so some installations may continue to display translated or mixed-language text.
+
+= Optional credits and theme support =
+
+Public VideoWhisper credits are optional and disabled by default on a fresh installation. Existing explicitly saved credit-display choices are retained. A public credit link is not required to use the plugin.
+
+Modern views include their own styles and work without FansPaysite. When that theme is active, version 2.7.10 supplies matching palette tokens and corrected additive RTL styling. Selecting a plugin layout does not change your global theme menus, page templates or archive layout.
+
+= Third-party assets and source =
+
+The bundled Fomantic UI 2.8.8 JavaScript/CSS is MIT-licensed. Human-readable source and build tools are available in the [tagged upstream repository](https://github.com/fomantic/Fomantic-UI/tree/2.8.8). The plugin removes its Google Fonts import and conditional Twemoji CDN image requests; typography uses available fallback fonts, and custom content can use native Unicode emoji text. Exact patch instructions, source links and hashes are included in `interface/semantic/README.txt` and `asset-provenance.json`.
+
+Existing icon fonts are retained from the [Semantic UI 2.3.3 distribution](https://github.com/Semantic-Org/Semantic-UI/tree/2.3.3/dist/themes/default/assets/fonts), with Font Awesome copyright notices and the SIL Open Font License 1.1 included alongside the font files. The UI code's MIT license does not replace the font license. The bundled jQuery UI theme retains its MIT notice; the Plupload UI widget retains its GPL notice, readable JavaScript source and local text-rendering maintenance notice. Rebuild its matching minified file with the pinned Terser command in that source header.
+
+
+= Public text translations =
+
+With Agentic Multilingual Translator active and the relevant public text providers enabled, agents with Site Manager access can draft and separately publish translations of supported public fields. Enable drafting/publication in Translator and retain the appropriate Site Manager role, personal and connection permissions. Translating does not publish the original, change commercial access or unlock manual corrections.
+
+Public creator profiles expose only the opted-in short introduction and biography on an unrestricted configured creator home. Authors choose a writing language from the site languages. Private account biographies, covers, offers and purchase details are excluded. The native profile publication choice and owner identity remain authoritative.
+
 == Screenshots ==
 
 Screenshots use fictional creators, public demo accounts and synthetic demo media. The optional FansPaysite theme is shown; catalog and workspace features also work with other themes.
@@ -319,6 +342,11 @@ Screenshots use fictional creators, public demo accounts and synthetic demo medi
 19. Guidance below media preparation settings explains publishing approval, privacy, recorder and destination settings.
 20. Shared audio creation shows current destination requirements before saving a retained original.
 21. An explicitly public creator introduction keeps its writing language, ownership and publication choice when optional translations are enabled.
+22. Optional frontend registration explains fan and creator accounts and native email password setup.
+23. A public creator page combines the introduction, creative focus, follow control, section links and current membership offers.
+24. The signed-in fan's Following feed shows recent content from selected creators while keeping paid access separate.
+25. Accounts and creators settings expose feature toggles, eligible roles and page destinations without changing existing access.
+26. Frontend password recovery requests WordPress's native reset email without disclosing whether an account exists.
 
 = Opt-in creator storefronts =
 
@@ -343,6 +371,13 @@ Playback memory is off until a user explicitly enables it. With the matching Vid
 Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.12.0 =
+* Add optional frontend registration, login, recovery and account pages with session-bound guest nonces, safe local returns and role-aware dashboard destinations.
+* Add reviewed creator applications, low-privilege role mapping and separately configurable public-profile eligibility.
+* Add public creative-focus/website fields, creator section navigation, shortcode follow buttons, private followed-creators feeds and follow management.
+* Add opt-in Google reCAPTCHA v3 with explicit visitor verification consent and server-side action/hostname/age/score checks.
+* Include site-scoped follows, profile fields and application records in native privacy export/erasure. Preserve content, originals, wallets and native access.
 
 = 4.11.0 =
 * Add optional public creator bio/introduction translations with stored writing-language choices. Registered sources retain opt-in profile visibility, ownership and native publication rules.

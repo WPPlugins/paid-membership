@@ -2,8 +2,8 @@
 /*
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
-Description: Sell digital content and creator subscriptions, manage buyer and creator workspaces, and accept payments through supported site wallets.
-Version: 4.11.0
+Description: Creator memberships and paid content with frontend accounts, public profiles, private following feeds, wallets and content workspaces.
+Version: 4.12.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -37,6 +37,8 @@ require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-catalog.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-policy.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-setup.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-storefront.php';
+require_once __DIR__ . '/inc/class-frontend-accounts.php';
+require_once __DIR__ . '/inc/class-creator-community.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-access.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-series.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-reader-state.php';
@@ -3233,6 +3235,8 @@ if ( class_exists( 'VWpaidMembership' ) ) {
 	PaidContent\Library_Poster::register();
 	PaidContent\Creator_Setup::boot();
 	PaidContent\Creator_Storefront::boot();
+	PaidContent\Frontend_Accounts::boot();
+	PaidContent\Creator_Community::boot();
 	PaidContent\Series::boot();
 	PaidContent\Reader_State::boot();
 	PaidContent\Audio_Download::boot();
@@ -3251,7 +3255,8 @@ if ( class_exists( 'VWpaidMembership' ) ) {
 	add_action( 'cron_subscriptions_process', array( 'VWpaidMembership', 'subscriptions_process' ) );
 	add_action( 'cron_packages_process', array( 'VWpaidMembership', 'packages_process' ) );
 
-	add_action( 'admin_menu', static function() { ( new VWpaidMembership() )->admin_menu(); } );
+	// Register the parent before extension submenus so WordPress derives matching page hooks.
+	add_action( 'admin_menu', static function() { ( new VWpaidMembership() )->admin_menu(); }, 9 );
 	add_action( 'admin_bar_menu', static function( $wp_admin_bar ) { ( new VWpaidMembership() )->admin_bar_menu( $wp_admin_bar ); }, 100 );
 }
 

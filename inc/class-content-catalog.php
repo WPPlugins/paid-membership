@@ -43,7 +43,7 @@ final class Content_Catalog {
 		$p['page'] = max( 1, min( 10000, absint( self::scalar( $input['page'] ?? 1, '1' ) ) ) );
 		foreach ( array( 'cat', 'author_id' ) as $key ) { $p[ $key ] = absint( self::scalar( $input[ $key ] ?? 0 ) ); }
 		foreach ( array( 'st', 'sa', 'sc', 'so', 'sp', 'sn', 'sg' ) as $key ) { $p[ $key ] = empty( $input[ $key ] ) || ! is_scalar( $input[ $key ] ) ? 0 : 1; }
-		$p['scope'] = in_array( $scope, array( 'public', 'creator', 'buyer' ), true ) ? $scope : 'public';
+		$p['scope'] = in_array( $scope, array( 'public', 'creator', 'buyer', 'following' ), true ) ? $scope : 'public';
 		if ( 'creator' === $p['scope'] && 'all' === $p['ttype'] ) { $p['ttype'] = ''; }
 		$p['sl'] = ! empty( $input['sl'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) && is_scalar( $input['sl'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) ? 1 : 0;
 		$p['layout'] = self::layout( $input['layout'] ?? ( $options['catalogLayout'] ?? 'legacy' ) );
@@ -138,6 +138,7 @@ final class Content_Catalog {
 	/** Shared bounded SQL query, with hidden candidates removed before pagination. */
 	private static function query( $p, $options ) {
 		if ( $p['invalid'] ) { return array(); }
+		if ( 'following' === $p['scope'] && ! Creator_Community::authors() ) { return array(); }
 		$creator = 'creator' === $p['scope'];
 		if ( $creator && ! Content_Workspace::allowed( 'creator', $options ) ) { return array(); }
 		$types = $p['ttype'] && 'all' !== $p['ttype'] ? array( $p['ttype'] ) : array_intersect( $p['types'], array_map( 'trim', explode( ',', self::scalar( $options[ ( $creator || 'all' === $p['ttype'] ) ? 'postTypesPaid' : 'postTypesPopular' ] ?? '' ) ) ) );
@@ -150,6 +151,7 @@ final class Content_Catalog {
 			unset( $args['has_password'] );
 		}
 		if ( $p['author_id'] ) { $args['author'] = $p['author_id']; }
+		if ( 'following' === $p['scope'] ) { unset( $args['author'] ); $args['author__in'] = Creator_Community::authors(); }
 		if ( $p['id_list'] ) { $args['post__in'] = $p['id_list']; }
 		if ( 'rand' === $p['ob'] ) { $args['orderby'] = 'RAND(' . abs( crc32( wp_date( 'Y-m-d' ) . ':' . get_current_blog_id() ) ) . ')'; }
 		elseif ( 'post_date' !== $p['ob'] ) { $args['meta_key'] = $p['ob']; $args['orderby'] = array( 'meta_value_num' => 'DESC', 'ID' => 'DESC' ); }
@@ -170,7 +172,7 @@ final class Content_Catalog {
 		if ( isset( $markers[ $p['tacc'] ] ) ) { $args['meta_query'] = array( array( 'key' => $markers[ $p['tacc'] ], 'compare' => 'EXISTS' ) ); }
 		// phpcs:ignore WordPress.DB.SlowDBQuery -- Bounded documented catalog taxonomy/offer/rating filters.
 		$posts = ( new \WP_Query( $args ) )->posts;
-		return array_values( array_filter( $posts, static function ( $post ) use ( $types, $creator, $args ) { return $post instanceof \WP_Post && in_array( $post->post_type, $types, true ) && ( $creator ? ( (int) $post->post_author === get_current_user_id() && in_array( $post->post_status, $args['post_status'], true ) ) : ( 'publish' === $post->post_status && '' === $post->post_password ) ); } ) );
+		return array_values( array_filter( $posts, static function ( $post ) use ( $types, $creator, $args ) { return $post instanceof \WP_Post && ( ! isset( $args['author__in'] ) || in_array( (int) $post->post_author, $args['author__in'], true ) ) && in_array( $post->post_type, $types, true ) && ( $creator ? ( (int) $post->post_author === get_current_user_id() && in_array( $post->post_status, $args['post_status'], true ) ) : ( 'publish' === $post->post_status && '' === $post->post_password ) ); } ) );
 	}
 
 	public static function navigation_assets() {
@@ -234,7 +236,7 @@ final class Content_Catalog {
 		$input['page'] = min( 9999, absint( self::scalar( $input['p'] ?? 0 ) ) ) + 1;
 		$base = self::page_url( $input['page_url'] ?? '' );
 		$options = self::options();
-		$scope = isset( $input['scope'] ) && is_string( $input['scope'] ) && in_array( $input['scope'], array( 'public', 'buyer', 'creator' ), true ) ? $input['scope'] : 'public';
+		$scope = isset( $input['scope'] ) && is_string( $input['scope'] ) && in_array( $input['scope'], array( 'public', 'buyer', 'creator', 'following' ), true ) ? $input['scope'] : 'public';
 		$p = self::normalize( $input, $options, $scope );
 		nocache_headers();
 		header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
@@ -244,7 +246,11 @@ final class Content_Catalog {
 
 	/** Same renderer for initial HTML and legacy AJAX transport. */
 	public static function render( $p, $base, $options ) {
-		if ( 'public' !== $p['scope'] ) {
+		if ( 'following' === $p['scope'] ) {
+			Content_Workspace::private_headers();
+			if ( ! is_user_logged_in() || ! Creator_Community::enabled() ) { return '<p>' . esc_html__( 'Sign in to view your followed-creators feed.', 'paid-membership' ) . '</p>'; }
+		}
+		if ( in_array( $p['scope'], array( 'buyer', 'creator' ), true ) ) {
 			Content_Workspace::private_headers();
 			if ( ! Content_Workspace::allowed( $p['scope'], $options ) ) { return Content_Workspace::denied( $p ); }
 			if ( 'buyer' === $p['scope'] ) { return Content_Workspace::buyer( $p, $base, $options ); }
@@ -264,7 +270,7 @@ final class Content_Catalog {
 		}
 		ob_start();
 		echo '<div class="vwpm-catalog-fragment" data-layout="' . esc_attr( $p['layout'] ) . '" data-page-url="' . esc_url( self::link( $base, $p, array() ) ) . '">';
-		if ( 'public' !== $p['scope'] ) { Content_Workspace::header( $p, $base, $options ); }
+		if ( in_array( $p['scope'], array( 'buyer', 'creator' ), true ) ) { Content_Workspace::header( $p, $base, $options ); }
 		self::layouts( $p, $base );
 		if ( is_user_logged_in() ) { if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); } if ( ! headers_sent() ) { nocache_headers(); } }
 		$use_tabs = $p['tabs'] && '0' !== $p['tabs'];
@@ -326,11 +332,11 @@ final class Content_Catalog {
 	public static function layouts( $p, $base, $enhance = true ) {
 		if ( empty( $p['sl'] ) ) { return; }
 		$labels = array( 'legacy' => __( 'Styled tiles', 'paid-membership' ), 'grid' => __( 'Cards', 'paid-membership' ), 'list' => __( 'List', 'paid-membership' ), 'feed' => __( 'Creator feed', 'paid-membership' ), 'justified' => __( 'Justified', 'paid-membership' ) );
-		if ( 'public' !== $p['scope'] ) { $labels['legacy'] = __( 'Classic view', 'paid-membership' ); }
+		if ( in_array( $p['scope'], array( 'buyer', 'creator' ), true ) ) { $labels['legacy'] = __( 'Classic view', 'paid-membership' ); }
 		if ( 'buyer' === $p['scope'] && 'subscriptions' === $p['source'] ) { unset( $labels['legacy'] ); }
 		echo '<nav class="ui tiny compact buttons vwpm-layout-switcher" aria-label="' . esc_attr__( 'Listing layout', 'paid-membership' ) . '">';
 		foreach ( $labels as $key => $label ) {
-			$enhance_link = $enhance && ( 'legacy' !== $key || 'public' === $p['scope'] );
+			$enhance_link = $enhance && ( 'legacy' !== $key || in_array( $p['scope'], array( 'public', 'following' ), true ) );
 			echo '<a class="ui button vwpm-layout-choice' . ( $key === $p['layout'] ? ' active' : '' ) . '"' . ( $enhance_link ? ' data-catalog-link' : '' ) . ( $key === $p['layout'] ? ' aria-current="true"' : '' ) . ' href="' . esc_url( self::link( $base, $p, array( 'layout' => $key ) ) ) . '">' . wp_kses_post( self::control_icon( 'layout-' . $key ) ) . esc_html( $label ) . '</a>';
 		}
 		echo '</nav>';

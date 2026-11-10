@@ -252,7 +252,7 @@ final class Creator_Setup {
 		if ( null !== $result ) { echo '<div class="notice ' . ( is_wp_error( $result ) ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( is_wp_error( $result ) ? $result->get_error_message() : __( 'The setup action is complete. Review the resulting pages and prerequisites below.', 'paid-membership' ) ) . '</p></div>'; }
 		if ( $plan ) { self::preview( $plan ); }
 		Creator_Onboarding::section();
-		self::form( $choices ); self::next_steps(); echo '</div>';
+		self::form( $choices ); self::next_steps(); echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=vwpm-accounts' ) ) . '">' . esc_html__( 'Accounts, profile roles and following', 'paid-membership' ) . '</a></p></div>';
 	}
 	private static function form( $choices ) {
 		echo '<form method="post" class="card" style="max-width:900px"><h2>' . esc_html__( 'Choose presentation', 'paid-membership' ) . '</h2>'; wp_nonce_field( 'vwpm_creator_setup_preview' );

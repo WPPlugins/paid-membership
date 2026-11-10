@@ -40,7 +40,7 @@ final class Content_Workspace {
 		$classic_action = 'creator' === $scope && ( ! empty( $_POST ) || isset( $_GET['bpID'] ) || isset( $_GET['peepsoID'] ) || isset( $_GET['announceID'] ) );
 		if ( 'legacy' === $layout || $classic_action ) {
 			$explicit_view = isset( $state['layout'] ) && is_string( $state['layout'] ) && in_array( $state['layout'], array( 'legacy', 'grid', 'list', 'feed', 'justified' ), true );
-			if ( self::allowed( $scope, $options ) && ( ! empty( $atts['select_layout'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) || 'legacy' !== $default_layout || $explicit_view ) ) {
+			if ( self::allowed( $scope, $options ) && ( ! empty( $atts['select_layout'] ?? ( $options['catalogLayoutSelector'] ?? 1 ) ) || 'legacy' !== $default_layout || $explicit_view || ! empty( Frontend_Accounts::config()['login'] ) || Creator_Community::enabled() ) ) {
 				$legacy_context = Content_Catalog::navigation_context( array_merge( $atts, array( 'id' => $id, 'layout' => 'legacy' ) ), $scope, $id );
 				$legacy_context['p']['layout'] = 'legacy';
 			}
@@ -58,12 +58,13 @@ final class Content_Workspace {
 	public static function classic_navigation( $context ) {
 		if ( ! is_array( $context ) || empty( $context['p'] ) || ! is_array( $context['p'] ) || ! isset( $context['base'], $context['options'] ) ) { return ''; }
 		$p = $context['p'];
-		if ( empty( $p['sl'] ) ) { return ''; }
 		if ( ! in_array( $p['scope'] ?? '', array( 'buyer', 'creator' ), true ) || ! self::allowed( $p['scope'], $context['options'] ) ) { return ''; }
 		Content_Catalog::navigation_assets();
 		ob_start();
-		echo '<div class="vwpm-workspace-classic" data-workspace-id="' . esc_attr( $p['id'] ) . '"><p>' . esc_html__( 'Return to a modern workspace view.', 'paid-membership' ) . '</p>';
-		Content_Catalog::layouts( $p, $context['base'], false );
+		echo '<div class="vwpm-workspace-classic" data-workspace-id="' . esc_attr( $p['id'] ) . '">';
+		if ( ! empty( $p['sl'] ) ) { echo '<p>' . esc_html__( 'Return to a modern workspace view.', 'paid-membership' ) . '</p>'; }
+		if ( ! empty( $p['sl'] ) ) { Content_Catalog::layouts( $p, $context['base'], false ); }
+		echo self::account_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped native navigation.
 		echo '</div>';
 		return ob_get_clean();
 	}
@@ -103,8 +104,18 @@ final class Content_Workspace {
 		if ( $creator ) { echo wp_kses( Creator_Media::workspace_link(), array( 'a' => array( 'class' => true, 'href' => true ) ) ); }
 		echo wp_kses( Reader_State::workspace_links(), array( 'a' => array( 'href' => true, 'class' => true ) ) );
 		if ( $creator ) { echo wp_kses( Series::workspace_link(), array( 'a' => array( 'href' => true ) ) ); }
+		echo self::account_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped native navigation.
 		echo '</nav></header>';
 	}
+
+
+ private static function account_links() {
+  $html = '';
+  foreach ( array( 'feed' => __( 'Following', 'paid-membership' ), 'account' => __( 'Account', 'paid-membership' ) ) as $kind => $label ) {
+   if ( Frontend_Accounts::page( $kind ) && ( 'feed' === $kind ? Creator_Community::enabled() : ! empty( Frontend_Accounts::config()['login'] ) ) ) { $html .= '<a class="ui tiny button" href="' . esc_url( Frontend_Accounts::page( $kind ) ) . '">' . esc_html( $label ) . '</a>'; }
+  }
+  return $html;
+ }
 
 	private static function receipt_label( $expiration ) {
 		if ( -1 === $expiration ) { return __( 'Lifetime purchase record', 'paid-membership' ); }
