@@ -38,3 +38,11 @@ section.vwpm-account .ui.form input:user-invalid:not([type=checkbox]):not([type=
 .vwpm-site-memberships h3,.vwpm-my-memberships h3{color:inherit}
 
 .vwpm-purchase-terms{font-size:.94em;line-height:1.5;margin-block:1em}.vwpm-purchase-terms summary,.vwpm-membership-discovery summary{cursor:pointer;white-space:normal}.vwpm-terms-expanded{margin-block:.75em;padding-inline-start:1em;border-inline-start:2px solid currentColor;overflow-wrap:anywhere}.vwpm-membership-discovery{margin-block:1.25em}.vwpm-membership-discovery>details{margin-block:.65em}
+
+/* Live theme changes must also update links initially rendered in dark mode. */
+.vwpm-account[data-theme-managed="1"] a:not(.ui.button){color:var(--link-color,#245cc5)}
+.vwpm-offer-cover{display:block;width:100%;height:auto;max-height:13rem;object-fit:cover;border-radius:.35rem;margin-block-end:1rem}
+.vwpm-availability-note{font-size:.9em;line-height:1.45;overflow-wrap:anywhere;color:inherit;display:flex;align-items:baseline;gap:.4em;margin-block:.7em}
+.vwpm-availability-help{display:inline-block;position:relative;cursor:help}
+.vwpm-availability-help:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.vwpm-availability-help:focus::after{content:attr(title);display:block;position:absolute;z-index:20;inset-block-start:1.6em;inset-inline-end:0;width:min(17rem,70vw);padding:.7em;background:var(--background-color,#fff);color:var(--text-color,#242730);border:1px solid #8888;border-radius:.3rem;box-shadow:0 3px 12px #0002}

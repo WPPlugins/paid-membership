@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Creator memberships and paid content with frontend accounts, public profiles, private following feeds, wallets and content workspaces.
-Version: 4.15.0
+Version: 4.16.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -43,11 +43,13 @@ require_once __DIR__ . '/inc/class-role-registration.php';
 require_once __DIR__ . '/inc/class-setup-readiness.php';
 require_once __DIR__ . '/inc/class-membership-review.php';
 require_once __DIR__ . '/inc/class-site-memberships.php';
+require_once __DIR__ . '/inc/class-membership-availability.php';
 require_once __DIR__ . '/inc/class-membership-woo.php';
 require_once __DIR__ . '/inc/class-membership-ui.php';
 require_once __DIR__ . '/inc/class-purchase-terms.php';
 \VideoWhisper\PaidContent\Purchase_Terms::boot();
 \VideoWhisper\PaidContent\Site_Memberships::boot();
+\VideoWhisper\PaidContent\Membership_Availability::boot();
 add_action( 'before_woocommerce_init', array( '\\VideoWhisper\\PaidContent\\Membership_Woo', 'compatibility' ) );
 add_action( 'init', array( '\\VideoWhisper\\PaidContent\\Membership_Woo', 'boot' ), 5 );
 \VideoWhisper\PaidContent\Membership_UI::boot();

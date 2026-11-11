@@ -17,103 +17,74 @@ Creator memberships and paid content with frontend accounts, public profiles, pr
 
 == Description ==
 
-= Optional one-time site memberships with WooCommerce =
+Build a paid content library for one creator or a community. MicroPayments - Fans Paysite combines creator subscriptions, one-time site memberships, paid posts and downloads, wallet credits, frontend accounts and creator workspaces. Use it independently or connect Video Share VOD, Picture Gallery and the optional FansPaysite theme.
 
-Sell fixed-term fan site memberships through native WooCommerce checkout, with explicit rules for posts, pages and native downloads. Review the product, price and duration before enabling sales. Both creator models are supported; dedicated VOD/Gallery rules and recurring billing are separate from this first adapter.
+= Release new member content on your calendar =
 
-Fans see checkout terms, current access status, the original end date and their own order link. Purchases have independent terms, without automatic renewal or stacking. Native order status, ownership, expiry and refunds control each source. Pausing sales retains valid issued terms. Existing purchases, wallets, creator subscriptions, publishing approval and roles remain independent. Qualify your selected merchant gateway; offline classic/Blocks checkout is tested without real charges.
+Prepare a new post, page, native download, video or picture as a draft. Select its eligible site plans and an optional local release date in Site membership access. Click **Save member access**, review the confirmed time, then use native publication or approval. Unsaved access changes keep the editor's publishing action locked. Fans see the release date beside approved previews; full content still needs a current eligible membership and native viewing permission.
 
-= Separate fan and creator signup, with reviewed setup =
+Dates default off, and existing content is not migrated. After publication, a schedule can move earlier or be disabled; it cannot move later or become newly restrictive. Calendar availability does not schedule WordPress publication or extend a purchased term. Independent purchases, creator subscriptions, approval and original media retain native behavior. Older membership versions refuse new scheduled rules rather than ignore them. Qualify your delivery and cache setup before launch.
 
-Use the Creator setup steps to choose a single-creator or multi-creator model, then preview dedicated fan registration and creator application pages, or keep an existing account system. Each signup page has its own introduction, editable by the administrator with a reset-to-default choice. Single-creator setup offers fan signup; the creator and all administrator/moderator accounts are managed in the backend. Existing assigned pages are retained.
+= Clear memberships and purchase choices =
 
-The readiness step compares the selected creator role with current seller/upload configuration and links the relevant plugin settings. It explains native registration, page, cache, mail and hosting checks without changing permissions. The membership review step provides a bounded, read-only inventory of native site membership definitions and creator tiers before any proposed billing migration. It creates no new paid grant, charge, automatic renewal or role change.
+* Sell optional, fixed-term site plans through native WooCommerce checkout. Review the product, price and duration before enabling sales. Explicit rules cover posts, pages, downloads and compatible native VOD/Gallery content.
+* Fans see actual price, duration, current access, original expiry and their own order links. Separate purchases have independent terms; there is no automatic stacking or recurring card renewal.
+* Configure brief purchase terms, expandable details and a complete-terms page. An optional purchase-specific page overrides the site terms fallback. Native checkout acceptance remains authoritative.
+* Native paid order status, ownership, expiry and refunds control each source. Pausing new sales retains valid issued terms. Wallets, roles and creator subscriptions remain independent.
+* Configure creator subscription tiers with labels, descriptions, prices and durations; an item may also have a separate purchase price. Existing site membership roles remain supported.
+* Use internal credits or optional TeraWallet/WooWallet and myCRED integrations; offer donations, goals, configured earnings ratios and supported credit-package workflows.
 
-= Frontend accounts, creator profiles and following =
+Classic and Blocks checkout, simulated 3-D Secure, refunds and duplicate/stale callbacks were qualified with the official WooCommerce Stripe extension in test mode. This is not live-merchant, all-gateway or recurring-payment qualification. Processor eligibility, fees and marketplace settlement depend on the chosen provider and setup. WooCommerce sales do not automatically credit a creator's token wallet.
 
-Help fans and creators find their next step with optional frontend sign-in, registration and password-recovery pages. Enable them separately under MicroPayments > Accounts and creators, or leave them disabled when another account system is in use. WordPress authentication, password storage and reset links remain native. Successful sign-in returns to a safe local content destination or the configured fan, creator, moderator or administrator dashboard.
+= Simple setup for creators, fans and administrators =
 
-Fans and creators share one WordPress account. Optional creator applications default to a low-privilege fan role while staff review the native user profile. Approval adds only the configured role; content moderation, future-publishing trust and purchases remain separate. Fan-only registration retains existing creators. Native registration must be enabled, and network sites keep native signup/activation.
+Creator setup previews Single creator or Multiple creators, presentation and missing pages before applying. Review-first and Fast testing presets fill the form; Preview then Save retains existing pages, roles, wallets and payment configuration. Resume a preview or undo the latest setup with concurrent settings protected.
 
-Choose roles eligible for public creator profiles independently of selling and publishing permissions. Existing seller-role eligibility remains the default until an administrator selects a different policy. Opted-in profiles include an introduction, biography, creative focus, public website, approved promotional cover, section links, native content, collections and current membership offers. Single-creator sites retain their basic catalog when profile presentation is disabled.
+Optional dedicated fan signup and creator-application pages have separate administrator-editable introductions and reset-to-default controls. Single-creator setup offers fan signup; administrators, moderators and the site's creator are managed in the backend. Login, registration and password recovery can be enabled separately or left to an existing account system. WordPress authentication, passwords and reset links remain native; network sites retain native signup/activation. Sign-in returns to a safe local destination or configured role dashboard.
 
-On multi-creator sites, enable Follow creator buttons and a private Following feed. Fans can follow up to 500 public creators, browse their recent published content, and manage follows in groups of twenty. Hidden or ineligible creators are omitted from content results. Following is free: it never purchases a subscription, grants full-content access or subscribes anyone to email notifications. Each item retains its current native audience and price checks.
+Creator applicants default to a low-privilege fan role until staff review. Approval adds only the configured creator role; content moderation, future-publishing trust and purchases remain separate. Setup links seller/upload prerequisites and provides a read-only membership inventory before any separately reviewed billing migration.
 
-Optional Google reCAPTCHA v3 protects these guest account forms when explicitly configured. Google is loaded only after a visitor agrees to verification and submits the form. The server verifies the response action, hostname, age and score; unavailable verification fails closed. This does not protect other plugins' forms or replace site-wide authentication protections.
+= Creator profiles, following and returning fans =
 
-= Destination checks before saving =
+Choose eligible public-profile roles independently of selling and publishing permissions. Opted-in creator pages show an introduction, biography, creative focus, public website, approved cover, collections, native content and current offers. An optional local avatar uses a creator-owned published item's independently approved promotional poster; initials remain the default. Private originals are never automatically promoted to profile images.
 
-With the current Media Capture plugin, Before saving shows the enabled download formats and an explicit Check destination action. Correct unmet destination settings and retry the same retained source before its first native handoff. Native media checks, review, prices and access still apply; an earlier uncertain handoff requires recovery rather than another automatic creation.
+Multi-creator sites can enable Follow buttons and a private Following feed. Fans follow up to 500 public creators and manage follows in groups of twenty. Hidden or ineligible profiles disappear from results. Following grants no paid access or email subscription. Single-creator catalogs remain usable without profiles or a social plugin.
 
-= Creator publishing and returning fans =
+Separate buyer views show recorded purchases, completed WooCommerce orders and supported content currently included by MicroPayments creator subscriptions. Private site-membership history and offer discovery help fans understand current access before buying again. Optional video/audio memory helps fans return to native item pages; each preference defaults off and has its own reset/export/erasure.
 
-* Creator storefronts and creator-owned series connect videos, pictures and downloads in one library while each item keeps its native access rules.
-* Optional full-audio listening and separate audio/video resume preferences help returning fans continue their content. Public samples remain independently approved.
-* Shared creator publishing supports explicit site approval modes, individual approval and revocation, background private-media preparation, native privacy exports and metadata minimization.
+= Flexible catalogs and creator workspaces =
 
+* Styled tiles, Cards, List, Creator feed and Justified layouts, with separate catalog/workspace defaults, compact Fomantic controls and an optional frontend selector.
+* Portrait/landscape proportions for videos and pictures; consistent shapes for other content. Approved previews, creator, type, duration, current offers and release hints help visitors choose.
+* Shareable GET searches/filters and ordinary pagination work without JavaScript. Optional AJAX retains Back/Forward and independent listings on one page.
+* Muted hover previews use only Video Share VOD's separately approved public clips, load after pointer hover and respect reduced-motion/data-saving preferences. Private sources never substitute for a missing clip.
+* Independently enable stars, likes or both through Rate Star Review. Paid voting remains an explicit item-page action; native provider category/type rules apply.
+* Creator studio includes own content, status filters, Edit links, bulk management, announcements, uploads and subscription tools. Compact controls and live light/dark/system presentation support FansPaysite and other themes.
 
-Build a digital content storefront for one creator or a community of creators. MicroPayments - Fans Paysite brings together creator subscriptions, paid posts and downloads, site memberships, wallet credits, and frontend content management.
+A listing or historical purchase record is not a permanent access grant. The item page and native content provider always enforce the current audience, approval, channel, price and delivery rules. Public previews require explicit approval of independent promotional media; unavailable previews use placeholders, never protected originals.
 
-Use Styled tiles, Cards, List, Creator feed and Justified presentations for public catalogs and signed-in workspaces. Included with subscriptions shows supported content currently included by the signed-in buyer's MicroPayments creator subscriptions, separately from purchase records and completed orders. One creator and multiple creators use the same features. The plugin works with other WordPress themes; FansPaysite is an optional companion theme.
+= Upload, record, review and publish =
 
-= Quick setup and shared media creation =
+The optional Media Capture workflow combines uploads with video/audio recordings, webcam photos and screenshots. Video Share VOD manages video, Picture Gallery manages images and MicroPayments manages audio downloads, subject to native creator permissions. Documents retain their upload form. Each plugin remains independently usable.
 
-Creator setup previews single-/multi-creator presentation, pages and listing settings. Review-first and Fast testing presets fill the form; Preview then Save applies reviewed settings while retaining existing pages, roles, wallets and payment configuration.
+Before saving, review enabled formats and click Check destination. Fix unmet settings and retry the same retained source before its first handoff. Uncertain previous handoffs require recovery, not automatic duplicate creation. Recorded audio defaults to an unpublished, unpriced draft with its original and separate managed copy retained. Direct publishing requires the administrator's chosen policy and native creator permission. Price, audience and public samples are explicit editor choices.
 
-The optional Media Capture integration combines uploads with video, audio, webcam photos and screenshots. Enabled destinations use Video Share VOD for video, Picture Gallery for images and MicroPayments for audio downloads, subject to native creator permissions. Documents keep their upload form; each content plugin also works independently.
+Shared approval modes include staff review, selected trusted roles and revocable future-publishing approval for an individual creator. Durable background video/audio preparation retains failed sources for retry. Privacy exports, erasure and retention handling cover the new preparation/approval metadata without deleting originals or purchases. Draft recovery reconnects only a verified unique existing draft; ambiguous cases remain for manual review.
 
-Recorded audio defaults to a draft, retaining its owner attachment and separate managed copy. Direct publishing requires an administrator’s selected policy and the creator’s native permission. Retries check the retained destination/item rather than automatically publishing duplicates. Prices, access and public-sample approval remain explicit native-editor choices.
+Audio-aware downloads can show verified duration, format and size without scanning full files during catalog reads. Optional full-audio playback uses access-checked local delivery. Public click-to-play samples are separately approved audio attachments, up to 60 seconds and 8 MiB, with preload="none". Turning sample approval off stops new use; previously shared copies may remain public. Configure a private origin before treating an original URL as private. Files already delivered cannot be recalled; remote storage, private HLS/CDN and universal codecs are not included.
 
-= Included catalog and workspace options =
+= Choose your integrations =
 
-* Public storefront: server-rendered content listings with title, featured preview, creator, media type, video duration, rating summary when available, and current offer information.
-* Styled tiles (the default), Cards, List, Creator feed and Justified layouts with compact Fomantic layout buttons and an optional frontend selector. Set separate public-catalog and workspace defaults in Listings settings. Feed is a one-column presentation; the separate optional Following feed selects the signed-in fan's followed creators. No behavioral recommendation algorithm is added.
-* Justified rows preserve portrait/landscape picture and video proportions; documents and other content use a consistent preview shape.
-* Optional muted video previews on pointer hover use Video Share VOD's separately approved public promotional clips. Full videos and private sources are never substituted. No clip is loaded before hover; reduced-motion and data-saving preferences are respected.
-* Independently show stars, likes, or both with the current Rate Star Review plugin. Older providers retain available star summaries. Likes follow the provider's category and post-type configuration.
-* Searchable, shareable GET filters and ordinary pagination that work without JavaScript. Optional AJAX enhancement supports browser Back/Forward and independent listings on the same page.
-* Single-creator catalogs through author_id, or an aggregated catalog for multiple creators, using the same renderer and permission model.
-* Buyer workspace: recorded content purchases, including expired/unavailable entries, and completed WooCommerce orders when available. A separate Included with subscriptions view shows supported content currently allowed by the buyer's MicroPayments creator subscriptions and the content provider.
-* Optional public library previews: an authorized creator or editor can explicitly publish a small preview from an independent promotional featured image. Unapproved or unavailable previews use a placeholder; the library never falls back to the protected content original.
-* Creator studio: the signed-in creator's configured content types, publication-status filters, item Edit links, and links to existing bulk management, announcements, upload and subscription pages.
-* Compact category/order dropdowns, search controls and content-type buttons, keyboard navigation, logical spacing for RTL, and light/dark presentation. Existing installations keep their selected layouts until an administrator changes them.
+The internal wallet, catalog and content workspaces do not require a hosting account or separate commerce plugin. External payments and optional media features need their corresponding configured integrations:
 
-Catalog summaries are discovery information, not permission to consume the underlying content. My purchases retains purchase history. Included with subscriptions checks current creator-subscription access separately. Neither a listing nor a purchase record guarantees permanent access or private media delivery; the item page and its content provider still enforce access.
+* [WooCommerce](https://wordpress.org/plugins/woocommerce/): product checkout, one-time site plans, credit-package products and completed-order history. Install gateway extensions appropriate to your merchant account.
+* [TeraWallet/WooWallet](https://wordpress.org/plugins/woo-wallet/): optional wallet requiring its own plugin and WooCommerce.
+* [myCRED](https://wordpress.org/plugins/mycred/): optional points/wallet; buyCRED/payment gateways and Sell Content need their own applicable configuration.
+* Video Share VOD and Picture Gallery: optional native video/image management; hosting, FFmpeg and protected-delivery requirements are separate.
+* Paid Videochat and Broadcast Live Video: optional live content with separate streaming requirements.
+* Rate Star Review: optional stars, likes and rating-based sorting. Existing BuddyPress/BuddyBoss or PeepSo activity integrations remain optional.
 
-= Monetization and creator tools =
-
-* Creator site setup: choose Single creator or Multiple creators, feature an existing enabled creator, select the home catalog emphasis/layout, and preview missing pages before applying. Existing pages, site menus, permissions and payment settings remain configured. Resume a preview or undo the latest setup; later settings edits are protected and original content is retained.
-* Audio-aware downloads: verified local audio can show duration, format and size in catalogs and item pages. Refresh existing downloads from their audio settings; catalog reads do not analyze the full file.
-* Approved public audio samples: select a separate audio attachment up to 60 seconds and 8 MiB, then explicitly approve publication. Native click-to-play controls use preload="none"; playing another sample pauses the first. Samples never substitute the paid original. Turning approval off stops new listing use; shared or cached copies may remain public.
-* Recorded audio drafts: review an eligible accepted recording from your recorder page, creator studio or Media Library, then explicitly create an unpublished, unpriced download draft. The original is retained and repeated creation requests resume the same draft. Existing comment, activity or post-associated recordings keep their original workflow.
-* Recorded draft recovery: administrators can review retained attempts under MicroPayments > Draft recovery. When exactly one existing draft, its creator, accepted recording and separate audio copy can be verified, preview and explicitly reconnect its receipt. Recovery creates no content or copies, changes no offers or access, and removes no media. Missing, changed, published, trashed or ambiguous drafts remain retained for manual review.
-
-* Offer access to individual content items, creator subscription tiers, or site membership roles.
-* Configure creator tiers with their own label, description, price and duration. Where configured, a content item can have both subscription access and a separate item price.
-* Use the plugin's internal credit wallet, or optional TeraWallet/WooWallet and myCRED integrations.
-* Configure WooCommerce products for content access or credit packages, or use supported myCRED Sell Content workflows.
-* Offer author donations, goals and crowdfunding displays using the configured wallet.
-* Configure creator/coauthor earnings ratios and moderator access within the existing content workflows.
-* Manage downloadable files, permitted upload extensions, configured uploader/publisher roles and frontend content editing.
-* Optionally connect the existing BuddyPress/BuddyBoss or PeepSo activity workflows. A social plugin is not needed for catalog or workspace browsing.
-
-An internal wallet lets several site transactions use a previously funded balance. Actual processor fees, settlement costs and eligibility depend on your provider and configuration; this plugin does not guarantee fee savings or support every payment gateway.
-
-= Choose your payment and media integrations =
-
-The included internal wallet and content-management features can be used without a separate commerce plugin. Taking external payments or using another wallet requires the corresponding configured integration:
-
-* [WooCommerce](https://wordpress.org/plugins/woocommerce/): required for WooCommerce product checkout, credit-package products and completed-order history. Install and configure the payment gateway extensions appropriate to your merchant account.
-* [TeraWallet/WooWallet](https://wordpress.org/plugins/woo-wallet/): optional wallet integration requiring its own plugin and WooCommerce setup.
-* [myCRED](https://wordpress.org/plugins/mycred/): optional points/wallet integration. Credit purchases require its applicable buyCRED/payment-gateway setup; selling content through myCRED requires the Sell Content module and its own access configuration.
-* Video Share VOD: optional video upload, conversion and playback integration. Its media-hosting/FFmpeg requirements are separate from this plugin.
-* Picture Gallery: optional image upload/gallery integration.
-* Paid Videochat and Broadcast Live Video: optional live content integrations with their own streaming requirements.
-* Rate Star Review: optional star summaries, likes counters/buttons and rating-based catalog sorting. Stars and likes have separate listing switches; paid voting stays an explicit action on the item page.
-
-WooCommerce product sales follow WooCommerce checkout/order behavior; they do not automatically credit the content creator's token wallet. Multi-creator settlement or external payouts need a separately configured, supported workflow. Site credit renewals and creator subscription settings are not a promise of recurring card billing or payment-provider approval.
-
-Check the chosen wallet, commerce extension and payment processor's current supported countries, content categories, marketplace rules and merchant approval requirements. A working integration or content-agnostic plugin does not make every deployment eligible for every processor. This readme does not claim compatibility with every gateway or WooCommerce order-storage configuration.
+Check your provider's supported countries, content categories, marketplace rules and merchant approval. A content-agnostic plugin does not make every deployment eligible for every processor. Hosting and streaming plans are optional services; see [FansPaysite](https://fanspaysite.com/) for setup options.
 
 = External services and privacy =
 
@@ -349,6 +320,28 @@ Native classic and Blocks checkout are supported through WooCommerce order APIs.
 
 WooCommerce and its gateway extensions own payment credentials, taxes, coupons and transaction/refund execution. The adapter creates no gateway account or external request and does not move wallet balances. Back up the WordPress database, including the durable private membership-signing option and WooCommerce order data; rotating native login/nonce salts does not invalidate captured paid sources. Native privacy export includes access terms; erasure retains paid-access records for review under the commerce retention policy. Pausing/deactivation retains records. Exclude personalized account, plan and protected-content pages from full-page caching.
 
+= Opt-in creator storefronts =
+
+Creators can publish a site-specific introduction from their studio or **Public profile** screen. Select a published item with an approved, independent public library poster for the cover; withdrawing poster approval also removes it from the storefront. Public profiles show existing membership offers and link to the native subscription confirmation flow. Browsing never processes a purchase or renewal.
+
+Profile preferences are stored in user metadata separately for each WordPress site. Uncheck the public-profile option to hide the profile and remove its directory listing; this retains your saved draft fields and existing content. This feature adds no external service, telemetry or account registration.
+
+The existing creator home supports a pinned single creator or an opt-in creator directory with mixed content. Single-creator sites retain the basic creator name and catalog before profile opt-in. Directory pages examine up to 12 indexed profiles and the latest 8 public candidates per profile; a creator whose recent candidates are all hidden may be omitted. The cover picker includes the latest 50 published items and the retained selection. Existing content, page assignments, wallet balances and access grants are unchanged.
+
+Shortcodes: `[videowhisper_creator_storefront creator="123"]`, `[videowhisper_creators]`, `[videowhisper_creator_storefront_edit]`. The existing `[videowhisper_creator_home]` and navigation shortcodes remain supported. Optional FansPaysite mobile navigation uses a versioned read-only navigation contract; other themes work independently.
+
+= Curated collections and returning readers =
+
+Build creator-owned collections or ordered series from existing videos, pictures, downloads and posts. Open **Series editor** or use `[videowhisper_series_editor]`; storefronts show published collections automatically. Select existing items, move them up/down, choose an already approved public library poster and review publication. Contributors can submit for review; native publishers can approve the container. Each item retains its own publication, purchase, membership and provider checks. No file, product, price or entitlement is duplicated. Existing shared collection tags and URLs are unchanged.
+
+Use `[videowhisper_series id="123"]` to embed an existing series or `[videowhisper_series_directory]` for discovery. A collection holds up to 200 distinct references owned by one creator, with twenty rows per page. Hidden, removed or reassigned items show an anonymous unavailable placeholder. Only explicitly approved independent promotional posters are used. Creator marketplaces and pinned single-creator sites share the same records and interfaces.
+
+Signed-in readers can **Save for later**, including public paid items before purchase. The buyer workspace links **Saved for later** and **Continue watching**, or use `[videowhisper_saved_content]`. Bookmarks never unlock content. Up to 500 bookmarks and 500 playback positions are retained per user/site; pages inspect twelve records and can have gaps when access or media changes.
+
+Playback memory is off until a user explicitly enables it. With the matching Video Share VOD adapter, supported full HTML5 videos can remember position and offer a **Resume at…** button. Seeking requires a click and does not autoplay. Public audio samples, hover previews, embedded/foreign players and ads/Video.js timelines are excluded. Full-audio memory is separately opt-in for supported native audio and never applies to promotional samples. Unknown duration, unavailable providers, changed media identity or expired access suppress resume. Position saves are throttled while playing and also attempted on pause/end; navigation may lose the latest unsaved interval.
+
+Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
+
 == Screenshots ==
 
 Screenshots use fictional creators, public demo accounts and synthetic demo media. The optional FansPaysite theme is shown; catalog and workspace features also work with other themes.
@@ -387,30 +380,20 @@ Screenshots use fictional creators, public demo accounts and synthetic demo medi
 32. Private fan membership history shows current status, the original end date and the fan’s own order link in dark mode.
 33. The membership offer adapts to a narrow mobile screen without unrelated demo-site navigation.
 34. Fan account offer discovery with customizable brief terms, expanded purchase details and the complete terms link.
+35. Mixed member-content Cards in light mode, with local creator avatars, varied promotional media, release dates, stars and likes.
+36. The same catalog responds live to FansPaysite dark mode.
+37. Site-plan offer with a native product cover and expandable release-date help.
+38. Administrator reviews site plans, product details and expandable publishing guidance.
 
-= Opt-in creator storefronts =
-
-Creators can publish a site-specific introduction from their studio or **Public profile** screen. Select a published item with an approved, independent public library poster for the cover; withdrawing poster approval also removes it from the storefront. Public profiles show existing membership offers and link to the native subscription confirmation flow. Browsing never processes a purchase or renewal.
-
-Profile preferences are stored in user metadata separately for each WordPress site. Uncheck the public-profile option to hide the profile and remove its directory listing; this retains your saved draft fields and existing content. This feature adds no external service, telemetry or account registration.
-
-The existing creator home supports a pinned single creator or an opt-in creator directory with mixed content. Single-creator sites retain the basic creator name and catalog before profile opt-in. Directory pages examine up to 12 indexed profiles and the latest 8 public candidates per profile; a creator whose recent candidates are all hidden may be omitted. The cover picker includes the latest 50 published items and the retained selection. Existing content, page assignments, wallet balances and access grants are unchanged.
-
-Shortcodes: `[videowhisper_creator_storefront creator="123"]`, `[videowhisper_creators]`, `[videowhisper_creator_storefront_edit]`. The existing `[videowhisper_creator_home]` and navigation shortcodes remain supported. Optional FansPaysite mobile navigation uses a versioned read-only navigation contract; other themes work independently.
-
-= Curated collections and returning readers =
-
-Build creator-owned collections or ordered series from existing videos, pictures, downloads and posts. Open **Series editor** or use `[videowhisper_series_editor]`; storefronts show published collections automatically. Select existing items, move them up/down, choose an already approved public library poster and review publication. Contributors can submit for review; native publishers can approve the container. Each item retains its own publication, purchase, membership and provider checks. No file, product, price or entitlement is duplicated. Existing shared collection tags and URLs are unchanged.
-
-Use `[videowhisper_series id="123"]` to embed an existing series or `[videowhisper_series_directory]` for discovery. A collection holds up to 200 distinct references owned by one creator, with twenty rows per page. Hidden, removed or reassigned items show an anonymous unavailable placeholder. Only explicitly approved independent promotional posters are used. Creator marketplaces and pinned single-creator sites share the same records and interfaces.
-
-Signed-in readers can **Save for later**, including public paid items before purchase. The buyer workspace links **Saved for later** and **Continue watching**, or use `[videowhisper_saved_content]`. Bookmarks never unlock content. Up to 500 bookmarks and 500 playback positions are retained per user/site; pages inspect twelve records and can have gaps when access or media changes.
-
-Playback memory is off until a user explicitly enables it. With the matching Video Share VOD adapter, supported full HTML5 videos can remember position and offer a **Resume at…** button. Seeking requires a click and does not autoplay. Public audio samples, hover previews, embedded/foreign players and ads/Video.js timelines are excluded. Full-audio listening resume is not added by exposing a download. Unknown duration, unavailable providers, changed media identity or expired access suppress resume. Position saves are throttled while playing and also attempted on pause/end; navigation may lose the latest unsaved interval.
-
-Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
 
 == Changelog ==
+
+= 4.16.0 =
+* Add opt-in calendar release dates on new site-plan content, enforced through native content and full-media access checks.
+* Retain existing purchases, creator subscriptions, roles, approvals, originals and issued membership terms; reject late restrictive edits and ambiguous local times.
+* Add independently approved local creator profile images, offer covers, clearer workflow help and calendar hints in catalogs.
+* Improve live theme-mode link contrast and retain native one-time WooCommerce payment/refund behavior.
+
 
 = 4.15.0 =
 * Add explicit Video Share VOD and Picture Gallery site-plan adapters while retaining native media visibility/viewing, independent purchases and originals.
@@ -647,6 +630,9 @@ Private bookmark/position/preferences records stay in WordPress user metadata sc
 * Original release
 
 == Upgrade Notice ==
+
+= 4.16.0 =
+Optional calendar release presentation preserves native access and retained originals. Review new-content scheduling before use.
 
 = 4.9.1 =
 Compact filter controls share a responsive row, dropdown menus stay above listing overlays, and decorative icons clarify navigation.

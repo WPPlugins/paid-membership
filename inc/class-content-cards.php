@@ -54,7 +54,8 @@ final class Content_Cards {
 		$user = get_userdata( $post->post_author );
 		$name = $user ? $user->display_name : __( 'Creator unavailable', 'paid-membership' );
 		$initial = function_exists( 'mb_substr' ) ? mb_substr( $name, 0, 1 ) : substr( $name, 0, 1 );
-		echo '<div class="vwpm-card__creator"><span class="vwpm-card__avatar" aria-hidden="true">' . esc_html( $initial ) . '</span><span>';
+		$avatar = $user ? Creator_Storefront::avatar( (int) $user->ID ) : null;
+		echo '<div class="vwpm-card__creator"><span class="vwpm-card__avatar" aria-hidden="true">' . ( $avatar ? '<img src="' . esc_url( $avatar['url'] ) . '" width="40" height="40" loading="lazy" decoding="async" alt="">' : esc_html( $initial ) ) . '</span><span>';
 		if ( $user ) { echo '<a class="vwpm-card__creator-name" href="' . esc_url( Creator_Storefront::profile_url( $user->ID ) ?: get_author_posts_url( $user->ID ) ) . '">' . esc_html( $name ) . '</a>'; }
 		else { echo esc_html( $name ); }
 		$date = get_the_date( '', $post );
@@ -145,6 +146,7 @@ final class Content_Cards {
 		echo '</h3>';
 		echo Audio_Download::render_metadata( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped descriptor markup.
 		echo Audio_Download::render_sample( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Approved, escaped independent sample only.
+		echo wp_kses_post( Membership_Availability::notice( $post->ID ) );
 		$site_plans = Site_Memberships::rule( $post->ID );
 		$has_offers = $site_plans || $price || ( is_numeric( $tier ) && $tier > 0 ) || ( is_array( $roles ) && $roles ) || $owner;
 		if ( $has_offers ) { echo '<div class="vwpm-card__offers">'; }
@@ -158,7 +160,7 @@ final class Content_Cards {
 		self::social( $post, $options );
 		echo '<div class="vwpm-card__actions">';
 		if ( $published ) { echo '<a class="ui tiny button vwpm-action" href="' . esc_url( $url ) . '">' . esc_html__( 'View item', 'paid-membership' ) . '<span aria-hidden="true"> →</span></a>'; }
-		if ( $edit && ( $owner || 'public' === $scope ) ) { echo '<a class="ui tiny basic button vwpm-action vwpm-action--secondary" href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'paid-membership' ) . '</a>'; }
+		if ( $edit && ( $owner || 'public' === $scope ) ) { echo '<a class="ui tiny basic button vwpm-action vwpm-action--secondary" href="' . esc_url( $edit ) . '">' . '<i class="edit outline icon" aria-hidden="true"></i>' . esc_html__( 'Edit', 'paid-membership' ) . '</a>'; }
 		echo '</div></div></article>';
 	}
 }

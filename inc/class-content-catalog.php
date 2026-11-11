@@ -178,7 +178,7 @@ final class Content_Catalog {
 	public static function navigation_assets() {
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_style( 'semantic', $root . 'interface/semantic/semantic.min.css', array(), '2.8.8-vw1' );
-		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.9.1' );
+		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.16.0' );
 	}
 
 	private static function assets() {
@@ -413,6 +413,7 @@ final class Content_Catalog {
 		echo '<a class="vwpm-preview-link" href="' . esc_url( $url ) . '"><img class="videowhisperPreviewImg" src="' . esc_url( $image ) . '" width="' . esc_attr( absint( self::scalar( $options['thumbWidth'] ?? 256 ) ) ) . '" height="' . esc_attr( absint( self::scalar( $options['thumbHeight'] ?? 256 ) ) ) . '" alt="' . esc_attr( $item->post_title ) . '" loading="lazy">';
 		Content_Cards::hover_preview( $item, $options );
 		echo '</a>';
+		echo wp_kses_post( Membership_Availability::notice( $item->ID ) );
 		if ( $audio ) {
 			echo '<div class="vwpm-legacy-audio">';
 			echo Audio_Download::render_metadata( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped descriptor markup.

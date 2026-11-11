@@ -107,6 +107,7 @@ final class Creator_Storefront {
 		foreach ( array( 'tagline' => __( 'Creator introduction', 'paid-membership' ), 'bio' => __( 'Creator biography', 'paid-membership' ), 'specialty' => __( 'Creative focus', 'paid-membership' ), 'website' => __( 'Creator website', 'paid-membership' ) ) as $key => $label ) {
 			if ( is_string( $p[ $key ] ?? null ) && '' !== $p[ $key ] ) { $out[] = array( 'name' => $label, 'value' => sanitize_textarea_field( mb_substr( $p[ $key ], 0, 2000 ) ) ); }
 		}
+		if ( is_int( $p['avatar_post'] ?? null ) && $p['avatar_post'] > 0 ) { $out[] = array( 'name' => __( 'Public profile image item', 'paid-membership' ), 'value' => (string) $p['avatar_post'] ); }
 		return $out;
 	}
 	public static function erase_profile( $id ) {
@@ -169,7 +170,17 @@ final class Creator_Storefront {
 	public static function assets() {
 		Frontend_Accounts::assets();
 		Content_Catalog::navigation_assets();
-		wp_enqueue_style( 'vwpm-storefront', plugins_url( 'interface/creator-storefront.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.5.0' );
+		wp_enqueue_style( 'vwpm-storefront', plugins_url( 'interface/creator-storefront.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.16.0' );
+	}
+
+	/** Optional local profile image, independently approved as a public library poster. */
+	public static function avatar( $id ) {
+		if ( ! self::eligible( $id ) ) { return null; }
+		$p = self::profile( $id );
+		if ( 1 !== ( $p['public'] ?? null ) || ! self::id( $p['avatar_post'] ?? 0 ) ) { return null; }
+		$post = get_post( (int) $p['avatar_post'] );
+		$poster = $post && (int) $post->post_author === (int) $id && Content_Cards::public_summary( $post, self::options() ) ? Library_Poster::resolve( $post->ID ) : null;
+		return $poster ?: null;
 	}
 
 	/** A cover is an explicitly approved independent poster, never a source upload. */
@@ -182,8 +193,9 @@ final class Creator_Storefront {
 		$p = self::profile( $id ); $public = $eligible && 1 === ( $p['public'] ?? null );
 		if ( ! $public && ! $allow_basic ) { return null; }
 		$user = get_userdata( $id );
-		$d = array( 'schema' => self::CONTRACT, 'creator_id' => $id, 'name' => $user->display_name, 'url' => self::url( $id ), 'tagline' => '', 'bio' => '', 'cover' => null, 'offers' => array() );
+		$d = array( 'schema' => self::CONTRACT, 'creator_id' => $id, 'name' => $user->display_name, 'url' => self::url( $id ), 'tagline' => '', 'bio' => '', 'cover' => null, 'avatar' => null, 'offers' => array() );
 		if ( ! $public ) { return $d; }
+		$d['avatar'] = self::avatar( $id );
 		$d['tagline'] = is_string( $p['tagline'] ?? null ) ? sanitize_text_field( mb_substr( $p['tagline'], 0, 160 ) ) : '';
 		$d['bio'] = is_string( $p['bio'] ?? null ) ? sanitize_textarea_field( mb_substr( $p['bio'], 0, 2000 ) ) : '';
 		$cover = self::id( $p['cover_post'] ?? 0 ) ? get_post( (int) $p['cover_post'] ) : null;
@@ -208,7 +220,7 @@ final class Creator_Storefront {
 	}
 
 	private static function hero( $d ) {
-		$html = '<header class="vwpm-storefront-hero"><div class="vwpm-storefront-intro"><span class="vwpm-storefront-avatar" aria-hidden="true">' . esc_html( mb_substr( $d['name'], 0, 1 ) ) . '</span><span class="vwpm-storefront-eyebrow">' . esc_html__( 'Creator', 'paid-membership' ) . '</span><h2>' . esc_html( $d['name'] ) . '</h2>';
+		$html = '<header class="vwpm-storefront-hero"><div class="vwpm-storefront-intro"><span class="vwpm-storefront-avatar" aria-hidden="true">' . ( ! empty( $d['avatar']['url'] ) ? '<img src="' . esc_url( $d['avatar']['url'] ) . '" alt="" width="64" height="64" decoding="async">' : esc_html( mb_substr( $d['name'], 0, 1 ) ) ) . '</span><span class="vwpm-storefront-eyebrow">' . esc_html__( 'Creator', 'paid-membership' ) . '</span><h2>' . esc_html( $d['name'] ) . '</h2>';
 		if ( $d['tagline'] ) { $html .= '<p class="vwpm-storefront-tagline">' . esc_html( self::translated_field( $d['tagline'], 'tagline', $d['creator_id'] ) ) . '</p>'; }
 		if ( $d['bio'] ) { $html .= '<p class="vwpm-storefront-bio">' . esc_html( wp_html_excerpt( self::translated_field( $d['bio'], 'bio', $d['creator_id'] ), 240, '…' ) ) . '</p>'; }
 		if ( get_current_user_id() === $d['creator_id'] && self::url( $d['creator_id'] ) ) { $html .= '<a class="ui tiny button" href="' . esc_url( add_query_arg( 'vwpm_profile', 'edit', self::url( $d['creator_id'] ) ) ) . '">' . esc_html__( 'Edit public profile', 'paid-membership' ) . '</a>'; }
@@ -323,10 +335,14 @@ final class Creator_Storefront {
 		$cover_id = (int) $input['cover_post']; $cover = $cover_id ? get_post( $cover_id ) : null;
 		if ( $cover_id && ( ! $cover || (int) $cover->post_author !== $id || ! Content_Cards::public_summary( $cover, self::options() ) || ! Library_Poster::resolve( $cover_id ) ) ) { return new \WP_Error( 'vwpm_storefront_cover', __( 'Choose one of your published items with an approved public library poster, or leave the cover empty.', 'paid-membership' ) ); }
 		$before = get_user_meta( $id, self::key(), true );
+		$avatar_input = $input['avatar_post'] ?? (string) ( is_array( $before ) ? ( $before['avatar_post'] ?? 0 ) : 0 );
+		if ( ! is_string( $avatar_input ) || ! preg_match( '/^(?:0|[1-9][0-9]{0,9})$/D', $avatar_input ) ) { return new \WP_Error( 'vwpm_storefront_avatar', __( 'Choose an approved public profile image, or keep initials.', 'paid-membership' ) ); }
+		$avatar_id = (int) $avatar_input; $avatar = $avatar_id ? get_post( $avatar_id ) : null;
+		if ( $avatar_id && ( ! $avatar || (int) $avatar->post_author !== $id || ! Content_Cards::public_summary( $avatar, self::options() ) || ! Library_Poster::resolve( $avatar_id ) ) ) { return new \WP_Error( 'vwpm_storefront_avatar', __( 'Choose one of your published items with an approved public library poster for your profile image.', 'paid-membership' ) ); }
 		$previous_language = self::source_language( is_array( $before ) ? $before : array() );
 		$language = $input['source_locale'] ?? $previous_language;
 		if ( ! is_string( $language ) || strlen( $language ) > 35 || ( $language !== $previous_language && ! isset( self::writing_languages()[ $language ] ) ) ) { return new \WP_Error( 'vwpm_storefront_input', __( 'Choose an available writing language.', 'paid-membership' ) ); }
-		$p = array( 'schema' => 1, 'public' => '1' === ( $input['public'] ?? '' ) ? 1 : 0, 'tagline' => sanitize_text_field( $input['tagline'] ), 'bio' => sanitize_textarea_field( $input['bio'] ), 'cover_post' => $cover_id );
+		$p = array( 'schema' => 1, 'public' => '1' === ( $input['public'] ?? '' ) ? 1 : 0, 'tagline' => sanitize_text_field( $input['tagline'] ), 'bio' => sanitize_textarea_field( $input['bio'] ), 'cover_post' => $cover_id, 'avatar_post' => $avatar_id );
 		foreach ( array( 'specialty' => 100, 'website' => 500 ) as $field => $limit ) {
 			$value = $input[ $field ] ?? ( is_array( $before ) ? ( $before[ $field ] ?? '' ) : '' );
 			if ( ! is_string( $value ) || mb_strlen( $value ) > $limit ) { return new \WP_Error( 'vwpm_storefront_input', __( 'Review the public profile fields.', 'paid-membership' ) ); }
@@ -369,6 +385,11 @@ final class Creator_Storefront {
 		$selected_cover = self::id( $p['cover_post'] ?? 0 ) ? get_post( (int) $p['cover_post'] ) : null;
 		if ( $selected_cover && (int) $selected_cover->post_author === $id && ! in_array( $selected_cover->ID, wp_list_pluck( $posts, 'ID' ), true ) ) { array_unshift( $posts, $selected_cover ); }
 		foreach ( $posts as $post ) { if ( Content_Cards::public_summary( $post, self::options() ) && Library_Poster::resolve( $post->ID ) ) { $html .= '<option value="' . esc_attr( $post->ID ) . '" ' . selected( $post->ID, $p['cover_post'] ?? 0, false ) . '>' . esc_html( get_the_title( $post ) ) . '</option>'; } }
+		$html .= '</select></p><p><label for="vwpm-storefront-avatar">' . esc_html__( 'Public profile image', 'paid-membership' ) . '</label><select id="vwpm-storefront-avatar" name="avatar_post"><option value="0">' . esc_html__( 'Use my initials', 'paid-membership' ) . '</option>';
+		$avatar_post = self::id( $p['avatar_post'] ?? 0 ) ? get_post( (int) $p['avatar_post'] ) : null;
+		if ( $avatar_post && (int) $avatar_post->post_author === $id && ! in_array( $avatar_post->ID, wp_list_pluck( $posts, 'ID' ), true ) ) { array_unshift( $posts, $avatar_post ); }
+		foreach ( $posts as $post ) { if ( Content_Cards::public_summary( $post, self::options() ) && Library_Poster::resolve( $post->ID ) ) { $html .= '<option value="' . esc_attr( $post->ID ) . '" ' . selected( $post->ID, $p['avatar_post'] ?? 0, false ) . '>' . esc_html( get_the_title( $post ) ) . '</option>'; } }
+		$html .= '</select></p><details><summary>' . esc_html__( 'Choose safe public imagery', 'paid-membership' ) . '</summary><p>' . esc_html__( 'Profile images and covers use independently approved public posters. They do not publish a private video, picture or download original. To add a new image, create an item, choose an independent featured image and approve its public library poster in the native editor.', 'paid-membership' ) . '</p></details>';
 		$html .= '</select></p><p>' . esc_html__( 'Covers use approved public library posters from your latest 50 published items. Approve a poster in the native content editor before choosing it here.', 'paid-membership' ) . '</p><button type="submit" class="ui primary button">' . esc_html__( 'Save public profile', 'paid-membership' ) . '</button></form>';
 		if ( self::url( $id ) ) { $html .= '<p><a href="' . esc_url( self::url( $id ) ) . '">' . esc_html__( 'View creator page', 'paid-membership' ) . '</a></p>'; }
 		return $html . '</section>';
