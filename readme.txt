@@ -19,11 +19,13 @@ Creator memberships and paid content with frontend accounts, public profiles, pr
 
 Build a paid content library for one creator or a community. MicroPayments - Fans Paysite combines creator subscriptions, one-time site memberships, paid posts and downloads, wallet credits, frontend accounts and creator workspaces. Use it independently or connect Video Share VOD, Picture Gallery and the optional FansPaysite theme.
 
-= Release new member content on your calendar =
+= Schedule new member content =
 
-Prepare a new post, page, native download, video or picture as a draft. Select its eligible site plans and an optional local release date in Site membership access. Click **Save member access**, review the confirmed time, then use native publication or approval. Unsaved access changes keep the editor's publishing action locked. Fans see the release date beside approved previews; full content still needs a current eligible membership and native viewing permission.
+Prepare a new post, page, native download, video or picture as a draft. Select its eligible site plans and an optional local release date in Site membership access. Click **Save member access**, review the confirmed time, then use native publication or approval. Unsaved access changes keep the editor's publishing action locked. Fans see the release timing beside approved previews; full content still needs a current eligible membership and native viewing permission.
 
 Dates default off, and existing content is not migrated. After publication, a schedule can move earlier or be disabled; it cannot move later or become newly restrictive. Calendar availability does not schedule WordPress publication or extend a purchased term. Independent purchases, creator subscriptions, approval and original media retain native behavior. Older membership versions refuse new scheduled rules rather than ignore them. Qualify your delivery and cache setup before launch.
+
+Alternatively select **Days after membership payment**, enter whole elapsed days, then save before publication. A day means 24 hours. Each one-time purchase keeps its own payment clock and original expiry. An expired, refunded or unrelated purchase cannot lend age to a new one. When an older overlapping purchase expires, a newer purchase may still be waiting. Terms never stack. New delays must fit at least one selected plan’s configured term; existing purchased terms are never rewritten. Signed-in fans can see their own earliest possible opening, or an explanation when their current term is too short. Neither predicts approval or extends access.
 
 = Clear memberships and purchase choices =
 
@@ -386,7 +388,14 @@ Screenshots use fictional creators, public demo accounts and synthetic demo medi
 38. Administrator reviews site plans, product details and expandable publishing guidance.
 
 
+39. Site membership access editor with an optional elapsed-day release, explicit save, clear expiry guidance and expandable help.
+
 == Changelog ==
+
+= 4.17.0 =
+* Add opt-in elapsed-day release conditions for new site-plan content, evaluated against one current native paid source without age borrowing or term stacking.
+* Explain each plan’s configured duration, invalid delays, rejoining and overlapping purchases; keep original source terms, independent access and media intact.
+* Show a private own-membership timing explanation without publishing another fan’s schedule or changing native viewing rules.
 
 = 4.16.0 =
 * Add opt-in calendar release dates on new site-plan content, enforced through native content and full-media access checks.

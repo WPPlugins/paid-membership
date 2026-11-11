@@ -136,10 +136,19 @@ final class Membership_Woo {
   return time() < $r['starts'] ? 'review' : ( time() >= $r['ends'] ? 'expired' : 'active' );
  }
  public static function active_plans() {
+  return array_values( array_unique( array_column( self::active_sources_v1(), 'plan' ) ) );
+ }
+ /** Current actor only. Each projection comes from one independently verified native source. */
+ public static function active_sources_v1() {
   if ( ! self::actor() ) { return array(); }
-  $records = self::records(); if ( is_wp_error( $records ) ) { return array(); } $out = array();
-  foreach ( $records as $r ) { if ( is_array( $r ) && is_int( $r['ends'] ?? null ) && $r['ends'] > time() && 'active' === self::status( $r, get_current_user_id() ) ) { $out[] = $r['plan']; } }
-  return array_values( array_unique( $out ) );
+  $records = self::records(); if ( is_wp_error( $records ) ) { return array(); }
+  $out = array(); $now = time(); $user = get_current_user_id();
+  foreach ( $records as $r ) {
+   if ( is_array( $r ) && is_int( $r['starts'] ?? null ) && is_int( $r['ends'] ?? null ) && $r['starts'] <= $now && $r['ends'] > $now && 'active' === self::status( $r, $user ) ) {
+    $out[] = array( 'plan' => $r['plan'], 'starts' => $r['starts'], 'ends' => $r['ends'] );
+   }
+  }
+  return $out;
  }
  public static function order_actions( $actions ) { $actions['vwpm_membership_recheck'] = __( 'Recheck captured site memberships', 'paid-membership' ); return $actions; }
 }

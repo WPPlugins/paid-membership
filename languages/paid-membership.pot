@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.16.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.17.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-11T09:38:49+00:00\n"
+"POT-Creation-Date: 2026-11-11T11:24:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -2700,126 +2700,168 @@ msgstr ""
 msgid "This content’s availability needs administrator review. Its saved policy has been retained."
 msgstr ""
 
-#: inc/class-membership-availability.php:148
+#: inc/class-membership-availability.php:170
 msgid "Availability changed or could not be verified. Reload this item and review the saved settings."
 msgstr ""
 
-#: inc/class-membership-availability.php:153
-msgid "Choose a valid, unambiguous local release time on new content. Existing content keeps its original access policy."
+#: inc/class-membership-availability.php:175
+msgid "Choose a valid release setting on new content. Calendar times must be unambiguous, and delays must be whole elapsed days. Existing content keeps its original access policy."
 msgstr ""
 
-#: inc/class-membership-availability.php:157
+#: inc/class-membership-availability.php:181
+msgid "This delay does not fit any selected plan’s current term. Choose fewer days or review the site plans. Existing purchased terms have not been changed."
+msgstr ""
+
+#: inc/class-membership-availability.php:186
 msgid "Published availability can be released earlier or turned off. A later or newly restrictive schedule cannot replace its issued policy."
 msgstr ""
 
-#: inc/class-membership-availability.php:166
+#: inc/class-membership-availability.php:195
 msgid "Select at least one site plan for scheduled content, or turn off availability before removing its plans."
 msgstr ""
 
-#: inc/class-membership-availability.php:169
+#: inc/class-membership-availability.php:198
 msgid "Availability could not be saved. Reload and review this item; no original media was changed."
 msgstr ""
 
-#: inc/class-membership-availability.php:200
+#: inc/class-membership-availability.php:229
 msgid "Member availability"
 msgstr ""
 
-#: inc/class-membership-availability.php:202
+#: inc/class-membership-availability.php:231
 msgid "Release dates are available on new content created with the current plugin. This existing item keeps its original access."
 msgstr ""
 
-#: inc/class-membership-availability.php:207
+#: inc/class-membership-availability.php:236
 msgid "Release through site plans"
 msgstr ""
 
-#: inc/class-membership-availability.php:207
+#: inc/class-membership-availability.php:236
 msgid "No additional delay"
 msgstr ""
 
-#: inc/class-membership-availability.php:207
+#: inc/class-membership-availability.php:236
 msgid "On a calendar date"
 msgstr ""
 
-#: inc/class-membership-availability.php:208
+#: inc/class-membership-availability.php:236
+msgid "Days after membership payment"
+msgstr ""
+
+#: inc/class-membership-availability.php:237
 msgid "Local release date and time"
 msgstr ""
 
+#: inc/class-membership-availability.php:238
+msgid "Elapsed days after payment"
+msgstr ""
+
+#: inc/class-membership-availability.php:238
+msgid "Count each purchase from its own payment date. Days mean 24-hour periods, and access must fall before that purchase expires. Separate purchases never share age or add their terms together."
+msgstr ""
+
 #. translators: %s: the configured WordPress timezone.
-#: inc/class-membership-availability.php:210
+#: inc/class-membership-availability.php:240
 #, php-format
 msgid "Site timezone: %s. Save member access, review the confirmed release time, then publish."
 msgstr ""
 
-#: inc/class-membership-availability.php:212
+#: inc/class-membership-availability.php:242
 msgid "Save member access"
 msgstr ""
 
-#: inc/class-membership-availability.php:212
+#: inc/class-membership-availability.php:242
 msgid "Reset unsaved access changes"
 msgstr ""
 
-#: inc/class-membership-availability.php:213
+#: inc/class-membership-availability.php:243
 msgid "How member availability works"
 msgstr ""
 
-#: inc/class-membership-availability.php:213
-msgid "Select the eligible plans first. Only the site-plan route waits for this date. Independent purchases, creator subscriptions, content approval and native viewing rules still apply. Published schedules can move earlier or be turned off; they cannot be moved later or enabled after unrestricted publication. Originals and membership expiry dates are retained."
+#: inc/class-membership-availability.php:243
+msgid "Select the eligible plans first. Only the site-plan route waits for this release rule. Independent purchases, creator subscriptions, content approval and native viewing rules still apply. Rejoining starts a new source clock; an older overlapping source can expire while a newer one is still waiting. A delay must fit at least one selected plan’s current term. Published schedules can move earlier or be turned off; they cannot be moved later or enabled after unrestricted publication. Originals and membership expiry dates are retained."
 msgstr ""
 
-#: inc/class-membership-availability.php:213
+#: inc/class-membership-availability.php:243
 msgid "Review site plans and checkout"
 msgstr ""
 
-#: inc/class-membership-availability.php:223
+#: inc/class-membership-availability.php:253
 msgid "Save member access or reset its unsaved changes before saving or publishing this item."
 msgstr ""
 
-#: inc/class-membership-availability.php:224
+#: inc/class-membership-availability.php:254
 msgid "Saving the member access policy…"
 msgstr ""
 
-#: inc/class-membership-availability.php:225
+#: inc/class-membership-availability.php:255
 msgid "The save could not be confirmed. Reload this item to review its retained member access before trying again."
 msgstr ""
 
-#: inc/class-membership-availability.php:232
+#: inc/class-membership-availability.php:262
 msgid "Use the member access editor to save this policy."
 msgstr ""
 
-#: inc/class-membership-availability.php:238
-#: inc/class-site-memberships.php:123
+#: inc/class-membership-availability.php:268
+#: inc/class-site-memberships.php:127
 msgid "Sign in as the site administrator and reload this item before changing member access."
 msgstr ""
 
-#: inc/class-membership-availability.php:246
+#: inc/class-membership-availability.php:276
 msgid "Member access saved. Review the release time below, then publish when ready."
 msgstr ""
 
-#: inc/class-membership-availability.php:254
+#: inc/class-membership-availability.php:284
 msgid "Release dates and your membership term"
 msgstr ""
 
-#: inc/class-membership-availability.php:254
-msgid "If an item shows a site-plan release date, that route becomes available on the stated date. You still need a current eligible membership when opening it. A purchase does not extend your expiry or reserve releases after your term ends. Separate item purchases and creator subscriptions retain their own native terms."
+#: inc/class-membership-availability.php:284
+msgid "Calendar items wait for the stated release date. Other items may require elapsed days after the same current eligible membership payment. An expired or refunded purchase cannot lend its age to a newer purchase; overlapping terms never stack. Rejoining has a new clock, and access can wait again when an older source expires. You still need a current eligible source when opening the item. A purchase does not extend your expiry or reserve releases after your term ends. Separate item purchases and creator subscriptions retain their own native terms."
+msgstr ""
+
+#: inc/class-membership-availability.php:302
+msgid "Your current eligible purchases expire before this item’s delay ends. Buying again starts a separate clock. Review the offered term or contact the site; your existing expiry dates have not changed."
+msgstr ""
+
+#. translators: %1$s: earliest own-source opening date/time; %2$s: site timezone.
+#: inc/class-membership-availability.php:305
+#, php-format
+msgid "Your earliest opening through a current membership is %1$s (%2$s), if that purchase remains active. This does not extend its expiry. Other native viewing rules still apply."
+msgstr ""
+
+#. translators: %d: number of elapsed 24-hour days after the current membership payment.
+#: inc/class-membership-availability.php:318
+#, php-format
+msgid "Site plans: available %d day after payment."
+msgid_plural "Site plans: available %d days after payment."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/class-membership-availability.php:319
+msgid "The same current eligible paid source must cover this delay and the viewing time. Separate purchases and creator subscriptions keep their native access."
+msgstr ""
+
+#: inc/class-membership-availability.php:319
+msgid "Delay applies to the site-plan route only."
 msgstr ""
 
 #. translators: %1$s: site-local release date and time, %2$s: site timezone.
-#: inc/class-membership-availability.php:264
+#: inc/class-membership-availability.php:322
 #, php-format
 msgid "Site-plan release: %1$s (%2$s)"
 msgstr ""
 
 #. translators: %1$s: site-local release date and time, %2$s: site timezone.
-#: inc/class-membership-availability.php:267
+#: inc/class-membership-availability.php:325
 #, php-format
 msgid "Released to site plans: %1$s (%2$s)"
 msgstr ""
 
-#: inc/class-membership-availability.php:269
+#: inc/class-membership-availability.php:327
 msgid "A current eligible membership is still required after release. Separate purchases and creator subscriptions keep their native access."
 msgstr ""
 
-#: inc/class-membership-availability.php:269
+#: inc/class-membership-availability.php:327
 msgid "Release applies to the site-plan route only."
 msgstr ""
 
@@ -2864,7 +2906,7 @@ msgid "Current site membership definitions"
 msgstr ""
 
 #: inc/class-membership-review.php:27
-#: inc/class-site-memberships.php:152
+#: inc/class-site-memberships.php:156
 msgid "Plan"
 msgstr ""
 
@@ -3144,9 +3186,9 @@ msgid "Site memberships are currently unavailable."
 msgstr ""
 
 #: inc/class-membership-ui.php:72
-#: inc/class-site-memberships.php:148
-#: inc/class-site-memberships.php:149
 #: inc/class-site-memberships.php:152
+#: inc/class-site-memberships.php:153
+#: inc/class-site-memberships.php:156
 msgid "Site memberships"
 msgstr ""
 
@@ -3283,7 +3325,7 @@ msgstr ""
 msgid "Payment is recorded, but membership access could not be saved. Use the captured-membership recheck action after resolving storage."
 msgstr ""
 
-#: inc/class-membership-woo.php:144
+#: inc/class-membership-woo.php:153
 msgid "Recheck captured site memberships"
 msgstr ""
 
@@ -4465,56 +4507,64 @@ msgstr ""
 msgid "An existing membership rule needs configuration review. Saving this post retains its rule."
 msgstr ""
 
-#: inc/class-site-memberships.php:110
+#. translators: %d: configured plan duration in elapsed days; existing purchases retain their own terms.
+#: inc/class-site-memberships.php:112
+#, php-format
+msgid "Configured term: %d day from payment."
+msgid_plural "Configured term: %d days from payment."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/class-site-memberships.php:113
 msgid "New sales enabled"
 msgstr ""
 
-#: inc/class-site-memberships.php:110
+#: inc/class-site-memberships.php:113
 msgid "Paused for new sales; issued terms remain valid."
 msgstr ""
 
-#: inc/class-site-memberships.php:112
+#: inc/class-site-memberships.php:116
 msgid "Which access rules change?"
 msgstr ""
 
-#: inc/class-site-memberships.php:112
+#: inc/class-site-memberships.php:116
 msgid "A selected plan is an alternative to existing native paid access. On otherwise free content, selecting a plan restricts its body. No selection keeps native access unchanged. Existing roles and grants are retained."
 msgstr ""
 
-#: inc/class-site-memberships.php:112
+#: inc/class-site-memberships.php:116
 msgid "Configure site plans"
 msgstr ""
 
-#: inc/class-site-memberships.php:124
-#: inc/class-site-memberships.php:130
+#: inc/class-site-memberships.php:128
+#: inc/class-site-memberships.php:134
 msgid "The content access rule changed. Reload and review the saved policy."
 msgstr ""
 
-#: inc/class-site-memberships.php:126
+#: inc/class-site-memberships.php:130
 msgid "Choose valid site plans before saving member access."
 msgstr ""
 
-#: inc/class-site-memberships.php:128
+#: inc/class-site-memberships.php:132
 msgid "Another content access update is running. Reload this item before trying again."
 msgstr ""
 
-#: inc/class-site-memberships.php:134
+#: inc/class-site-memberships.php:138
 msgid "The content access rule could not be saved. Reload and review its retained settings."
 msgstr ""
 
-#: inc/class-site-memberships.php:152
+#: inc/class-site-memberships.php:156
 msgid "Order"
 msgstr ""
 
-#: inc/class-site-memberships.php:152
+#: inc/class-site-memberships.php:156
 msgid "Starts at UTC timestamp"
 msgstr ""
 
-#: inc/class-site-memberships.php:152
+#: inc/class-site-memberships.php:156
 msgid "Ends at UTC timestamp"
 msgstr ""
 
-#: inc/class-site-memberships.php:155
+#: inc/class-site-memberships.php:159
 msgid "Membership access records are retained with commerce records. Review WooCommerce retention before removing financial or paid-access history."
 msgstr ""
 

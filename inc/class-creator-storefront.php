@@ -170,7 +170,7 @@ final class Creator_Storefront {
 	public static function assets() {
 		Frontend_Accounts::assets();
 		Content_Catalog::navigation_assets();
-		wp_enqueue_style( 'vwpm-storefront', plugins_url( 'interface/creator-storefront.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.16.0' );
+		wp_enqueue_style( 'vwpm-storefront', plugins_url( 'interface/creator-storefront.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.17.0' );
 	}
 
 	/** Optional local profile image, independently approved as a public library poster. */

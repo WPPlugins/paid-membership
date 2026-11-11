@@ -8,7 +8,7 @@
   var status = root.querySelector('.vwpm-availability-save-status'), current = root.querySelector('.vwpm-availability-current');
   if (!save || !reset || !status) return;
   var config = window.vwpmMemberAvailability || {}, busy = false, dirty = false, snapshot, controller;
-  var names = ['vwpm_site_rule_present', 'vwpm_site_rule_nonce', 'vwpm_site_rule_revision', 'vwpm_site_plans[]', 'vwpm_availability_present', 'vwpm_availability_revision', 'vwpm_availability_nonce', 'vwpm_availability_mode', 'vwpm_availability_date', 'vwpm_availability_timezone'];
+  var names = ['vwpm_site_rule_present', 'vwpm_site_rule_nonce', 'vwpm_site_rule_revision', 'vwpm_site_plans[]', 'vwpm_availability_present', 'vwpm_availability_revision', 'vwpm_availability_nonce', 'vwpm_availability_mode', 'vwpm_availability_date', 'vwpm_availability_days', 'vwpm_availability_timezone'];
   var controls = Array.from(root.querySelectorAll('input,select')).filter(function (field) { return names.indexOf(field.name) !== -1; });
   function state() { return controls.map(function (field) { return {value: field.value, checked: field.checked}; }); }
   function editorLock(locked) {
@@ -19,8 +19,8 @@
    }
   }
   function presentation() {
-   root.querySelectorAll('[data-vwpm-calendar]').forEach(function (row) {
-    row.hidden = mode.value !== 'calendar_utc';
+   root.querySelectorAll('[data-vwpm-calendar],[data-vwpm-source-days]').forEach(function (row) {
+    row.hidden = mode.value !== (row.hasAttribute('data-vwpm-calendar') ? 'calendar_utc' : 'source_days');
     row.querySelectorAll('input').forEach(function (field) { field.disabled = busy || row.hidden; });
    });
   }

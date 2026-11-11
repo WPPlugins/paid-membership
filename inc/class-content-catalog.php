@@ -178,7 +178,7 @@ final class Content_Catalog {
 	public static function navigation_assets() {
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_style( 'semantic', $root . 'interface/semantic/semantic.min.css', array(), '2.8.8-vw1' );
-		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.16.0' );
+		wp_enqueue_style( 'vwpm-content-catalog', $root . 'interface/content-catalog.css', array( 'semantic' ), '4.17.0' );
 	}
 
 	private static function assets() {

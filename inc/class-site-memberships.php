@@ -96,10 +96,10 @@ final class Site_Memberships {
   $rules = self::rule( $id ); if ( ! $rules ) { return null; }
   $post = get_post( $id ); $u = wp_get_current_user();
   if ( $u->ID && ( (int) $post->post_author === $u->ID || \VWpaidMembership::isModerator( $u->ID, \VWpaidMembership::getOptions(), $u ) || \VWpaidMembership::isCoauthor( $u->ID, $id ) ) ) { return true; }
-  if ( in_array( $post->post_type, self::types(), true ) && 'publish' === $post->post_status && ! post_password_required( $post ) && Membership_Woo::actor() && Membership_Availability::available( $id ) && array_intersect( $rules, Membership_Woo::active_plans() ) ) { return true; }
+  if ( in_array( $post->post_type, self::types(), true ) && 'publish' === $post->post_status && ! post_password_required( $post ) && Membership_Woo::actor() && Membership_Availability::allows( $id, $rules ) ) { return true; }
   return $has_native_restriction ? null : false;
  }
- public static function boxes() { foreach ( self::types() as $type ) { add_meta_box( 'vwpm-site-plans', __( 'Site membership access', 'paid-membership' ), array( __CLASS__, 'box' ), $type, 'side' ); } }
+ public static function boxes() { foreach ( self::types() as $type ) { add_meta_box( 'vwpm-site-plans', __( 'Site membership access', 'paid-membership' ), array( __CLASS__, 'box' ), $type, 'normal' ); } }
  public static function box( $post ) {
   if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'edit_post', $post->ID ) ) { echo '<p>' . esc_html__( 'Site membership rules are managed by an administrator.', 'paid-membership' ) . '</p>'; return; }
   $c = self::config(); if ( is_wp_error( $c ) ) { echo esc_html( $c->get_error_message() ); return; }
@@ -107,7 +107,11 @@ final class Site_Memberships {
   if ( array_diff( $selected, array_keys( $c['plans'] ) ) ) { echo '<p>' . esc_html__( 'An existing membership rule needs configuration review. Saving this post retains its rule.', 'paid-membership' ) . '</p>'; return; }
   wp_nonce_field( 'vwpm_site_rule_' . $post->ID, 'vwpm_site_rule_nonce' );
   echo '<input type="hidden" name="vwpm_site_rule_present" value="1"><input type="hidden" name="vwpm_site_rule_revision" value="' . esc_attr( hash( 'sha256', maybe_serialize( get_post_meta( $post->ID, self::RULE, true ) ) ) ) . '">';
-  foreach ( $c['plans'] as $id => $p ) { echo '<p><label><input type="checkbox" name="vwpm_site_plans[]" value="' . esc_attr( $id ) . '" ' . checked( in_array( $id, $selected, true ), true, false ) . '> ' . esc_html( $p['label'] ) . '</label><br><small>' . esc_html( $p['active'] ? __( 'New sales enabled', 'paid-membership' ) : __( 'Paused for new sales; issued terms remain valid.', 'paid-membership' ) ) . '</small></p>'; }
+  foreach ( $c['plans'] as $id => $p ) {
+   /* translators: %d: configured plan duration in elapsed days; existing purchases retain their own terms. */
+   $term = sprintf( _n( 'Configured term: %d day from payment.', 'Configured term: %d days from payment.', $p['days'], 'paid-membership' ), $p['days'] );
+   echo '<p><label><input type="checkbox" name="vwpm_site_plans[]" value="' . esc_attr( $id ) . '" ' . checked( in_array( $id, $selected, true ), true, false ) . '> ' . esc_html( $p['label'] ) . '</label><br><small>' . esc_html( $p['active'] ? __( 'New sales enabled', 'paid-membership' ) : __( 'Paused for new sales; issued terms remain valid.', 'paid-membership' ) ) . '<br>' . esc_html( $term ) . '</small></p>';
+  }
   Membership_Availability::box( $post );
   echo '<details><summary>' . esc_html__( 'Which access rules change?', 'paid-membership' ) . '</summary><p>' . esc_html__( 'A selected plan is an alternative to existing native paid access. On otherwise free content, selecting a plan restricts its body. No selection keeps native access unchanged. Existing roles and grants are retained.', 'paid-membership' ) . '</p></details><a href="' . esc_url( admin_url( 'admin.php?page=vwpm-site-memberships' ) ) . '">' . esc_html__( 'Configure site plans', 'paid-membership' ) . '</a>';
  }
@@ -143,7 +147,7 @@ final class Site_Memberships {
   $id = get_the_ID(); if ( ! self::rule( $id ) || self::has_native_restriction( $id ) || \VWpaidMembership::can_read_protected_post( $id ) ) { return $body; }
   return self::restricted_content( $id );
  }
- public static function restricted_content( $id ) { $p = get_post( $id ); return ( $p ? Audio_Download::render_sample( $p ) : '' ) . Membership_Availability::notice( $id ) . Membership_UI::offers( array( 'plans' => self::rule( $id ) ) ); }
+ public static function restricted_content( $id ) { $p = get_post( $id ); return ( $p ? Audio_Download::render_sample( $p ) : '' ) . Membership_Availability::notice( $id ) . Membership_Availability::viewer_notice( $id ) . Membership_UI::offers( array( 'plans' => self::rule( $id ) ) ); }
  public static function key() { return 'vwpm_site_grants_' . get_current_blog_id() . '_v1'; }
  public static function exporters( $v ) { $v['vwpm-site-memberships'] = array( 'exporter_friendly_name' => __( 'Site memberships', 'paid-membership' ), 'callback' => array( __CLASS__, 'export' ) ); return $v; }
  public static function erasers( $v ) { $v['vwpm-site-memberships'] = array( 'eraser_friendly_name' => __( 'Site memberships', 'paid-membership' ), 'callback' => array( __CLASS__, 'erase' ) ); return $v; }

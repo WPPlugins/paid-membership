@@ -16,7 +16,7 @@ final class Membership_UI {
  }
  private static function open( $class ) {
   Content_Catalog::navigation_assets();
-  wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.16.0' );
+  wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.17.0' );
   $managed = function_exists( 'fanspaysite_get_current_theme_mode' ); $mode = $managed ? fanspaysite_get_current_theme_mode() : ( \VWpaidMembership::getOptions()['themeMode'] ?? '' );
   $mode = in_array( $mode, array( 'light', 'dark', 'auto' ), true ) ? $mode : '';
   return '<section class="vwpm-account ' . esc_attr( $class ) . '" data-theme-mode="' . esc_attr( $mode ) . '" data-theme-managed="' . ( $managed ? '1' : '0' ) . '">';
