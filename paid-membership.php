@@ -2,8 +2,8 @@
 /*
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
-Description: Creator memberships and paid content with frontend accounts, public profiles, private following feeds, wallets and content workspaces.
-Version: 4.18.0
+Description: Build a fans paysite for one or many creators, with digital content sales, memberships, creator subscriptions and frontend workspaces.
+Version: 4.19.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -34,6 +34,7 @@ require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-cards.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-subscription-library.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-workspace.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-catalog.php';
+require_once __DIR__ . '/inc/class-catalog-block.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-content-policy.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-setup.php';
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-creator-storefront.php';
@@ -45,6 +46,7 @@ require_once __DIR__ . '/inc/class-publication-readiness.php';
 require_once __DIR__ . '/inc/class-membership-review.php';
 require_once __DIR__ . '/inc/class-site-memberships.php';
 require_once __DIR__ . '/inc/class-membership-availability.php';
+require_once __DIR__ . '/inc/class-bulk-member-release.php';
 require_once __DIR__ . '/inc/class-membership-woo.php';
 require_once __DIR__ . '/inc/class-membership-ui.php';
 require_once __DIR__ . '/inc/class-purchase-terms.php';

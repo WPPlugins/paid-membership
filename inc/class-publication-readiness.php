@@ -150,6 +150,7 @@ final class Publication_Readiness {
 	public static function screen() {
 		if ( ! current_user_can( 'manage_options' ) ) { return; }
 		echo '<div class="wrap">'; Role_Registration::navigation( 'publication' );
+		if ( current_user_can( 'manage_options' ) ) { echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=vwpm-draft-releases' ) ) . '"><span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span> ' . esc_html__( 'Review draft member releases', 'paid-membership' ) . '</a></p>'; }
 		echo self::shortcode(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic fields escaped in shortcode().
 		echo '</div>';
 	}

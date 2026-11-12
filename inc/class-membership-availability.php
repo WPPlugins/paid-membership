@@ -126,6 +126,9 @@ final class Membership_Availability {
 		return false;
 	}
 
+	/** Shared value validation for reviewed native proposals; provides no write authority. */
+	public static function input_value_v1( $in ) { return is_array( $in ) ? self::submitted_value( $in ) : false; }
+
 	private static function submitted_value( $in ) {
 		$mode = $in['vwpm_availability_mode'] ?? null;
 		if ( 'off' === $mode ) { return 0; }

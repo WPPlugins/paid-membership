@@ -12,13 +12,15 @@ Requires PHP: 8.2
 Tested up to: 7.1
 Stable tag: trunk
 
-Sell digital content and creator memberships with frontend accounts, profiles, wallets and a searchable content library.
+Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
 
-Build a home for your content and the people who support it. MicroPayments - Fans Paysite brings creator memberships, individual content sales and a searchable content library to WordPress. Start with one creator or give multiple creators their own profiles and workspaces.
+Build your own fans paysite with WordPress. MicroPayments - Fans Paysite provides the foundation for a complete creator-content business: sell videos, pictures, audio, documents and posts through individual purchases, site memberships and creator subscriptions. Create a dedicated home for one creator or a platform where multiple creators manage their own work and fans discover whom to support.
 
-Fans can discover your work, choose an offer and return to the content they can access. Creators can manage their own posts and downloads from the frontend. Administrators choose the site's account, access and review rules.
+Designed for site owners, entrepreneurs and developers, the solution brings the main journeys together: creators publish and offer content, fans join and buy access, and administrators configure accounts, payments and moderation. Connect the optional Video Share VOD and Picture Gallery plugins for dedicated video and picture management; the included catalog, wallets and content workspaces also work independently.
+
+A self-hosted site gives you control of your content, customer data, branding, editorial rules and monetization choices. You operate your own platform rather than depend on a creator platform's revenue-sharing and editorial model. There is no mandatory VideoWhisper revenue share for using this plugin; hosting, payment processing and any commission you configure for your own site remain separate.
 
 = Key features and benefits =
 
@@ -31,7 +33,7 @@ Fans can discover your work, choose an offer and return to the content they can 
 * **Keep publishing under your control:** review creator content, allow selected trusted roles or grant revocable future-publishing approval to a creator. New member content can optionally open on a calendar date or after elapsed days from its own current membership payment.
 * **Make previews useful:** show approved promotional images, independent public audio/video samples, duration and current offers. Add stars, likes or both with Rate Star Review.
 
-[Try the interactive content demo](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fvideowhisper%2Fwordpress-playground-demo-assets%2F821b178ee26fc0a0fcbd4a11e794bfba581b5be6%2Fpaid-membership%2Fblueprint.json) | [Documentation and shortcodes](https://fanspaysite.com/plugin/) | [WordPress.org support](https://wordpress.org/support/plugin/paid-membership/)
+[Try the interactive content demo](https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2Fvideowhisper%2Fwordpress-playground-demo-assets%2Fmain%2Fpaid-membership%2Fblueprint.json) | [Documentation and shortcodes](https://fanspaysite.com/plugin/) | [WordPress.org support](https://wordpress.org/support/plugin/paid-membership/)
 
 = Popular ways to use MicroPayments =
 
@@ -46,6 +48,12 @@ Fans can discover your work, choose an offer and return to the content they can 
 2. **Prepare a small library.** Add native posts/downloads, or connect Video Share VOD and Picture Gallery for dedicated media management. The optional Media Capture plugin adds uploads, video/audio recording, webcam photos and screenshots.
 3. **Review the offer and audience.** Configure the native price or membership rules, purchase terms and publishing approval. Use the destination editor to confirm the final item.
 4. **Publish and test as a fan.** Check approved previews, discovery, the configured checkout and access with a separate permitted account. Fans can then return through their own purchases, membership history or Following feed.
+
+= Native catalog block and reviewed draft releases =
+
+In the WordPress editor, insert **Fans paysite catalog** and choose layout, content type, creator, category and visitor controls in the block sidebar. Its preview uses the existing published catalog; open the page to test filters as a separate fan. Existing [videowhisper_content_list] shortcodes continue to work. Blocks never select private buyer or creator workspaces.
+
+Administrators can open **MicroPayments > Draft release calendar** from Publication readiness or the VideoWhisper toolbar. Assign site plans in the native editor first, select up to 20 eligible new drafts with no existing delay, choose a calendar or paid-start sequence and review every row. Confirm the exact preview before saving; changed content, permissions, timezone or plan terms require another review. The batch saves member-release rules, not WordPress publication dates. Publish or submit each item separately through its native editor. Existing purchases, approvals, expiry and originals stay native. The first atomic batch adapter requires core wpdb, MySQL/MariaDB with InnoDB content tables and no persistent object-cache drop-in; individual native editors remain available on other setups.
 
 = Memberships, wallets and checkout =
 
@@ -357,8 +365,15 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 12. Optional elapsed-day membership release with explicit save, expiry guidance and expandable help.
 13. Private fan membership history retains the original term and own order link in dark mode.
 14. Quick setup previews capture, publication and layout choices before saving.
+15. Native Fans paysite catalog block with live server preview, layout controls and optional Rate Star ratings on fictional content.
+16. Exact administrator review of new-draft member releases; saving rules does not publish or approve the drafts.
 
 == Changelog ==
+
+= 4.19.0 =
+* Native fans-paysite catalog block with layout/filter controls and a read-only editor preview; existing shortcodes and native access retained.
+* Reviewed draft release calendar: preview up to 20 eligible new drafts, then apply site-plan calendar dates or paid-start delays atomically. Does not publish, approve or replace existing delayed policies.
+* Site-first presentation and updated banners explain single-/multi-creator use and self-hosted control.
 
 = 4.18.0 =
 * Added a private first-publication guide and bounded read-only release-readiness timeline, linked from creator workspaces, setup and the VideoWhisper admin menu.
