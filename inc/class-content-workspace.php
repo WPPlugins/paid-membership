@@ -20,6 +20,8 @@ final class Content_Workspace {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Private current-user view only; no actor selection.
 		if ( 'buyer' === $scope && isset( $_GET['vwpm_library'] ) && in_array( $_GET['vwpm_library'], array( 'saved', 'continue' ), true ) ) { return Reader_State::library(); }
 		$options = \VWpaidMembership::getOptions();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only current-user guidance; renderer rechecks native permissions.
+		if ( 'creator' === $scope && isset( $_GET['vwpm_readiness'] ) && '1' === $_GET['vwpm_readiness'] ) { return Publication_Readiness::shortcode(); }
 		$options = is_array( $options ) ? $options : \VWpaidMembership::adminOptionsDefault();
 		$atts = is_array( $atts ) ? $atts : array();
 		$id = isset( $atts['id'] ) && is_string( $atts['id'] ) ? substr( sanitize_key( $atts['id'] ), 0, 64 ) : $scope . '-workspace';
@@ -65,6 +67,7 @@ final class Content_Workspace {
 		if ( ! empty( $p['sl'] ) ) { echo '<p>' . esc_html__( 'Return to a modern workspace view.', 'paid-membership' ) . '</p>'; }
 		if ( ! empty( $p['sl'] ) ) { Content_Catalog::layouts( $p, $context['base'], false ); }
 		echo self::account_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped native navigation.
+		if ( 'creator' === $p['scope'] ) { echo Publication_Readiness::workspace_link(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped current-user navigation.
 		echo '</div>';
 		if ( 'buyer' === $p['scope'] ) { echo Membership_UI::discovery(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped current-user native membership views.
 		return ob_get_clean();
@@ -105,6 +108,7 @@ final class Content_Workspace {
 		if ( $creator ) { echo wp_kses( Creator_Media::workspace_link(), array( 'a' => array( 'class' => true, 'href' => true ) ) ); }
 		echo wp_kses( Reader_State::workspace_links(), array( 'a' => array( 'href' => true, 'class' => true ) ) );
 		if ( $creator ) { echo wp_kses( Series::workspace_link(), array( 'a' => array( 'href' => true ) ) ); }
+		if ( $creator ) { echo Publication_Readiness::workspace_link(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped current-user navigation.
 		echo self::account_links(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped native navigation.
 		echo '</nav></header>';
 	}

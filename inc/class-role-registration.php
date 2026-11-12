@@ -6,7 +6,9 @@ final class Role_Registration {
  public static function navigation( $active = 'setup' ) {
   echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Creator setup steps', 'paid-membership' ) . '">';
   $tabs = array( 'model' => __( '1. Creator model', 'paid-membership' ), 'setup' => __( '2. Registration pages', 'paid-membership' ), 'readiness' => __( '3. Readiness', 'paid-membership' ), 'membership' => __( '4. Membership review', 'paid-membership' ), 'advanced' => __( 'Advanced accounts', 'paid-membership' ) );
-  foreach ( $tabs as $key => $label ) { $url = 'model' === $key ? Creator_Setup::url() : add_query_arg( array( 'page' => 'vwpm-accounts', 'tab' => $key ), admin_url( 'admin.php' ) ); echo '<a class="nav-tab' . ( $active === $key ? ' nav-tab-active' : '' ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>'; }
+  $advanced = $tabs['advanced']; unset( $tabs['advanced'] );
+  $tabs['publication'] = __( '5. First publication', 'paid-membership' ); $tabs['advanced'] = $advanced;
+  foreach ( $tabs as $key => $label ) { $url = 'publication' === $key ? admin_url( 'admin.php?page=vwpm-publication' ) : ( 'model' === $key ? Creator_Setup::url() : add_query_arg( array( 'page' => 'vwpm-accounts', 'tab' => $key ), admin_url( 'admin.php' ) ) ); echo '<a class="nav-tab' . ( $active === $key ? ' nav-tab-active' : '' ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>'; }
   echo '</nav>';
  }
  private static function raw() { return get_option( Frontend_Accounts::OPTION, false ); }

@@ -3775,7 +3775,7 @@ jQuery(document).ready(function(){
 				$htmlCode .= '<td> <a href="' . get_permalink() . '" >' . get_the_post_thumbnail( get_the_id(), array( 150, 150 ), array( 'class' => 'ui small rounded middle aligned spaced image' ) ) . '<i class="box icon"></i> ' . get_the_title() . '</a></td>';
 				$htmlCode .= '<td>' . get_post_type() . '<br>' . get_post_status() . ' <br>' . get_post_modified_time( 'M d, Y g:i a' ) . ' </td>';
 				$htmlCode .= '<td>' . ( intval( $data['subscription_tier'] ) ? '<div>' . esc_html__( 'Subscription', 'paid-membership' ) . ' #' . $data['subscription_tier'] . '</div>' : '' ) . ( floatval( $data['price'] ) ? '<div>' . esc_html__( 'Price', 'paid-membership' ) . ': ' . $data['price'] . '</div>' : '' ) . ( $data['donations'] ? '<div>' . ucwords( $data['donations'] ) . '</div>' : '' ) . '</td>';
-				$htmlCode .= '<td> <a class="ui tiny compact button" href="' . add_query_arg( 'editID', get_the_id(), get_permalink( $options['p_videowhisper_content_edit'] ) ) . '"><i class="edit icon"></i> ' . esc_html__( 'Edit', 'paid-membership' ) . '</a>';
+				$htmlCode .= '<td> <a class="ui tiny compact button" href="' . esc_url( add_query_arg( 'editID', get_the_id(), ( ! empty( $options['p_videowhisper_content_edit'] ) ? get_permalink( $options['p_videowhisper_content_edit'] ) : get_edit_post_link( get_the_id(), 'raw' ) ) ) ) . '"><i class="edit icon"></i> ' . esc_html__( 'Edit', 'paid-membership' ) . '</a>';
 
 				// shout
 				if ( class_exists( '\PeepSoActivity' ) ) {
