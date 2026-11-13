@@ -62,7 +62,8 @@
     }
 
     function decorate(root) {
-        if (window.jQuery && window.jQuery.fn.dropdown) { window.jQuery(root).find('select.ui.dropdown').dropdown(); }
+        if(window.vwpmCategorySearchV1)window.vwpmCategorySearchV1.mount(root);
+        if (window.jQuery && window.jQuery.fn.dropdown) { window.jQuery(root).find('select.ui.dropdown:not([data-vwpm-category-search])').dropdown(); }
         var mode = root.dataset.themeMode;
         if (root.dataset.themeManaged === '1') { mode = document.documentElement.dataset.theme || document.body.dataset.theme || mode; }
         if (mode === 'auto') { mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }

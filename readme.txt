@@ -96,6 +96,12 @@ Optional payment/wallet extensions communicate with the processors the administr
 
 The included catalog and workspaces run on the WordPress site. Media storage and streaming integrations retain their own configuration requirements. Application paywalls and preview cards do not make an ordinary public media URL private; private media needs independently protected delivery at its storage/streaming origin.
 
+
+= Build and review with less guesswork =
+
+Use native editor blocks with presentation presets and category search. Choose a mixed-content library, creator feed or visual gallery while retaining your selected audience and category filters. Optional Site Manager tools read permitted publication guidance or prepare plain-text editorial suggestions for review. They cannot save, publish, approve or change access. Each plugin remains independently usable.
+
+
 == Installation ==
 
 For optional account pages, open MicroPayments > Accounts and creators. Review the toggles, low-privilege roles and after-login destinations. Create the missing account/feed pages or assign existing published pages. Enabling frontend registration does not change WordPress's registration setting. Keep the account toggles off when a community or membership plugin owns that workflow.
@@ -116,6 +122,15 @@ Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videow
 10. Sign in as a test buyer in a modern workspace and open Included with subscriptions. Check an allowed item, an expired subscription and an item declined by its media provider. Purchase history and completed orders remain separate. Verify the hosting/provider requirements below, native navigation without JavaScript and that private workspace responses are not cached publicly.
 
 == Frequently Asked Questions ==
+
+= How do searchable categories and editor presets work? =
+
+Native category dropdowns include initial choices and the current selection. Type at least two characters to search the site's public WordPress category API, with up to 20 matches per request. Categories outside the initial 100 remain searchable. Searches do not create categories. Existing creator, playlist and access filters still apply. If remote search fails, the control returns to its loaded native category list and retains the selection. Editor presets change presentation and visitor controls; they retain creator, category and access selections.
+
+= Can an agent publish or change access through the new assistance tools? =
+
+No. Optional Site Manager integration offers permission-scoped readiness reports and plain-text title, excerpt or SEO review proposals. Proposals are not saved. Review accepted suggestions in the native editor or active SEO plugin. The tools do not publish, approve, modify prices or memberships, expose full originals or change permissions. Existing site, role, personal and exact connection approvals remain required. Private native PHP abilities do not add a direct public REST shortcut. Installing the content plugin does not automatically connect an AI service or transmit content to an AI provider.
+
 
 = How do I prepare my first publication? =
 
@@ -365,10 +380,17 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 12. Optional elapsed-day membership release with explicit save, expiry guidance and expandable help.
 13. Private fan membership history retains the original term and own order link in dark mode.
 14. Quick setup previews capture, publication and layout choices before saving.
-15. Native Fans paysite catalog block with live server preview, layout controls and optional Rate Star ratings on fictional content.
+15. Native fans paysite catalog with presentation presets. Fictional demo content, artwork and ratings.
 16. Exact administrator review of new-draft member releases; saving rules does not publish or approve the drafts.
+17. Read-only editorial proposals: compare suggestions, then review separately in the native editor. Fictional demo content.
 
 == Changelog ==
+
+= 4.20.0 =
+* Build pages with searchable native category controls and practical presentation presets. Public category search reaches beyond the initial choices and keeps a native fallback when search is unavailable.
+* Optional read-only Site Manager readiness and editorial-proposal tools, private native abilities and a guided administrator review screen. Existing role, personal and connection grants remain required.
+* Preserve existing shortcodes, access, purchases, content approval and original media.
+
 
 = 4.19.0 =
 * Native fans-paysite catalog block with layout/filter controls and a read-only editor preview; existing shortcodes and native access retained.

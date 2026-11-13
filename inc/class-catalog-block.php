@@ -37,10 +37,12 @@ final class Catalog_Block {
 	}
 	public static function register() {
 		$file = dirname( __DIR__ ) . '/paid-membership.php';
-		wp_register_script( 'vwpm-catalog-block', plugins_url( 'interface/catalog-block.js', $file ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ), '4.19.0', true );
-		wp_register_style( 'vwpm-catalog-block', plugins_url( 'interface/catalog-block.css', $file ), array(), '4.19.0' );
+		wp_register_script( 'vwpm-editor-search', plugins_url( 'interface/editor-search.js', $file ), array( 'wp-element', 'wp-components', 'wp-i18n', 'wp-api-fetch' ), '4.20.0', true );
+		wp_set_script_translations( 'vwpm-editor-search', 'paid-membership', dirname( __DIR__ ) . '/languages' );
+		wp_register_script( 'vwpm-catalog-block', plugins_url( 'interface/catalog-block.js', $file ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render', 'vwpm-editor-search' ), '4.20.0', true );
+		wp_register_style( 'vwpm-catalog-block', plugins_url( 'interface/catalog-block.css', $file ), array(), '4.20.0' );
 		wp_register_style( 'vwpm-block-ui', plugins_url( 'interface/semantic/semantic.min.css', $file ), array(), '2.8.8' );
-		wp_register_style( 'vwpm-block-catalog', plugins_url( 'interface/content-catalog.css', $file ), array(), '4.19.0' );
+		wp_register_style( 'vwpm-block-catalog', plugins_url( 'interface/content-catalog.css', $file ), array(), '4.20.0' );
 		$types = array( array( 'value' => '', 'label' => __( 'All configured content', 'paid-membership' ) ) );
 		foreach ( Content_Catalog::public_types() as $type ) { $object = get_post_type_object( $type ); if ( $object ) { $types[] = array( 'value' => $type, 'label' => $object->labels->name ); } }
 		wp_add_inline_script( 'vwpm-catalog-block', 'window.vwpmCatalogBlock=' . wp_json_encode( array( 'attributes' => self::attributes(), 'types' => $types ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );

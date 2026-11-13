@@ -188,7 +188,8 @@ final class Content_Catalog {
 		if ( ! empty( $options['rateStarReview'] ) && ( ! empty( $options['listingStars'] ?? 1 ) || ! empty( $options['listingLikes'] ?? 1 ) ) && is_callable( array( '\\VWrateStarReview', 'enqueue_listing_assets' ) ) ) { \VWrateStarReview::enqueue_listing_assets(); }
 		$root = plugins_url( '/', dirname( __DIR__ ) . '/paid-membership.php' );
 		wp_enqueue_script( 'semantic', $root . 'interface/semantic/semantic.min.js', array( 'jquery' ), '4.0.0', true );
-		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array(), '4.3.0', true );
+		wp_enqueue_script( 'vwpm-category-search', $root . 'interface/category-search.js', array( 'semantic' ), '4.20.0', true );
+		wp_enqueue_script( 'vwpm-content-catalog', $root . 'interface/content-catalog.js', array( 'vwpm-category-search' ), '4.20.0', true );
 	}
 
 	/** Build the same normalized read-only state for rendered catalogs and native navigation. */
@@ -375,7 +376,10 @@ final class Content_Catalog {
 
 	private static function select( $p, $key, $label, $choices ) {
 		$value = self::state( $p )[ $key ];
-		echo '<label class="field" for="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '">' . wp_kses_post( self::control_icon( $key ) ) . esc_html( $label ) . '<select class="ui compact dropdown" id="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '" name="' . esc_attr( 'vwpm_catalog[' . $p['id'] . '][' . $key . ']' ) . '">';
+		$search = 'category' === $key;
+		echo '<label class="field" for="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '">' . wp_kses_post( self::control_icon( $key ) ) . esc_html( $label ) . '<select class="ui compact' . ( $search ? ' search vwpm-category-control' : '' ) . ' dropdown" id="vwpm-' . esc_attr( $p['id'] . '-' . $key ) . '" name="' . esc_attr( 'vwpm_catalog[' . $p['id'] . '][' . $key . ']' ) . '"';
+		if ( $search ) { echo ' data-vwpm-category-search data-vwpm-error="' . esc_attr__( 'Category search is unavailable. Choose a loaded category or reload to try again.', 'paid-membership' ) . '" data-vwpm-label="' . esc_attr__( 'Category', 'paid-membership' ) . '" data-vwpm-endpoint="' . esc_url( rest_url( 'wp/v2/categories' ) ) . '" data-vwpm-all="' . esc_attr__( 'All Categories', 'paid-membership' ) . '" title="' . esc_attr__( 'Type at least two characters to search public categories.', 'paid-membership' ) . '"'; }
+		echo '>';
 		foreach ( $choices as $id => $text ) { echo '<option value="' . esc_attr( $id ) . '" ' . selected( (string) $value, (string) $id, false ) . '>' . esc_html( $text ) . '</option>'; }
 		echo '</select></label>';
 	}

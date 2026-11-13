@@ -13,8 +13,8 @@ final class Bulk_Member_Release {
 	public static function assets( $hook ) {
 		if ( ! self::allowed() || ! is_string( $hook ) || ! str_ends_with( $hook, '_page_vwpm-draft-releases' ) ) { return; }
 		$file = dirname( __DIR__ ) . '/paid-membership.php';
-		wp_enqueue_script( 'vwpm-bulk-member-release', plugins_url( 'interface/bulk-member-release.js', $file ), array(), '4.19.0', true );
-		wp_enqueue_style( 'vwpm-bulk-member-release', plugins_url( 'interface/bulk-member-release.css', $file ), array(), '4.19.0' );
+		wp_enqueue_script( 'vwpm-bulk-member-release', plugins_url( 'interface/bulk-member-release.js', $file ), array(), '4.20.0', true );
+		wp_enqueue_style( 'vwpm-bulk-member-release', plugins_url( 'interface/bulk-member-release.css', $file ), array(), '4.20.0' );
 	}
 	public static function allowed() { return \VideoWhisper\Media\Approval_V1::member( get_current_user_id() ) && current_user_can( 'manage_options' ); }
 	public static function menu() { add_submenu_page( 'paid-membership', __( 'Review draft member releases', 'paid-membership' ), __( 'Draft release calendar', 'paid-membership' ), 'manage_options', 'vwpm-draft-releases', array( __CLASS__, 'screen' ) ); }
