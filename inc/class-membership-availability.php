@@ -117,10 +117,10 @@ final class Membership_Availability {
 		$v = self::record( $id );
 		if ( is_wp_error( $v ) || ! is_array( $plans ) ) { return false; }
 		if ( ! $v || 'source_days' !== $v['mode'] ) {
-			return self::available( $id ) && (bool) array_intersect( $plans, Membership_Woo::active_plans() );
+			return self::available( $id ) && (bool) array_intersect( $plans, Site_Memberships::active_plans_v1() );
 		}
 		$now = time();
-		foreach ( Membership_Woo::active_sources_v1() as $source ) {
+		foreach ( Site_Memberships::active_sources_v1() as $source ) {
 			if ( in_array( $source['plan'], $plans, true ) && $source['starts'] <= $now && $now < $source['ends'] && $now >= $source['starts'] + $v['value'] * DAY_IN_SECONDS ) { return true; }
 		}
 		return false;
@@ -298,7 +298,7 @@ final class Membership_Availability {
 		$v = self::record( $id );
 		if ( ! $v || is_wp_error( $v ) || 'source_days' !== $v['mode'] || ! Membership_Woo::actor() ) { return ''; }
 		$plans = Site_Memberships::rule( $id ); $next = null; $matched = false; $now = time();
-		foreach ( Membership_Woo::active_sources_v1() as $source ) {
+		foreach ( Site_Memberships::active_sources_v1() as $source ) {
 			if ( ! in_array( $source['plan'], $plans, true ) ) { continue; }
 			$matched = true; $ready = $source['starts'] + $v['value'] * DAY_IN_SECONDS;
 			if ( $ready >= $source['ends'] ) { continue; }

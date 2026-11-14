@@ -28,6 +28,7 @@ final class Membership_UI {
  public static function screen() {
   if ( ! current_user_can( 'manage_options' ) ) { return; }
   $c = Site_Memberships::config(); echo '<div class="wrap"><h1>' . esc_html__( 'Site membership plans', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Sell a one-time fan site membership through native WooCommerce checkout. Start paused, review the product and terms, then explicitly enable new sales. Existing wallet memberships, creator subscriptions, item purchases, staff roles and originals stay separate.', 'paid-membership' ) . '</p>';
+  echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=vwpm-wallet-memberships' ) ) . '"><span class="dashicons dashicons-update" aria-hidden="true"></span> ' . esc_html__( 'Configure optional wallet renewals', 'paid-membership' ) . '</a> ' . esc_html__( 'Fans must separately review and authorize a wallet offer; creating a site plan does not enroll them.', 'paid-membership' ) . '</p>';
   if ( ! function_exists( 'wc_get_product' ) ) { echo '<div class="notice notice-info"><p>' . esc_html__( 'Activate WooCommerce to configure these optional site plans. Existing native wallet and content workflows remain available.', 'paid-membership' ) . ' <a href="https://wordpress.org/plugins/woocommerce/">WooCommerce</a></p></div>'; }
   if ( is_wp_error( $c ) ) { echo '<p>' . esc_html( $c->get_error_message() ) . '</p></div>'; return; }
   // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only fixed plan editor selection.
@@ -70,7 +71,7 @@ final class Membership_UI {
  public static function offers( $atts = array() ) {
   Content_Workspace::private_headers(); Content_Catalog::navigation_assets(); $c = Site_Memberships::config(); if ( is_wp_error( $c ) ) { return '<p>' . esc_html__( 'Site memberships are currently unavailable.', 'paid-membership' ) . '</p>'; }
   $only = is_array( $atts['plans'] ?? null ) ? $atts['plans'] : array(); $html = self::open( 'vwpm-site-memberships' ) . '<h2>' . esc_html__( 'Site memberships', 'paid-membership' ) . '</h2>';
-  $active = Membership_Woo::actor() ? Membership_Woo::active_plans() : array();
+  $active = Membership_Woo::actor() ? Site_Memberships::active_plans_v1() : array();
   foreach ( $c['plans'] as $id => $p ) {
    if ( ! $p['active'] || ( $only && ! in_array( $id, $only, true ) ) || ! Site_Memberships::eligible_product( $p['product'] ) ) { continue; }
    $product = wc_get_product( $p['product'] ); $url = Membership_Woo::actor() ? get_permalink( $p['product'] ) : wp_login_url( get_permalink( $p['product'] ) );
@@ -89,7 +90,7 @@ final class Membership_UI {
  }
  public static function history() {
   Content_Workspace::private_headers(); if ( ! Membership_Woo::actor() ) { return '<p>' . esc_html__( 'Sign in to see your site memberships.', 'paid-membership' ) . '</p>'; }
-  $records = Membership_Woo::records(); if ( is_wp_error( $records ) ) { return '<p>' . esc_html( $records->get_error_message() ) . '</p>'; }
+  $records = Membership_Woo::records(); if ( is_wp_error( $records ) ) { return '<p>' . esc_html( $records->get_error_message() ) . '</p>' . Wallet_Membership_UI::panel(); }
   // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Bounded read-only current-user history pagination.
   $raw = isset( $_GET['vwpm_membership_page'] ) && is_string( $_GET['vwpm_membership_page'] ) ? sanitize_text_field( wp_unslash( $_GET['vwpm_membership_page'] ) ) : '1'; $page = preg_match( '/^[1-9][0-9]?$/D', $raw ) ? min( 25, (int) $raw ) : 1;
   $labels = array( 'active' => __( 'Active', 'paid-membership' ), 'paused' => __( 'Paused by order or refund status', 'paid-membership' ), 'expired' => __( 'Expired', 'paid-membership' ), 'review' => __( 'Source needs review', 'paid-membership' ) ); $html = self::open( 'vwpm-my-memberships' ) . '<h2><i class="history icon" aria-hidden="true"></i>' . esc_html__( 'My site memberships', 'paid-membership' ) . '</h2>';
@@ -103,6 +104,6 @@ final class Membership_UI {
   }
   if ( $page > 1 ) { $html .= '<a class="ui button" href="' . esc_url( add_query_arg( 'vwpm_membership_page', $page - 1 ) ) . '">' . esc_html__( 'Previous page', 'paid-membership' ) . '</a>'; }
   if ( $page * 20 < count( $records ) ) { $html .= '<a class="ui button" href="' . esc_url( add_query_arg( 'vwpm_membership_page', $page + 1 ) ) . '">' . esc_html__( 'Next page', 'paid-membership' ) . '</a>'; }
-  return $html . '</section>';
+  return $html . '</section>' . Wallet_Membership_UI::panel();
  }
 }

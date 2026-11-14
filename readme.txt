@@ -25,7 +25,7 @@ A self-hosted site gives you control of your content, customer data, branding, e
 = Key features and benefits =
 
 * **Bring your library together:** present posts, videos, pictures, audio and documents in Styled tiles, Cards, List, Creator feed or Justified layouts, with search, filters and ordinary page navigation.
-* **Choose how to sell access:** offer creator subscription tiers, individual purchases or optional one-time site memberships through WooCommerce. Describe the price, access period and purchase terms before checkout.
+* **Choose how to sell access:** offer creator subscription tiers, individual purchases or optional site memberships through WooCommerce. Fans can separately authorize continuation from the native token wallet, with clear price, duration and purchase terms.
 * **Give creators a working studio:** manage their own content, drafts, prices, subscription offers and announcements from dedicated frontend workspaces.
 * **Help fans find their way back:** optional creator profiles, approved local avatars, free following and a private Following feed connect discovery with returning visits. Bookmarks and playback memory are separate opt-ins.
 * **Start solo or grow a community:** review Single creator or Multiple creators setup choices before applying them. Keep existing pages, roles, wallets and access settings.
@@ -59,11 +59,26 @@ Administrators can open **MicroPayments > Draft release calendar** from Publicat
 
 The included wallet, catalog and content workspaces work independently. Configure creator tiers with labels, descriptions, prices and durations; an item can also have its own purchase price. Donations, goals and supported credit-package workflows are available alongside content access.
 
-Optional WooCommerce integration adds product checkout and one-time fixed-term site memberships. Each purchase retains its own payment start and expiry; overlapping purchases do not stack unused time or renew automatically. Current paid status, ownership, refunds and expiry control access. Existing wallet, role and creator-subscription rules remain separate. WooCommerce sales do not automatically credit a creator's token wallet.
+Optional WooCommerce integration adds product checkout and one-time fixed-term site memberships. Each purchase retains its own payment start and expiry; overlapping purchases do not stack unused time or enroll a fan in renewals. A separate opt-in native-wallet offer can continue an existing paid site plan after the fan reviews and authorizes its fixed token price and term. Current paid status, ownership, refunds and expiry control access. Existing wallet, role and creator-subscription rules remain separate. WooCommerce sales do not automatically credit a creator's token wallet.
 
 For new member content, optional calendar or elapsed-day availability affects only the site-membership route. It does not schedule WordPress publication, approve content or extend a purchase's expiry. Existing content is not migrated. Review and explicitly save member access before publishing; after publication, release rules can move earlier or be disabled, but cannot become more restrictive. Detailed setup and access cases are in the FAQ.
 
 Brief purchase wording, expandable details and a selectable complete-terms page help buyers understand an offer. Native WooCommerce checkout acceptance remains authoritative. Available gateways, supported countries, fees and merchant eligibility depend on the selected extensions and provider. Qualify your site's checkout before opening sales.
+
+= Optional wallet continuation =
+
+Yes, optionally. Open **MicroPayments > Wallet renewals** as an administrator, enable the service, choose an active site plan and native token price, then preview and apply the exact settings. Fans with a current paid site-plan term open their membership history, review the offer and explicitly authorize future funding. Enabling takes no payment immediately. Fans can stop future funding without losing already paid terms or independent purchases. This continuation option uses the native MicroPayments primary wallet; initial site-plan checkout remains WooCommerce. It does not require WooCommerce Subscriptions and does not charge a card automatically.
+
+Existing completed WooCommerce token-package purchases can fund the native wallet. At the paid-through date, a confirmed wallet debit creates one new fixed term. Insufficient balance creates no access or overdraft; enabled funding can retry after funds arrive. A late payment starts one new term then, with no arrears or stacking. Newer independent paid terms defer the charge. Price, duration, label or wallet-unit changes require fresh review. Each paid term keeps its own elapsed-day content-release clock; continuous or cumulative tenure is not included.
+
+= Low-funds warnings and reminders =
+
+Wallet renewal settings include separate on-page warning and email toggles, a lead of 0–30 days (default 7), public funding/account pages and plain-text warning, subject and message templates. Allowlisted placeholders show the plan, due date, price, balance, shortfall and links. Email requires the fan's separate opt-in; the fan can change this preference without stopping wallet funding. One reminder is handed to WordPress mail per due cycle, with bounded retries for known failures; acceptance does not prove delivery. Warnings use the balance when checked and do not reserve funds. Use the existing token-package funding page and reliable server cron in production; visit-driven WP-Cron cannot guarantee timing.
+
+= Wallet renewal operation and retention =
+
+The first wallet adapter requires the native MicroPayments primary wallet, core wpdb, InnoDB users/usermeta/options/native ledger tables and no persistent object-cache drop-in. It refuses an unsupported configuration without changing paid access. The debit, native ledger and signed paid term commit together. Interrupted or uncertain attempts stop for administrator review without automatic recharging. Inspect native transactions before reconciliation; do not delete consent records to retry. Deactivation pauses future funding and retains paid history; review settings to resume. Back up the database, including its private wallet signing option. Keep account pages outside full-page caching.
+
 
 = Creator profiles and content presentation =
 
@@ -96,7 +111,9 @@ Frontend account forms have their own disabled-by-default reCAPTCHA switch and k
 
 Frontend forms use an essential, short-lived HttpOnly guest-session cookie to bind security nonces; native WordPress cookies maintain authenticated sessions. Temporary request limits use site-salted hashes and expire after fifteen minutes rather than storing raw addresses in plugin records. Creator applications retain a minimal current status/request/review timestamp. Public profile fields and private follows are scoped to the current WordPress site. Native privacy export/erasure includes these profile, application and follow records; erasure removes that presentation/community data without deleting original media, accounts, native roles, purchases, subscriptions or wallets. Deactivation retains data. WordPress controls password storage, account deletion and shared network users.
 
-Optional payment/wallet extensions communicate with the processors the administrator configures when their checkout, funding or billing features are used. Those extensions control the payment-data requests; review their documentation and privacy/terms for the actual provider. MicroPayments stores site content, user, wallet, subscription, purchase and transaction records in WordPress; third-party extensions may retain additional records.
+Optional payment/wallet extensions communicate with the processors the administrator configures when their checkout, funding or billing features are used. Those extensions control the payment-data requests; review their documentation and privacy/terms for the actual provider. Optional wallet renewals store site-scoped signed consent, payment terms, reminder receipts and native ledger references. Reminder email uses WordPress mail only when the administrator enables it and the fan opts in. Personal-data erasure stops future wallet funding and reminders while retaining minimal financial/paid-access evidence. No automatic customer enrollment or external recurring gateway is added.
+
+MicroPayments stores site content, user, wallet, subscription, purchase and transaction records in WordPress; third-party extensions may retain additional records.
 
 The included catalog and workspaces run on the WordPress site. Media storage and streaming integrations retain their own configuration requirements. Application paywalls and preview cards do not make an ordinary public media URL private; private media needs independently protected delivery at its storage/streaming origin.
 
@@ -126,6 +143,10 @@ Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videow
 10. Sign in as a test buyer in a modern workspace and open Included with subscriptions. Check an allowed item, an expired subscription and an item declined by its media provider. Purchase history and completed orders remain separate. Verify the hosting/provider requirements below, native navigation without JavaScript and that private workspace responses are not cached publicly.
 
 == Frequently Asked Questions ==
+
+= Can fans renew from the token wallet? =
+
+Yes. A separate opt-in offer continues an existing paid site plan using the native wallet. Configure **MicroPayments > Wallet renewals**, then let each fan review and authorize the price and term from membership history. Optional low-funds warnings and fan-requested emails have customizable templates and a default seven-day lead. No immediate payment or automatic customer enrollment occurs. See the wallet continuation, operation and retention sections above; external recurring card billing is separate.
 
 = How do searchable categories and editor presets work? =
 
@@ -218,6 +239,7 @@ Signed-in workspaces:
 
 Wallets, subscriptions and memberships:
 
+* `[videowhisper_wallet_memberships]` - own private wallet renewal offers, reviewed consent and controls; also included in membership history.
 * `[videowhisper_my_wallet]` - configured wallet and funding options.
 * `[videowhisper_wallet]` - compact configured wallet display.
 * `[videowhisper_client_subscribe]` - author subscription options.
@@ -387,8 +409,15 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 15. Native fans paysite catalog with presentation presets. Fictional demo content, artwork and ratings.
 16. Exact administrator review of new-draft member releases; saving rules does not publish or approve the drafts.
 17. Read-only editorial proposals: compare suggestions, then review separately in the native editor. Fictional demo content.
+18. Optional wallet continuation: fans review the site's wallet units, price, term and first eligible payment before authorizing future funding. Fictional demo data.
 
 == Changelog ==
+
+= 4.22.0 =
+* Add separately opt-in native-wallet continuation for current paid site plans, with administrator-reviewed offers and explicit fan consent/cancellation.
+* Reuse completed native token-package funding and commit each renewal debit, ledger receipt, signed paid term and next due date together. Hold uncertain attempts for review; retain independent purchases and originals.
+* Add customizable low-funds warnings and optional fan-requested email reminders with a default seven-day lead, funding links, bounded jobs and native privacy export/erasure retention.
+* Link wallet setup from site plans, creator onboarding, plugin menus and the VideoWhisper toolbar. Preserve existing one-time and creator-subscription workflows.
 
 = 4.21.0 =
 * Check the declared WooCommerce product type before new one-time site-plan checkout. A missing extension cannot silently turn a subscription product into a one-time offer; existing captured paid terms remain independent.

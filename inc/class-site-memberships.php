@@ -79,6 +79,9 @@ final class Site_Memberships {
   }
   return array_values( array_filter( $out, static function( $type ) use ( $out ) { return 1 === count( array_keys( $out, $type, true ) ); } ) );
  }
+ /** Free-owned current-source projection. Native providers still apply their complete visibility/access policy. */
+ public static function active_sources_v1() { return array_merge( Membership_Woo::active_sources_v1(), Wallet_Memberships_V1::active_sources_v1() ); }
+ public static function active_plans_v1() { return array_values( array_unique( array_column( self::active_sources_v1(), 'plan' ) ) ); }
  public static function types() { return array_merge( array( 'post', 'page', 'download' ), self::media_types() ); }
  /** Read-only paid-gate decision. Callers must first apply their complete native object/watch policies. */
  public static function media_access_v1( $id ) {
