@@ -219,8 +219,10 @@ final class Membership_Availability {
 		if ( ! is_array( $v ) || ! current_user_can( 'manage_options' ) || ! current_user_can( 'edit_post', $v['id'] ?? 0 ) ) {
 			return;
 		}
+		$screen = get_current_screen(); $post = get_post();
+		if ( ! $screen || 'post' !== $screen->base || ! $post || (int) $v['id'] !== $post->ID ) { return; }
 		delete_transient( $key );
-		echo '<div class="notice notice-error"><p>' . esc_html( $v['message'] ) . '</p></div>';
+		echo '<div class="notice notice-error"><p>' . esc_html( $v['message'] ) . ' <a href="' . esc_url( get_edit_post_link( $post->ID, 'raw' ) . '#vwpm-site-plans' ) . '">' . esc_html__( 'Review saved member access', 'paid-membership' ) . '</a></p></div>';
 	}
 
 	public static function box( $post ) {
@@ -243,14 +245,15 @@ final class Membership_Availability {
 		echo '<p>' . esc_html( sprintf( __( 'Site timezone: %s. Save member access, review the confirmed release time, then publish.', 'paid-membership' ), wp_timezone_string() ) ) . '</p>';
 		echo '<div class="vwpm-availability-current">' . wp_kses_post( self::notice( $post->ID ) ) . '</div>';
 		echo '<p><button type="button" class="button button-primary" data-vwpm-save-member-access="' . esc_attr( $post->ID ) . '" hidden><span class="dashicons dashicons-yes" aria-hidden="true"></span> ' . esc_html__( 'Save member access', 'paid-membership' ) . '</button> <button type="button" class="button" data-vwpm-reset-member-access hidden>' . esc_html__( 'Reset unsaved access changes', 'paid-membership' ) . '</button></p><p class="vwpm-availability-save-status" role="status" aria-live="polite"></p>';
+		echo '<p class="description">' . esc_html__( 'Member access has a separate save step. An unchanged repeat save keeps the saved policy; a changed policy from another editor requires a fresh review.', 'paid-membership' ) . '</p>';
 		echo '<details><summary>' . esc_html__( 'How member availability works', 'paid-membership' ) . '</summary><p>' . esc_html__( 'Select the eligible plans first. Only the site-plan route waits for this release rule. Independent purchases, creator subscriptions, content approval and native viewing rules still apply. Rejoining starts a new source clock; an older overlapping source can expire while a newer one is still waiting. A delay must fit at least one selected plan’s current term. Published schedules can move earlier or be turned off; they cannot be moved later or enabled after unrestricted publication. Originals and membership expiry dates are retained.', 'paid-membership' ) . '</p><p><a href="' . esc_url( admin_url( 'admin.php?page=vwpm-site-memberships' ) ) . '">' . esc_html__( 'Review site plans and checkout', 'paid-membership' ) . '</a></p></details>';
 	}
 
 	public static function editor_assets( $hook ) {
 		$screen = get_current_screen();
 		if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) && $screen && in_array( $screen->post_type, Site_Memberships::types(), true ) ) {
-			wp_enqueue_style( 'vwpm-membership-availability', plugins_url( 'interface/membership-availability.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.17.0' );
-			wp_enqueue_script( 'vwpm-membership-availability', plugins_url( 'interface/membership-availability.js', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'wp-data' ), '4.17.0', true );
+			wp_enqueue_style( 'vwpm-membership-availability', plugins_url( 'interface/membership-availability.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.21.0' );
+			wp_enqueue_script( 'vwpm-membership-availability', plugins_url( 'interface/membership-availability.js', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'wp-data' ), '4.21.0', true );
 			wp_localize_script( 'vwpm-membership-availability', 'vwpmMemberAvailability', array(
 				'url' => admin_url( 'admin-ajax.php' ),
 				'dirty' => __( 'Save member access or reset its unsaved changes before saving or publishing this item.', 'paid-membership' ),
@@ -271,12 +274,15 @@ final class Membership_Availability {
 			wp_send_json_error( array( 'message' => __( 'Sign in as the site administrator and reload this item before changing member access.', 'paid-membership' ) ), 403 );
 		}
 		$id = (int) $id;
+		$before = hash( 'sha256', maybe_serialize( array( get_post_meta( $id, Site_Memberships::RULE, true ), get_post_meta( $id, self::META, true ) ) ) );
 		$result = Site_Memberships::save_content_rule_v1( $id, $in );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
+		$changed = ! hash_equals( $before, hash( 'sha256', maybe_serialize( array( get_post_meta( $id, Site_Memberships::RULE, true ), get_post_meta( $id, self::META, true ) ) ) ) );
 		wp_send_json_success( array(
-			'message' => __( 'Member access saved. Review the release time below, then publish when ready.', 'paid-membership' ),
+			'changed' => $changed,
+			'message' => $changed ? __( 'Member access saved. Review the release time below, then publish when ready.', 'paid-membership' ) : __( 'Member access is already saved. No access settings were changed.', 'paid-membership' ),
 			'label' => trim( wp_strip_all_tags( self::notice( $id ) ) ),
 			'rule_revision' => hash( 'sha256', maybe_serialize( get_post_meta( $id, Site_Memberships::RULE, true ) ) ),
 			'availability_revision' => self::revision( $id ),

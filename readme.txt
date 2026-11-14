@@ -73,6 +73,10 @@ Separate buyer views explain recorded purchases, completed WooCommerce orders an
 
 Public previews use separately approved promotional media. Full content keeps its native audience, approval, channel, purchase and delivery checks. A hidden page does not make an ordinary public file URL private; configure protected delivery at the storage origin when needed.
 
+= Reviewed editorial suggestions =
+
+Use Agent assistance to preview a clearer title and excerpt. With Site Manager 1.27.0 or later and the separately enabled content review/write tools, choose **Create private WordPress review**, open its before/after comparison and approve the exact fields there. The proposal expires after ten minutes and does not itself update content. Changed items and revoked permissions require a fresh review. Read-only agent advice never grants saving or publishing authority; each plugin remains usable without Site Manager. SEO uses the active provider and its separate Site Manager review workflow.
+
 = Optional integrations =
 
 * [Video Share VOD](https://wordpress.org/plugins/video-share-vod/) and [Picture Gallery](https://wordpress.org/plugins/picture-gallery/): dedicated video and picture management, including explicit site-membership adapters.
@@ -385,6 +389,12 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 17. Read-only editorial proposals: compare suggestions, then review separately in the native editor. Fictional demo content.
 
 == Changelog ==
+
+= 4.21.0 =
+* Check the declared WooCommerce product type before new one-time site-plan checkout. A missing extension cannot silently turn a subscription product into a one-time offer; existing captured paid terms remain independent.
+* Add an optional handoff from editorial previews to Site Manager’s private native WordPress review. Review title and excerpt changes before applying; content body, publication, access, approvals and media stay native. Requires separately enabled Site Manager review/write tools; read-only tools do not gain write permission.
+* Recognize identical repeated member-access saves without rewriting the policy. Keep stale differing changes blocked, scope conflict notices to the matching editor and clarify the separate access save step.
+
 
 = 4.20.0 =
 * Build pages with searchable native category controls and practical presentation presets. Public category search reaches beyond the initial choices and keeps a native fallback when search is unavailable.
