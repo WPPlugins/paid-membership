@@ -158,6 +158,10 @@ Fans inspect their own `[videowhisper_renewal_health]`; native administrators in
 
 **Wallet credits** is a separate opt-in review and confirmation. Package/gateway refunds and access cancellation are excluded. Never cache personalized reports.
 
+= How do administrators investigate a held credit? =
+
+Open **Wallet credits**, expand the operation and choose **Inspect credit evidence**. This read-only view compares the signed operation, bounded native transaction candidates, original debit identity and cumulative budget. A held intent stays held even if a candidate agrees. Failed, missing, changed or conflicting evidence cannot authorize retry or hold release. Refresh stores nothing; original access and records remain.
+
 = How do wallet credit limits and uncertain outcomes work? =
 
 Only a verified native renewal debit, its signed paid term, structured receipt and current saved possible-credit proposal qualify. The original amount and wallet unit set the cumulative ceiling; partial credits do not reset the term. All operations against that debit count across cases and reasons, including held amounts. Missing audit rows are checked against the native credit ledger. Other manual adjustments or external refunds are not inferred from reference text: investigate those separately before approving compensation.
@@ -438,7 +442,13 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 
 22. Separate native wallet credit preview shows the original debit, cumulative budget and retained paid dates before explicit confirmation. Fictional isolated qualification data; no external payment.
 
+23. Read-only held-credit investigation compares a retained operation, original debit, bounded transaction candidates and cumulative budget without retrying credit or releasing a hold. Fictional local qualification data.
+
 == Changelog ==
+
+= 4.27.0 =
+* Read-only operation investigation distinguishes held intents, exact committed receipts, transaction candidates, incomplete or changing reads and retained original-debit limits.
+* Native account-scoped links and safe investigation steps never apply credit, clear a hold or change access; repeated GET/POST reads retain financial and source records.
 
 = 4.26.0 =
 * Optional native administrator wallet credits require a current saved proposal, a fresh exact preview, native confirmation and a site-reviewed retention notice.

@@ -22,7 +22,8 @@ final class Wallet_Credit_UI_V1 {
   self::$notice=is_wp_error($r)?$r->get_error_message():Wallet_Credit_V1::error()->get_error_message();
  }
  private static function link($uid,$ref,$view){return add_query_arg(array('page'=>'vwpm-renewal-health','view'=>$view,'user'=>$uid,'evidence_ref'=>$ref),admin_url('admin.php'));}
- public static function render($uid,$ref=''){
+ public static function render($uid,$ref='',$operation=''){
+  if(''!==$operation){return Wallet_Credit_Investigation_V1::render($uid,$operation);}
   if(!Wallet_Credit_V1::allowed($uid)){return'<p>'.esc_html(Wallet_Credit_V1::error()->get_error_message()).'</p>';}
   $c=Wallet_Credit_V1::config();if(is_wp_error($c)){return'<p>'.esc_html($c->get_error_message()).'</p>';}
   $html='<section class="vwpm-renewal-health"><h3><span class="dashicons dashicons-money-alt" aria-hidden="true"></span> '.esc_html__('Reviewed wallet credits','paid-membership').'</h3><p>'.esc_html__('Credit a verified native wallet renewal debit while retaining its original access term. Wallet credit is not a card or bank refund.','paid-membership').'</p>';
@@ -60,6 +61,7 @@ final class Wallet_Credit_UI_V1 {
     $label=sprintf(__('%1$s — %2$s','paid-membership'),Wallet_Credit_V1::decimal($r['amount']).' '.$r['currency'],'committed'===$r['status']?__('Committed wallet credit','paid-membership'):__('Outcome held for investigation','paid-membership'));
     $html.='<details class="vwpm-health-card"><summary><strong>'.esc_html($label).'</strong></summary><p><code>'.esc_html($r['operation']).'</code></p><p>'.esc_html($r['note']).'</p><p>'.esc_html__('Original paid dates, access, consent and approvals are retained.','paid-membership').'</p>';
     if('held'===$r['status']){$html.='<p class="notice notice-warning">'.esc_html__('This amount stays reserved against the original debit. Further credits for that debit are blocked. Investigate the native ledger and operation evidence; no retry or hold-clear action is provided.','paid-membership').'</p>';}
+    $html.='<p><a class="button" href="'.esc_url(Wallet_Credit_Investigation_V1::url($uid,$r['operation'])).'">'.esc_html__('Inspect credit evidence','paid-membership').'</a></p>';
     if($r['transaction']){/* translators: %d: compensating native ledger transaction ID. */$html.='<p>'.esc_html(sprintf(__('Credit transaction #%d.','paid-membership'),$r['transaction'])).'</p>';}$html.='</details>';
    }
    foreach(array('previous'=>$page>1?$page-1:0,'next'=>count($rows)>20?$page+1:0)as$key=>$target){if($target){$html.='<a class="button" href="'.esc_url(add_query_arg('credit_page',$target,self::link($uid,$ref,'credits'))).'">'.esc_html('next'===$key?__('Next credits','paid-membership'):__('Previous credits','paid-membership')).'</a> ';}}

@@ -26,7 +26,7 @@ final class Wallet_Renewal_Health {
   add_action( 'admin_bar_menu', array( __CLASS__, 'toolbar' ), 142 );
  }
  public static function menu() { $hook = add_submenu_page( 'paid-membership', __( 'Renewal health', 'paid-membership' ), __( 'Renewal health', 'paid-membership' ), 'manage_options', 'vwpm-renewal-health', array( __CLASS__, 'screen' ) ); if ( $hook ) { add_action( 'load-' . $hook, array( __CLASS__, 'authorize_admin' ) ); } }
- public static function admin_assets( $hook ) { if ( is_string( $hook ) && str_ends_with( $hook, '_page_vwpm-renewal-health' ) ) { wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.26.0' ); } }
+ public static function admin_assets( $hook ) { if ( is_string( $hook ) && str_ends_with( $hook, '_page_vwpm-renewal-health' ) ) { wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.27.0' ); } }
  public static function authorize_admin() {
   Content_Workspace::private_headers();
   if ( ! current_user_can( 'manage_options' ) || ! Wallet_Memberships_V1::native() ) { wp_die( esc_html__( 'Use a native administrator session to inspect renewal health.', 'paid-membership' ), '', array( 'response' => 403 ) ); }
@@ -37,8 +37,9 @@ final class Wallet_Renewal_Health {
   // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Strict read-only view/reference selectors, never correction commands.
   $in = wp_unslash( $_GET );
   if ( ( isset( $in['view'] ) && ! in_array( $in['view'], array( 'health', 'evidence', 'review', 'credits' ), true ) ) || ( isset( $in['evidence_ref'] ) && ( ! is_string( $in['evidence_ref'] ) || ( '' !== $in['evidence_ref'] && ! Site_Memberships::uuid( $in['evidence_ref'] ) ) ) ) || ( isset( $in['evidence_page'] ) && ( ! is_string( $in['evidence_page'] ) || ! preg_match( '/^(?:[1-9]|1[0-9]|2[0-6])$/D', $in['evidence_page'] ) ) ) ) { wp_die( esc_html__( 'Choose a valid reconciliation reference and view.', 'paid-membership' ), '', array( 'response' => 400 ) ); }
+  if ( isset( $in['credit_operation'] ) && ( 'credits' !== ( $in['view'] ?? '' ) || ! Site_Memberships::uuid( $in['credit_operation'] ) ) ) { wp_die( esc_html__( 'Choose a valid credit operation.', 'paid-membership' ), '', array( 'response' => 400 ) ); }
   if ( 'review' === ( $in['view'] ?? '' ) ) { Financial_Review_V1::handle( (int) $value, $in['evidence_ref'] ?? '' ); }
-  if ( 'credits' === ( $in['view'] ?? '' ) ) { Wallet_Credit_UI_V1::handle( (int) $value, $in['evidence_ref'] ?? '' ); }
+  if ( 'credits' === ( $in['view'] ?? '' ) && ! isset( $in['credit_operation'] ) ) { Wallet_Credit_UI_V1::handle( (int) $value, $in['evidence_ref'] ?? '' ); }
  }
  public static function toolbar( $bar ) { if ( current_user_can( 'manage_options' ) && $bar->get_node( 'videowhisper-micropayments' ) ) { $bar->add_node( array( 'id' => 'vwpm-renewal-health', 'parent' => 'videowhisper-micropayments', 'title' => esc_html__( 'Renewal health', 'paid-membership' ), 'href' => admin_url( 'admin.php?page=vwpm-renewal-health' ) ) ); } }
  public static function prepare() {
@@ -47,7 +48,7 @@ final class Wallet_Renewal_Health {
  private static function assets() {
   Content_Catalog::navigation_assets();
   wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.17.0' );
-  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.26.0' );
+  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.27.0' );
  }
  private static function error() { return new \WP_Error( 'vwpm_health', __( 'This renewal report is unavailable. Sign in to your own account or ask an authorized administrator to inspect it. Existing paid access is unchanged.', 'paid-membership' ) ); }
  /** Same-origin native order navigation only; never expose order keys or payment URLs. */
@@ -112,7 +113,7 @@ final class Wallet_Renewal_Health {
  }
  private static function render( $uid ) {
   $report = self::snapshot( $uid ); if ( is_wp_error( $report ) ) { return '<p class="ui warning message">' . esc_html( $report->get_error_message() ) . '</p>'; }
-  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.26.0' );
+  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.27.0' );
   $html = '<div class="vwpm-renewal-health"><h3><i class="heartbeat icon" aria-hidden="true"></i>' . esc_html__( 'Renewal health', 'paid-membership' ) . '</h3><p>' . esc_html__( 'A read-only view of wallet funding and recent token orders. Opening or refreshing this report does not take payment, process packages, retry held attempts or change access.', 'paid-membership' ) . '</p>';
   /* translators: %s: local date and time when the report was read. */
   $html .= '<p class="vwpm-health-meta"><i class="clock outline icon" aria-hidden="true"></i>' . esc_html( sprintf( __( 'Read now: %s. This is not a payment-worker receipt.', 'paid-membership' ), self::date( $report['checked_at'] ) ) ) . '</p>';
@@ -192,7 +193,7 @@ final class Wallet_Renewal_Health {
   $allowed['label'] = array();
   $allowed['select'] = array( 'name' => true, 'required' => true );
   $allowed['option'] = array( 'value' => true, 'selected' => true );
-  $body = 'credits' === $view ? Wallet_Credit_UI_V1::render( $uid, $in['evidence_ref'] ?? '' ) : ( 'review' === $view ? Financial_Review_V1::render( $uid, $in['evidence_ref'] ?? '' ) : ( 'evidence' === $view ? Reconciliation_Evidence_V1::render( $uid, $in['evidence_ref'] ?? '', isset( $in['evidence_page'] ) ? (int) $in['evidence_page'] : 1 ) : self::render( $uid ) ) );
+  $body = 'credits' === $view ? Wallet_Credit_UI_V1::render( $uid, $in['evidence_ref'] ?? '', $in['credit_operation'] ?? '' ) : ( 'review' === $view ? Financial_Review_V1::render( $uid, $in['evidence_ref'] ?? '' ) : ( 'evidence' === $view ? Reconciliation_Evidence_V1::render( $uid, $in['evidence_ref'] ?? '', isset( $in['evidence_page'] ) ? (int) $in['evidence_page'] : 1 ) : self::render( $uid ) ) );
   echo wp_kses( $body, $allowed );
   echo '<details><summary>' . esc_html__( 'Inspect another site account', 'paid-membership' ) . '</summary><form method="get"><input type="hidden" name="page" value="vwpm-renewal-health"><input type="hidden" name="view" value="' . esc_attr( $view ) . '"><p><label>' . esc_html__( 'Search by name or login', 'paid-membership' ) . ' <input name="account_search" maxlength="80" value="' . esc_attr( $search ) . '"></label> <button class="button">' . esc_html__( 'Find account', 'paid-membership' ) . '</button></p></form><ul>';
   $args = array( 'number' => 21, 'offset' => ( $page - 1 ) * 20, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => array( 'ID', 'display_name' ), 'count_total' => false );

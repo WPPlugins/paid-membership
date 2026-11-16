@@ -180,6 +180,60 @@ final class Wallet_Credit_V1 {
    } finally { $wpdb->reconnect_retries=$retries; $wpdb->suppress_errors($errors); }
   }
  }
+ /** Native administrator projection only. Repeated reads never resolve a hold or authorize another credit. */
+ public static function investigation_v1( $uid, $operation ) {
+  if ( ! self::allowed( $uid ) || ! Site_Memberships::uuid( $operation ) ) { return self::error(); }
+  global $wpdb; $errors = $wpdb->suppress_errors( true );
+  try {
+   if ( ! self::exists() ) { return self::error(); }
+   // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixed site-owned audit, exact account/operation and bounded read; never cached financial evidence.
+   $selected = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE operation=%s AND user_id=%d LIMIT 2', self::table(), $operation, $uid ), ARRAY_A );
+   if ( $wpdb->last_error || ! is_array( $selected ) || 1 !== count( $selected ) ) { return self::error(); }
+   $raw = $selected[0];
+   if ( ! ( $d = self::decode( $raw ) ) || $uid !== $d['user'] ) { return self::error(); }
+   $read_candidates = static function() use ( $wpdb, $uid, $d ) {
+    // The newline terminates the exact stable operation identity, not a partial UUID match.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Prepared fixed native ledger, account/site/type and escaped exact operation identity; third row detects an incomplete comparison.
+    $rows = $wpdb->get_results( $wpdb->prepare( 'SELECT transaction_id,blog_id,user_id,type,amount,balance,currency,details,post_id,initiator_id,date FROM %i WHERE user_id=%d AND blog_id=%d AND type=%s AND details LIKE %s ORDER BY transaction_id LIMIT 3', $wpdb->prefix . 'vw_micropay_transactions', $uid, get_current_blog_id(), self::TYPE, $wpdb->esc_like( 'vwpm-credit-v1:' . $d['debit'] . ':' . $d['operation'] . "\n" ) . '%' ), ARRAY_A );
+    return ! $wpdb->last_error && is_array( $rows ) ? $rows : false;
+   };
+   $read_original = static function() use ( $wpdb, $d ) {
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Exact original transaction identifier; failed reads remain distinct from no row.
+    $rows = $wpdb->get_results( $wpdb->prepare( 'SELECT transaction_id,blog_id,user_id,type,amount,balance,currency,details,post_id,initiator_id,date FROM %i WHERE transaction_id=%d LIMIT 2', $wpdb->prefix . 'vw_micropay_transactions', $d['debit'] ), ARRAY_A );
+    return ! $wpdb->last_error && is_array( $rows ) ? $rows : false;
+   };
+   $candidates = $read_candidates(); $original = $read_original(); $budget = self::rows( $uid, $d['debit'] );
+   $total = 0; $held = false; $budget_ok = ! is_wp_error( $budget );
+   if ( $budget_ok ) { foreach ( $budget as $r ) {
+    if ( $r['original'] !== $d['original'] || $r['currency'] !== $d['currency'] || $r['reference'] !== $d['reference'] ) { $budget_ok = false; }
+    $total += $r['amount']; $held = $held || 'held' === $r['status'];
+   } $budget_ok = $budget_ok && $total <= $d['original'] && in_array( $d, $budget, true ); }
+   $original_status = false === $original ? 'unavailable' : ( ! $original ? 'missing' : 'different' );
+   if ( is_array( $original ) && 1 === count( $original ) ) { $r = $original[0];
+    if ( $uid === (int) $r['user_id'] && get_current_blog_id() === (int) $r['blog_id'] && Wallet_Memberships_V1::TYPE === $r['type'] && '-' . self::decimal( $d['original'] ) === $r['amount'] && $d['currency'] === $r['currency'] ) { $original_status = 'agrees'; }
+   }
+   $status = 'unavailable'; $limited = is_array( $candidates ) && count( $candidates ) > 2; $items = array();
+   if ( is_array( $candidates ) ) {
+    $status = 'held' === $d['status'] ? ( $candidates ? 'held_candidate' : 'held_no_candidate' ) : 'committed_missing';
+    if ( count( $candidates ) > 1 ) { $status = 'conflict'; }
+    foreach ( array_slice( $candidates, 0, 2 ) as $r ) {
+     $agrees = self::decimal( $d['amount'] ) === $r['amount'] && self::decimal( $d['after'] ) === $r['balance'] && $d['currency'] === $r['currency'] && 0 === (int) $r['post_id'] && ( ! $d['actor'] || $d['actor'] === (int) $r['initiator_id'] );
+     $verified = 'committed' === $d['status'] && $d['transaction'] === (int) $r['transaction_id'] && hash_equals( $d['ledger_hash'], hash( 'sha256', wp_json_encode( $r ) ) );
+     if ( ! $agrees || ( 'committed' === $d['status'] && ! $verified ) ) { $status = 'conflict'; }
+     elseif ( 1 === count( $candidates ) && $verified ) { $status = 'committed_verified'; }
+     $items[] = array( 'transaction' => (int) $r['transaction_id'], 'fields_agree' => $agrees, 'receipt_verified' => $verified );
+    }
+   }
+   // A fresh comparison detects observed changes; these reads are never described as an atomic snapshot.
+   // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Prepared exact operation recheck, intentionally uncached.
+   $again = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE operation=%s AND user_id=%d LIMIT 2', self::table(), $operation, $uid ), ARRAY_A );
+   $changed = $wpdb->last_error || $selected !== $again || $candidates !== $read_candidates() || $original !== $read_original();
+   $budget_again = self::rows( $uid, $d['debit'] );
+   if ( $changed || ( ! is_wp_error( $budget ) && ( is_wp_error( $budget_again ) || $budget !== $budget_again ) ) ) { $status = 'changed'; $budget_ok = false; $items = array(); $original_status = 'unavailable'; }
+   if ( 'committed_verified' !== $status ) { foreach ( $items as &$item ) { $item['receipt_verified'] = false; } unset( $item ); }
+   return array( 'schema' => 1, 'operation' => $d['operation'], 'reference' => $d['reference'], 'debit' => $d['debit'], 'recorded_status' => $d['status'], 'amount' => $d['amount'], 'currency' => $d['currency'], 'original_amount' => $d['original'], 'starts' => $d['starts'], 'ends' => $d['ends'], 'created' => $d['created'], 'read_at' => time(), 'status' => $status, 'original_status' => $original_status, 'limited' => $limited, 'candidates' => $items, 'budget_available' => $budget_ok, 'reserved' => $budget_ok ? $total : null, 'remaining' => $budget_ok ? $d['original'] - $total : null, 'debit_held' => $budget_ok ? $held : null );
+  } catch ( \Throwable $error ) { return self::error(); } finally { $wpdb->suppress_errors( $errors ); }
+ }
  public static function history( $uid, $page = 1 ) {
   if ( ! self::allowed($uid) || ! is_int($page) || $page<1 || $page>100000 ) { return self::error(); }
   return self::read_history( $uid, $page );
