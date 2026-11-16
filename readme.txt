@@ -123,6 +123,8 @@ The included catalog and workspaces run on the WordPress site. Media storage and
 Use native editor blocks with presentation presets and category search. Choose a mixed-content library, creator feed or visual gallery while retaining your selected audience and category filters. Optional Site Manager tools read permitted publication guidance or prepare plain-text editorial suggestions for review. They cannot save, publish, approve or change access. Each plugin remains independently usable.
 
 
+Read-only renewal health is included in wallet controls and available with `[videowhisper_renewal_health]`. Fans inspect their own account; native administrators can inspect permitted site accounts under MicroPayments > Renewal health. The report reads at most the latest 20 relevant-status orders and first 100 lines per order, recognizes current token products or existing receipts, and links native records. Opening it never processes packages, retries held payments or changes access. Pending purchases are not available balance; a package credit is separate from a renewed membership. Native administrators can also compare retained renewal references, ledger candidates and independently signed paid terms in the Reconciliation evidence tab. Missing, conflicting, changing or unavailable evidence never authorizes a correction. This view does not clear holds, retry payments, refund funds or change access. External gateway certification and reviewed financial corrections remain separate. Never cache private membership/report pages.
+
 == Installation ==
 
 For optional account pages, open MicroPayments > Accounts and creators. Review the toggles, low-privilege roles and after-login destinations. Create the missing account/feed pages or assign existing published pages. Enabling frontend registration does not change WordPress's registration setting. Keep the account toggles off when a community or membership plugin owns that workflow.
@@ -410,8 +412,20 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 16. Exact administrator review of new-draft member releases; saving rules does not publish or approve the drafts.
 17. Read-only editorial proposals: compare suggestions, then review separately in the native editor. Fictional demo content.
 18. Optional wallet continuation: fans review the site's wallet units, price, term and first eligible payment before authorizing future funding. Fictional demo data.
+19. Read-only renewal health separates low funds, upcoming funding, held attempts and native token-order credit status. Fictional local qualification data; no live payment.
+20. Native administrator reconciliation compares a retained intent, native ledger candidate and signed paid term without changing payments or access. Fictional local qualification data.
 
 == Changelog ==
+
+= 4.24.0 =
+* Native administrators can compare retained wallet-renewal references, ledger candidates and signed paid terms in a read-only Reconciliation evidence tab.
+* Distinguishes agreeing records, missing evidence, conflicting signatures/amounts, changed reads and bounded or failed comparisons without retrying payment, clearing holds or changing access.
+* Strict native account permissions, private output and paginated retained references; no new agent tool or financial correction action.
+
+= 4.23.0 =
+* Read-only renewal health separates upcoming wallet funding, low balance, pending token orders, recorded credits and held attempts.
+* Native administrator account inspection and a private fan shortcode link existing order, wallet and membership tools without processing or retrying payments.
+* Bounded native WooCommerce order reads, site/account permissions and private-page headers retain access, purchases, approvals and originals.
 
 = 4.22.0 =
 * Add separately opt-in native-wallet continuation for current paid site plans, with administrator-reviewed offers and explicit fan consent/cancellation.

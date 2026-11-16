@@ -65,6 +65,66 @@ final class Wallet_Memberships_V1 {
   return $v;
  }
  public static function own() { return self::actor( get_current_user_id() ) ? self::state( get_current_user_id() ) : self::error(); }
+ /** Read permission only; this contract never enrolls, checks due payments or retries a provider. */
+ public static function health_allowed( $uid ) {
+  return self::actor( get_current_user_id() ) && self::actor( $uid ) && ( $uid === get_current_user_id() || ( self::native() && current_user_can( 'manage_options' ) && current_user_can( 'edit_user', $uid ) ) );
+ }
+ /** Financial evidence is native-administrator only, including inspection of one's own account. */
+ public static function reconciliation_allowed( $uid ) { return self::native() && current_user_can( 'manage_options' ) && self::actor( $uid ) && current_user_can( 'edit_user', $uid ); }
+ /** Internal read contract: verified projections, never raw envelopes, signatures or signing keys. */
+ public static function reconciliation_records_v1( $uid ) {
+  if ( ! self::reconciliation_allowed( $uid ) ) { return self::error(); }
+  $state = self::state( $uid ); $valid = ! is_wp_error( $state ); $intents = array(); $unreferenced = 0;
+  if ( $valid ) { foreach ( $state['agreements'] as $plan => $a ) {
+   if ( '' === $a['event'] ) { if ( in_array( $a['status'], array( 'processing', 'review' ), true ) ) { ++$unreferenced; } continue; }
+   $seed = array( 'kind' => in_array( $a['seed']['kind'] ?? null, array( 'woo', 'wallet' ), true ) ? $a['seed']['kind'] : 'unknown', 'verified' => false );
+   if ( 'woo' === $seed['kind'] && is_int( $a['seed']['order'] ?? null ) && $a['seed']['order'] > 0 && is_int( $a['seed']['item'] ?? null ) && $a['seed']['item'] > 0 ) { $seed['order'] = $a['seed']['order']; $seed['item'] = $a['seed']['item']; }
+   $seed['available'] = 'woo' !== $seed['kind'] || function_exists( 'wc_get_order' );
+   if ( $seed['available'] ) { $seed['verified'] = self::seed_valid( $uid, $plan, $state, $a['seed'] ); }
+   $intents[] = array( 'event' => $a['event'], 'plan' => $plan, 'consent' => $a['id'], 'label' => $a['label'], 'price' => $a['price'], 'currency' => $a['currency'], 'days' => $a['days'], 'due' => $a['due'], 'status' => $a['status'], 'derived_reference_matches' => hash_equals( self::event( $uid, $a ), $a['event'] ), 'seed' => $seed );
+  } }
+  $raw = $valid ? $state : self::paid_state( $uid ); $sources = array(); $invalid = array();
+  foreach ( $raw['sources'] ?? array() as $event => $signed ) {
+   $data = self::source_data( $signed, $uid );
+   if ( $data && $event === $data['event'] ) { $sources[] = $data; }
+   elseif ( Site_Memberships::uuid( $event ) ) { $invalid[] = $event; }
+  }
+  return array( 'envelope_verified' => $valid, 'intents' => $intents, 'sources' => $sources, 'invalid_sources' => $invalid, 'unreferenced_holds' => $unreferenced );
+ }
+ /** Versioned read-only projection, excluding signing keys, raw consent and provider credentials. */
+ public static function health_v1( $uid ) {
+  if ( ! self::health_allowed( $uid ) ) { return self::error(); }
+  $s = self::state( $uid ); if ( is_wp_error( $s ) ) { return self::error(); }
+  $c = self::config(); $balance = self::balance( $uid ); $ready = self::database_ready(); $now = time(); $rows = array(); $seeds = array(); $best = array();
+  // Validate each retained native source once, rather than once per agreement.
+  $remember = static function( $plan, $seed, $current ) use ( &$seeds, &$best ) { $seeds[ $plan ][] = $seed; if ( $current && $seed['ends'] > ( $best[ $plan ]['ends'] ?? 0 ) ) { $best[ $plan ] = $seed; } };
+  $records = get_user_meta( $uid, Site_Memberships::key(), true );
+  if ( is_array( $records ) && count( $records ) <= 500 ) { foreach ( $records as $r ) {
+   if ( ! is_array( $r ) || ! Site_Memberships::uuid( $r['plan'] ?? null ) ) { continue; }
+   $status = Membership_Woo::status( $r, $uid );
+   if ( in_array( $status, array( 'active', 'expired' ), true ) ) { $remember( $r['plan'], array( 'kind' => 'woo', 'order' => $r['order'], 'item' => $r['item'], 'ends' => $r['ends'] ), 'active' === $status ); }
+  } }
+  foreach ( self::verified_sources( $uid, $s, false ) as $r ) { $remember( $r['plan'], array( 'kind' => 'wallet', 'event' => $r['event'], 'ends' => $r['ends'] ), $r['starts'] <= $now && $r['ends'] > $now ); }
+  foreach ( $s['agreements'] as $plan => $a ) {
+   $seed = $best[ $plan ] ?? null; $due = max( $a['due'], $seed['ends'] ?? 0 );
+   $held = in_array( $a['status'], array( 'processing', 'review' ), true ) || '' !== $a['event'];
+   if ( $held ) { $status = 'held'; }
+   elseif ( 'cancelled' === $a['status'] ) { $status = 'stopped'; }
+   elseif ( is_wp_error( $c ) || ! self::enabled( $c ) ) { $status = 'service_paused'; }
+   elseif ( ! self::matches( $a, self::offer( $plan ) ) || ! in_array( $a['seed'], $seeds[ $plan ] ?? array(), true ) ) { $status = 'offer_paused'; }
+   elseif ( ! $ready || false === $balance ) { $status = 'requirements'; }
+   elseif ( count( $s['sources'] ) >= 500 ) { $status = 'history_review'; }
+   elseif ( $balance < $a['price'] ) { $status = 'needs_funds'; }
+   else { $status = $due <= $now ? 'due' : 'upcoming'; }
+   $reminder = $a['reminder']; $mail = 'not_requested';
+   if ( $a['emails'] ) {
+    $mail = is_wp_error( $c ) || ! $c['email'] || ! self::enabled( $c ) ? 'paused' : 'requested';
+    if ( ( $reminder['cycle'] ?? null ) === $due && in_array( $reminder['state'] ?? null, array( 'sending', 'sent', 'failed' ), true ) ) { $mail = $reminder['state']; }
+   }
+   $rows[] = array( 'plan' => $plan, 'label' => $a['label'], 'price' => $a['price'], 'currency' => $a['currency'], 'days' => $a['days'], 'status' => $status, 'due' => $due, 'captured_due' => $a['due'], 'paid_through' => $seed['ends'] ?? 0, 'shortfall' => false === $balance ? null : max( 0, $a['price'] - $balance ), 'reminder' => $mail, 'reference' => $held ? $a['event'] : '' );
+  }
+  return array( 'schema' => 1, 'checked_at' => $now, 'service_enabled' => self::enabled( $c ), 'next_check' => wp_next_scheduled( self::TICK ) ?: 0, 'balance' => false === $balance ? null : $balance, 'currency' => self::unit() ?: '', 'agreements' => $rows );
+ }
  private static function put( $uid, $next, $old ) {
   $next['revision'] = $old['revision'] + 1;
   $next['signature'] = self::state_signature( $uid, $next ); if ( ! $next['signature'] ) { return false; }

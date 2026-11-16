@@ -1149,6 +1149,8 @@ static function scriptThemeMode($options)
 
 
 	static function packages_process( $customer_id = 0, $verbose = 0 ) {
+		// Report pages must remain observational, including automatic wallet badges in a theme.
+		if ( Wallet_Renewal_Health::is_report_request() ) { return ''; }
 		if ( ! function_exists( 'wc_get_orders' ) || ! function_exists( 'wc_get_products' ) ) { return ''; }
 		if ( ! is_numeric( $customer_id ) || (float) $customer_id < 0 || (float) $customer_id !== (float) (int) $customer_id ) { return ''; }
 		$customer_id = (int) $customer_id;

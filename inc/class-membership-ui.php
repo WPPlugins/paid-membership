@@ -12,6 +12,7 @@ final class Membership_UI {
  }
  public static function prepare() {
   $p = get_queried_object(); if ( ! $p instanceof \WP_Post ) { return; }
+  if ( has_shortcode( $p->post_content, 'videowhisper_renewal_health' ) || has_shortcode( $p->post_content, 'videowhisper_wallet_memberships' ) ) { Content_Workspace::private_headers(); }
   if ( Site_Memberships::rule( $p->ID ) || has_shortcode( $p->post_content, 'videowhisper_site_memberships' ) || has_shortcode( $p->post_content, 'videowhisper_my_memberships' ) || ( 'product' === $p->post_type && Site_Memberships::product_hint( $p->ID ) ) ) { Content_Workspace::private_headers(); }
  }
  private static function open( $class ) {
