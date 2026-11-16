@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.24.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.25.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T09:38:41+00:00\n"
+"POT-Creation-Date: 2026-11-16T11:49:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -116,8 +116,8 @@ msgstr ""
 #: inc/shortcodes.php:4290
 #: inc/shortcodes.php:4293
 #: inc/shortcodes.php:4296
-#: paid-membership.php:697
-#: paid-membership.php:1007
+#: paid-membership.php:698
+#: paid-membership.php:1008
 msgid "Title"
 msgstr ""
 
@@ -689,7 +689,7 @@ msgstr ""
 #: inc/class-content-catalog.php:348
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:268
-#: paid-membership.php:1072
+#: paid-membership.php:1073
 msgid "Previous"
 msgstr ""
 
@@ -698,7 +698,7 @@ msgstr ""
 #: inc/class-content-catalog.php:351
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:273
-#: paid-membership.php:1079
+#: paid-membership.php:1080
 msgid "Next"
 msgstr ""
 
@@ -768,7 +768,7 @@ msgstr ""
 #: inc/class-content-cards.php:163
 #: inc/class-content-catalog.php:414
 #: inc/shortcodes.php:3780
-#: paid-membership.php:2328
+#: paid-membership.php:2329
 msgid "Edit"
 msgstr ""
 
@@ -798,7 +798,7 @@ msgstr ""
 
 #: inc/class-content-catalog.php:261
 #: inc/class-publication-readiness.php:119
-#: paid-membership.php:934
+#: paid-membership.php:935
 msgid "All"
 msgstr ""
 
@@ -811,23 +811,23 @@ msgid "Added Recently"
 msgstr ""
 
 #: inc/class-content-catalog.php:264
-#: paid-membership.php:954
+#: paid-membership.php:955
 #: interface/catalog-block.js:30
 msgid "Random"
 msgstr ""
 
 #: inc/class-content-catalog.php:265
-#: paid-membership.php:949
+#: paid-membership.php:950
 msgid "Rating"
 msgstr ""
 
 #: inc/class-content-catalog.php:265
-#: paid-membership.php:950
+#: paid-membership.php:951
 msgid "Ratings Number"
 msgstr ""
 
 #: inc/class-content-catalog.php:265
-#: paid-membership.php:951
+#: paid-membership.php:952
 msgid "Rate Popularity"
 msgstr ""
 
@@ -856,8 +856,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:301
 #: inc/class-content-catalog.php:303
-#: paid-membership.php:709
-#: paid-membership.php:943
+#: paid-membership.php:710
+#: paid-membership.php:944
 msgid "Order By"
 msgstr ""
 
@@ -871,19 +871,19 @@ msgstr ""
 #: inc/shortcodes.php:497
 #: inc/shortcodes.php:647
 #: inc/shortcodes.php:4615
-#: paid-membership.php:963
+#: paid-membership.php:964
 msgid "Tags"
 msgstr ""
 
 #: inc/class-content-catalog.php:310
 #: inc/shortcodes.php:1998
 #: inc/shortcodes.php:1999
-#: paid-membership.php:968
+#: paid-membership.php:969
 msgid "Name"
 msgstr ""
 
 #: inc/class-content-catalog.php:315
-#: paid-membership.php:977
+#: paid-membership.php:978
 msgid "Search"
 msgstr ""
 
@@ -999,9 +999,9 @@ msgstr ""
 #: inc/shortcodes.php:5273
 #: inc/shortcodes.php:5389
 #: inc/shortcodes.php:5512
-#: paid-membership.php:2427
-#: paid-membership.php:2584
-#: paid-membership.php:2650
+#: paid-membership.php:2428
+#: paid-membership.php:2585
+#: paid-membership.php:2651
 msgid "Login"
 msgstr ""
 
@@ -1682,7 +1682,7 @@ msgid "No"
 msgstr ""
 
 #: inc/class-creator-setup.php:220
-#: paid-membership.php:1075
+#: paid-membership.php:1076
 msgid "Page"
 msgstr ""
 
@@ -1952,7 +1952,7 @@ msgstr ""
 
 #: inc/class-creator-storefront.php:239
 #: inc/shortcodes.php:5297
-#: paid-membership.php:2003
+#: paid-membership.php:2004
 msgid "Lifetime"
 msgstr ""
 
@@ -1993,7 +1993,7 @@ msgid "Content"
 msgstr ""
 
 #: inc/class-creator-storefront.php:279
-#: paid-membership.php:1851
+#: paid-membership.php:1852
 msgid "Collections"
 msgstr ""
 
@@ -2174,6 +2174,170 @@ msgstr ""
 
 #: inc/class-editorial-review-v1.php:39
 msgid "Open WordPress review"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:14
+msgid "The review record could not be verified or saved. Use a permitted native administrator session, reread the timeline and prepare a fresh proposal. No financial or access operation is implemented here."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:17
+msgid "Investigation only"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:17
+msgid "Review a possible native wallet credit"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:98
+msgid "Review proposal recorded. No payment, credit, refund, access change or hold-clear was performed."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:102
+msgid "Financial operations and access changes: none."
+msgstr ""
+
+#. translators: %1$d: original native transaction ID; %2$s: original amount and unit.
+#: inc/class-financial-review-v1.php:105
+#, php-format
+msgid "Original transaction #%1$d: %2$s."
+msgstr ""
+
+#. translators: %1$s: original paid-term start; %2$s: original paid-term end.
+#: inc/class-financial-review-v1.php:109
+#, php-format
+msgid "Original paid period: %1$s to %2$s. These dates are retained."
+msgstr ""
+
+#. translators: %s: proposed native wallet credit amount and unit.
+#: inc/class-financial-review-v1.php:113
+#, php-format
+msgid "Proposed wallet credit for review: +%s. No credit is applied."
+msgstr ""
+
+#. translators: %s: proposed native wallet credit amount and unit.
+#: inc/class-financial-review-v1.php:113
+msgid "Refund, access and retention policy must be settled before a separately implemented financial operation can be considered."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:115
+msgid "A structured native renewal receipt was verified for this proposal."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:115
+msgid "No verified structured receipt supports this investigation. Legacy text matches are not upgraded into financial proof."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:119
+msgid "Financial review timeline"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:119
+msgid "Preview and retain review proposals only. Saving a proposal does not approve or execute a payment, credit, refund, retry, source repair, access change or hold-clear."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:122
+#: inc/class-reconciliation-evidence-v1.php:76
+msgid "Renewal reference"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:122
+msgid "Read timeline"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:125
+msgid "Review the exact proposal before saving"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:125
+msgid "This preview expires after ten minutes and is bound to this administrator session, account, site, evidence and timeline revision."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:125
+msgid "Save only this review proposal; perform no financial or access operation."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:125
+msgid "Record proposal only"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:131
+msgid "Retained review history"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:132
+msgid "Optional review notes and staff identifiers were removed by the native privacy erasure workflow. Minimal proposal facts are retained."
+msgstr ""
+
+#. translators: %1$s: proposal date; %2$s: proposal type.
+#: inc/class-financial-review-v1.php:135
+#, php-format
+msgid "%1$s — %2$s"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:136
+msgid "The current comparison matches this saved evidence. This is not financial approval."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:136
+msgid "Current evidence differs or cannot be read. Prepare a new review; this record is not financial approval."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:138
+msgid "No review case has been recorded for this reference."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:139
+msgid "Prepare a proposal"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:139
+msgid "Choose investigation for legacy or incomplete records. A possible credit proposal requires agreeing native debit/paid-term evidence and a verified structured receipt; it still cannot be executed here."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:141
+msgid "Private review note"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:141
+msgid "Keep credentials, payment-card details and unrelated personal information out of notes."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:141
+msgid "Preview proposal"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:141
+msgid "Compare current evidence"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:144
+msgid "Recorded cases and renewal references"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:147
+msgid "Review storage, permissions and retention"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:147
+msgid "Proposal storage is optional: it starts only after explicit native confirmation. Previews and reads store no case. The first writer supports core WordPress MySQL/MariaDB, InnoDB and request-local caching. Up to forty cases with ten proposals each are retained per site account; limits never discard older records. No external gateway is queried and no agent financial tool is added."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:147
+msgid "Native privacy export includes the account’s proposal facts, excluding private staff notes and staff identifiers. Erasure removes optional notes and staff identifiers while retaining minimal review evidence; existing payment, consent and access records keep their separate native retention rules."
+msgstr ""
+
+#: inc/class-financial-review-v1.php:149
+#: inc/class-financial-review-v1.php:150
+#: inc/class-financial-review-v1.php:153
+msgid "Financial review proposals"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:153
+msgid "Proposal only; no financial operation performed"
+msgstr ""
+
+#: inc/class-financial-review-v1.php:164
+msgid "Optional financial-review notes and staff identifiers were removed where present. Minimal proposal facts remain for review; no payment or access record was changed."
 msgstr ""
 
 #: inc/class-frontend-accounts.php:124
@@ -3660,77 +3824,81 @@ msgstr ""
 msgid "Wallet funding could not be verified. Review your membership history or contact the site administrator before trying again."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:217
+#: inc/class-membership-wallet-v1.php:231
 msgid "Choose a current paid site membership with an available wallet offer. An unresolved payment attempt needs administrator review first."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:228
+#: inc/class-membership-wallet-v1.php:242
 msgid "The membership or offer changed. Review the current price and paid-through date again; no funding was enabled."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:263
+#: inc/class-membership-wallet-v1.php:277
 msgid "Use plain notification text and only the documented placeholders."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:271
+#: inc/class-membership-wallet-v1.php:285
 msgid "Wallet funding needs the native MicroPayments primary wallet, transactional InnoDB tables, core wpdb and request-local object caching. Existing paid access is retained."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:281
+#: inc/class-membership-wallet-v1.php:295
 msgid "Settings or plan terms changed. Preview the current wallet funding settings again."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:311
+#: inc/class-membership-wallet-v1.php:325
 msgid "Future wallet funding is paused by the current offer, wallet or payment-source requirements. Existing paid terms are retained."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:315
+#: inc/class-membership-wallet-v1.php:329
 msgid "The retained wallet history needs administrator review before another payment. No new charge was made."
 msgstr ""
 
 #. translators: %1$s: membership label; %2$s: payment reference.
-#: inc/class-membership-wallet-v1.php:324
+#: inc/class-membership-wallet-v1.php:338
 #, php-format
 msgid "Site membership renewal for %1$s. Reference: %2$s."
 msgstr ""
 
 #. translators: Preserve all named notification placeholders in braces.
-#: inc/class-membership-wallet-v1.php:369
+#: inc/class-membership-wallet-v1.php:386
 msgid "Your wallet needs {shortfall} {currency} more for the next {plan_name} renewal due on {renewal_date}. Add funds to avoid an access gap."
 msgstr ""
 
 #. translators: Preserve the named {plan_name} notification placeholder.
-#: inc/class-membership-wallet-v1.php:370
+#: inc/class-membership-wallet-v1.php:387
 msgid "Wallet funds needed for {plan_name}"
 msgstr ""
 
 #. translators: Preserve all named notification placeholders in braces.
-#: inc/class-membership-wallet-v1.php:372
+#: inc/class-membership-wallet-v1.php:389
 msgid "Your {plan_name} membership is due for wallet renewal on {renewal_date}. The renewal costs {amount} {currency}; your current balance is {balance} {currency}. Please add at least {shortfall} {currency}: {funding_url}. Manage or stop future wallet funding: {account_url}. A reminder does not reserve funds or extend access."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:408
-#: inc/class-membership-wallet-v1.php:409
-#: inc/class-membership-wallet-v1.php:414
+#: inc/class-membership-wallet-v1.php:425
+#: inc/class-membership-wallet-v1.php:426
+#: inc/class-membership-wallet-v1.php:431
 #: inc/class-wallet-membership-ui.php:14
 #: inc/class-wallet-membership-ui.php:44
 #: inc/class-wallet-membership-ui.php:87
 msgid "Wallet membership funding"
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:414
+#: inc/class-membership-wallet-v1.php:431
 msgid "Funding consent and reminder receipts"
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:414
+#: inc/class-membership-wallet-v1.php:431
 msgid "Retained paid terms"
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:419
+#: inc/class-membership-wallet-v1.php:431
+msgid "Structured renewal receipts"
+msgstr ""
+
+#: inc/class-membership-wallet-v1.php:436
 msgid "Wallet records need administrator review. Automatic funding is blocked; retained paid records were not erased."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:419
+#: inc/class-membership-wallet-v1.php:436
 msgid "Future wallet funding and reminders were stopped. Minimal consent, payment and paid-access records are retained for financial review; existing paid access is unchanged."
 msgstr ""
 
@@ -4247,174 +4415,182 @@ msgstr ""
 msgid "Reconciliation evidence is unavailable. Use a native administrator account with permission to inspect this site member. No financial or access record was changed."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Evidence could not be read"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Records changed during this comparison"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Too many ledger candidates for a complete comparison"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Retained record verification needs review"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Conflicting evidence needs review"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Native debit and signed paid term agree"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Signed paid term has no matching native debit in this read"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Ledger candidate has no verified paid term in this read"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "Held attempt has no matching native debit in this read"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:66
+#: inc/class-reconciliation-evidence-v1.php:68
 msgid "No retained match found for this reference"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:70
-#: inc/class-wallet-renewal-health.php:184
+#: inc/class-reconciliation-evidence-v1.php:72
+#: inc/class-wallet-renewal-health.php:185
 msgid "Reconciliation evidence"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:70
+#: inc/class-reconciliation-evidence-v1.php:72
 msgid "Compare retained wallet-renewal records before considering a correction. This read-only view does not take payment, retry an attempt, restore a term, refund funds, clear a hold or change access."
 msgstr ""
 
 #. translators: %s: local evidence-reading date and time.
-#: inc/class-reconciliation-evidence-v1.php:72
+#: inc/class-reconciliation-evidence-v1.php:74
 #, php-format
 msgid "Evidence read at %s. This is not a correction approval or payment-worker receipt."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:73
+#: inc/class-reconciliation-evidence-v1.php:75
 msgid "Some retained consent or reference information could not be verified. Independently signed paid records may still be inspected; no record was repaired or removed."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:74
-msgid "Renewal reference"
-msgstr ""
-
-#: inc/class-reconciliation-evidence-v1.php:74
+#: inc/class-reconciliation-evidence-v1.php:76
 msgid "Read evidence"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:76
+#: inc/class-reconciliation-evidence-v1.php:78
 msgid "Missing evidence is not proof that no payment occurred. A text reference is a lookup candidate, not an immutable financial binding. Keep held attempts paused while investigating."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:78
+#: inc/class-reconciliation-evidence-v1.php:80
 msgid "Retained intent"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:78
+#: inc/class-reconciliation-evidence-v1.php:80
 msgid "Reference matches the captured consent and due cycle."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:78
+#: inc/class-reconciliation-evidence-v1.php:80
 msgid "Reference does not match the captured consent and due cycle."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:78
+#: inc/class-reconciliation-evidence-v1.php:80
 msgid "The original payment-source integration is unavailable."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:78
+#: inc/class-reconciliation-evidence-v1.php:80
 msgid "Original native payment source verified for this read."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:78
+#: inc/class-reconciliation-evidence-v1.php:80
 msgid "Original native payment source needs review."
 msgstr ""
 
 #. translators: %d: native transaction identifier.
-#: inc/class-reconciliation-evidence-v1.php:82
+#: inc/class-reconciliation-evidence-v1.php:84
 msgid "Native ledger candidate"
 msgstr ""
 
 #. translators: %d: native transaction identifier.
-#: inc/class-reconciliation-evidence-v1.php:82
+#: inc/class-reconciliation-evidence-v1.php:84
 #, php-format
 msgid "Transaction #%d"
 msgstr ""
 
 #. translators: %d: native transaction identifier.
-#: inc/class-reconciliation-evidence-v1.php:82
+#: inc/class-reconciliation-evidence-v1.php:84
 msgid "The recorded amount is not a supported native debit."
 msgstr ""
 
 #. translators: %d: native transaction identifier.
-#: inc/class-reconciliation-evidence-v1.php:82
+#: inc/class-reconciliation-evidence-v1.php:84
 msgid "Reference appears in the ledger text."
 msgstr ""
 
 #. translators: %d: native transaction identifier.
-#: inc/class-reconciliation-evidence-v1.php:82
+#: inc/class-reconciliation-evidence-v1.php:84
 msgid "Reference is absent from the ledger text; the signed record identifies this transaction."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:85
+#: inc/class-reconciliation-evidence-v1.php:87
 msgid "Signed paid term"
 msgstr ""
 
+#: inc/class-reconciliation-evidence-v1.php:88
+msgid "Structured native renewal receipt verified."
+msgstr ""
+
+#: inc/class-reconciliation-evidence-v1.php:88
+msgid "The structured receipt needs review; existing paid-source validation remains separate."
+msgstr ""
+
+#: inc/class-reconciliation-evidence-v1.php:88
+msgid "Legacy paid record: no structured renewal receipt was captured."
+msgstr ""
+
 #. translators: %1$s: retained term start; %2$s: retained term end.
-#: inc/class-reconciliation-evidence-v1.php:87
+#: inc/class-reconciliation-evidence-v1.php:90
 #, php-format
 msgid "Original term: %1$s to %2$s."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:89
+#: inc/class-reconciliation-evidence-v1.php:92
 msgid "An agreeing pair does not clear an existing hold or authorize another charge. Native access rules and independent purchases still decide viewing. Financial corrections are not implemented on this screen."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:91
+#: inc/class-reconciliation-evidence-v1.php:94
 msgid "Retained renewal references"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:92
+#: inc/class-reconciliation-evidence-v1.php:95
 msgid "No retained referenced attempt or paid term is listed in this window. Use a known native renewal reference for a separate lookup."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:93
+#: inc/class-reconciliation-evidence-v1.php:96
 msgid "Unverified retained record"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:95
+#: inc/class-reconciliation-evidence-v1.php:98
 msgid "Next references"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:95
+#: inc/class-reconciliation-evidence-v1.php:98
 msgid "Previous references"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:96
+#: inc/class-reconciliation-evidence-v1.php:99
 msgid "Comparison scope and correction policy"
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:96
+#: inc/class-reconciliation-evidence-v1.php:99
 msgid "This view compares at most ten native renewal ledger candidates for one reference. It rereads the financial metadata and ledger to detect changes, but is not an atomic financial snapshot. Unavailable, changing or incomplete reads cannot authorize a repair."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:96
+#: inc/class-reconciliation-evidence-v1.php:99
 msgid "Token packages fund a shared wallet balance. A package receipt cannot establish which purchase funded this renewal. Use the separate renewal-health order context and native transactions; no external gateway or package credit is reconciled here."
 msgstr ""
 
-#: inc/class-reconciliation-evidence-v1.php:96
+#: inc/class-reconciliation-evidence-v1.php:99
 msgid "Keep originals and financial evidence. Reviewed source-specific corrections need separate policy, durable identity, current evidence, native permissions and explicit confirmation. Do not delete intent, force an unpaid order to completed, reset a receipt or retry an uncertain payment."
 msgstr ""
 
@@ -5640,7 +5816,7 @@ msgid "Awaiting wallet funds"
 msgstr ""
 
 #: inc/class-wallet-membership-ui.php:59
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Future funding stopped"
 msgstr ""
 
@@ -5875,35 +6051,35 @@ msgid "Site plan settings"
 msgstr ""
 
 #: inc/class-wallet-membership-ui.php:123
-#: inc/class-wallet-renewal-health.php:199
+#: inc/class-wallet-renewal-health.php:202
 msgid "Wallet and token packages"
 msgstr ""
 
 #: inc/class-wallet-membership-ui.php:123
-#: inc/class-wallet-renewal-health.php:199
+#: inc/class-wallet-renewal-health.php:202
 msgid "Native transactions"
 msgstr ""
 
 #: inc/class-wallet-renewal-health.php:28
-#: inc/class-wallet-renewal-health.php:41
-#: inc/class-wallet-renewal-health.php:114
-#: inc/class-wallet-renewal-health.php:179
-#: inc/class-wallet-renewal-health.php:184
+#: inc/class-wallet-renewal-health.php:42
+#: inc/class-wallet-renewal-health.php:115
+#: inc/class-wallet-renewal-health.php:180
+#: inc/class-wallet-renewal-health.php:185
 msgid "Renewal health"
 msgstr ""
 
 #: inc/class-wallet-renewal-health.php:32
-#: inc/class-wallet-renewal-health.php:172
+#: inc/class-wallet-renewal-health.php:173
 msgid "Use a native administrator session to inspect renewal health."
 msgstr ""
 
 #: inc/class-wallet-renewal-health.php:35
-#: inc/class-wallet-renewal-health.php:175
+#: inc/class-wallet-renewal-health.php:176
 msgid "Choose a valid site account."
 msgstr ""
 
 #: inc/class-wallet-renewal-health.php:36
-#: inc/class-wallet-renewal-health.php:176
+#: inc/class-wallet-renewal-health.php:177
 msgid "This account cannot be inspected in the current site session."
 msgstr ""
 
@@ -5911,311 +6087,315 @@ msgstr ""
 msgid "Choose a valid reconciliation reference and view."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:50
+#: inc/class-wallet-renewal-health.php:51
 msgid "This renewal report is unavailable. Sign in to your own account or ask an authorized administrator to inspect it. Existing paid access is unchanged."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Payment held for review"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Wallet funding service paused"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Offer or payment source needs review"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Wallet or hosting requirements need review"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Retained history needs review"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Wallet needs more funds"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Funding is due"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:109
+#: inc/class-wallet-renewal-health.php:110
 msgid "Upcoming wallet funding"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:114
+#: inc/class-wallet-renewal-health.php:115
 msgid "A read-only view of wallet funding and recent token orders. Opening or refreshing this report does not take payment, process packages, retry held attempts or change access."
 msgstr ""
 
 #. translators: %s: local date and time when the report was read.
-#: inc/class-wallet-renewal-health.php:116
+#: inc/class-wallet-renewal-health.php:117
 #, php-format
 msgid "Read now: %s. This is not a payment-worker receipt."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:117
+#: inc/class-wallet-renewal-health.php:118
 msgid "The wallet funding service is paused. Previously paid terms and separate purchases keep their native access rules."
 msgstr ""
 
 #. translators: %s: a scheduled background-check time in the past, without a completion receipt.
-#: inc/class-wallet-renewal-health.php:119
+#: inc/class-wallet-renewal-health.php:120
 #, php-format
 msgid "A background check was scheduled for %s; completion is not confirmed here."
 msgstr ""
 
 #. translators: %s: local date of the next scheduled background check, not a completion receipt.
-#: inc/class-wallet-renewal-health.php:120
+#: inc/class-wallet-renewal-health.php:121
 #, php-format
 msgid "Next scheduled background check: %s. Actual execution depends on the site scheduler."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:122
+#: inc/class-wallet-renewal-health.php:123
 msgid "No background check is currently scheduled. Ask an administrator to review scheduling; this report has not created a job."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:123
+#: inc/class-wallet-renewal-health.php:124
 msgid "No wallet continuation agreements are recorded for this account on this site."
 msgstr ""
 
 #. translators: %s: next eligible funding date and time.
-#: inc/class-wallet-renewal-health.php:128
+#: inc/class-wallet-renewal-health.php:129
 #, php-format
 msgid "Eligible funding date: %s"
 msgstr ""
 
 #. translators: %s: end date of a currently verified paid source.
-#: inc/class-wallet-renewal-health.php:129
+#: inc/class-wallet-renewal-health.php:130
 #, php-format
 msgid "A current paid source ends: %s"
 msgstr ""
 
 #. translators: %s: end date of a currently verified paid source.
-#: inc/class-wallet-renewal-health.php:130
+#: inc/class-wallet-renewal-health.php:131
 msgid "A later independent paid term defers eligibility. This report has not changed the saved funding date."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:132
+#: inc/class-wallet-renewal-health.php:133
 msgid "Do not retry or buy another package to resolve this attempt. An administrator should compare the native transaction and paid-term records first. No automatic retry is made."
 msgstr ""
 
 #. translators: %s: non-secret held payment reference.
-#: inc/class-wallet-renewal-health.php:133
+#: inc/class-wallet-renewal-health.php:134
 #, php-format
 msgid "Review reference: %s"
 msgstr ""
 
 #. translators: %1$s: shortfall in wallet units; %2$s: wallet unit label.
-#: inc/class-wallet-renewal-health.php:134
+#: inc/class-wallet-renewal-health.php:135
 #, php-format
 msgid "At this reading, add at least %1$s %2$s for this offer. Funds are not reserved and access is not extended by this report."
 msgstr ""
 
 #. translators: %1$s: shortfall in wallet units; %2$s: wallet unit label.
-#: inc/class-wallet-renewal-health.php:135
+#: inc/class-wallet-renewal-health.php:136
 msgid "The balance currently covers this offer. The normal funding worker still checks the current consent, offer and payment source before any charge."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:136
+#: inc/class-wallet-renewal-health.php:137
 msgid "Ask an administrator to review the linked settings or records. Previously paid terms and independent purchases keep their native access checks."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:137
+#: inc/class-wallet-renewal-health.php:138
 msgid "Reminder email not requested."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:137
+#: inc/class-wallet-renewal-health.php:138
 msgid "Reminder email is paused by the current service settings."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:137
+#: inc/class-wallet-renewal-health.php:138
 msgid "Reminder email requested; no current-cycle handoff is recorded."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:137
+#: inc/class-wallet-renewal-health.php:138
 msgid "Email handoff outcome is uncertain; it is not automatically resent."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:137
+#: inc/class-wallet-renewal-health.php:138
 msgid "WordPress accepted the reminder email; delivery is not confirmed."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:137
+#: inc/class-wallet-renewal-health.php:138
 msgid "The last reminder handoff failed; normal bounded retry rules still apply."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:138
+#: inc/class-wallet-renewal-health.php:139
 msgid "Reminder status"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:140
+#: inc/class-wallet-renewal-health.php:141
 msgid "Recent token purchases"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:142
+#: inc/class-wallet-renewal-health.php:143
 msgid "Token-order status is unavailable. Review native WooCommerce orders; do not assume that missing information means payment failed."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:143
+#: inc/class-wallet-renewal-health.php:144
 msgid "WooCommerce is inactive. Existing paid terms stay separate; ask an administrator about the configured funding route."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:145
+#: inc/class-wallet-renewal-health.php:146
 msgid "Payment pending"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:145
+#: inc/class-wallet-renewal-health.php:146
 msgid "Payment on hold"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:145
+#: inc/class-wallet-renewal-health.php:146
 msgid "Order processing"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:145
+#: inc/class-wallet-renewal-health.php:146
 msgid "Order completed"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:146
+#: inc/class-wallet-renewal-health.php:147
 msgid "Package credit needs administrator review. Do not repurchase or retry to resolve an uncertain credit."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:146
+#: inc/class-wallet-renewal-health.php:147
 msgid "Package receipt reports a provider or credit issue. Ask an administrator to review it."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:146
+#: inc/class-wallet-renewal-health.php:147
 msgid "The receipt names another wallet. No credit to the native renewal wallet is assumed."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:146
+#: inc/class-wallet-renewal-health.php:147
 msgid "Native package credit is not recorded here. A pending, on-hold or processing order does not supply renewal funds; a completed order may still await normal native package processing."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:146
+#: inc/class-wallet-renewal-health.php:147
 msgid "The package receipt records a credit. It does not confirm that a membership renewed or that the current balance covers it."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:147
+#: inc/class-wallet-renewal-health.php:148
 msgid "No token packages were identified in the recent order window."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:148
+#: inc/class-wallet-renewal-health.php:149
 msgid "Credit held for review"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:148
+#: inc/class-wallet-renewal-health.php:149
 msgid "Credit issue reported"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:148
+#: inc/class-wallet-renewal-health.php:149
 msgid "Another wallet"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:148
+#: inc/class-wallet-renewal-health.php:149
 msgid "Credit not recorded"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:148
+#: inc/class-wallet-renewal-health.php:149
 msgid "Credit recorded"
 msgstr ""
 
 #. translators: %1$d: native WooCommerce order ID; %2$s: native order status.
-#: inc/class-wallet-renewal-health.php:151
+#: inc/class-wallet-renewal-health.php:152
 #, php-format
 msgid "Order #%1$d — %2$s"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:152
+#: inc/class-wallet-renewal-health.php:153
 msgid "View native order"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:154
+#: inc/class-wallet-renewal-health.php:155
 msgid "Scope of the order check"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:154
+#: inc/class-wallet-renewal-health.php:155
 msgid "Checks at most the latest 20 pending, on-hold, processing or completed orders and the first 100 lines of each. Recognition uses current package settings or an existing package receipt; older, removed or changed products may need native order review."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:155
+#: inc/class-wallet-renewal-health.php:156
 msgid "The recent-order window is incomplete. Open native order history to inspect older orders or additional lines."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:159
+#: inc/class-wallet-renewal-health.php:160
 msgid "Open native wallet"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:159
+#: inc/class-wallet-renewal-health.php:160
 msgid "Membership controls"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:161
+#: inc/class-wallet-renewal-health.php:162
 msgid "A wallet or membership management page has not been linked. Use the site account navigation or ask an administrator to configure the missing link."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:163
+#: inc/class-wallet-renewal-health.php:164
 msgid "Timing, held payments and integrations"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:163
+#: inc/class-wallet-renewal-health.php:164
 msgid "Pending token purchases are not available wallet funds. A completed-order receipt, current wallet balance and a funded membership term are separate records. The report does not reconcile them or certify an external gateway."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:163
+#: inc/class-wallet-renewal-health.php:164
 msgid "Payment workers depend on the site scheduler. A scheduled check is not a completed check or a guarantee of timing. Keep original financial and access records when investigating; do not delete consent or retry an uncertain attempt."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:166
+#: inc/class-wallet-renewal-health.php:167
 msgid "Sign in to see your own renewal health and token orders."
 msgstr ""
 
 #. translators: %1$s: selected site account display name; %2$d: native user identifier.
-#: inc/class-wallet-renewal-health.php:181
+#: inc/class-wallet-renewal-health.php:182
 #, php-format
 msgid "Account: %1$s (#%2$d)"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:183
+#: inc/class-wallet-renewal-health.php:184
 msgid "Financial status views"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:191
+#: inc/class-wallet-renewal-health.php:185
+msgid "Review timeline"
+msgstr ""
+
+#: inc/class-wallet-renewal-health.php:194
 msgid "Inspect another site account"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:191
+#: inc/class-wallet-renewal-health.php:194
 msgid "Search by name or login"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:191
+#: inc/class-wallet-renewal-health.php:194
 msgid "Find account"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:198
+#: inc/class-wallet-renewal-health.php:201
 msgid "Next accounts"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:198
+#: inc/class-wallet-renewal-health.php:201
 msgid "Previous accounts"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:199
+#: inc/class-wallet-renewal-health.php:202
 msgid "Without a search, this list contains accounts with wallet funding records on this site. Search includes other current site members you may edit. Results are bounded and retain native permissions."
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:199
+#: inc/class-wallet-renewal-health.php:202
 msgid "Related native tools"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:199
+#: inc/class-wallet-renewal-health.php:202
 msgid "Wallet renewal settings"
 msgstr ""
 
-#: inc/class-wallet-renewal-health.php:199
+#: inc/class-wallet-renewal-health.php:202
 msgid "This screen reports native MicroPayments wallet continuation and WooCommerce package receipts. It does not run payments or repair records. Use native order, transaction and membership history to investigate a held payment; source-specific reconciliation remains a separate reviewed workflow."
 msgstr ""
 
@@ -6285,7 +6465,7 @@ msgid "Manage Assets"
 msgstr ""
 
 #: inc/options.php:308
-#: paid-membership.php:293
+#: paid-membership.php:294
 msgid "Creator Stats"
 msgstr ""
 
@@ -6397,9 +6577,9 @@ msgid "Update Pages"
 msgstr ""
 
 #: inc/options.php:1985
-#: paid-membership.php:1782
-#: paid-membership.php:1796
-#: paid-membership.php:1806
+#: paid-membership.php:1783
+#: paid-membership.php:1797
+#: paid-membership.php:1807
 msgid "Downloads"
 msgstr ""
 
@@ -6542,9 +6722,9 @@ msgstr ""
 #: inc/shortcodes.php:5273
 #: inc/shortcodes.php:5389
 #: inc/shortcodes.php:5512
-#: paid-membership.php:2427
-#: paid-membership.php:2584
-#: paid-membership.php:2650
+#: paid-membership.php:2428
+#: paid-membership.php:2585
+#: paid-membership.php:2651
 msgid "Register"
 msgstr ""
 
@@ -6558,13 +6738,13 @@ msgstr ""
 
 #: inc/shortcodes.php:444
 #: inc/shortcodes.php:598
-#: paid-membership.php:1108
+#: paid-membership.php:1109
 msgid "Downloads are disabled from plugin settings!"
 msgstr ""
 
 #: inc/shortcodes.php:448
 #: inc/shortcodes.php:602
-#: paid-membership.php:1276
+#: paid-membership.php:1277
 msgid "You do not have permissions to share downloads!"
 msgstr ""
 
@@ -6735,7 +6915,7 @@ msgstr ""
 #: inc/shortcodes.php:1648
 #: inc/shortcodes.php:1869
 #: inc/shortcodes.php:1880
-#: paid-membership.php:2387
+#: paid-membership.php:2388
 msgid "tier"
 msgstr ""
 
@@ -6860,7 +7040,7 @@ msgid "Premium content can be accessed by subscription."
 msgstr ""
 
 #: inc/shortcodes.php:1891
-#: paid-membership.php:2247
+#: paid-membership.php:2248
 msgid "Subscribe"
 msgstr ""
 
@@ -6883,16 +7063,16 @@ msgid "Price"
 msgstr ""
 
 #: inc/shortcodes.php:2006
-#: paid-membership.php:2427
-#: paid-membership.php:2459
-#: paid-membership.php:2484
-#: paid-membership.php:2509
-#: paid-membership.php:2517
-#: paid-membership.php:2530
-#: paid-membership.php:2533
-#: paid-membership.php:2535
-#: paid-membership.php:2551
-#: paid-membership.php:2567
+#: paid-membership.php:2428
+#: paid-membership.php:2460
+#: paid-membership.php:2485
+#: paid-membership.php:2510
+#: paid-membership.php:2518
+#: paid-membership.php:2531
+#: paid-membership.php:2534
+#: paid-membership.php:2536
+#: paid-membership.php:2552
+#: paid-membership.php:2568
 msgid "Duration"
 msgstr ""
 
@@ -6901,7 +7081,7 @@ msgstr ""
 #: inc/shortcodes.php:4906
 #: inc/shortcodes.php:4946
 #: inc/shortcodes.php:5073
-#: paid-membership.php:2331
+#: paid-membership.php:2332
 msgid "My Assets"
 msgstr ""
 
@@ -7115,7 +7295,7 @@ msgid "Set 720 for 30 days, 336 for 2 weeks, 168 for 1 week, 24 for 1 day, 0 for
 msgstr ""
 
 #: inc/shortcodes.php:3257
-#: paid-membership.php:2282
+#: paid-membership.php:2283
 msgid "Coauthors"
 msgstr ""
 
@@ -7267,18 +7447,18 @@ msgstr ""
 
 #: inc/shortcodes.php:3841
 #: inc/shortcodes.php:5080
-#: paid-membership.php:205
+#: paid-membership.php:206
 msgid "Share available content to activity feed"
 msgstr ""
 
 #: inc/shortcodes.php:3841
 #: inc/shortcodes.php:5080
-#: paid-membership.php:205
+#: paid-membership.php:206
 msgid "Share Content"
 msgstr ""
 
 #: inc/shortcodes.php:3845
-#: paid-membership.php:201
+#: paid-membership.php:202
 msgid "Upload New Content"
 msgstr ""
 
@@ -7419,8 +7599,8 @@ msgid "Login to manage wallet!"
 msgstr ""
 
 #: inc/shortcodes.php:5392
-#: paid-membership.php:3040
-#: paid-membership.php:3070
+#: paid-membership.php:3041
+#: paid-membership.php:3071
 msgid "This wallet requires administrator review before a payment can be made."
 msgstr ""
 
@@ -7444,515 +7624,515 @@ msgstr ""
 msgid "TeraWallet: Transactions"
 msgstr ""
 
-#: paid-membership.php:335
+#: paid-membership.php:336
 msgid "Author Content"
 msgstr ""
 
-#: paid-membership.php:339
+#: paid-membership.php:340
 msgid "Subscribe to Author"
 msgstr ""
 
-#: paid-membership.php:579
+#: paid-membership.php:580
 msgid "Made a Donation"
 msgstr ""
 
-#: paid-membership.php:585
+#: paid-membership.php:586
 msgid "Added a product"
 msgstr ""
 
-#: paid-membership.php:591
+#: paid-membership.php:592
 msgid "Added content"
 msgstr ""
 
-#: paid-membership.php:597
+#: paid-membership.php:598
 msgid "Subscribed to author "
 msgstr ""
 
-#: paid-membership.php:701
-#: paid-membership.php:1735
+#: paid-membership.php:702
+#: paid-membership.php:1736
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:705
+#: paid-membership.php:706
 #: interface/editor-search.js:22
 msgid "Category ID"
 msgstr ""
 
-#: paid-membership.php:711
+#: paid-membership.php:712
 msgid "Date"
 msgstr ""
 
-#: paid-membership.php:712
-#: paid-membership.php:945
-#: paid-membership.php:1007
+#: paid-membership.php:713
+#: paid-membership.php:946
+#: paid-membership.php:1008
 msgid "Views"
 msgstr ""
 
-#: paid-membership.php:713
+#: paid-membership.php:714
 msgid "Recently Watched"
 msgstr ""
 
-#: paid-membership.php:716
+#: paid-membership.php:717
 msgid "Downloads per Page"
 msgstr ""
 
-#: paid-membership.php:720
+#: paid-membership.php:721
 msgid "Downloads per Row"
 msgstr ""
 
-#: paid-membership.php:724
+#: paid-membership.php:725
 msgid "Category Selector"
 msgstr ""
 
-#: paid-membership.php:730
+#: paid-membership.php:731
 msgid "Tags Selector"
 msgstr ""
 
-#: paid-membership.php:736
+#: paid-membership.php:737
 msgid "Name Selector"
 msgstr ""
 
-#: paid-membership.php:742
+#: paid-membership.php:743
 msgid "Order Selector"
 msgstr ""
 
-#: paid-membership.php:748
+#: paid-membership.php:749
 msgid "Page Selector"
 msgstr ""
 
-#: paid-membership.php:754
+#: paid-membership.php:755
 msgid "Include CSS"
 msgstr ""
 
-#: paid-membership.php:936
+#: paid-membership.php:937
 msgid "Loading category..."
 msgstr ""
 
-#: paid-membership.php:941
+#: paid-membership.php:942
 msgid "Ordering downloads..."
 msgstr ""
 
-#: paid-membership.php:944
+#: paid-membership.php:945
 msgid "Date Added"
 msgstr ""
 
-#: paid-membership.php:946
+#: paid-membership.php:947
 msgid "Viewed Recently"
 msgstr ""
 
-#: paid-membership.php:976
+#: paid-membership.php:977
 msgid "Searching downloads..."
 msgstr ""
 
-#: paid-membership.php:982
+#: paid-membership.php:983
 msgid "Reloading downloads..."
 msgstr ""
 
-#: paid-membership.php:983
+#: paid-membership.php:984
 msgid "Reload"
 msgstr ""
 
-#: paid-membership.php:1007
+#: paid-membership.php:1008
 msgid "Age"
 msgstr ""
 
-#: paid-membership.php:1008
+#: paid-membership.php:1009
 msgid "views"
 msgstr ""
 
-#: paid-membership.php:1033
+#: paid-membership.php:1034
 msgid "EDIT"
 msgstr ""
 
-#: paid-membership.php:1063
+#: paid-membership.php:1064
 msgid "No downloads."
 msgstr ""
 
-#: paid-membership.php:1071
+#: paid-membership.php:1072
 msgid "Loading previous page..."
 msgstr ""
 
-#: paid-membership.php:1078
+#: paid-membership.php:1079
 msgid "Loading next page..."
 msgstr ""
 
-#: paid-membership.php:1206
+#: paid-membership.php:1207
 msgid "The upload could not be written to the configured directory."
 msgstr ""
 
-#: paid-membership.php:1219
+#: paid-membership.php:1220
 msgid "No files were received."
 msgstr ""
 
-#: paid-membership.php:1239
+#: paid-membership.php:1240
 msgid "The uploaded file could not be saved."
 msgstr ""
 
-#: paid-membership.php:1387
+#: paid-membership.php:1388
 msgid "Download was submitted and is pending approval."
 msgstr ""
 
-#: paid-membership.php:1389
+#: paid-membership.php:1390
 msgid "Download was published"
 msgstr ""
 
-#: paid-membership.php:1727
 #: paid-membership.php:1728
+#: paid-membership.php:1729
 msgid "Channel"
 msgstr ""
 
-#: paid-membership.php:1731
+#: paid-membership.php:1732
 msgid "Paid Channel Item"
 msgstr ""
 
-#: paid-membership.php:1731
+#: paid-membership.php:1732
 msgid "This video is only accessible after paying for channel"
 msgstr ""
 
-#: paid-membership.php:1745
+#: paid-membership.php:1746
 msgid "Download Views"
 msgstr ""
 
-#: paid-membership.php:1751
+#: paid-membership.php:1752
 msgid "My Review"
 msgstr ""
 
-#: paid-membership.php:1753
+#: paid-membership.php:1754
 msgid "Warning: shortcodes missing. Plugin"
 msgstr ""
 
-#: paid-membership.php:1753
+#: paid-membership.php:1754
 msgid "Rate Star Review"
 msgstr ""
 
-#: paid-membership.php:1753
+#: paid-membership.php:1754
 msgid "should be installed and enabled or feature disabled."
 msgstr ""
 
-#: paid-membership.php:1757
+#: paid-membership.php:1758
 msgid "Reviews"
 msgstr ""
 
-#: paid-membership.php:1780
+#: paid-membership.php:1781
 msgctxt "Post Type General Name"
 msgid "Downloads"
 msgstr ""
 
-#: paid-membership.php:1781
+#: paid-membership.php:1782
 msgctxt "Post Type Singular Name"
 msgid "Download"
 msgstr ""
 
-#: paid-membership.php:1783
+#: paid-membership.php:1784
 msgid "Parent Download:"
 msgstr ""
 
-#: paid-membership.php:1784
+#: paid-membership.php:1785
 msgid "All Downloads"
 msgstr ""
 
-#: paid-membership.php:1785
+#: paid-membership.php:1786
 msgid "View Download"
 msgstr ""
 
-#: paid-membership.php:1786
+#: paid-membership.php:1787
 msgid "Add New Download"
 msgstr ""
 
-#: paid-membership.php:1787
+#: paid-membership.php:1788
 msgid "New Download"
 msgstr ""
 
-#: paid-membership.php:1788
+#: paid-membership.php:1789
 msgid "Edit Download"
 msgstr ""
 
-#: paid-membership.php:1789
+#: paid-membership.php:1790
 msgid "Update Download"
 msgstr ""
 
-#: paid-membership.php:1790
+#: paid-membership.php:1791
 msgid "Search Downloads"
 msgstr ""
 
-#: paid-membership.php:1791
+#: paid-membership.php:1792
 msgid "No Downloads found"
 msgstr ""
 
-#: paid-membership.php:1792
+#: paid-membership.php:1793
 msgid "No Downloads found in Trash"
 msgstr ""
 
-#: paid-membership.php:1795
+#: paid-membership.php:1796
 msgid "New download published"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL.
-#: paid-membership.php:1798
+#: paid-membership.php:1799
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL, 3: Site name.
-#: paid-membership.php:1800
+#: paid-membership.php:1801
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>, on the site %3$s"
 msgstr ""
 
-#: paid-membership.php:1805
+#: paid-membership.php:1806
 msgid "download"
 msgstr ""
 
-#: paid-membership.php:1841
+#: paid-membership.php:1842
 msgctxt "taxonomy general name"
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1842
+#: paid-membership.php:1843
 msgctxt "taxonomy singular name"
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:1843
+#: paid-membership.php:1844
 msgid "Search Collections"
 msgstr ""
 
-#: paid-membership.php:1844
+#: paid-membership.php:1845
 msgid "All Collections"
 msgstr ""
 
-#: paid-membership.php:1845
+#: paid-membership.php:1846
 msgid "Parent Collection"
 msgstr ""
 
-#: paid-membership.php:1846
+#: paid-membership.php:1847
 msgid "Parent Collection:"
 msgstr ""
 
-#: paid-membership.php:1847
+#: paid-membership.php:1848
 msgid "Edit Collection"
 msgstr ""
 
-#: paid-membership.php:1848
+#: paid-membership.php:1849
 msgid "Update Collection"
 msgstr ""
 
-#: paid-membership.php:1849
+#: paid-membership.php:1850
 msgid "Add New Collection"
 msgstr ""
 
-#: paid-membership.php:1850
+#: paid-membership.php:1851
 msgid "New Collection Name"
 msgstr ""
 
-#: paid-membership.php:1983
+#: paid-membership.php:1984
 msgid "One time"
 msgstr ""
 
-#: paid-membership.php:1986
+#: paid-membership.php:1987
 msgid "Weekly"
 msgstr ""
 
-#: paid-membership.php:1989
+#: paid-membership.php:1990
 msgid "Biweekly"
 msgstr ""
 
-#: paid-membership.php:1992
+#: paid-membership.php:1993
 msgid "Monthly"
 msgstr ""
 
-#: paid-membership.php:1995
+#: paid-membership.php:1996
 msgid "Yearly"
 msgstr ""
 
-#: paid-membership.php:2006
+#: paid-membership.php:2007
 msgid "1 Week"
 msgstr ""
 
-#: paid-membership.php:2009
+#: paid-membership.php:2010
 msgid "2 Weeks"
 msgstr ""
 
-#: paid-membership.php:2012
+#: paid-membership.php:2013
 msgid "1 Month"
 msgstr ""
 
-#: paid-membership.php:2015
+#: paid-membership.php:2016
 msgid "1 Year"
 msgstr ""
 
-#: paid-membership.php:2025
+#: paid-membership.php:2026
 msgid "lifetime"
 msgstr ""
 
-#: paid-membership.php:2027
+#: paid-membership.php:2028
 msgid "hours"
 msgstr ""
 
-#: paid-membership.php:2046
+#: paid-membership.php:2047
 msgid "As content owner, you can add unlimited comments."
 msgstr ""
 
-#: paid-membership.php:2063
+#: paid-membership.php:2064
 msgid "You can not add more comments. Comments limit:"
 msgstr ""
 
-#: paid-membership.php:2077
+#: paid-membership.php:2078
 msgid "Comments are shown."
 msgstr ""
 
-#: paid-membership.php:2082
+#: paid-membership.php:2083
 msgid "Comments are also hidden, with content."
 msgstr ""
 
-#: paid-membership.php:2259
+#: paid-membership.php:2260
 msgid "Author"
 msgstr ""
 
-#: paid-membership.php:2273
+#: paid-membership.php:2274
 msgid "You removed yourself from coauthors."
 msgstr ""
 
-#: paid-membership.php:2305
+#: paid-membership.php:2306
 msgid "Remove me as coauthor"
 msgstr ""
 
-#: paid-membership.php:2336
+#: paid-membership.php:2337
 msgid "You are the owner of this content."
 msgstr ""
 
-#: paid-membership.php:2364
+#: paid-membership.php:2365
 msgid "You have access to this content, by subscription."
 msgstr ""
 
-#: paid-membership.php:2385
+#: paid-membership.php:2386
 msgid "This content is available with author subscription."
 msgstr ""
 
-#: paid-membership.php:2393
+#: paid-membership.php:2394
 msgid "See Subscriptions"
 msgstr ""
 
-#: paid-membership.php:2427
-#: paid-membership.php:2459
-#: paid-membership.php:2530
-#: paid-membership.php:2533
-#: paid-membership.php:2535
-#: paid-membership.php:2551
-#: paid-membership.php:2567
+#: paid-membership.php:2428
+#: paid-membership.php:2460
+#: paid-membership.php:2531
+#: paid-membership.php:2534
+#: paid-membership.php:2536
+#: paid-membership.php:2552
+#: paid-membership.php:2568
 msgid "Access Price"
 msgstr ""
 
-#: paid-membership.php:2441
+#: paid-membership.php:2442
 msgid "Buyer features are not enabled for your role."
 msgstr ""
 
-#: paid-membership.php:2443
-#: paid-membership.php:2481
-#: paid-membership.php:2483
-#: paid-membership.php:2485
-#: paid-membership.php:2490
-#: paid-membership.php:2999
-#: paid-membership.php:3005
-#: paid-membership.php:3065
+#: paid-membership.php:2444
+#: paid-membership.php:2482
+#: paid-membership.php:2484
+#: paid-membership.php:2486
+#: paid-membership.php:2491
+#: paid-membership.php:3000
+#: paid-membership.php:3006
+#: paid-membership.php:3066
 msgid "Payment could not be confirmed. Contact the site administrator before trying again."
 msgstr ""
 
-#: paid-membership.php:2459
+#: paid-membership.php:2460
 msgid "You already purchased this content."
 msgstr ""
 
-#: paid-membership.php:2467
+#: paid-membership.php:2468
 msgid "Insufficient funds!"
 msgstr ""
 
-#: paid-membership.php:2519
+#: paid-membership.php:2520
 msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
 msgstr ""
 
-#: paid-membership.php:2530
+#: paid-membership.php:2531
 msgid "Accessing as content owner."
 msgstr ""
 
-#: paid-membership.php:2530
-#: paid-membership.php:2533
-#: paid-membership.php:2535
+#: paid-membership.php:2531
+#: paid-membership.php:2534
+#: paid-membership.php:2536
 msgid "Other users can see this content after purchasing access."
 msgstr ""
 
-#: paid-membership.php:2533
-#: paid-membership.php:2611
-#: paid-membership.php:2622
+#: paid-membership.php:2534
+#: paid-membership.php:2612
+#: paid-membership.php:2623
 msgid "Accessing as moderator."
 msgstr ""
 
-#: paid-membership.php:2535
-#: paid-membership.php:2613
-#: paid-membership.php:2624
+#: paid-membership.php:2536
+#: paid-membership.php:2614
+#: paid-membership.php:2625
 msgid "Accessing as coauthor."
 msgstr ""
 
-#: paid-membership.php:2551
+#: paid-membership.php:2552
 msgid "You purchased this content."
 msgstr ""
 
-#: paid-membership.php:2559
+#: paid-membership.php:2560
 msgid "Insufficient Funds"
 msgstr ""
 
-#: paid-membership.php:2561
+#: paid-membership.php:2562
 msgid "Purchase Access"
 msgstr ""
 
-#: paid-membership.php:2584
-#: paid-membership.php:2590
+#: paid-membership.php:2585
+#: paid-membership.php:2591
 msgid "View Product"
 msgstr ""
 
-#: paid-membership.php:2590
+#: paid-membership.php:2591
 msgid "Other users can see your content after purchasing access product."
 msgstr ""
 
-#: paid-membership.php:2598
+#: paid-membership.php:2599
 msgid "You purchased this content product."
 msgstr ""
 
-#: paid-membership.php:2602
+#: paid-membership.php:2603
 msgid "Buy Product"
 msgstr ""
 
-#: paid-membership.php:2611
-#: paid-membership.php:2613
+#: paid-membership.php:2612
+#: paid-membership.php:2614
 msgid "Other users can see this content with subscription."
 msgstr ""
 
-#: paid-membership.php:2622
-#: paid-membership.php:2624
+#: paid-membership.php:2623
+#: paid-membership.php:2625
 msgid "This content is free."
 msgstr ""
 
-#: paid-membership.php:2988
-#: paid-membership.php:2992
+#: paid-membership.php:2989
+#: paid-membership.php:2993
 msgid "Transfer to"
 msgstr ""
 
-#: paid-membership.php:2999
+#: paid-membership.php:3000
 msgid "Transferred to active balance."
 msgstr ""
 
-#: paid-membership.php:3005
+#: paid-membership.php:3006
 msgid "Transferred to secondary balance."
 msgstr ""
 
-#: paid-membership.php:3043
+#: paid-membership.php:3044
 msgid "Choose two different wallets for a transfer."
 msgstr ""
 
-#: paid-membership.php:3052
+#: paid-membership.php:3053
 msgid "The transfer balance could not be confirmed."
 msgstr ""
 
-#: paid-membership.php:3054
+#: paid-membership.php:3055
 msgid "Wallet balance transfer"
 msgstr ""
 

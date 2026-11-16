@@ -123,7 +123,7 @@ The included catalog and workspaces run on the WordPress site. Media storage and
 Use native editor blocks with presentation presets and category search. Choose a mixed-content library, creator feed or visual gallery while retaining your selected audience and category filters. Optional Site Manager tools read permitted publication guidance or prepare plain-text editorial suggestions for review. They cannot save, publish, approve or change access. Each plugin remains independently usable.
 
 
-Read-only renewal health is included in wallet controls and available with `[videowhisper_renewal_health]`. Fans inspect their own account; native administrators can inspect permitted site accounts under MicroPayments > Renewal health. The report reads at most the latest 20 relevant-status orders and first 100 lines per order, recognizes current token products or existing receipts, and links native records. Opening it never processes packages, retries held payments or changes access. Pending purchases are not available balance; a package credit is separate from a renewed membership. Native administrators can also compare retained renewal references, ledger candidates and independently signed paid terms in the Reconciliation evidence tab. Missing, conflicting, changing or unavailable evidence never authorizes a correction. This view does not clear holds, retry payments, refund funds or change access. External gateway certification and reviewed financial corrections remain separate. Never cache private membership/report pages.
+Fans can check renewal health, wallet shortfalls and pending token purchases without taking payment. Native administrators can compare renewal evidence and preview proposal-only reviews with original amounts and paid dates. New wallet renewals capture structured receipts; legacy records remain unchanged. Recording a proposal never executes a financial operation or changes access. See the renewal-review FAQ for permissions, storage and retention.
 
 == Installation ==
 
@@ -145,6 +145,10 @@ Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videow
 10. Sign in as a test buyer in a modern workspace and open Included with subscriptions. Check an allowed item, an expired subscription and an item declined by its media provider. Purchase history and completed orders remain separate. Verify the hosting/provider requirements below, native navigation without JavaScript and that private workspace responses are not cached publicly.
 
 == Frequently Asked Questions ==
+
+= How can administrators review renewal evidence? =
+
+Read-only renewal health is included in wallet controls and available with `[videowhisper_renewal_health]`. Fans inspect their own account; native administrators can inspect permitted site accounts under MicroPayments > Renewal health. The report reads at most the latest 20 relevant-status orders and first 100 lines per order, recognizes current token products or existing receipts, and links native records. Opening it never processes packages, retries held payments or changes access. Pending purchases are not available balance; a package credit is separate from a renewed membership. Native administrators can also compare retained renewal references, ledger candidates and independently signed paid terms in the Reconciliation evidence tab. Missing, conflicting, changing or unavailable evidence never authorizes a correction. This view does not clear holds, retry payments, refund funds or change access. Newly confirmed native wallet renewals capture an additive structured receipt with original cycle, consent, transaction, paid dates and seed order/item identity. Legacy records are retained without backfilling proof. Native administrators can preview and explicitly save investigation or possible-credit proposals in Review timeline; these are records only, with no financial execution. Previews expire after ten minutes and recheck evidence and history versions. Native privacy export excludes staff notes; erasure removes optional notes/staff identifiers while retaining minimal proposal facts. Case writing requires core WordPress MySQL/MariaDB, InnoDB and request-local caching. External gateway certification and executable financial corrections remain separate. Never cache private membership/report pages.
 
 = Can fans renew from the token wallet? =
 
@@ -414,8 +418,14 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 18. Optional wallet continuation: fans review the site's wallet units, price, term and first eligible payment before authorizing future funding. Fictional demo data.
 19. Read-only renewal health separates low funds, upcoming funding, held attempts and native token-order credit status. Fictional local qualification data; no live payment.
 20. Native administrator reconciliation compares a retained intent, native ledger candidate and signed paid term without changing payments or access. Fictional local qualification data.
+21. Proposal-only financial review shows the exact original transaction and paid period before an explicit native save. Recording a proposal performs no financial or access operation. Fictional local qualification data.
 
 == Changelog ==
+
+= 4.25.0 =
+* New native wallet renewals capture structured cycle/consent/transaction receipts atomically with the existing paid record; legacy access and original dates are retained.
+* Native administrators can preview and save proposal-only financial reviews, with exact amounts, original terms, fresh-evidence checks, session-bound expiry and idempotent history. No credit, refund, retry, access change or hold-clear is implemented.
+* Privacy export/erasure covers the new review records; bounded protected JSON storage preserves minimal evidence and removes optional notes/staff identifiers on erasure.
 
 = 4.24.0 =
 * Native administrators can compare retained wallet-renewal references, ledger candidates and signed paid terms in a read-only Reconciliation evidence tab.

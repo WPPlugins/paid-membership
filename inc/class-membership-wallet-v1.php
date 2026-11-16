@@ -86,7 +86,10 @@ final class Wallet_Memberships_V1 {
   $raw = $valid ? $state : self::paid_state( $uid ); $sources = array(); $invalid = array();
   foreach ( $raw['sources'] ?? array() as $event => $signed ) {
    $data = self::source_data( $signed, $uid );
-   if ( $data && $event === $data['event'] ) { $sources[] = $data; }
+   if ( $data && $event === $data['event'] ) {
+    $receipt = self::receipt_data( $signed['receipt_v1'] ?? null, $data );
+    $sources[] = $data + array( 'receipt' => $receipt, 'receipt_status' => ! array_key_exists( 'receipt_v1', $signed ) ? 'legacy' : ( $receipt ? 'verified' : 'invalid' ) );
+   }
    elseif ( Site_Memberships::uuid( $event ) ) { $invalid[] = $event; }
   }
   return array( 'envelope_verified' => $valid, 'intents' => $intents, 'sources' => $sources, 'invalid_sources' => $invalid, 'unreferenced_holds' => $unreferenced );
@@ -165,6 +168,17 @@ final class Wallet_Memberships_V1 {
   $d = is_array( $signed ) ? ( $signed['data'] ?? null ) : null;
   if ( ! is_array( $d ) || 13 !== count( $d ) || 1 !== ( $d['schema'] ?? null ) || get_current_blog_id() !== ( $d['site'] ?? null ) || $uid !== ( $d['user'] ?? null ) || ! Site_Memberships::uuid( $d['plan'] ?? null ) || ! Site_Memberships::uuid( $d['event'] ?? null ) || ! Site_Memberships::uuid( $d['consent'] ?? null ) || ! is_int( $d['price'] ?? null ) || $d['price'] < 1 || $d['price'] > 9999999999 || ! is_int( $d['days'] ?? null ) || $d['days'] < 1 || $d['days'] > 3650 || ! is_int( $d['starts'] ?? null ) || ! is_int( $d['ends'] ?? null ) || $d['ends'] !== $d['starts'] + $d['days'] * DAY_IN_SECONDS || ! is_int( $d['transaction'] ?? null ) || $d['transaction'] < 1 || ! is_string( $d['currency'] ?? null ) || strlen( $d['currency'] ) > 20 || ! is_string( $d['label'] ?? null ) || strlen( $d['label'] ) > 480 || ! is_string( $signed['signature'] ?? null ) || ! self::sign( $d ) || ! hash_equals( self::sign( $d ), $signed['signature'] ) ) { return false; }
   return $d;
+ }
+ /** Additive audit receipt. Access continues to validate the unchanged thirteen-field paid source. */
+ private static function receipt_signature( $data ) { $key = self::secret(); return $key ? hash_hmac( 'sha256', wp_json_encode( $data ), $key . ':wallet-structured-receipt-v1' ) : ''; }
+ private static function receipt_data( $signed, $source ) {
+  $d = is_array( $signed ) ? ( $signed['data'] ?? null ) : null;
+  if ( ! is_array( $d ) || 9 !== count( $d ) || 1 !== ( $d['schema'] ?? null ) || 'native_wallet_renewal' !== ( $d['adapter'] ?? null ) || ( $d['cycle'] ?? null ) !== $source['event'] || ( $d['paid'] ?? null ) !== $source || ! is_int( $d['due'] ?? null ) || $d['due'] < 1 || ! is_int( $d['intent_revision'] ?? null ) || $d['intent_revision'] < 1 || ! is_int( $d['consented'] ?? null ) || $d['consented'] < 1 || ! is_string( $d['policy'] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $d['policy'] ) || ! is_array( $d['seed'] ?? null ) || ! is_string( $signed['signature'] ?? null ) || ! self::receipt_signature( $d ) || ! hash_equals( self::receipt_signature( $d ), $signed['signature'] ) ) { return false; }
+  $seed = $d['seed'];
+  if ( ( $seed['ends'] ?? null ) !== $d['due'] ) { return false; }
+  if ( 'woo' === ( $seed['kind'] ?? null ) && 4 === count( $seed ) && is_int( $seed['order'] ?? null ) && $seed['order'] > 0 && is_int( $seed['item'] ?? null ) && $seed['item'] > 0 ) { return $d; }
+  if ( 'wallet' === ( $seed['kind'] ?? null ) && 3 === count( $seed ) && Site_Memberships::uuid( $seed['event'] ?? null ) ) { return $d; }
+  return false;
  }
  private static function verified_sources( $uid, $state, $current = true ) {
   if ( is_wp_error( $state ) ) { return array(); } $candidates = array(); $now = time();
@@ -340,7 +354,10 @@ final class Wallet_Memberships_V1 {
    if ( ! is_int( $transaction ) || $transaction < 1 ) { return self::error(); }
    $now = time(); $data = array( 'schema' => 1, 'site' => get_current_blog_id(), 'user' => $uid, 'plan' => $plan, 'event' => $event, 'consent' => $a['id'], 'price' => $a['price'], 'days' => $a['days'], 'starts' => $now, 'ends' => $now + $a['days'] * DAY_IN_SECONDS, 'transaction' => $transaction, 'currency' => $a['currency'], 'label' => $a['label'] );
    $signature = self::sign( $data ); if ( ! $signature ) { return self::error(); }
-   $next = $fresh; $next['sources'][ $event ] = array( 'data' => $data, 'signature' => $signature );
+   $receipt = array( 'schema' => 1, 'adapter' => 'native_wallet_renewal', 'cycle' => $event, 'due' => $a['due'], 'intent_revision' => $fresh['revision'], 'consented' => $a['consented'], 'policy' => $a['policy'], 'seed' => $a['seed'], 'paid' => $data );
+   $signed_receipt = array( 'data' => $receipt, 'signature' => self::receipt_signature( $receipt ) );
+   if ( ! self::receipt_data( $signed_receipt, $data ) ) { return self::error(); }
+   $next = $fresh; $next['sources'][ $event ] = array( 'data' => $data, 'signature' => $signature, 'receipt_v1' => $signed_receipt );
    $next['agreements'][ $plan ] = array_replace( $a, array( 'due' => $data['ends'], 'seed' => array( 'kind' => 'wallet', 'event' => $event, 'ends' => $data['ends'] ), 'status' => 'enabled', 'event' => '', 'reminder' => array() ) );
    if ( ! self::put( $uid, $next, $fresh ) ) { return self::error(); }
    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Commit the native debit, ledger receipt, paid source and next due date together.
@@ -410,8 +427,8 @@ final class Wallet_Memberships_V1 {
  public static function export( $email, $page = 1 ) {
   $u = get_user_by( 'email', $email ); $s = $u && self::actor( $u->ID ) ? self::paid_state( $u->ID ) : null;
   if ( ! $s || is_wp_error( $s ) || (int) $page > 1 || ( ! $s['agreements'] && ! $s['sources'] ) ) { return array( 'data' => array(), 'done' => true ); }
-  $sources = array(); foreach ( $s['sources'] as $id => $signed ) { $d = self::source_data( $signed, $u->ID ); if ( $d ) { $sources[ $id ] = $d; } }
-  return array( 'data' => array( array( 'group_id' => 'vwpm-wallet-memberships', 'group_label' => __( 'Wallet membership funding', 'paid-membership' ), 'item_id' => 'wallet-memberships-' . get_current_blog_id() . '-' . $u->ID, 'data' => array( array( 'name' => __( 'Funding consent and reminder receipts', 'paid-membership' ), 'value' => wp_json_encode( $s['agreements'] ) ), array( 'name' => __( 'Retained paid terms', 'paid-membership' ), 'value' => wp_json_encode( $sources ) ) ) ) ), 'done' => true );
+  $sources = array(); $receipts = array(); foreach ( $s['sources'] as $id => $signed ) { $d = self::source_data( $signed, $u->ID ); if ( $d ) { $sources[ $id ] = $d; $r = self::receipt_data( $signed['receipt_v1'] ?? null, $d ); if ( $r ) { $receipts[ $id ] = $r; } } }
+  return array( 'data' => array( array( 'group_id' => 'vwpm-wallet-memberships', 'group_label' => __( 'Wallet membership funding', 'paid-membership' ), 'item_id' => 'wallet-memberships-' . get_current_blog_id() . '-' . $u->ID, 'data' => array( array( 'name' => __( 'Funding consent and reminder receipts', 'paid-membership' ), 'value' => wp_json_encode( $s['agreements'] ) ), array( 'name' => __( 'Retained paid terms', 'paid-membership' ), 'value' => wp_json_encode( $sources ) ), array( 'name' => __( 'Structured renewal receipts', 'paid-membership' ), 'value' => wp_json_encode( $receipts ) ) ) ) ), 'done' => true );
  }
  public static function erase( $email, $page = 1 ) {
   $out = array( 'items_removed' => false, 'items_retained' => false, 'messages' => array(), 'done' => true ); $u = get_user_by( 'email', $email ); if ( ! $u || ! self::actor( $u->ID ) || (int) $page > 1 ) { return $out; }

@@ -61,6 +61,8 @@ final class Reconciliation_Evidence_V1 {
   elseif ( $sources ) { $status = 'source_only'; }
   elseif ( $ledger ) { $status = 'debit_candidate'; }
   elseif ( $intents ) { $status = 'held_no_candidate'; }
+  // Opaque witness binds proposal previews to the full bounded rows, including text/date changes omitted from the public projection.
+  $out['witness'] = hash( 'sha256', wp_json_encode( array( $before, $rows ) ) );
   $out['comparison'] = array( 'status' => $status, 'intents' => $intents, 'sources' => $sources, 'ledger' => $ledger, 'pair_verified' => 'paired' === $status, 'intent_matches_source' => $intent_match ); return $out;
  }
  private static function labels() { return array( 'unavailable' => __( 'Evidence could not be read', 'paid-membership' ), 'changed' => __( 'Records changed during this comparison', 'paid-membership' ), 'limited' => __( 'Too many ledger candidates for a complete comparison', 'paid-membership' ), 'unverified' => __( 'Retained record verification needs review', 'paid-membership' ), 'conflict' => __( 'Conflicting evidence needs review', 'paid-membership' ), 'paired' => __( 'Native debit and signed paid term agree', 'paid-membership' ), 'source_only' => __( 'Signed paid term has no matching native debit in this read', 'paid-membership' ), 'debit_candidate' => __( 'Ledger candidate has no verified paid term in this read', 'paid-membership' ), 'held_no_candidate' => __( 'Held attempt has no matching native debit in this read', 'paid-membership' ), 'no_match' => __( 'No retained match found for this reference', 'paid-membership' ) ); }
@@ -83,6 +85,7 @@ final class Reconciliation_Evidence_V1 {
    }
    foreach ( $c['sources'] as $s ) {
     $html .= '<div><h4><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span> ' . esc_html__( 'Signed paid term', 'paid-membership' ) . '</h4><p>' . esc_html( $s['label'] ) . '</p><p>' . esc_html( Wallet_Membership_UI::terms( $s['price'], $s['currency'], $s['days'] ) ) . '</p>';
+    $html .= '<p>' . esc_html( 'verified' === ( $s['receipt_status'] ?? '' ) ? __( 'Structured native renewal receipt verified.', 'paid-membership' ) : ( 'invalid' === ( $s['receipt_status'] ?? '' ) ? __( 'The structured receipt needs review; existing paid-source validation remains separate.', 'paid-membership' ) : __( 'Legacy paid record: no structured renewal receipt was captured.', 'paid-membership' ) ) ) . '</p>';
     /* translators: %1$s: retained term start; %2$s: retained term end. */
     $html .= '<p>' . esc_html( sprintf( __( 'Original term: %1$s to %2$s.', 'paid-membership' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $s['starts'] ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $s['ends'] ) ) ) . '</p></div>';
    }
