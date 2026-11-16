@@ -62,6 +62,16 @@ final class Financial_Review_V1 {
   return array( 'hash' => hash( 'sha256', wp_json_encode( array( get_current_blog_id(), $uid, $ref, $q['witness'] ?? '', $c ) ) ), 'status' => $c['status'], 'facts' => $facts );
  }
  public static function snapshot( $uid ) { if ( ! Wallet_Memberships_V1::reconciliation_allowed( $uid ) ) { return self::error(); } $r = self::read( $uid ); return is_wp_error( $r ) ? $r : $r['data']; }
+ /** A saved proposal is evidence for a fresh, separate native credit review, never execution authority. */
+ public static function credit_basis_v1( $uid, $ref, $proposal ) {
+  if ( ! Site_Memberships::uuid( $ref ) || ! Site_Memberships::uuid( $proposal ) ) { return self::error(); }
+  $r = self::snapshot( $uid ); $e = self::evidence( $uid, $ref );
+  if ( is_wp_error( $r ) || is_wp_error( $e ) || 'paired' !== $e['status'] || ! $e['facts']['structured'] ) { return self::error(); }
+  foreach ( $r['cases'][ $ref ]['events'] ?? array() as $event ) {
+   if ( $proposal === $event['id'] && 'credit_review' === $event['type'] && $event['facts'] === $e['facts'] && hash_equals( $event['evidence'], $e['hash'] ) ) { return array( 'revision' => $r['revision'], 'evidence' => $e, 'proposal' => $proposal ); }
+  }
+  return self::error();
+ }
  public static function preview( $uid, $ref, $type, $note ) {
   if ( ! Wallet_Memberships_V1::reconciliation_allowed( $uid ) || ! Site_Memberships::uuid( $ref ) || ! is_string( $type ) || ! isset( self::types()[ $type ] ) || ! is_string( $note ) || strlen( $note ) > 1000 || wp_check_invalid_utf8( $note ) !== $note ) { return self::error(); }
   $r = self::read( $uid ); $e = self::evidence( $uid, $ref ); if ( is_wp_error( $r ) || is_wp_error( $e ) || ( 'credit_review' === $type && ( 'paired' !== $e['status'] || ! $e['facts']['structured'] ) ) ) { return self::error(); }
@@ -139,6 +149,7 @@ final class Financial_Review_V1 {
    $html .= '<details><summary>' . esc_html__( 'Prepare a proposal', 'paid-membership' ) . '</summary><p>' . esc_html__( 'Choose investigation for legacy or incomplete records. A possible credit proposal requires agreeing native debit/paid-term evidence and a verified structured receipt; it still cannot be executed here.', 'paid-membership' ) . '</p><form method="post"><input type="hidden" name="review_action" value="preview">' . wp_nonce_field( 'vwpm_financial_review_' . $uid, '_wpnonce', false, false );
    foreach ( self::types() as $key => $label ) { $html .= '<p><label><input type="radio" name="review_type" value="' . esc_attr( $key ) . '"' . ( 'investigate' === $key ? ' checked' : '' ) . '> ' . esc_html( $label ) . '</label></p>'; }
    $html .= '<p><label>' . esc_html__( 'Private review note', 'paid-membership' ) . '<br><textarea name="review_note" rows="3" maxlength="1000"></textarea></label></p><p>' . esc_html__( 'Keep credentials, payment-card details and unrelated personal information out of notes.', 'paid-membership' ) . '</p><button class="button">' . esc_html__( 'Preview proposal', 'paid-membership' ) . '</button></form></details><p><a class="button" href="' . esc_url( add_query_arg( array( 'page' => 'vwpm-renewal-health', 'view' => 'evidence', 'user' => $uid, 'evidence_ref' => $ref ), admin_url( 'admin.php' ) ) ) . '">' . esc_html__( 'Compare current evidence', 'paid-membership' ) . '</a></p>';
+   $html .= '<p><a class="button" href="' . esc_url( add_query_arg( array( 'page' => 'vwpm-renewal-health', 'view' => 'credits', 'user' => $uid, 'evidence_ref' => $ref ), admin_url( 'admin.php' ) ) ) . '">' . esc_html__( 'Review wallet credit options separately', 'paid-membership' ) . '</a></p>';
    $html .= $history;
   }
   $html .= '<details><summary>' . esc_html__( 'Recorded cases and renewal references', 'paid-membership' ) . '</summary><ul>';

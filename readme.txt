@@ -80,6 +80,10 @@ Wallet renewal settings include separate on-page warning and email toggles, a le
 The first wallet adapter requires the native MicroPayments primary wallet, core wpdb, InnoDB users/usermeta/options/native ledger tables and no persistent object-cache drop-in. It refuses an unsupported configuration without changing paid access. The debit, native ledger and signed paid term commit together. Interrupted or uncertain attempts stop for administrator review without automatic recharging. Inspect native transactions before reconciliation; do not delete consent records to retry. Deactivation pauses future funding and retains paid history; review settings to resume. Back up the database, including its private wallet signing option. Keep account pages outside full-page caching.
 
 
+= Reviewed wallet credits with access retained =
+
+Native administrators can separately enable **Renewal health > Wallet credits**, select a current saved proposal, preview a partial or full credit and explicitly confirm it. Cumulative limits and retained uncertain attempts protect the original debit's budget. Credit adds wallet units; original paid dates, access, consent, purchases, approvals and files remain. It is not a card/bank refund. Execution starts off and needs a site-reviewed retention notice, compatible InnoDB storage and request-local caching. See the wallet-credit FAQ for qualification and failure handling.
+
 = Creator profiles and content presentation =
 
 Choose eligible public-profile roles separately from publishing permissions. Opted-in profiles can show an introduction, biography, creative focus, website, approved promotional cover/avatar, collections, native content and current offers. Initials remain the default avatar. Following is free and grants neither paid access nor an email subscription.
@@ -123,7 +127,7 @@ The included catalog and workspaces run on the WordPress site. Media storage and
 Use native editor blocks with presentation presets and category search. Choose a mixed-content library, creator feed or visual gallery while retaining your selected audience and category filters. Optional Site Manager tools read permitted publication guidance or prepare plain-text editorial suggestions for review. They cannot save, publish, approve or change access. Each plugin remains independently usable.
 
 
-Fans can check renewal health, wallet shortfalls and pending token purchases without taking payment. Native administrators can compare renewal evidence and preview proposal-only reviews with original amounts and paid dates. New wallet renewals capture structured receipts; legacy records remain unchanged. Recording a proposal never executes a financial operation or changes access. See the renewal-review FAQ for permissions, storage and retention.
+Fans can check renewal health, wallet shortfalls and pending token purchases without taking payment. Native administrators can compare renewal evidence and preview proposal-only reviews with original amounts and paid dates. New wallet renewals capture structured receipts; legacy records remain unchanged. Recording a proposal never executes a financial operation or changes access. Reviewed native wallet credits are a separate, disabled-by-default administrator workflow with cumulative limits and retained access. See the renewal-review and wallet-credit FAQ for permissions, storage and retention.
 
 == Installation ==
 
@@ -148,7 +152,19 @@ Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videow
 
 = How can administrators review renewal evidence? =
 
-Read-only renewal health is included in wallet controls and available with `[videowhisper_renewal_health]`. Fans inspect their own account; native administrators can inspect permitted site accounts under MicroPayments > Renewal health. The report reads at most the latest 20 relevant-status orders and first 100 lines per order, recognizes current token products or existing receipts, and links native records. Opening it never processes packages, retries held payments or changes access. Pending purchases are not available balance; a package credit is separate from a renewed membership. Native administrators can also compare retained renewal references, ledger candidates and independently signed paid terms in the Reconciliation evidence tab. Missing, conflicting, changing or unavailable evidence never authorizes a correction. This view does not clear holds, retry payments, refund funds or change access. Newly confirmed native wallet renewals capture an additive structured receipt with original cycle, consent, transaction, paid dates and seed order/item identity. Legacy records are retained without backfilling proof. Native administrators can preview and explicitly save investigation or possible-credit proposals in Review timeline; these are records only, with no financial execution. Previews expire after ten minutes and recheck evidence and history versions. Native privacy export excludes staff notes; erasure removes optional notes/staff identifiers while retaining minimal proposal facts. Case writing requires core WordPress MySQL/MariaDB, InnoDB and request-local caching. External gateway certification and executable financial corrections remain separate. Never cache private membership/report pages.
+Fans inspect their own `[videowhisper_renewal_health]`; native administrators inspect permitted site accounts under **MicroPayments > Renewal health**. Read-only reports examine at most twenty relevant orders and one hundred lines each, link native records and never process packages, retry payment or change access. A pending purchase is not available balance; package credit is not membership renewal.
+
+**Reconciliation evidence** compares retained intent, native debit and signed paid terms. Missing, conflicting or unavailable proof cannot authorize correction. New native renewals capture structured cycle/consent/transaction/date receipts; legacy records are retained without invented proof. **Review timeline** previews and explicitly saves proposals only, with ten-minute session/evidence/history checks. Native privacy export excludes staff notes; erasure redacts optional notes/IDs while retaining minimal proof. Proposal writing requires core wpdb, InnoDB and request-local caching, with forty cases and ten proposals each per account. Limits never evict history.
+
+**Wallet credits** is a separate opt-in review and confirmation. Package/gateway refunds and access cancellation are excluded. Never cache personalized reports.
+
+= How do wallet credit limits and uncertain outcomes work? =
+
+Only a verified native renewal debit, its signed paid term, structured receipt and current saved possible-credit proposal qualify. The original amount and wallet unit set the cumulative ceiling; partial credits do not reset the term. All operations against that debit count across cases and reasons, including held amounts. Missing audit rows are checked against the native credit ledger. Other manual adjustments or external refunds are not inferred from reference text: investigate those separately before approving compensation.
+
+The first store retains at most 100 operations per original debit, with paginated account history and no eviction. A full, inconsistent or unqualified store refuses execution. The held intent survives failure before or around commit. There is no automatic retry, release of reserved budget or source repair. Credit, balance and committed receipt use one native transaction; a lost acknowledgement is not shown as success until current receipt/ledger evidence verifies it. An existing operation is never blindly applied again.
+
+Financial audit facts remain in a separate site-owned database table. Privacy export includes the fan's own credit/held-operation facts without private staff notes or identifiers. Erasure redacts optional notes and staff identifiers in those operation records while retaining minimum financial proof and unresolved holds. Original native ledger and access records keep their separate retention rules. Select the site's accounting/dispute retention notice before enabling execution; the plugin does not impose a universal legal period or automatically delete records. Back up the database and private signing options. Disabling or deactivating retains these records.
 
 = Can fans renew from the token wallet? =
 
@@ -362,15 +378,15 @@ Public creator profiles expose only the opted-in short introduction and biograph
 
 = Can I sell one-time site memberships through WooCommerce? =
 
-Yes. Site membership plans are optional and start paused. Create a published virtual simple product with individual sales enabled, then use MicroPayments > Site membership plans to preview its label, product, current price and duration before enabling sales. Add [videowhisper_site_memberships] for offers and [videowhisper_my_memberships] for the signed-in fan's source history. Existing wallet memberships and creator tiers remain separate.
+Yes. Plans start paused. Create a published virtual simple product with individual sales enabled; preview its product, price, label and duration under **Site membership plans** before enabling sales. Use `[videowhisper_site_memberships]` for offers and `[videowhisper_my_memberships]` for private source history. Wallet memberships and creator tiers remain separate.
 
-Administrators explicitly select eligible plans in the Site membership access box on a post, page or native download. A selected plan can provide an alternative to existing native paid access; on otherwise free content it restricts the body. No selection changes nothing. With Video Share VOD 3.9.0+ and Picture Gallery 1.11.0+, explicitly select site plans for their configured media types too. Native visibility, password, watch/gallery and paid-channel requirements remain in force. Unknown external paid restrictions are not unlocked by a site plan. Private download/audio delivery keeps its additional native policy and qualified storage requirements. Approved public samples stay separate.
+Explicitly select plans in the native Site membership access box. Selection offers an alternative paid route, or restricts otherwise free content; no selection changes nothing. Matching Video Share VOD and Picture Gallery adapters support their configured media types. Native visibility, passwords, channels, gallery/watch rules and protected-delivery requirements remain. Unknown external paid restrictions are not unlocked; public samples stay separate.
 
-Each captured checkout grants one fixed term from the original paid date. Repurchases are independent and do not stack unused time; there is no automatic renewal. Current authoritative order/item ownership, paid status and refunds are checked locally when access is read. A line refund pauses that source; an unallocated order refund pauses membership sources on that order. Cancelled, failed and unpaid sources grant nothing. Other valid purchases/grants are retained, and no WordPress role or publishing approval is added or removed.
+Each captured checkout grants its original fixed term. Repurchases are independent, without stacking or automatic renewal. Current order/item ownership, paid status, refunds and expiry control that source. Line refunds pause the affected source; unallocated order refunds pause membership sources on that order. Other valid purchases/grants remain, without role or approval changes.
 
-Native classic and Blocks checkout are supported through WooCommerce order APIs. Old/manual orders without a captured pre-payment source are not adopted. The native order action can recheck captured sources after a storage failure. Current-user history is bounded to twenty entries per page and five hundred source records; new membership checkout stops for administrator review at the ceiling without truncating history. Other ordinary WooCommerce purchases are unaffected.
+Classic and Blocks checkout use WooCommerce APIs. Old/manual orders without captured pre-payment sources are not adopted. A native order action can recheck retained sources after storage failure. History has twenty entries per page and five hundred sources; new membership checkout stops at the ceiling without deleting history. Ordinary purchases remain available.
 
-WooCommerce and its gateway extensions own payment credentials, taxes, coupons and transaction/refund execution. The adapter creates no gateway account or external request and does not move wallet balances. Back up the WordPress database, including the durable private membership-signing option and WooCommerce order data; rotating native login/nonce salts does not invalidate captured paid sources. Native privacy export includes access terms; erasure retains paid-access records for review under the commerce retention policy. Pausing/deactivation retains records. Exclude personalized account, plan and protected-content pages from full-page caching.
+WooCommerce/gateways own credentials, taxes, coupons and payment/refund execution. This adapter makes no external request or wallet transfer. Back up orders, access records and the private signing option; rotating login/nonce salts does not invalidate sources. Privacy erasure retains minimum paid-access proof; pausing/deactivation retains records. Exclude personalized/protected pages from full-page caching.
 
 = Opt-in creator storefronts =
 
@@ -384,15 +400,15 @@ Shortcodes: `[videowhisper_creator_storefront creator="123"]`, `[videowhisper_cr
 
 = Curated collections and returning readers =
 
-Build creator-owned collections or ordered series from existing videos, pictures, downloads and posts. Open **Series editor** or use `[videowhisper_series_editor]`; storefronts show published collections automatically. Select existing items, move them up/down, choose an already approved public library poster and review publication. Contributors can submit for review; native publishers can approve the container. Each item retains its own publication, purchase, membership and provider checks. No file, product, price or entitlement is duplicated. Existing shared collection tags and URLs are unchanged.
+Build creator-owned ordered collections from existing videos, pictures, downloads and posts through **Series editor** or `[videowhisper_series_editor]`. Choose an approved public poster and review publication; contributors submit for review. Every item retains its own visibility, purchase, membership and provider checks. No file, product, price or entitlement is duplicated, and existing tags/URLs remain.
 
-Use `[videowhisper_series id="123"]` to embed an existing series or `[videowhisper_series_directory]` for discovery. A collection holds up to 200 distinct references owned by one creator, with twenty rows per page. Hidden, removed or reassigned items show an anonymous unavailable placeholder. Only explicitly approved independent promotional posters are used. Creator marketplaces and pinned single-creator sites share the same records and interfaces.
+Embed `[videowhisper_series id="123"]` or `[videowhisper_series_directory]`. Collections hold up to two hundred creator-owned references with twenty rows per page; unavailable items get anonymous placeholders. Single- and multi-creator sites share the same model.
 
-Signed-in readers can **Save for later**, including public paid items before purchase. The buyer workspace links **Saved for later** and **Continue watching**, or use `[videowhisper_saved_content]`. Bookmarks never unlock content. Up to 500 bookmarks and 500 playback positions are retained per user/site; pages inspect twelve records and can have gaps when access or media changes.
+Fans can save public paid items before purchase without unlocking them. Use buyer-workspace links or `[videowhisper_saved_content]`. Each account/site retains up to five hundred bookmarks and five hundred positions; twelve-record pages may have gaps when access changes.
 
-Playback memory is off until a user explicitly enables it. With the matching Video Share VOD adapter, supported full HTML5 videos can remember position and offer a **Resume at…** button. Seeking requires a click and does not autoplay. Public audio samples, hover previews, embedded/foreign players and ads/Video.js timelines are excluded. Full-audio memory is separately opt-in for supported native audio and never applies to promotional samples. Unknown duration, unavailable providers, changed media identity or expired access suppress resume. Position saves are throttled while playing and also attempted on pause/end; navigation may lose the latest unsaved interval.
+Playback memory requires explicit opt-in. Supported full native HTML5 video/audio can offer click-to-resume without autoplay. Public samples, hover previews, ads, embedded/foreign players and unqualified timelines are excluded. Unknown duration, changed media or expired access suppress resume. Throttled/pause/end saves may miss the final interval on navigation.
 
-Private bookmark/position/preferences records stay in WordPress user metadata scoped to the current site. No browser localStorage history, external tracking or account registration is added. Turning memory off stops recording and suggestions while retaining private positions. Explicit reset/clear actions invalidate older in-flight writes. Native WordPress personal-data export/erasure includes these records for the current site, without altering purchases, wallets or subscriptions. Plugin deactivation retains the data; account deletion follows WordPress's native policy.
+These private preferences remain in site-scoped WordPress metadata, without localStorage tracking or external registration. Turning memory off retains positions; explicit clears invalidate older writes. Native privacy export/erasure covers these records without changing purchases, wallets, subscriptions or originals. Deactivation retains data; WordPress controls account deletion.
 
 == Screenshots ==
 
@@ -420,7 +436,14 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 20. Native administrator reconciliation compares a retained intent, native ledger candidate and signed paid term without changing payments or access. Fictional local qualification data.
 21. Proposal-only financial review shows the exact original transaction and paid period before an explicit native save. Recording a proposal performs no financial or access operation. Fictional local qualification data.
 
+22. Separate native wallet credit preview shows the original debit, cumulative budget and retained paid dates before explicit confirmation. Fictional isolated qualification data; no external payment.
+
 == Changelog ==
+
+= 4.26.0 =
+* Optional native administrator wallet credits require a current saved proposal, a fresh exact preview, native confirmation and a site-reviewed retention notice.
+* Partial and cumulative limits bind every committed or held credit to the original debit; durable operation identities, native ledger cross-checks and transactional receipts prevent blind retries or resetting a limit through another proposal.
+* Original access, paid dates, consent, purchases, approvals and media remain. Paginated audit and privacy handling retain minimum financial proof; no cash refund, package reversal, hold-clear or financial agent tool is included.
 
 = 4.25.0 =
 * New native wallet renewals capture structured cycle/consent/transaction receipts atomically with the existing paid record; legacy access and original dates are retained.
