@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Build a fans paysite for one or many creators, with digital content sales, memberships, creator subscriptions and frontend workspaces.
-Version: 4.27.0
+Version: 4.28.0
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -60,6 +60,7 @@ require_once __DIR__ . '/inc/class-wallet-membership-ui.php';
 require_once __DIR__ . '/inc/class-wallet-renewal-health.php';
 require_once __DIR__ . '/inc/class-membership-ui.php';
 require_once __DIR__ . '/inc/class-purchase-terms.php';
+require_once __DIR__ . '/inc/class-bundle-offers-v1.php';
 \VideoWhisper\PaidContent\Purchase_Terms::boot();
 \VideoWhisper\PaidContent\Site_Memberships::boot();
 \VideoWhisper\PaidContent\Membership_Availability::boot();
@@ -2122,7 +2123,7 @@ CREATE TABLE `$table_transactions` (
 				if ( $tier && self::subscription_allows( $user->ID, (int) $post->post_author, $tier ) ) return true;
 			if ( $paid ) {
 				$purchase = (int) get_user_meta( $user->ID, 'vw_client_purchase_' . $post_id, true );
-				return -1 === $purchase || $purchase >= time();
+				return -1 === $purchase || $purchase >= time() || \VideoWhisper\PaidContent\Bundle_Offers_V1::allows( $post_id );
 			}
 			if ( $woo ) {
 				if ( ! function_exists( 'wc_get_orders' ) ) return false;
@@ -2180,7 +2181,24 @@ CREATE TABLE `$table_transactions` (
 			return $response;
 		}
 
+		/** Presentation only: native content and purchase decisions remain in the caller. */
+		private static function regular_access_notice( $post_id, $options, $coauthor = false ) {
+			if ( function_exists( 'wc_get_product' ) ) {
+				$commerce_page = (int) $post_id === (int) get_queried_object_id() && (
+					( function_exists( 'is_cart' ) && is_cart() ) ||
+					( function_exists( 'is_checkout' ) && is_checkout() ) ||
+					( function_exists( 'is_account_page' ) && is_account_page() ) ||
+					has_block( 'woocommerce/cart', $post_id ) || has_block( 'woocommerce/checkout', $post_id )
+				);
+				if ( 'product' === get_post_type( $post_id ) || $commerce_page ) { return ''; }
+			}
+			return '<div class="ui ' . esc_attr( $options['interfaceClass'] ) . ' small segment"> <i class="unlock icon"></i>' . ( $coauthor ? esc_html__( 'Accessing as coauthor.', 'paid-membership' ) : esc_html__( 'Accessing as moderator.', 'paid-membership' ) ) . ' ' . esc_html__( 'This content is free.', 'paid-membership' ) . '</div>';
+		}
+
 		static function the_content( $content ) {
+			$bundle_id = get_the_ID();
+			$bundle_guard = \VideoWhisper\PaidContent\Bundle_Offers_V1::guard( $bundle_id );
+			if ( $bundle_guard ) { return '<p>' . esc_html( $bundle_guard ) . '</p>'; }
 			$site_offers = '';
 			if ( \VideoWhisper\PaidContent\Site_Memberships::rule( get_the_ID() ) ) {
 				if ( self::can_read_protected_post( get_the_ID() ) ) { return $content; }
@@ -2199,7 +2217,7 @@ CREATE TABLE `$table_transactions` (
 
 			$options = self::getOptions();
 
-			$preContent  = $site_offers;
+			$preContent  = $site_offers . \VideoWhisper\PaidContent\Bundle_Offers_V1::introduction( $postID ) . \VideoWhisper\PaidContent\Bundle_Offers_V1::listing( array( 'item' => $postID ) );
 			$preContent2 = '';
 			$afterContent = '';
 
@@ -2421,6 +2439,10 @@ CREATE TABLE `$table_transactions` (
 				$requiresPurchase = 1;
 
 				$mDuration = intval( get_post_meta( $postID, 'micropayments_duration', true ) ); // hours
+				if ( \VideoWhisper\PaidContent\Bundle_Offers_V1::allows( $postID ) && self::can_read_protected_post( $postID ) ) {
+					$afterContent .= self::limitComments( $postID, $options );
+					return $preContent . $preContent2 . $content . '<p>' . esc_html__( 'Your current bundle supplies wallet access to this item. Its own expiry and other viewing requirements still apply.', 'paid-membership' ) . '</p>' . $afterContent . self::poweredBy();
+				}
 
 				if ( 0 == $current_user->ID ) { 
 
@@ -2445,14 +2467,19 @@ CREATE TABLE `$table_transactions` (
 						if ( ! self::rolesUser( $options['rolesBuyer'], $current_user ) ) { return esc_html__( 'Buyer features are not enabled for your role.', 'paid-membership' ); }
 						$purchase_lock = self::financial_lock( 'purchase:' . $current_user->ID . ':' . $postID );
 						if ( ! $purchase_lock ) { return esc_html__( 'Payment could not be confirmed. Contact the site administrator before trying again.', 'paid-membership' ); }
+						$bundle_lock = \VideoWhisper\PaidContent\Bundle_Offers_V1::lock( $postID );
+						if ( false === $bundle_lock ) { self::financial_unlock( $purchase_lock ); return esc_html__( 'This offer is being reviewed. Reload before purchasing.', 'paid-membership' ); }
 						try {
+						// Recheck ownership from storage after waiting for the purchase locks.
 						wp_cache_delete( $current_user->ID, 'user_meta' );
+						$bundle_guard = \VideoWhisper\PaidContent\Bundle_Offers_V1::guard( $postID );
+						if ( $bundle_guard ) { return esc_html( $bundle_guard ); }
 					//detect purchase, avoid duplicate
 				$clientPurchase = intval( get_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID, true ) ); // get purchase expiration
 				if ( $clientPurchase > 0 ) {
 					if ( $clientPurchase < time() ) 
 					{  // expired
-						delete_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID );
+						if ( \VideoWhisper\PaidContent\Bundle_Offers_V1::TYPE !== get_post_type( $postID ) ) { delete_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID ); }
 						$clientPurchase = 0;
 					}
 				}
@@ -2524,7 +2551,7 @@ CREATE TABLE `$table_transactions` (
 							$receipt['status'] = 'complete';
 							$receipt['settlement_pending'] = $settlement_failed;
 							update_user_meta( $current_user->ID, $receipt_key, $receipt );
-						} finally { self::financial_unlock( $purchase_lock ); }
+						} finally { if ( $bundle_lock ) { self::financial_unlock( $bundle_lock ); } self::financial_unlock( $purchase_lock ); }
 						
 				} //end pruchase
 
@@ -2543,7 +2570,7 @@ CREATE TABLE `$table_transactions` (
 				if ( $clientPurchase > 0 ) {
 					if ( $clientPurchase < time() ) 
 					{  // expired
-						delete_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID );
+						if ( \VideoWhisper\PaidContent\Bundle_Offers_V1::TYPE !== get_post_type( $postID ) ) { delete_user_meta( $current_user->ID, 'vw_client_purchase_' . $postID ); }
 						$clientPurchase = 0;
 					}
 				}
@@ -2562,7 +2589,7 @@ CREATE TABLE `$table_transactions` (
 					if ( self::balance( $current_user->ID ) < $mPrice ) {
 						$buttonCode = '<div class="ui label">' . esc_html__( 'Insufficient Funds', 'paid-membership' ) . '</div>';
 					} else {
-									$buttonCode = '<form method="post" action="' . esc_url( get_permalink( $postID ) ) . '"><input type="hidden" name="purchaseID" value="' . esc_attr( $postID ) . '">' . wp_nonce_field( 'purchase' . $postID, 'verifyPurchase', true, false ) . \VideoWhisper\PaidContent\Purchase_Terms::render() . '<button class="ui button" type="submit"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</button></form>';
+									$buttonCode = '<form method="post" action="' . esc_url( get_permalink( $postID ) ) . '"><input type="hidden" name="purchaseID" value="' . esc_attr( $postID ) . '">' . wp_nonce_field( 'purchase' . $postID, 'verifyPurchase', true, false ) . \VideoWhisper\PaidContent\Purchase_Terms::render() . \VideoWhisper\PaidContent\Bundle_Offers_V1::purchase_fields( $postID ) . '<button class="ui button" type="submit"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</button></form>';
 					}
 					
 					if (! self::rolesUser( $options['rolesBuyer'], $current_user ) ) $buttonCode = 'Buyer features not enabled for your role!';
@@ -2623,9 +2650,9 @@ CREATE TABLE `$table_transactions` (
 			//regular content
 
 			//moderators and coauthors are not limited by role or comments
-			if (self::isModerator($current_user->ID , $options , $current_user)) return $preContent . $preContent2 . $content . $afterContent . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="unlock icon"></i>' . esc_html__( 'Accessing as moderator.', 'paid-membership' ) . ' ' . esc_html__( 'This content is free.', 'paid-membership' ) . '</div>' . self::poweredBy(); //moderator can access
+			if (self::isModerator($current_user->ID , $options , $current_user)) return $preContent . $preContent2 . $content . $afterContent . self::regular_access_notice( $postID, $options ) . self::poweredBy(); //moderator can access
 
-			if (self::isCoauthor($current_user->ID , $postID)) return $preContent . $preContent2 . $content . $afterContent . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' small segment"> <i class="unlock icon"></i>' . esc_html__( 'Accessing as coauthor.', 'paid-membership' ) . ' ' . esc_html__( 'This content is free.', 'paid-membership' ) . '</div>' . self::poweredBy(); //coauthor can access
+			if (self::isCoauthor($current_user->ID , $postID)) return $preContent . $preContent2 . $content . $afterContent . self::regular_access_notice( $postID, $options, true ) . self::poweredBy(); //coauthor can access
 
 			//limit comments for everybody else
 			$afterContent .= self::limitComments($postID, $options); //also limit comments (if not owner/moderator/coauthor)

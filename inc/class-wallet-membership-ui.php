@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 final class Wallet_Membership_UI {
  private static $review = null;
  private static $message = null;
+ private static $review_again_plan = '';
  public static function boot() {
   add_action( 'admin_menu', array( __CLASS__, 'menu' ), 22 );
   add_action( 'admin_bar_menu', array( __CLASS__, 'toolbar' ), 141 );
@@ -27,7 +28,7 @@ final class Wallet_Membership_UI {
   Content_Workspace::private_headers(); $in = wp_unslash( $_POST ); $action = $in['vwpm_wallet_action'] ?? null; $plan = $in['plan'] ?? null; $nonce = $in['_wpnonce'] ?? null;
   if ( ! Wallet_Memberships_V1::native() || ! Site_Memberships::uuid( $plan ) || ! is_string( $nonce ) || ! wp_verify_nonce( $nonce, 'vwpm_wallet_' . $plan ) || ! in_array( $action, array( 'review', 'enable', 'cancel', 'check', 'reminders' ), true ) ) { self::$message = new \WP_Error( 'vwpm_wallet_form', __( 'Sign in and reload your own wallet funding controls before continuing.', 'paid-membership' ) ); return; }
   if ( 'review' === $action ) { self::$review = Wallet_Memberships_V1::preview( $plan, '1' === ( $in['emails'] ?? '' ) ); return; }
-  if ( 'enable' === $action ) { $result = Wallet_Memberships_V1::enroll( $in['payload'] ?? null, $in['signature'] ?? null, $nonce, '1' === ( $in['consent'] ?? '' ) ); $message = __( 'Wallet funding enabled for the reviewed price and due date. No payment was taken now.', 'paid-membership' ); }
+  if ( 'enable' === $action ) { $result = Wallet_Memberships_V1::enroll( $in['payload'] ?? null, $in['signature'] ?? null, $nonce, '1' === ( $in['consent'] ?? '' ) ); $message = __( 'Wallet funding enabled for the reviewed price and due date. No payment was taken now.', 'paid-membership' ); if ( is_wp_error( $result ) && 'vwpm_wallet_review_expired' === $result->get_error_code() ) { self::$review_again_plan = $plan; } }
   elseif ( 'cancel' === $action ) { $result = Wallet_Memberships_V1::cancel( $plan, $nonce ); $message = __( 'Future wallet funding and its reminders are stopped. Already paid access is retained.', 'paid-membership' ); }
   elseif ( 'reminders' === $action ) { $result = Wallet_Memberships_V1::set_email( $plan, $nonce, '1' === ( $in['emails'] ?? '' ) ); $message = __( 'Your reminder email preference was saved. Funding consent, due dates and paid terms are unchanged.', 'paid-membership' ); }
   else { $result = Wallet_Memberships_V1::check_due( $plan, $nonce ); $message = true === $result ? __( 'Wallet payment confirmed. Your new membership term is in the history below.', 'paid-membership' ) : __( 'No payment was made. Review your due date, balance and funding status below.', 'paid-membership' ); }
@@ -48,12 +49,16 @@ final class Wallet_Membership_UI {
   if ( false !== $balance && $unit ) { /* translators: %1$s: current native wallet balance; %2$s: wallet unit. */ $html .= '<p><i class="wallet icon" aria-hidden="true"></i>' . esc_html( sprintf( __( 'Current wallet balance: %1$s %2$s.', 'paid-membership' ), Wallet_Memberships_V1::amount( $balance ), $unit ) ) . '</p><p><a class="ui small button" href="' . esc_url( Wallet_Memberships_V1::page_url( 'funding' ) ) . '"><i class="plus circle icon" aria-hidden="true"></i>' . esc_html__( 'Add wallet funds', 'paid-membership' ) . '</a></p>'; }
   $flash = get_transient( 'vwpm_wallet_flash_' . get_current_user_id() ); if ( is_string( $flash ) ) { delete_transient( 'vwpm_wallet_flash_' . get_current_user_id() ); $html .= '<p class="ui positive message">' . esc_html( $flash ) . '</p>'; }
   if ( self::$message ) { $html .= '<p class="ui message">' . esc_html( is_wp_error( self::$message ) ? self::$message->get_error_message() : self::$message ) . '</p>'; }
+  if ( self::$review_again_plan && Wallet_Memberships_V1::can_enroll( self::$review_again_plan ) ) {
+   $html .= '<form method="post">' . self::nonce( self::$review_again_plan ) . '<input type="hidden" name="plan" value="' . esc_attr( self::$review_again_plan ) . '"><button class="ui small button" name="vwpm_wallet_action" value="review"><i class="redo icon" aria-hidden="true"></i>' . esc_html__( 'Review current wallet offer', 'paid-membership' ) . '</button></form>';
+  }
   if ( is_wp_error( self::$review ) ) { $html .= '<p class="ui warning message">' . esc_html( self::$review->get_error_message() ) . '</p>'; }
   elseif ( is_array( self::$review ) ) {
    $r = self::$review; $o = $r['data']['offer'];
    $html .= '<article class="ui segment"><h3><i class="clipboard check icon" aria-hidden="true"></i>' . esc_html__( 'Review before enabling wallet funding', 'paid-membership' ) . '</h3><h4>' . esc_html( $o['label'] ) . '</h4><p>' . esc_html( self::terms( $o['price'], $o['currency'], $o['days'] ) ) . '</p>';
    /* translators: %s: the local date and time of the first eligible wallet renewal. */
    $html .= '<p>' . esc_html( sprintf( __( 'First eligible payment: %s. No payment is taken by enabling this agreement.', 'paid-membership' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $r['data']['seed']['ends'] ) ) ) . '</p>' . Purchase_Terms::render( self::policy() );
+   $html .= '<p class="ui info message"><i class="hourglass half icon" aria-hidden="true"></i>' . esc_html__( 'This review is valid for ten minutes. If it expires, review the current offer again before confirming. A new review always requires a new authorization.', 'paid-membership' ) . '</p>';
    $html .= '<form method="post">' . self::nonce( $o['plan'] ) . '<input type="hidden" name="plan" value="' . esc_attr( $o['plan'] ) . '"><input type="hidden" name="payload" value="' . esc_attr( $r['payload'] ) . '"><input type="hidden" name="signature" value="' . esc_attr( $r['signature'] ) . '"><p><label><input type="checkbox" name="consent" value="1" required> ' . esc_html__( 'I authorize this wallet price and term, including later funded attempts after insufficient funds, until I stop future funding.', 'paid-membership' ) . '</label></p><button class="ui primary small button" name="vwpm_wallet_action" value="enable"><i class="check icon" aria-hidden="true"></i>' . esc_html__( 'Enable reviewed wallet funding', 'paid-membership' ) . '</button> <a class="ui small button" href="' . esc_url( get_permalink() . '#vwpm-wallet-renewals' ) . '">' . esc_html__( 'Back to funding controls', 'paid-membership' ) . '</a></form></article>';
   }
   $status = array( 'enabled' => __( 'Enabled', 'paid-membership' ), 'low_balance' => __( 'Awaiting wallet funds', 'paid-membership' ), 'cancelled' => __( 'Future funding stopped', 'paid-membership' ), 'processing' => __( 'Payment needs review; no automatic retry', 'paid-membership' ), 'review' => __( 'Payment needs review; no automatic retry', 'paid-membership' ) );

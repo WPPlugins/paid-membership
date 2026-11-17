@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: trunk
+Stable tag: 4.28.0
 
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
@@ -26,6 +26,7 @@ A self-hosted site gives you control of your content, customer data, branding, e
 
 * **Bring your library together:** present posts, videos, pictures, audio and documents in Styled tiles, Cards, List, Creator feed or Justified layouts, with search, filters and ordinary page navigation.
 * **Choose how to sell access:** offer creator subscription tiers, individual purchases or optional site memberships through WooCommerce. Fans can separately authorize continuation from the native token wallet, with clear price, duration and purchase terms.
+* **Package related content:** administrators can review fixed-price native-wallet bundles with a frozen item list, timed or lifetime access and clear terms for buyers who already own some items.
 * **Give creators a working studio:** manage their own content, drafts, prices, subscription offers and announcements from dedicated frontend workspaces.
 * **Help fans find their way back:** optional creator profiles, approved local avatars, free following and a private Following feed connect discovery with returning visits. Bookmarks and playback memory are separate opt-ins.
 * **Start solo or grow a community:** review Single creator or Multiple creators setup choices before applying them. Keep existing pages, roles, wallets and access settings.
@@ -53,7 +54,7 @@ A self-hosted site gives you control of your content, customer data, branding, e
 
 In the WordPress editor, insert **Fans paysite catalog** and choose layout, content type, creator, category and visitor controls in the block sidebar. Its preview uses the existing published catalog; open the page to test filters as a separate fan. Existing [videowhisper_content_list] shortcodes continue to work. Blocks never select private buyer or creator workspaces.
 
-Administrators can open **MicroPayments > Draft release calendar** from Publication readiness or the VideoWhisper toolbar. Assign site plans in the native editor first, select up to 20 eligible new drafts with no existing delay, choose a calendar or paid-start sequence and review every row. Confirm the exact preview before saving; changed content, permissions, timezone or plan terms require another review. The batch saves member-release rules, not WordPress publication dates. Publish or submit each item separately through its native editor. Existing purchases, approvals, expiry and originals stay native. The first atomic batch adapter requires core wpdb, MySQL/MariaDB with InnoDB content tables and no persistent object-cache drop-in; individual native editors remain available on other setups.
+Administrators can use **MicroPayments > Draft release calendar** to preview calendar or paid-start rules for up to 20 eligible new drafts. Assign site plans first and confirm the exact rows; changed content, permissions or terms require another review. This saves member-access rules, not WordPress publication dates. Publish or submit separately through the native editor. The batch adapter requires core wpdb, InnoDB content tables and no persistent object-cache drop-in; individual editors remain available on other setups.
 
 = Memberships, wallets and checkout =
 
@@ -122,12 +123,9 @@ MicroPayments stores site content, user, wallet, subscription, purchase and tran
 The included catalog and workspaces run on the WordPress site. Media storage and streaming integrations retain their own configuration requirements. Application paywalls and preview cards do not make an ordinary public media URL private; private media needs independently protected delivery at its storage/streaming origin.
 
 
-= Build and review with less guesswork =
+= Reviewed fixed bundles =
 
-Use native editor blocks with presentation presets and category search. Choose a mixed-content library, creator feed or visual gallery while retaining your selected audience and category filters. Optional Site Manager tools read permitted publication guidance or prepare plain-text editorial suggestions for review. They cannot save, publish, approve or change access. Each plugin remains independently usable.
-
-
-Fans can check renewal health, wallet shortfalls and pending token purchases without taking payment. Native administrators can compare renewal evidence and preview proposal-only reviews with original amounts and paid dates. New wallet renewals capture structured receipts; legacy records remain unchanged. Recording a proposal never executes a financial operation or changes access. Reviewed native wallet credits are a separate, disabled-by-default administrator workflow with cumulative limits and retained access. See the renewal-review and wallet-credit FAQ for permissions, storage and retention.
+Sell a fixed collection of up to 200 eligible published items from one seller through the native wallet. Administrators review the item list, price and duration before publishing an immutable offer. Partial owners acknowledge the full price; all-owned checkout stops. Withdrawal stops new sales while retaining purchased scope and expiry. Bundles do not include future items, copy individual receipts or override other viewing rules. See the bundle FAQ for supported content and limits.
 
 == Installation ==
 
@@ -178,10 +176,9 @@ Yes. A separate opt-in offer continues an existing paid site plan using the nati
 
 Native category dropdowns include initial choices and the current selection. Type at least two characters to search the site's public WordPress category API, with up to 20 matches per request. Categories outside the initial 100 remain searchable. Searches do not create categories. Existing creator, playlist and access filters still apply. If remote search fails, the control returns to its loaded native category list and retains the selection. Editor presets change presentation and visitor controls; they retain creator, category and access selections.
 
-= Can an agent publish or change access through the new assistance tools? =
+= Can an agent publish or change access through the assistance tools? =
 
-No. Optional Site Manager integration offers permission-scoped readiness reports and plain-text title, excerpt or SEO review proposals. Proposals are not saved. Review accepted suggestions in the native editor or active SEO plugin. The tools do not publish, approve, modify prices or memberships, expose full originals or change permissions. Existing site, role, personal and exact connection approvals remain required. Private native PHP abilities do not add a direct public REST shortcut. Installing the content plugin does not automatically connect an AI service or transmit content to an AI provider.
-
+No. Optional Site Manager integration provides permission-scoped readiness reports and plain-text editorial suggestions. Read-only proposals do not save content. Separately enabled review/write tools can create a private comparison for explicit native approval; they do not automatically publish, approve media or change prices, memberships or access. Site, role, personal and exact connection permissions remain required. Private PHP abilities add no public REST shortcut. Installing MicroPayments does not connect an AI service or send content to one.
 
 = How do I prepare my first publication? =
 
@@ -212,7 +209,7 @@ The endpoint supports local files up to the existing audio metadata limit, GET/H
 
 Use Add media, Review and Save in the optional shared creator workspace. Video and audio can use private originals when hosting is configured; photos and screenshots retain the native image workflow with an explicit standard-storage choice. Choose a title and content type, preview your accepted audio/video, save for native review, then set the price and audience in the destination editor. Review mode remains the default. Direct publishing still requires existing native permissions and a playback-ready source.
 
-Private storage requires VIDEOWHISPER_PRIVATE_MEDIA_ROOT to name a readable, writable folder outside every public web root. The plugin rejects known public roots and keeps separate site/creator folders. Hosting must also ensure that no web-server alias exposes that folder. Permit WebM in native Downloads file extensions and WordPress upload settings before recording audio. WebM is included for new MicroPayments installations; existing extension restrictions are retained. For recorder WebM, configure VIDEOWHISPER_FFMPEG_BINARY and VIDEOWHISPER_FFPROBE_BINARY as trusted local executables. A stream-copy remux supplies duration/seek metadata without transcoding. Missing preparation tools retain the original privately and block handoff until it can be prepared and reviewed.
+Private storage requires a host-configured VIDEOWHISPER_PRIVATE_MEDIA_ROOT outside public web roots and aliases. Existing upload-extension restrictions remain; permit WebM before recording audio. Trusted local FFmpeg/FFprobe tools prepare recorder duration and seeking metadata without transcoding. Missing tools retain originals privately and block handoff until preparation and review are possible. See the hosting requirements below.
 
 Creators and authorized staff can preview private drafts using native read/edit permissions; this does not allow staff to claim another creator’s original. Draft review is excluded from playback history. Private delivery supports qualified local progressive media using current native item access on each GET/HEAD or byte-range request. Public samples and posters require their own separate, approved files. Existing public originals are not moved, removed or made private by enabling this feature. Private HLS, CDN/remote delivery, older-source migration and universal browser/codec support are not included. Files already received cannot be recalled.
 
@@ -338,21 +335,6 @@ Single-creator and multi-creator catalogs both run within one WordPress site and
 
 The original records are retained. They are not used as an automatic fallback for an unrelated subsite. A network administrator must review the source, target site, user/content ownership, access terms and credit unit before adopting supported records. Ambiguous records stay held. The workflow does not globally clone balances, delete the retained source or automatically change roles. Existing single-site balances and purchases are unchanged.
 
-= Are Spanish translations included? =
-
-Not in this English-first package. The Spanish PO/MO files are preserved separately as an unreviewed draft for a future localization release. Existing community language packs and custom translations are unaffected; the plugin does not force the site's language to English.
-
-
-= Multisite commerce and retained legacy data =
-
-A regular single WordPress site keeps its existing wallet and purchase data model. One creator and multiple creators use the same catalog, access and commerce features.
-
-On WordPress multisite, MicroPayments internal balances, memberships, purchases, creator plans and subscriptions are scoped to each subsite. Shared WordPress user accounts are retained. Historical network commerce records without a reliable site assignment are preserved but unavailable until a network administrator reviews and adopts them for a specific site. A balance or grant is not automatically copied to every subsite, and this review does not automatically change user roles.
-
-A recognized native site-local myCRED account can be used in its site context. Confirmed network-shared myCRED and TeraWallet accounts require network-administrator approval for the specific site, provider account and credit/currency unit. Unknown or unavailable provider configurations remain unavailable. Approval allows the reviewed provider account to be used by that site; it does not split or isolate the external provider's own shared ledger. Changed account/unit settings require a new review.
-
-The native Network Admin legacy-review workflow requires network-active MicroPayments. Network administrators can preview the retained source, target site and proposed changes before adopting legacy records. Review provenance, ownership, access terms and credit units first; leave ambiguous records retained for further review.
-
 = Languages =
 
 This package is English-first. Spanish is retained separately as an incomplete review draft and is not bundled with the runtime plugin.
@@ -402,6 +384,20 @@ The existing creator home supports a pinned single creator or an opt-in creator 
 
 Shortcodes: `[videowhisper_creator_storefront creator="123"]`, `[videowhisper_creators]`, `[videowhisper_creator_storefront_edit]`. The existing `[videowhisper_creator_home]` and navigation shortcodes remain supported. Optional FansPaysite mobile navigation uses a versioned read-only navigation contract; other themes work independently.
 
+= Reviewed native-wallet bundles =
+
+Open **MicroPayments > Reviewed bundles** as an authorized administrator. Select 1–200 existing published, password-free wallet-priced items from one seller, enter the full price and access duration, and review the exact item list and seller before approval. A duration of zero means lifetime access. Mixed sellers, coauthor allocations and additional role, creator-tier, site-plan or WooCommerce gates are excluded from new offers in this first contract.
+
+Each approval creates a separate native purchase object with immutable scope, price, wallet unit and duration. Changed terms require a new reviewed offer. Free MicroPayments creates and manages these bundles independently; an extension may supply a compatible selection interface. Use `[videowhisper_bundle id="123"]` for the fixed offer summary or `[videowhisper_bundle_offers item="456"]` to list current offers for an item. Checkout remains on the native offer page.
+
+Buyers review the full fixed price and acknowledge that already owned items do not reduce it or receive automatic credit. Checkout stops when every item is already available. A purchase retains its original timed or lifetime native receipt; it does not copy individual-item receipts, include future items or override current publication, password or other viewing requirements. Withdrawal stops new sales and retains purchased scope and expiry. Existing individual purchases, memberships, wallet settlement and originals remain separate. Refunds and wallet credits follow the site's separately reviewed policy.
+
+= An expired wallet funding review =
+
+A funding review is valid for ten minutes and binds the current account, session, offer and original paid-through date. An authenticated expired submission explains the expiry and offers **Review current wallet offer**. Review again, then explicitly authorize the new unchecked confirmation. Reopening a review never enables funding or takes a payment automatically. Invalid credentials or changed evidence still require a fresh native review.
+
+WooCommerce product, cart, checkout and account screens retain their native price, payment and access controls. A staff member's ability to view the page does not make its product free; regular-content free-access badges are omitted from these purchase screens. Ordinary content notices and access restrictions remain.
+
 = Curated collections and returning readers =
 
 Build creator-owned ordered collections from existing videos, pictures, downloads and posts through **Series editor** or `[videowhisper_series_editor]`. Choose an approved public poster and review publication; contributors submit for review. Every item retains its own visibility, purchase, membership and provider checks. No file, product, price or entitlement is duplicated, and existing tags/URLs remain.
@@ -435,7 +431,7 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 15. Native fans paysite catalog with presentation presets. Fictional demo content, artwork and ratings.
 16. Exact administrator review of new-draft member releases; saving rules does not publish or approve the drafts.
 17. Read-only editorial proposals: compare suggestions, then review separately in the native editor. Fictional demo content.
-18. Optional wallet continuation: fans review the site's wallet units, price, term and first eligible payment before authorizing future funding. Fictional demo data.
+18. Optional wallet continuation: fans review wallet units, price, term, first eligible payment and ten-minute confirmation validity before authorizing future funding. Fictional local demo data; no immediate payment.
 19. Read-only renewal health separates low funds, upcoming funding, held attempts and native token-order credit status. Fictional local qualification data; no live payment.
 20. Native administrator reconciliation compares a retained intent, native ledger candidate and signed paid term without changing payments or access. Fictional local qualification data.
 21. Proposal-only financial review shows the exact original transaction and paid period before an explicit native save. Recording a proposal performs no financial or access operation. Fictional local qualification data.
@@ -444,7 +440,16 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 
 23. Read-only held-credit investigation compares a retained operation, original debit, bounded transaction candidates and cumulative budget without retrying credit or releasing a hold. Fictional local qualification data.
 
+24. Standalone Free native administrator review freezes exact bundle items, seller, full price and duration before separate approval. Fictional isolated demo content.
+25. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
+
 == Changelog ==
+
+= 4.28.0 =
+* Explain the ten-minute wallet funding review window and provide a native fresh-review action for authenticated expired submissions, retaining explicit consent and all payment guards.
+* Remove misleading regular-content free-access badges from WooCommerce product, cart, checkout and account screens, including cart/checkout blocks, without changing purchases or access.
+* Add independently usable administrator-reviewed immutable native wallet bundles, signed buyer quotes, explicit full-price partial-ownership acknowledgment and all-owned checkout protection.
+* Resolve fixed bundle scope through native site-scoped timed/lifetime purchase receipts. Withdrawal retains past purchases; individual receipts, other access gates and native financial settlement remain authoritative.
 
 = 4.27.0 =
 * Read-only operation investigation distinguishes held intents, exact committed receipts, transaction candidates, incomplete or changing reads and retained original-debit limits.

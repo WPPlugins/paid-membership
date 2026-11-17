@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.27.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.28.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T18:30:34+00:00\n"
+"POT-Creation-Date: 2026-11-17T00:34:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -116,8 +116,8 @@ msgstr ""
 #: inc/shortcodes.php:4290
 #: inc/shortcodes.php:4293
 #: inc/shortcodes.php:4296
-#: paid-membership.php:701
-#: paid-membership.php:1011
+#: paid-membership.php:702
+#: paid-membership.php:1012
 msgid "Title"
 msgstr ""
 
@@ -418,6 +418,120 @@ msgstr ""
 msgid "Site timezone"
 msgstr ""
 
+#: inc/class-bundle-offers-v1.php:26
+#: inc/class-bundle-offers-v1.php:161
+#: inc/class-bundle-offers-v1.php:166
+msgid "Reviewed bundles"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:28
+msgid "This offer needs a fresh review. Reload its terms and current access before proceeding. Existing purchases are retained."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:111
+#: paid-membership.php:2469
+#: paid-membership.php:2512
+#: paid-membership.php:2514
+#: paid-membership.php:2516
+#: paid-membership.php:2521
+#: paid-membership.php:3030
+#: paid-membership.php:3036
+#: paid-membership.php:3096
+msgid "Payment could not be confirmed. Contact the site administrator before trying again."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:113
+msgid "All items are currently available to you. No bundle purchase is needed."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:126
+msgid "I reviewed the fixed item list, full bundle price and duration. Already owned items do not reduce this price or receive automatic credit."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:130
+msgid "This offer contains a fixed set of items. Future episodes are not included. Existing individual purchases and other viewing requirements remain in effect."
+msgstr ""
+
+#. translators: %1$d: Numeric content identifier.
+#: inc/class-bundle-offers-v1.php:133
+#, php-format
+msgid "Included item #%1$d"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:139
+msgid "Partial ownership uses the displayed full price without automatic credit. If all items are currently available, checkout stops. Native wallet credits and refunds follow the site’s separate policy; no automatic refund or renewal is created by this bundle."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:166
+msgid "Immutable offers use native MicroPayments checkout and receipts. Withdraw an offer to stop new sales while retaining purchased scope and expiry. New terms require a new reviewed offer."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:168
+msgid "Offer withdrawn. Existing purchases are retained."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:169
+msgid "View native offer"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:169
+msgid "Withdraw from new sales"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:170
+msgid "At most 100 recent offers are listed here. Season selection can be supplied by an extension using the documented review contract. No individual purchase, wallet balance or membership is edited on this screen."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:184
+msgid "Create a reviewed bundle"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:184
+msgid "Group existing published, single-seller wallet items into a fixed offer. Enter their native content IDs or use a compatible series selector. Free MicroPayments can create and manage these offers independently."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:186
+msgid "Approved native offer"
+msgstr ""
+
+#. translators: %1$s: Seller public display name; %2$d: Seller account identifier.
+#: inc/class-bundle-offers-v1.php:191
+#, php-format
+msgid "Seller: %1$s (#%2$d)"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:193
+msgid "I approve this exact item list, seller, full price and duration. Partial owners receive no automatic discount or credit; new episodes are excluded."
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:193
+msgid "Approve and publish new offer"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:195
+msgid "Choose content IDs and offer terms"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:195
+msgid "Offer title"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:195
+msgid "Native content IDs, separated by commas (up to 200)"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:195
+msgid "Full price in native wallet units"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:195
+msgid "Duration in hours (0 means lifetime)"
+msgstr ""
+
+#: inc/class-bundle-offers-v1.php:195
+msgid "Preview exact offer"
+msgstr ""
+
 #: inc/class-catalog-block.php:46
 msgid "All configured content"
 msgstr ""
@@ -689,7 +803,7 @@ msgstr ""
 #: inc/class-content-catalog.php:348
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:268
-#: paid-membership.php:1076
+#: paid-membership.php:1077
 msgid "Previous"
 msgstr ""
 
@@ -698,7 +812,7 @@ msgstr ""
 #: inc/class-content-catalog.php:351
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:273
-#: paid-membership.php:1083
+#: paid-membership.php:1084
 msgid "Next"
 msgstr ""
 
@@ -768,7 +882,7 @@ msgstr ""
 #: inc/class-content-cards.php:163
 #: inc/class-content-catalog.php:414
 #: inc/shortcodes.php:3780
-#: paid-membership.php:2332
+#: paid-membership.php:2350
 msgid "Edit"
 msgstr ""
 
@@ -798,7 +912,7 @@ msgstr ""
 
 #: inc/class-content-catalog.php:261
 #: inc/class-publication-readiness.php:119
-#: paid-membership.php:938
+#: paid-membership.php:939
 msgid "All"
 msgstr ""
 
@@ -811,23 +925,23 @@ msgid "Added Recently"
 msgstr ""
 
 #: inc/class-content-catalog.php:264
-#: paid-membership.php:958
+#: paid-membership.php:959
 #: interface/catalog-block.js:30
 msgid "Random"
 msgstr ""
 
 #: inc/class-content-catalog.php:265
-#: paid-membership.php:953
+#: paid-membership.php:954
 msgid "Rating"
 msgstr ""
 
 #: inc/class-content-catalog.php:265
-#: paid-membership.php:954
+#: paid-membership.php:955
 msgid "Ratings Number"
 msgstr ""
 
 #: inc/class-content-catalog.php:265
-#: paid-membership.php:955
+#: paid-membership.php:956
 msgid "Rate Popularity"
 msgstr ""
 
@@ -856,8 +970,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:301
 #: inc/class-content-catalog.php:303
-#: paid-membership.php:713
-#: paid-membership.php:947
+#: paid-membership.php:714
+#: paid-membership.php:948
 msgid "Order By"
 msgstr ""
 
@@ -871,19 +985,19 @@ msgstr ""
 #: inc/shortcodes.php:497
 #: inc/shortcodes.php:647
 #: inc/shortcodes.php:4615
-#: paid-membership.php:967
+#: paid-membership.php:968
 msgid "Tags"
 msgstr ""
 
 #: inc/class-content-catalog.php:310
 #: inc/shortcodes.php:1998
 #: inc/shortcodes.php:1999
-#: paid-membership.php:972
+#: paid-membership.php:973
 msgid "Name"
 msgstr ""
 
 #: inc/class-content-catalog.php:315
-#: paid-membership.php:981
+#: paid-membership.php:982
 msgid "Search"
 msgstr ""
 
@@ -999,9 +1113,9 @@ msgstr ""
 #: inc/shortcodes.php:5273
 #: inc/shortcodes.php:5389
 #: inc/shortcodes.php:5512
-#: paid-membership.php:2431
-#: paid-membership.php:2588
-#: paid-membership.php:2654
+#: paid-membership.php:2453
+#: paid-membership.php:2615
+#: paid-membership.php:2681
 msgid "Login"
 msgstr ""
 
@@ -1682,7 +1796,7 @@ msgid "No"
 msgstr ""
 
 #: inc/class-creator-setup.php:220
-#: paid-membership.php:1079
+#: paid-membership.php:1080
 msgid "Page"
 msgstr ""
 
@@ -1952,7 +2066,7 @@ msgstr ""
 
 #: inc/class-creator-storefront.php:239
 #: inc/shortcodes.php:5297
-#: paid-membership.php:2007
+#: paid-membership.php:2008
 msgid "Lifetime"
 msgstr ""
 
@@ -1993,7 +2107,7 @@ msgid "Content"
 msgstr ""
 
 #: inc/class-creator-storefront.php:279
-#: paid-membership.php:1855
+#: paid-membership.php:1856
 msgid "Collections"
 msgstr ""
 
@@ -3666,7 +3780,7 @@ msgid "Configured plans"
 msgstr ""
 
 #: inc/class-membership-ui.php:59
-#: inc/class-wallet-membership-ui.php:59
+#: inc/class-wallet-membership-ui.php:64
 #: inc/shortcodes.php:3283
 #: inc/shortcodes.php:4406
 #: inc/shortcodes.php:4682
@@ -3835,77 +3949,81 @@ msgstr ""
 msgid "Choose a current paid site membership with an available wallet offer. An unresolved payment attempt needs administrator review first."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:242
+#: inc/class-membership-wallet-v1.php:240
+msgid "This wallet funding review has expired. Review the current price and due date again before enabling funding. No funding was enabled."
+msgstr ""
+
+#: inc/class-membership-wallet-v1.php:244
 msgid "The membership or offer changed. Review the current price and paid-through date again; no funding was enabled."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:277
+#: inc/class-membership-wallet-v1.php:279
 msgid "Use plain notification text and only the documented placeholders."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:285
+#: inc/class-membership-wallet-v1.php:287
 msgid "Wallet funding needs the native MicroPayments primary wallet, transactional InnoDB tables, core wpdb and request-local object caching. Existing paid access is retained."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:295
+#: inc/class-membership-wallet-v1.php:297
 msgid "Settings or plan terms changed. Preview the current wallet funding settings again."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:325
+#: inc/class-membership-wallet-v1.php:327
 msgid "Future wallet funding is paused by the current offer, wallet or payment-source requirements. Existing paid terms are retained."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:329
+#: inc/class-membership-wallet-v1.php:331
 msgid "The retained wallet history needs administrator review before another payment. No new charge was made."
 msgstr ""
 
 #. translators: %1$s: membership label; %2$s: payment reference.
-#: inc/class-membership-wallet-v1.php:338
+#: inc/class-membership-wallet-v1.php:340
 #, php-format
 msgid "Site membership renewal for %1$s. Reference: %2$s."
 msgstr ""
 
 #. translators: Preserve all named notification placeholders in braces.
-#: inc/class-membership-wallet-v1.php:386
+#: inc/class-membership-wallet-v1.php:388
 msgid "Your wallet needs {shortfall} {currency} more for the next {plan_name} renewal due on {renewal_date}. Add funds to avoid an access gap."
 msgstr ""
 
 #. translators: Preserve the named {plan_name} notification placeholder.
-#: inc/class-membership-wallet-v1.php:387
+#: inc/class-membership-wallet-v1.php:389
 msgid "Wallet funds needed for {plan_name}"
 msgstr ""
 
 #. translators: Preserve all named notification placeholders in braces.
-#: inc/class-membership-wallet-v1.php:389
+#: inc/class-membership-wallet-v1.php:391
 msgid "Your {plan_name} membership is due for wallet renewal on {renewal_date}. The renewal costs {amount} {currency}; your current balance is {balance} {currency}. Please add at least {shortfall} {currency}: {funding_url}. Manage or stop future wallet funding: {account_url}. A reminder does not reserve funds or extend access."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:425
-#: inc/class-membership-wallet-v1.php:426
-#: inc/class-membership-wallet-v1.php:431
-#: inc/class-wallet-membership-ui.php:14
-#: inc/class-wallet-membership-ui.php:44
-#: inc/class-wallet-membership-ui.php:87
+#: inc/class-membership-wallet-v1.php:427
+#: inc/class-membership-wallet-v1.php:428
+#: inc/class-membership-wallet-v1.php:433
+#: inc/class-wallet-membership-ui.php:15
+#: inc/class-wallet-membership-ui.php:45
+#: inc/class-wallet-membership-ui.php:92
 msgid "Wallet membership funding"
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:431
+#: inc/class-membership-wallet-v1.php:433
 msgid "Funding consent and reminder receipts"
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:431
+#: inc/class-membership-wallet-v1.php:433
 msgid "Retained paid terms"
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:431
+#: inc/class-membership-wallet-v1.php:433
 msgid "Structured renewal receipts"
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:436
+#: inc/class-membership-wallet-v1.php:438
 msgid "Wallet records need administrator review. Automatic funding is blocked; retained paid records were not erased."
 msgstr ""
 
-#: inc/class-membership-wallet-v1.php:436
+#: inc/class-membership-wallet-v1.php:438
 msgid "Future wallet funding and reminders were stopped. Minimal consent, payment and paid-access records are retained for financial review; existing paid access is unchanged."
 msgstr ""
 
@@ -4193,7 +4311,7 @@ msgstr ""
 #: inc/class-purchase-terms.php:58
 #: inc/class-purchase-terms.php:59
 #: inc/class-purchase-terms.php:77
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 msgid "Purchase terms"
 msgstr ""
 
@@ -5901,9 +6019,9 @@ msgid "Wallet credit committed. Original debits, paid dates, access, consent, ap
 msgstr ""
 
 #: inc/class-wallet-credit-ui-v1.php:29
-#: inc/class-wallet-credit-v1.php:247
 #: inc/class-wallet-credit-v1.php:248
 #: inc/class-wallet-credit-v1.php:249
+#: inc/class-wallet-credit-v1.php:250
 msgid "Reviewed wallet credits"
 msgstr ""
 
@@ -6097,7 +6215,7 @@ msgid "Wallet renewal settings"
 msgstr ""
 
 #: inc/class-wallet-credit-ui-v1.php:69
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 #: inc/class-wallet-renewal-health.php:206
 msgid "Native transactions"
 msgstr ""
@@ -6110,348 +6228,356 @@ msgstr ""
 msgid "Reviewed wallet credit. Original access retained."
 msgstr ""
 
-#: inc/class-wallet-credit-v1.php:249
+#: inc/class-wallet-credit-v1.php:250
 msgid "Credit or held operation; original access retained"
 msgstr ""
 
-#: inc/class-wallet-credit-v1.php:250
+#: inc/class-wallet-credit-v1.php:251
 msgid "Optional credit notes and staff identifiers were redacted. Minimal financial proof and unresolved holds remain; original access, purchases and media were not changed."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:14
 #: inc/class-wallet-membership-ui.php:15
+#: inc/class-wallet-membership-ui.php:16
 msgid "Wallet renewals"
 msgstr ""
 
 #. translators: %1$s: wallet amount; %2$s: wallet unit; %3$d: funded term in elapsed days.
-#: inc/class-wallet-membership-ui.php:18
+#: inc/class-wallet-membership-ui.php:19
 #, php-format
 msgid "Each confirmed renewal uses %1$s %2$s from your wallet for %3$d day of site membership."
 msgid_plural "Each confirmed renewal uses %1$s %2$s from your wallet for %3$d days of site membership."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/class-wallet-membership-ui.php:20
+#: inc/class-wallet-membership-ui.php:21
 msgid "No funds are taken before your current paid-through date. If funds are insufficient, access is not extended and funding is retried while enabled. A late confirmed payment starts one new term at payment time; missed periods are not charged. Each paid term has its own release-delay clock. Stop future funding at any time; already paid terms and independent purchases are retained. Changed prices or wallet units require a new review."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:28
+#: inc/class-wallet-membership-ui.php:29
 msgid "Sign in and reload your own wallet funding controls before continuing."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:30
+#: inc/class-wallet-membership-ui.php:31
 msgid "Wallet funding enabled for the reviewed price and due date. No payment was taken now."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:31
+#: inc/class-wallet-membership-ui.php:32
 msgid "Future wallet funding and its reminders are stopped. Already paid access is retained."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:32
+#: inc/class-wallet-membership-ui.php:33
 msgid "Your reminder email preference was saved. Funding consent, due dates and paid terms are unchanged."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:33
+#: inc/class-wallet-membership-ui.php:34
 msgid "Wallet payment confirmed. Your new membership term is in the history below."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:33
+#: inc/class-wallet-membership-ui.php:34
 msgid "No payment was made. Review your due date, balance and funding status below."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:38
+#: inc/class-wallet-membership-ui.php:39
 msgid "Sign in to manage your own wallet membership funding."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:39
+#: inc/class-wallet-membership-ui.php:40
 msgid "Wallet funding records need administrator review. No automatic retry is made; existing independently verified paid access is retained."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:44
+#: inc/class-wallet-membership-ui.php:45
 msgid "Continue a current site membership using your native wallet. Review the offer first, then choose whether to authorize future funding. Initial purchases and creator subscriptions keep their native checkout and terms."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:45
+#: inc/class-wallet-membership-ui.php:46
 msgid "Wallet funding settings need administrator review. Future payments are paused; you can still stop your funding agreement below."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:46
+#: inc/class-wallet-membership-ui.php:47
 msgid "Renewal health and token orders"
 msgstr ""
 
 #. translators: %1$s: current native wallet balance; %2$s: wallet unit.
-#: inc/class-wallet-membership-ui.php:48
+#: inc/class-wallet-membership-ui.php:49
 #, php-format
 msgid "Current wallet balance: %1$s %2$s."
 msgstr ""
 
 #. translators: %1$s: current native wallet balance; %2$s: wallet unit.
-#: inc/class-wallet-membership-ui.php:48
+#: inc/class-wallet-membership-ui.php:49
 msgid "Add wallet funds"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:54
+#: inc/class-wallet-membership-ui.php:53
+msgid "Review current wallet offer"
+msgstr ""
+
+#: inc/class-wallet-membership-ui.php:58
 msgid "Review before enabling wallet funding"
 msgstr ""
 
 #. translators: %s: the local date and time of the first eligible wallet renewal.
-#: inc/class-wallet-membership-ui.php:56
+#: inc/class-wallet-membership-ui.php:60
 #, php-format
 msgid "First eligible payment: %s. No payment is taken by enabling this agreement."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:57
+#: inc/class-wallet-membership-ui.php:61
+msgid "This review is valid for ten minutes. If it expires, review the current offer again before confirming. A new review always requires a new authorization."
+msgstr ""
+
+#: inc/class-wallet-membership-ui.php:62
 msgid "I authorize this wallet price and term, including later funded attempts after insufficient funds, until I stop future funding."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:57
+#: inc/class-wallet-membership-ui.php:62
 msgid "Enable reviewed wallet funding"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:57
+#: inc/class-wallet-membership-ui.php:62
 msgid "Back to funding controls"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:59
+#: inc/class-wallet-membership-ui.php:64
 msgid "Awaiting wallet funds"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:59
+#: inc/class-wallet-membership-ui.php:64
 #: inc/class-wallet-renewal-health.php:112
 msgid "Future funding stopped"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:59
+#: inc/class-wallet-membership-ui.php:64
 msgid "Payment needs review; no automatic retry"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:62
+#: inc/class-wallet-membership-ui.php:67
 msgid "Paused by the current offer or wallet settings"
 msgstr ""
 
 #. translators: %s: the local due date and time for wallet funding.
-#: inc/class-wallet-membership-ui.php:65
+#: inc/class-wallet-membership-ui.php:70
 #, php-format
 msgid "Funding due: %s"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:69
+#: inc/class-wallet-membership-ui.php:74
 msgid "Check funding when due"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:70
+#: inc/class-wallet-membership-ui.php:75
 msgid "Stop future funding"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:72
-#: inc/class-wallet-membership-ui.php:78
+#: inc/class-wallet-membership-ui.php:77
+#: inc/class-wallet-membership-ui.php:83
 msgid "Email me an advance reminder if my wallet lacks renewal funds."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:72
+#: inc/class-wallet-membership-ui.php:77
 msgid "Save email preference"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:79
+#: inc/class-wallet-membership-ui.php:84
 msgid "Review wallet renewal"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:82
+#: inc/class-wallet-membership-ui.php:87
 msgid "Wallet-funded term history"
 msgstr ""
 
 #. translators: %1$s: membership label; %2$s: paid wallet amount; %3$s: wallet unit; %4$s: local term end date and time.
-#: inc/class-wallet-membership-ui.php:82
+#: inc/class-wallet-membership-ui.php:87
 #, php-format
 msgid "%1$s — %2$s %3$s paid; term ends %4$s."
 msgstr ""
 
 #. translators: %1$s: membership label; %2$s: paid wallet amount; %3$s: wallet unit; %4$s: local term end date and time.
-#: inc/class-wallet-membership-ui.php:83
+#: inc/class-wallet-membership-ui.php:88
 msgid "Funding, timing and access"
 msgstr ""
 
 #. translators: %1$s: membership label; %2$s: paid wallet amount; %3$s: wallet unit; %4$s: local term end date and time.
-#: inc/class-wallet-membership-ui.php:83
+#: inc/class-wallet-membership-ui.php:88
 msgid "Background checks depend on the site scheduler. A reminder reports the balance when checked; it does not reserve funds or guarantee future access. Stop future funding here without changing independent purchases or your already paid terms."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:87
+#: inc/class-wallet-membership-ui.php:92
 msgid "Let fans explicitly continue current site plans from their native wallet. Configure an offer, review the reminder text and test with a separate account before enabling funding. Existing customers are never enrolled automatically."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:93
+#: inc/class-wallet-membership-ui.php:98
 msgid "Reload the wallet settings before continuing."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:94
+#: inc/class-wallet-membership-ui.php:99
 msgid "Reviewed wallet funding settings saved. Existing paid terms and customer consents are retained."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:100
+#: inc/class-wallet-membership-ui.php:105
 msgid "Review the exact funding settings"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:100
+#: inc/class-wallet-membership-ui.php:105
 msgid "Future funding enabled only for fans who separately authorize a current offer."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:100
+#: inc/class-wallet-membership-ui.php:105
 msgid "Future funding paused; issued terms remain valid."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:101
+#: inc/class-wallet-membership-ui.php:106
 msgid "Selected plan wallet offer: enabled"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:101
+#: inc/class-wallet-membership-ui.php:106
 msgid "Selected plan wallet offer: paused"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:102
+#: inc/class-wallet-membership-ui.php:107
 msgid "On-page low-balance warnings: enabled"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:102
+#: inc/class-wallet-membership-ui.php:107
 msgid "On-page low-balance warnings: disabled"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:102
+#: inc/class-wallet-membership-ui.php:107
 msgid "Email reminders: available when the fan opts in"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:102
+#: inc/class-wallet-membership-ui.php:107
 msgid "Email reminders: disabled"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:103
-#: inc/class-wallet-membership-ui.php:120
+#: inc/class-wallet-membership-ui.php:108
+#: inc/class-wallet-membership-ui.php:125
 msgid "Wallet funding page"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:103
-#: inc/class-wallet-membership-ui.php:120
+#: inc/class-wallet-membership-ui.php:108
+#: inc/class-wallet-membership-ui.php:125
 msgid "Membership management page"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:103
-#: inc/class-wallet-membership-ui.php:120
+#: inc/class-wallet-membership-ui.php:108
+#: inc/class-wallet-membership-ui.php:125
 msgid "Use the default page"
 msgstr ""
 
 #. translators: %d: advance reminder lead in days.
-#: inc/class-wallet-membership-ui.php:105
+#: inc/class-wallet-membership-ui.php:110
 #, php-format
 msgid "Check insufficient funds %d day before renewal."
 msgid_plural "Check insufficient funds %d days before renewal."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/class-wallet-membership-ui.php:107
+#: inc/class-wallet-membership-ui.php:112
 msgid "Apply reviewed funding settings"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:113
+#: inc/class-wallet-membership-ui.php:118
 msgid "1. Configure future funding"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:114
+#: inc/class-wallet-membership-ui.php:119
 msgid "Enable the wallet funding service"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:114
+#: inc/class-wallet-membership-ui.php:119
 msgid "Show low-balance warnings to the fan"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:114
+#: inc/class-wallet-membership-ui.php:119
 msgid "Offer email reminders for fans who request them"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:115
+#: inc/class-wallet-membership-ui.php:120
 msgid "Advance warning days"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:115
+#: inc/class-wallet-membership-ui.php:120
 msgid "2. Review a site-plan wallet offer"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:115
+#: inc/class-wallet-membership-ui.php:120
 msgid "Site plan"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:115
+#: inc/class-wallet-membership-ui.php:120
 msgid "Keep existing offers unchanged"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:117
+#: inc/class-wallet-membership-ui.php:122
 msgid "Token price per renewal"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:117
+#: inc/class-wallet-membership-ui.php:122
 msgid "Offer wallet renewal for the selected plan"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:117
+#: inc/class-wallet-membership-ui.php:122
 msgid "The configured site plan supplies its duration and must also be active. Pausing the plan or this offer stops future funding without revoking issued terms. Price, duration or unit changes require a fresh fan review."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:118
+#: inc/class-wallet-membership-ui.php:123
 msgid "3. Configure messages and funding links"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:121
+#: inc/class-wallet-membership-ui.php:126
 msgid "On-page low-balance warning"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:122
+#: inc/class-wallet-membership-ui.php:127
 msgid "Email subject"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:122
+#: inc/class-wallet-membership-ui.php:127
 msgid "Email message"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:122
+#: inc/class-wallet-membership-ui.php:127
 msgid "Notification placeholders"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:122
+#: inc/class-wallet-membership-ui.php:127
 msgid "Messages are plain text. No shortcode or executable template is processed. A successful mail handoff does not prove delivery. One reminder is sent per due cycle; known mail failures have bounded retries."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:122
+#: inc/class-wallet-membership-ui.php:127
 msgid "Preview funding settings"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:122
+#: inc/class-wallet-membership-ui.php:127
 msgid "Load default message for review"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 msgid "Setup and operation"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 msgid "Use the native MicroPayments primary wallet and existing token packages on the My Wallet page. The first adapter requires core wpdb, transactional InnoDB tables and no persistent object-cache drop-in. Initial site-plan checkout remains WooCommerce; no WooCommerce Subscriptions license is required for this wallet continuation option."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 msgid "Put [videowhisper_my_memberships] or [videowhisper_wallet_memberships] on the management page. Fans review and authorize their own current paid plan. Never cache these private pages. Configure a reliable server cron in production: visit-driven WP-Cron cannot guarantee exact reminder or renewal times. Deactivation pauses future funding and retains financial records; review settings to resume."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 msgid "Payment review and retention"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 msgid "A debit and its paid term are committed together. An interrupted or uncertain attempt is held for review and never automatically charged again. Review native transactions before any manual reconciliation; do not delete consent or paid-access records to retry. Privacy erasure stops future funding while retaining minimal financial evidence. Existing purchases, roles, moderation and originals remain separate."
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 msgid "Site plan settings"
 msgstr ""
 
-#: inc/class-wallet-membership-ui.php:123
+#: inc/class-wallet-membership-ui.php:128
 #: inc/class-wallet-renewal-health.php:206
 msgid "Wallet and token packages"
 msgstr ""
@@ -6869,7 +6995,7 @@ msgid "Manage Assets"
 msgstr ""
 
 #: inc/options.php:308
-#: paid-membership.php:297
+#: paid-membership.php:298
 msgid "Creator Stats"
 msgstr ""
 
@@ -6981,9 +7107,9 @@ msgid "Update Pages"
 msgstr ""
 
 #: inc/options.php:1985
-#: paid-membership.php:1786
-#: paid-membership.php:1800
-#: paid-membership.php:1810
+#: paid-membership.php:1787
+#: paid-membership.php:1801
+#: paid-membership.php:1811
 msgid "Downloads"
 msgstr ""
 
@@ -7126,9 +7252,9 @@ msgstr ""
 #: inc/shortcodes.php:5273
 #: inc/shortcodes.php:5389
 #: inc/shortcodes.php:5512
-#: paid-membership.php:2431
-#: paid-membership.php:2588
-#: paid-membership.php:2654
+#: paid-membership.php:2453
+#: paid-membership.php:2615
+#: paid-membership.php:2681
 msgid "Register"
 msgstr ""
 
@@ -7142,13 +7268,13 @@ msgstr ""
 
 #: inc/shortcodes.php:444
 #: inc/shortcodes.php:598
-#: paid-membership.php:1112
+#: paid-membership.php:1113
 msgid "Downloads are disabled from plugin settings!"
 msgstr ""
 
 #: inc/shortcodes.php:448
 #: inc/shortcodes.php:602
-#: paid-membership.php:1280
+#: paid-membership.php:1281
 msgid "You do not have permissions to share downloads!"
 msgstr ""
 
@@ -7319,7 +7445,7 @@ msgstr ""
 #: inc/shortcodes.php:1648
 #: inc/shortcodes.php:1869
 #: inc/shortcodes.php:1880
-#: paid-membership.php:2391
+#: paid-membership.php:2409
 msgid "tier"
 msgstr ""
 
@@ -7444,7 +7570,7 @@ msgid "Premium content can be accessed by subscription."
 msgstr ""
 
 #: inc/shortcodes.php:1891
-#: paid-membership.php:2251
+#: paid-membership.php:2269
 msgid "Subscribe"
 msgstr ""
 
@@ -7467,16 +7593,16 @@ msgid "Price"
 msgstr ""
 
 #: inc/shortcodes.php:2006
-#: paid-membership.php:2431
-#: paid-membership.php:2463
-#: paid-membership.php:2488
-#: paid-membership.php:2513
-#: paid-membership.php:2521
-#: paid-membership.php:2534
-#: paid-membership.php:2537
-#: paid-membership.php:2539
-#: paid-membership.php:2555
-#: paid-membership.php:2571
+#: paid-membership.php:2453
+#: paid-membership.php:2490
+#: paid-membership.php:2515
+#: paid-membership.php:2540
+#: paid-membership.php:2548
+#: paid-membership.php:2561
+#: paid-membership.php:2564
+#: paid-membership.php:2566
+#: paid-membership.php:2582
+#: paid-membership.php:2598
 msgid "Duration"
 msgstr ""
 
@@ -7485,7 +7611,7 @@ msgstr ""
 #: inc/shortcodes.php:4906
 #: inc/shortcodes.php:4946
 #: inc/shortcodes.php:5073
-#: paid-membership.php:2335
+#: paid-membership.php:2353
 msgid "My Assets"
 msgstr ""
 
@@ -7699,7 +7825,7 @@ msgid "Set 720 for 30 days, 336 for 2 weeks, 168 for 1 week, 24 for 1 day, 0 for
 msgstr ""
 
 #: inc/shortcodes.php:3257
-#: paid-membership.php:2286
+#: paid-membership.php:2304
 msgid "Coauthors"
 msgstr ""
 
@@ -7851,18 +7977,18 @@ msgstr ""
 
 #: inc/shortcodes.php:3841
 #: inc/shortcodes.php:5080
-#: paid-membership.php:209
+#: paid-membership.php:210
 msgid "Share available content to activity feed"
 msgstr ""
 
 #: inc/shortcodes.php:3841
 #: inc/shortcodes.php:5080
-#: paid-membership.php:209
+#: paid-membership.php:210
 msgid "Share Content"
 msgstr ""
 
 #: inc/shortcodes.php:3845
-#: paid-membership.php:205
+#: paid-membership.php:206
 msgid "Upload New Content"
 msgstr ""
 
@@ -8003,8 +8129,8 @@ msgid "Login to manage wallet!"
 msgstr ""
 
 #: inc/shortcodes.php:5392
-#: paid-membership.php:3044
-#: paid-membership.php:3074
+#: paid-membership.php:3071
+#: paid-membership.php:3101
 msgid "This wallet requires administrator review before a payment can be made."
 msgstr ""
 
@@ -8028,515 +8154,511 @@ msgstr ""
 msgid "TeraWallet: Transactions"
 msgstr ""
 
-#: paid-membership.php:339
+#: paid-membership.php:340
 msgid "Author Content"
 msgstr ""
 
-#: paid-membership.php:343
+#: paid-membership.php:344
 msgid "Subscribe to Author"
 msgstr ""
 
-#: paid-membership.php:583
+#: paid-membership.php:584
 msgid "Made a Donation"
 msgstr ""
 
-#: paid-membership.php:589
+#: paid-membership.php:590
 msgid "Added a product"
 msgstr ""
 
-#: paid-membership.php:595
+#: paid-membership.php:596
 msgid "Added content"
 msgstr ""
 
-#: paid-membership.php:601
+#: paid-membership.php:602
 msgid "Subscribed to author "
 msgstr ""
 
-#: paid-membership.php:705
-#: paid-membership.php:1739
+#: paid-membership.php:706
+#: paid-membership.php:1740
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:709
+#: paid-membership.php:710
 #: interface/editor-search.js:22
 msgid "Category ID"
 msgstr ""
 
-#: paid-membership.php:715
+#: paid-membership.php:716
 msgid "Date"
 msgstr ""
 
-#: paid-membership.php:716
-#: paid-membership.php:949
-#: paid-membership.php:1011
+#: paid-membership.php:717
+#: paid-membership.php:950
+#: paid-membership.php:1012
 msgid "Views"
 msgstr ""
 
-#: paid-membership.php:717
+#: paid-membership.php:718
 msgid "Recently Watched"
 msgstr ""
 
-#: paid-membership.php:720
+#: paid-membership.php:721
 msgid "Downloads per Page"
 msgstr ""
 
-#: paid-membership.php:724
+#: paid-membership.php:725
 msgid "Downloads per Row"
 msgstr ""
 
-#: paid-membership.php:728
+#: paid-membership.php:729
 msgid "Category Selector"
 msgstr ""
 
-#: paid-membership.php:734
+#: paid-membership.php:735
 msgid "Tags Selector"
 msgstr ""
 
-#: paid-membership.php:740
+#: paid-membership.php:741
 msgid "Name Selector"
 msgstr ""
 
-#: paid-membership.php:746
+#: paid-membership.php:747
 msgid "Order Selector"
 msgstr ""
 
-#: paid-membership.php:752
+#: paid-membership.php:753
 msgid "Page Selector"
 msgstr ""
 
-#: paid-membership.php:758
+#: paid-membership.php:759
 msgid "Include CSS"
 msgstr ""
 
-#: paid-membership.php:940
+#: paid-membership.php:941
 msgid "Loading category..."
 msgstr ""
 
-#: paid-membership.php:945
+#: paid-membership.php:946
 msgid "Ordering downloads..."
 msgstr ""
 
-#: paid-membership.php:948
+#: paid-membership.php:949
 msgid "Date Added"
 msgstr ""
 
-#: paid-membership.php:950
+#: paid-membership.php:951
 msgid "Viewed Recently"
 msgstr ""
 
-#: paid-membership.php:980
+#: paid-membership.php:981
 msgid "Searching downloads..."
 msgstr ""
 
-#: paid-membership.php:986
+#: paid-membership.php:987
 msgid "Reloading downloads..."
 msgstr ""
 
-#: paid-membership.php:987
+#: paid-membership.php:988
 msgid "Reload"
 msgstr ""
 
-#: paid-membership.php:1011
+#: paid-membership.php:1012
 msgid "Age"
 msgstr ""
 
-#: paid-membership.php:1012
+#: paid-membership.php:1013
 msgid "views"
 msgstr ""
 
-#: paid-membership.php:1037
+#: paid-membership.php:1038
 msgid "EDIT"
 msgstr ""
 
-#: paid-membership.php:1067
+#: paid-membership.php:1068
 msgid "No downloads."
 msgstr ""
 
-#: paid-membership.php:1075
+#: paid-membership.php:1076
 msgid "Loading previous page..."
 msgstr ""
 
-#: paid-membership.php:1082
+#: paid-membership.php:1083
 msgid "Loading next page..."
 msgstr ""
 
-#: paid-membership.php:1210
+#: paid-membership.php:1211
 msgid "The upload could not be written to the configured directory."
 msgstr ""
 
-#: paid-membership.php:1223
+#: paid-membership.php:1224
 msgid "No files were received."
 msgstr ""
 
-#: paid-membership.php:1243
+#: paid-membership.php:1244
 msgid "The uploaded file could not be saved."
 msgstr ""
 
-#: paid-membership.php:1391
+#: paid-membership.php:1392
 msgid "Download was submitted and is pending approval."
 msgstr ""
 
-#: paid-membership.php:1393
+#: paid-membership.php:1394
 msgid "Download was published"
 msgstr ""
 
-#: paid-membership.php:1731
 #: paid-membership.php:1732
+#: paid-membership.php:1733
 msgid "Channel"
 msgstr ""
 
-#: paid-membership.php:1735
+#: paid-membership.php:1736
 msgid "Paid Channel Item"
 msgstr ""
 
-#: paid-membership.php:1735
+#: paid-membership.php:1736
 msgid "This video is only accessible after paying for channel"
 msgstr ""
 
-#: paid-membership.php:1749
+#: paid-membership.php:1750
 msgid "Download Views"
 msgstr ""
 
-#: paid-membership.php:1755
+#: paid-membership.php:1756
 msgid "My Review"
 msgstr ""
 
-#: paid-membership.php:1757
+#: paid-membership.php:1758
 msgid "Warning: shortcodes missing. Plugin"
 msgstr ""
 
-#: paid-membership.php:1757
+#: paid-membership.php:1758
 msgid "Rate Star Review"
 msgstr ""
 
-#: paid-membership.php:1757
+#: paid-membership.php:1758
 msgid "should be installed and enabled or feature disabled."
 msgstr ""
 
-#: paid-membership.php:1761
+#: paid-membership.php:1762
 msgid "Reviews"
 msgstr ""
 
-#: paid-membership.php:1784
+#: paid-membership.php:1785
 msgctxt "Post Type General Name"
 msgid "Downloads"
 msgstr ""
 
-#: paid-membership.php:1785
+#: paid-membership.php:1786
 msgctxt "Post Type Singular Name"
 msgid "Download"
 msgstr ""
 
-#: paid-membership.php:1787
+#: paid-membership.php:1788
 msgid "Parent Download:"
 msgstr ""
 
-#: paid-membership.php:1788
+#: paid-membership.php:1789
 msgid "All Downloads"
 msgstr ""
 
-#: paid-membership.php:1789
+#: paid-membership.php:1790
 msgid "View Download"
 msgstr ""
 
-#: paid-membership.php:1790
+#: paid-membership.php:1791
 msgid "Add New Download"
 msgstr ""
 
-#: paid-membership.php:1791
+#: paid-membership.php:1792
 msgid "New Download"
 msgstr ""
 
-#: paid-membership.php:1792
+#: paid-membership.php:1793
 msgid "Edit Download"
 msgstr ""
 
-#: paid-membership.php:1793
+#: paid-membership.php:1794
 msgid "Update Download"
 msgstr ""
 
-#: paid-membership.php:1794
+#: paid-membership.php:1795
 msgid "Search Downloads"
 msgstr ""
 
-#: paid-membership.php:1795
+#: paid-membership.php:1796
 msgid "No Downloads found"
 msgstr ""
 
-#: paid-membership.php:1796
+#: paid-membership.php:1797
 msgid "No Downloads found in Trash"
 msgstr ""
 
-#: paid-membership.php:1799
+#: paid-membership.php:1800
 msgid "New download published"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL.
-#: paid-membership.php:1802
+#: paid-membership.php:1803
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL, 3: Site name.
-#: paid-membership.php:1804
+#: paid-membership.php:1805
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>, on the site %3$s"
 msgstr ""
 
-#: paid-membership.php:1809
+#: paid-membership.php:1810
 msgid "download"
 msgstr ""
 
-#: paid-membership.php:1845
+#: paid-membership.php:1846
 msgctxt "taxonomy general name"
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1846
+#: paid-membership.php:1847
 msgctxt "taxonomy singular name"
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:1847
+#: paid-membership.php:1848
 msgid "Search Collections"
 msgstr ""
 
-#: paid-membership.php:1848
+#: paid-membership.php:1849
 msgid "All Collections"
 msgstr ""
 
-#: paid-membership.php:1849
+#: paid-membership.php:1850
 msgid "Parent Collection"
 msgstr ""
 
-#: paid-membership.php:1850
+#: paid-membership.php:1851
 msgid "Parent Collection:"
 msgstr ""
 
-#: paid-membership.php:1851
+#: paid-membership.php:1852
 msgid "Edit Collection"
 msgstr ""
 
-#: paid-membership.php:1852
+#: paid-membership.php:1853
 msgid "Update Collection"
 msgstr ""
 
-#: paid-membership.php:1853
+#: paid-membership.php:1854
 msgid "Add New Collection"
 msgstr ""
 
-#: paid-membership.php:1854
+#: paid-membership.php:1855
 msgid "New Collection Name"
 msgstr ""
 
-#: paid-membership.php:1987
+#: paid-membership.php:1988
 msgid "One time"
 msgstr ""
 
-#: paid-membership.php:1990
+#: paid-membership.php:1991
 msgid "Weekly"
 msgstr ""
 
-#: paid-membership.php:1993
+#: paid-membership.php:1994
 msgid "Biweekly"
 msgstr ""
 
-#: paid-membership.php:1996
+#: paid-membership.php:1997
 msgid "Monthly"
 msgstr ""
 
-#: paid-membership.php:1999
+#: paid-membership.php:2000
 msgid "Yearly"
 msgstr ""
 
-#: paid-membership.php:2010
+#: paid-membership.php:2011
 msgid "1 Week"
 msgstr ""
 
-#: paid-membership.php:2013
+#: paid-membership.php:2014
 msgid "2 Weeks"
 msgstr ""
 
-#: paid-membership.php:2016
+#: paid-membership.php:2017
 msgid "1 Month"
 msgstr ""
 
-#: paid-membership.php:2019
+#: paid-membership.php:2020
 msgid "1 Year"
 msgstr ""
 
-#: paid-membership.php:2029
+#: paid-membership.php:2030
 msgid "lifetime"
 msgstr ""
 
-#: paid-membership.php:2031
+#: paid-membership.php:2032
 msgid "hours"
 msgstr ""
 
-#: paid-membership.php:2050
+#: paid-membership.php:2051
 msgid "As content owner, you can add unlimited comments."
 msgstr ""
 
-#: paid-membership.php:2067
+#: paid-membership.php:2068
 msgid "You can not add more comments. Comments limit:"
 msgstr ""
 
-#: paid-membership.php:2081
+#: paid-membership.php:2082
 msgid "Comments are shown."
 msgstr ""
 
-#: paid-membership.php:2086
+#: paid-membership.php:2087
 msgid "Comments are also hidden, with content."
 msgstr ""
 
-#: paid-membership.php:2263
-msgid "Author"
-msgstr ""
-
-#: paid-membership.php:2277
-msgid "You removed yourself from coauthors."
-msgstr ""
-
-#: paid-membership.php:2309
-msgid "Remove me as coauthor"
-msgstr ""
-
-#: paid-membership.php:2340
-msgid "You are the owner of this content."
-msgstr ""
-
-#: paid-membership.php:2368
-msgid "You have access to this content, by subscription."
-msgstr ""
-
-#: paid-membership.php:2389
-msgid "This content is available with author subscription."
-msgstr ""
-
-#: paid-membership.php:2397
-msgid "See Subscriptions"
-msgstr ""
-
-#: paid-membership.php:2431
-#: paid-membership.php:2463
-#: paid-membership.php:2534
-#: paid-membership.php:2537
-#: paid-membership.php:2539
-#: paid-membership.php:2555
-#: paid-membership.php:2571
-msgid "Access Price"
-msgstr ""
-
-#: paid-membership.php:2445
-msgid "Buyer features are not enabled for your role."
-msgstr ""
-
-#: paid-membership.php:2447
-#: paid-membership.php:2485
-#: paid-membership.php:2487
-#: paid-membership.php:2489
-#: paid-membership.php:2494
-#: paid-membership.php:3003
-#: paid-membership.php:3009
-#: paid-membership.php:3069
-msgid "Payment could not be confirmed. Contact the site administrator before trying again."
-msgstr ""
-
-#: paid-membership.php:2463
-msgid "You already purchased this content."
-msgstr ""
-
-#: paid-membership.php:2471
-msgid "Insufficient funds!"
-msgstr ""
-
-#: paid-membership.php:2523
-msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
-msgstr ""
-
-#: paid-membership.php:2534
-msgid "Accessing as content owner."
-msgstr ""
-
-#: paid-membership.php:2534
-#: paid-membership.php:2537
-#: paid-membership.php:2539
-msgid "Other users can see this content after purchasing access."
-msgstr ""
-
-#: paid-membership.php:2537
-#: paid-membership.php:2615
-#: paid-membership.php:2626
-msgid "Accessing as moderator."
-msgstr ""
-
-#: paid-membership.php:2539
-#: paid-membership.php:2617
-#: paid-membership.php:2628
+#: paid-membership.php:2195
+#: paid-membership.php:2566
+#: paid-membership.php:2644
 msgid "Accessing as coauthor."
 msgstr ""
 
-#: paid-membership.php:2555
-msgid "You purchased this content."
+#: paid-membership.php:2195
+#: paid-membership.php:2564
+#: paid-membership.php:2642
+msgid "Accessing as moderator."
 msgstr ""
 
-#: paid-membership.php:2563
-msgid "Insufficient Funds"
-msgstr ""
-
-#: paid-membership.php:2565
-msgid "Purchase Access"
-msgstr ""
-
-#: paid-membership.php:2588
-#: paid-membership.php:2594
-msgid "View Product"
-msgstr ""
-
-#: paid-membership.php:2594
-msgid "Other users can see your content after purchasing access product."
-msgstr ""
-
-#: paid-membership.php:2602
-msgid "You purchased this content product."
-msgstr ""
-
-#: paid-membership.php:2606
-msgid "Buy Product"
-msgstr ""
-
-#: paid-membership.php:2615
-#: paid-membership.php:2617
-msgid "Other users can see this content with subscription."
-msgstr ""
-
-#: paid-membership.php:2626
-#: paid-membership.php:2628
+#: paid-membership.php:2195
 msgid "This content is free."
 msgstr ""
 
-#: paid-membership.php:2992
-#: paid-membership.php:2996
+#: paid-membership.php:2281
+msgid "Author"
+msgstr ""
+
+#: paid-membership.php:2295
+msgid "You removed yourself from coauthors."
+msgstr ""
+
+#: paid-membership.php:2327
+msgid "Remove me as coauthor"
+msgstr ""
+
+#: paid-membership.php:2358
+msgid "You are the owner of this content."
+msgstr ""
+
+#: paid-membership.php:2386
+msgid "You have access to this content, by subscription."
+msgstr ""
+
+#: paid-membership.php:2407
+msgid "This content is available with author subscription."
+msgstr ""
+
+#: paid-membership.php:2415
+msgid "See Subscriptions"
+msgstr ""
+
+#: paid-membership.php:2444
+msgid "Your current bundle supplies wallet access to this item. Its own expiry and other viewing requirements still apply."
+msgstr ""
+
+#: paid-membership.php:2453
+#: paid-membership.php:2490
+#: paid-membership.php:2561
+#: paid-membership.php:2564
+#: paid-membership.php:2566
+#: paid-membership.php:2582
+#: paid-membership.php:2598
+msgid "Access Price"
+msgstr ""
+
+#: paid-membership.php:2467
+msgid "Buyer features are not enabled for your role."
+msgstr ""
+
+#: paid-membership.php:2471
+msgid "This offer is being reviewed. Reload before purchasing."
+msgstr ""
+
+#: paid-membership.php:2490
+msgid "You already purchased this content."
+msgstr ""
+
+#: paid-membership.php:2498
+msgid "Insufficient funds!"
+msgstr ""
+
+#: paid-membership.php:2550
+msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
+msgstr ""
+
+#: paid-membership.php:2561
+msgid "Accessing as content owner."
+msgstr ""
+
+#: paid-membership.php:2561
+#: paid-membership.php:2564
+#: paid-membership.php:2566
+msgid "Other users can see this content after purchasing access."
+msgstr ""
+
+#: paid-membership.php:2582
+msgid "You purchased this content."
+msgstr ""
+
+#: paid-membership.php:2590
+msgid "Insufficient Funds"
+msgstr ""
+
+#: paid-membership.php:2592
+msgid "Purchase Access"
+msgstr ""
+
+#: paid-membership.php:2615
+#: paid-membership.php:2621
+msgid "View Product"
+msgstr ""
+
+#: paid-membership.php:2621
+msgid "Other users can see your content after purchasing access product."
+msgstr ""
+
+#: paid-membership.php:2629
+msgid "You purchased this content product."
+msgstr ""
+
+#: paid-membership.php:2633
+msgid "Buy Product"
+msgstr ""
+
+#: paid-membership.php:2642
+#: paid-membership.php:2644
+msgid "Other users can see this content with subscription."
+msgstr ""
+
+#: paid-membership.php:3019
+#: paid-membership.php:3023
 msgid "Transfer to"
 msgstr ""
 
-#: paid-membership.php:3003
+#: paid-membership.php:3030
 msgid "Transferred to active balance."
 msgstr ""
 
-#: paid-membership.php:3009
+#: paid-membership.php:3036
 msgid "Transferred to secondary balance."
 msgstr ""
 
-#: paid-membership.php:3047
+#: paid-membership.php:3074
 msgid "Choose two different wallets for a transfer."
 msgstr ""
 
-#: paid-membership.php:3056
+#: paid-membership.php:3083
 msgid "The transfer balance could not be confirmed."
 msgstr ""
 
-#: paid-membership.php:3058
+#: paid-membership.php:3085
 msgid "Wallet balance transfer"
 msgstr ""
 
