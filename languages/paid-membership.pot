@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.28.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.29.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T00:34:17+00:00\n"
+"POT-Creation-Date: 2026-11-18T08:05:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -860,6 +860,7 @@ msgid "Audio"
 msgstr ""
 
 #: inc/class-content-cards.php:153
+#: inc/class-membership-ui.php:106
 msgid "Site membership"
 msgstr ""
 
@@ -2322,15 +2323,15 @@ msgstr ""
 msgid "Original paid period: %1$s to %2$s. These dates are retained."
 msgstr ""
 
-#. translators: %s: proposed native wallet credit amount and unit.
+#. translators: %s: original debit amount and wallet unit, before cumulative credit limits.
 #: inc/class-financial-review-v1.php:123
 #, php-format
-msgid "Proposed wallet credit for review: +%s. No credit is applied."
+msgid "Original debit ceiling: %s. This proposal applies no credit."
 msgstr ""
 
-#. translators: %s: proposed native wallet credit amount and unit.
+#. translators: %s: original debit amount and wallet unit, before cumulative credit limits.
 #: inc/class-financial-review-v1.php:123
-msgid "Refund, access and retention policy must be settled before a separately implemented financial operation can be considered."
+msgid "Use the separate wallet credit review to choose all or part of the remaining debit. Its current cumulative limits, policy and explicit confirmation are checked before any credit."
 msgstr ""
 
 #: inc/class-financial-review-v1.php:125
@@ -2351,7 +2352,7 @@ msgstr ""
 
 #: inc/class-financial-review-v1.php:132
 #: inc/class-reconciliation-evidence-v1.php:76
-#: inc/class-wallet-credit-ui-v1.php:41
+#: inc/class-wallet-credit-ui-v1.php:69
 msgid "Renewal reference"
 msgstr ""
 
@@ -2386,7 +2387,7 @@ msgstr ""
 #. translators: %1$s: proposal date; %2$s: proposal type.
 #. translators: %1$s: credited/held amount and wallet unit; %2$s: operation status.
 #: inc/class-financial-review-v1.php:145
-#: inc/class-wallet-credit-ui-v1.php:61
+#: inc/class-wallet-credit-ui-v1.php:89
 #, php-format
 msgid "%1$s — %2$s"
 msgstr ""
@@ -3648,12 +3649,12 @@ msgid "No native site membership record"
 msgstr ""
 
 #: inc/class-membership-review.php:31
-#: inc/class-membership-ui.php:106
+#: inc/class-membership-ui.php:134
 msgid "Previous page"
 msgstr ""
 
 #: inc/class-membership-review.php:31
-#: inc/class-membership-ui.php:107
+#: inc/class-membership-ui.php:135
 msgid "Next page"
 msgstr ""
 
@@ -3903,41 +3904,97 @@ msgid "Browse site plans"
 msgstr ""
 
 #: inc/class-membership-ui.php:89
-#: inc/class-membership-ui.php:97
+#: inc/class-membership-ui.php:124
 msgid "My site memberships"
 msgstr ""
 
-#: inc/class-membership-ui.php:93
+#: inc/class-membership-ui.php:102
+msgid "Current membership status"
+msgstr ""
+
+#: inc/class-membership-ui.php:103
+msgid "No current paid membership term could be verified. Check the source history below; separate item purchases keep their own access."
+msgstr ""
+
+#: inc/class-membership-ui.php:107
+msgid "Verified order and wallet terms"
+msgstr ""
+
+#: inc/class-membership-ui.php:107
+msgid "Verified wallet-funded term"
+msgstr ""
+
+#: inc/class-membership-ui.php:107
+msgid "Verified order-funded term"
+msgstr ""
+
+#: inc/class-membership-ui.php:108
+msgid "Active now"
+msgstr ""
+
+#. translators: %1$s: last expiry among independently verified currently active terms, in the site's timezone.
+#: inc/class-membership-ui.php:110
+#, php-format
+msgid "Current paid access through %1$s."
+msgstr ""
+
+#. translators: %1$d: number of current plans displayed; %2$d: total number of verified current plans.
+#: inc/class-membership-ui.php:114
+#, php-format
+msgid "Showing %1$d of %2$d current memberships. All original sources remain in your history."
+msgstr ""
+
+#: inc/class-membership-ui.php:116
+msgid "Paid access and future funding"
+msgstr ""
+
+#: inc/class-membership-ui.php:116
+msgid "This summary uses currently verified paid terms. An expired original order does not cancel a separate current wallet term. Future wallet funding may be stopped or held while its already paid term remains active. Check wallet renewal controls below for future funding status. Content visibility, release dates and approval rules still apply; independent purchases stay separate."
+msgstr ""
+
+#: inc/class-membership-ui.php:116
+msgid "Overlapping sources are shown through their latest current expiry, without adding days together or changing any source."
+msgstr ""
+
+#: inc/class-membership-ui.php:120
 msgid "Sign in to see your site memberships."
 msgstr ""
 
-#: inc/class-membership-ui.php:97
+#: inc/class-membership-ui.php:124
 msgid "Active"
 msgstr ""
 
-#: inc/class-membership-ui.php:97
+#: inc/class-membership-ui.php:124
 msgid "Paused by order or refund status"
 msgstr ""
 
-#: inc/class-membership-ui.php:97
+#: inc/class-membership-ui.php:124
 msgid "Expired"
 msgstr ""
 
-#: inc/class-membership-ui.php:97
+#: inc/class-membership-ui.php:124
 msgid "Source needs review"
 msgstr ""
 
-#: inc/class-membership-ui.php:98
+#: inc/class-membership-ui.php:124
+msgid "Original order history"
+msgstr ""
+
+#: inc/class-membership-ui.php:124
+msgid "These statuses describe each original order term. Your current membership status above also checks independently verified wallet-funded terms."
+msgstr ""
+
+#: inc/class-membership-ui.php:126
 msgid "No captured site membership purchases yet. Your existing wallet memberships and item purchases keep their separate history."
 msgstr ""
 
 #. translators: %s: local date/time when access ends.
-#: inc/class-membership-ui.php:101
+#: inc/class-membership-ui.php:129
 #, php-format
 msgid "Original term ends: %s"
 msgstr ""
 
-#: inc/class-membership-ui.php:103
+#: inc/class-membership-ui.php:131
 msgid "View your order"
 msgstr ""
 
@@ -6006,215 +6063,267 @@ msgstr ""
 msgid "Uses the signed account/site operation and its exact native transaction identity. Displays at most two credit candidates; another row detects an incomplete comparison. Evidence is reread to detect observed changes, but this is not an atomic financial snapshot. It neither validates a gateway refund nor changes the original membership/access rules."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:15
+#: inc/class-wallet-credit-ui-v1.php:19
+msgid "Settings saved"
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:19
 msgid "Credit settings saved. No credit was applied; retained records and unresolved holds are unchanged."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:20
+#: inc/class-wallet-credit-ui-v1.php:24
+msgid "Fresh credit review ready"
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:24
+msgid "The audit and current limits were checked again. No credit was applied. Review the new details and confirm separately."
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:27
+msgid "Wallet credit committed"
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:27
 msgid "This credit was already committed. No additional credit was applied."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:20
+#: inc/class-wallet-credit-ui-v1.php:27
 msgid "Wallet credit committed. Original debits, paid dates, access, consent, approvals and originals are retained."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:29
-#: inc/class-wallet-credit-v1.php:248
-#: inc/class-wallet-credit-v1.php:249
-#: inc/class-wallet-credit-v1.php:250
+#: inc/class-wallet-credit-ui-v1.php:32
+msgid "Credit outcome needs review"
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:34
+msgid "Credit review expired"
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:40
+msgid "This checks the audit and prepares a fresh review only when current evidence permits it. It does not apply credit or clear a hold."
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:40
+msgid "Check audit and review again"
+msgstr ""
+
+#. translators: %1$s: minutes and seconds remaining before this review expires.
+#: inc/class-wallet-credit-ui-v1.php:46
+#, php-format
+msgid "Review expires in %1$s."
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:47
+msgid "This review has expired. Check the audit and review again before confirming any credit."
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:55
+#: inc/class-wallet-credit-v1.php:291
+#: inc/class-wallet-credit-v1.php:292
+#: inc/class-wallet-credit-v1.php:293
 msgid "Reviewed wallet credits"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:29
+#: inc/class-wallet-credit-ui-v1.php:55
 msgid "Credit a verified native wallet renewal debit while retaining its original access term. Wallet credit is not a card or bank refund."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:32
+#: inc/class-wallet-credit-ui-v1.php:56
+msgid "Read credit audit history"
+msgstr ""
+
+#: inc/class-wallet-credit-ui-v1.php:58
 msgid "Review the exact credit before applying"
 msgstr ""
 
+#. translators: %1$s: review expiry in the site's configured timezone.
+#: inc/class-wallet-credit-ui-v1.php:60
+#, php-format
+msgid "Review valid until %1$s."
+msgstr ""
+
 #. translators: %1$d: original debit ID; %2$s: original amount and wallet unit; %3$s: proposed credit; %4$s: cumulative held/credited amount.
-#: inc/class-wallet-credit-ui-v1.php:34
+#: inc/class-wallet-credit-ui-v1.php:62
 #, php-format
 msgid "Original debit #%1$d: %2$s. Credit: +%3$s. Already credited or held: %4$s."
 msgstr ""
 
 #. translators: %1$s: current balance and unit; %2$s: balance after the proposed credit and unit; %3$s: remaining original-debit credit limit after this proposal and unit.
-#: inc/class-wallet-credit-ui-v1.php:36
+#: inc/class-wallet-credit-ui-v1.php:64
 #, php-format
 msgid "Wallet balance: %1$s to %2$s. Remaining credit limit afterward: %3$s."
 msgstr ""
 
 #. translators: %1$s: original paid start; %2$s: original paid expiry.
-#: inc/class-wallet-credit-ui-v1.php:38
+#: inc/class-wallet-credit-ui-v1.php:66
 #, php-format
 msgid "Access retains its original dates: %1$s to %2$s."
 msgstr ""
 
 #. translators: %1$s: original paid start; %2$s: original paid expiry.
-#: inc/class-wallet-credit-ui-v1.php:38
+#: inc/class-wallet-credit-ui-v1.php:66
 msgid "Renewal consent is unchanged. Enabled agreements may use available funds under their existing rules; paused, stopped and held agreements remain so. No new days or approvals are granted."
 msgstr ""
 
 #. translators: %1$s: original paid start; %2$s: original paid expiry.
-#: inc/class-wallet-credit-ui-v1.php:38
+#: inc/class-wallet-credit-ui-v1.php:66
 msgid "This ten-minute preview requires the same administrator session, account, evidence, proposal, balance, policy and remaining budget. An interrupted operation is retained for investigation and cannot be automatically retried."
 msgstr ""
 
 #. translators: %1$s: original paid start; %2$s: original paid expiry.
-#: inc/class-wallet-credit-ui-v1.php:38
+#: inc/class-wallet-credit-ui-v1.php:66
 msgid "Apply only this wallet credit and retain the original access term and records."
 msgstr ""
 
 #. translators: %1$s: original paid start; %2$s: original paid expiry.
-#: inc/class-wallet-credit-ui-v1.php:38
+#: inc/class-wallet-credit-ui-v1.php:66
 msgid "Apply reviewed wallet credit"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:40
+#: inc/class-wallet-credit-ui-v1.php:68
 msgid "Credit execution is off. Review the policy and retention settings below to enable it. Existing records remain readable."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:41
+#: inc/class-wallet-credit-ui-v1.php:69
 msgid "Choose renewal"
 msgstr ""
 
 #. translators: %1$s: credited/held amount; %2$s: remaining amount; %3$s: wallet unit.
-#: inc/class-wallet-credit-ui-v1.php:46
+#: inc/class-wallet-credit-ui-v1.php:74
 #, php-format
 msgid "Credited or held: %1$s. Remaining credit limit: %2$s %3$s."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:49
+#: inc/class-wallet-credit-ui-v1.php:77
 msgid "Prepare a separate credit review"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:49
+#: inc/class-wallet-credit-ui-v1.php:77
 msgid "Save a current possible-credit proposal in the review timeline first. Select it here and enter all or part of the remaining original debit. A saved proposal alone never applies credit."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:49
+#: inc/class-wallet-credit-ui-v1.php:77
 msgid "Saved possible-credit proposal"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:49
+#: inc/class-wallet-credit-ui-v1.php:77
 msgid "Choose a current proposal"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:51
+#: inc/class-wallet-credit-ui-v1.php:79
 msgid "Credit amount in wallet units"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:51
+#: inc/class-wallet-credit-ui-v1.php:79
 msgid "Private correction reason"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:51
+#: inc/class-wallet-credit-ui-v1.php:79
 msgid "Keep credentials and card details out of notes. All confirmed credits and unresolved attempts count against the original debit across every case and reason. Each proposal can create only one operation."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:51
+#: inc/class-wallet-credit-ui-v1.php:79
 msgid "Preview wallet credit"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:51
+#: inc/class-wallet-credit-ui-v1.php:79
 msgid "Used proposals remain in the audit history. Save a fresh current proposal for another partial credit. An unresolved hold or exhausted budget must be investigated; a new proposal cannot bypass it."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:51
+#: inc/class-wallet-credit-ui-v1.php:79
 msgid "Open proposal timeline"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:51
+#: inc/class-wallet-credit-ui-v1.php:79
 msgid "Compare original evidence"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:53
+#: inc/class-wallet-credit-ui-v1.php:81
 msgid "Credit audit history"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:58
+#: inc/class-wallet-credit-ui-v1.php:86
 msgid "No credit operation is listed in this window."
 msgstr ""
 
 #. translators: %1$s: credited/held amount and wallet unit; %2$s: operation status.
-#: inc/class-wallet-credit-ui-v1.php:61
+#: inc/class-wallet-credit-ui-v1.php:89
 msgid "Committed wallet credit"
 msgstr ""
 
 #. translators: %1$s: credited/held amount and wallet unit; %2$s: operation status.
-#: inc/class-wallet-credit-ui-v1.php:61
+#: inc/class-wallet-credit-ui-v1.php:89
 msgid "Outcome held for investigation"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:62
+#: inc/class-wallet-credit-ui-v1.php:90
 msgid "Original paid dates, access, consent and approvals are retained."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:63
+#: inc/class-wallet-credit-ui-v1.php:91
 msgid "This amount stays reserved against the original debit. Further credits for that debit are blocked. Investigate the native ledger and operation evidence; no retry or hold-clear action is provided."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:64
+#: inc/class-wallet-credit-ui-v1.php:92
 msgid "Inspect credit evidence"
 msgstr ""
 
 #. translators: %d: compensating native ledger transaction ID.
-#: inc/class-wallet-credit-ui-v1.php:65
+#: inc/class-wallet-credit-ui-v1.php:93
 #, php-format
 msgid "Credit transaction #%d."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:67
+#: inc/class-wallet-credit-ui-v1.php:95
 msgid "Next credits"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:67
+#: inc/class-wallet-credit-ui-v1.php:95
 msgid "Previous credits"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Credit policy and retention settings"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Execution starts off. This adapter requires the native MicroPayments wallet, core WordPress database handling, transactional InnoDB storage and request-local caching. Legacy guesses, token-package refunds and external gateways are excluded."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Enable separately reviewed native wallet credits with access retained."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Financial evidence retention notice"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Choose the site’s accounting and dispute retention policy before enabling credits. No automatic deletion or universal retention period is imposed. Privacy erasure redacts optional notes and staff identifiers while retaining minimum financial proof and unresolved holds."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "I reviewed this credit policy and the site’s retention notice."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Save credit settings"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Access, purchases and integrations"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 msgid "Credit changes only the native balance and adds a compensating transaction and operation receipt. Original debits, membership dates, independent purchases, approvals and files remain. Credit does not restart renewal. There is no cash refund, package reversal, source repair, automatic retry or financial agent tool."
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 #: inc/class-wallet-renewal-health.php:206
 msgid "Wallet renewal settings"
 msgstr ""
 
-#: inc/class-wallet-credit-ui-v1.php:69
+#: inc/class-wallet-credit-ui-v1.php:97
 #: inc/class-wallet-membership-ui.php:128
 #: inc/class-wallet-renewal-health.php:206
 msgid "Native transactions"
@@ -6224,15 +6333,31 @@ msgstr ""
 msgid "The wallet credit could not be confirmed. Reread its audit history before any further action. Unresolved attempts stay held; do not repeat a payment or credit. Access and original records are retained."
 msgstr ""
 
-#: inc/class-wallet-credit-v1.php:164
+#: inc/class-wallet-credit-v1.php:154
+msgid "This credit review has expired. The audit currently lists no operation for this review. Check the audit and review the current credit again; a fresh review requires a new confirmation."
+msgstr ""
+
+#: inc/class-wallet-credit-v1.php:155
+msgid "This credit review has expired, but its operation is already committed. Inspect the recorded outcome; do not apply another credit."
+msgstr ""
+
+#: inc/class-wallet-credit-v1.php:156
+msgid "This credit review has expired and its operation is held for investigation. Keep the hold; no retry is available."
+msgstr ""
+
+#: inc/class-wallet-credit-v1.php:157
+msgid "This credit review has expired. Current evidence or credit availability could not be verified. Read the audit and prepare a new proposal if needed; no automatic retry is available."
+msgstr ""
+
+#: inc/class-wallet-credit-v1.php:207
 msgid "Reviewed wallet credit. Original access retained."
 msgstr ""
 
-#: inc/class-wallet-credit-v1.php:250
+#: inc/class-wallet-credit-v1.php:293
 msgid "Credit or held operation; original access retained"
 msgstr ""
 
-#: inc/class-wallet-credit-v1.php:251
+#: inc/class-wallet-credit-v1.php:294
 msgid "Optional credit notes and staff identifiers were redacted. Minimal financial proof and unresolved holds remain; original access, purchases and media were not changed."
 msgstr ""
 

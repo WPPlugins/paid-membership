@@ -17,7 +17,7 @@ final class Membership_UI {
  }
  private static function open( $class ) {
   Content_Catalog::navigation_assets();
-  wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.17.0' );
+  wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.29.0' );
   $managed = function_exists( 'fanspaysite_get_current_theme_mode' ); $mode = $managed ? fanspaysite_get_current_theme_mode() : ( \VWpaidMembership::getOptions()['themeMode'] ?? '' );
   $mode = in_array( $mode, array( 'light', 'dark', 'auto' ), true ) ? $mode : '';
   return '<section class="vwpm-account ' . esc_attr( $class ) . '" data-theme-mode="' . esc_attr( $mode ) . '" data-theme-managed="' . ( $managed ? '1' : '0' ) . '">';
@@ -89,12 +89,40 @@ final class Membership_UI {
   $html .= '<details><summary class="ui small button"><i class="tags icon" aria-hidden="true"></i>' . esc_html__( 'Browse site plans', 'paid-membership' ) . '</summary>' . self::offers() . '</details><details><summary class="ui small button"><i class="history icon" aria-hidden="true"></i>' . esc_html__( 'My site memberships', 'paid-membership' ) . '</summary>' . self::history() . '</details>';
   return $html . '</section>';
  }
+ /** Presentation only: project independently verified current sources without stacking or changing terms. */
+ private static function current_status() {
+  $groups = array();
+  foreach ( array( 'order' => Membership_Woo::active_sources_v1(), 'wallet' => Wallet_Memberships_V1::active_sources_v1() ) as $kind => $sources ) {
+   foreach ( $sources as $source ) {
+    $id = $source['plan'];
+    if ( ! isset( $groups[ $id ] ) ) { $groups[ $id ] = array( 'ends' => $source['ends'], 'kinds' => array() ); }
+    $groups[ $id ]['ends'] = max( $groups[ $id ]['ends'], $source['ends'] ); $groups[ $id ]['kinds'][ $kind ] = true;
+   }
+  }
+  $html = '<section class="vwpm-current-memberships" aria-label="' . esc_attr__( 'Current membership status', 'paid-membership' ) . '"><h3><i class="id card outline icon" aria-hidden="true"></i>' . esc_html__( 'Current membership status', 'paid-membership' ) . '</h3>';
+  if ( ! $groups ) { return array( 'active' => false, 'html' => $html . '<p>' . esc_html__( 'No current paid membership term could be verified. Check the source history below; separate item purchases keep their own access.', 'paid-membership' ) . '</p></section>' ); }
+  uasort( $groups, static function( $a, $b ) { return $b['ends'] <=> $a['ends']; } );
+  foreach ( array_slice( $groups, 0, 20, true ) as $id => $group ) {
+   $plan = Site_Memberships::plan( $id ); $label = is_array( $plan ) && is_string( $plan['label'] ?? null ) ? $plan['label'] : __( 'Site membership', 'paid-membership' );
+   $kind = count( $group['kinds'] ) > 1 ? __( 'Verified order and wallet terms', 'paid-membership' ) : ( isset( $group['kinds']['wallet'] ) ? __( 'Verified wallet-funded term', 'paid-membership' ) : __( 'Verified order-funded term', 'paid-membership' ) );
+   $html .= '<article class="ui segment vwpm-current-term"><h4><i class="check circle outline icon" aria-hidden="true"></i>' . esc_html( $label ) . '</h4><p><strong>' . esc_html__( 'Active now', 'paid-membership' ) . '</strong> · ' . esc_html( $kind ) . '</p>';
+   /* translators: %1$s: last expiry among independently verified currently active terms, in the site's timezone. */
+   $html .= '<p>' . esc_html( sprintf( __( 'Current paid access through %1$s.', 'paid-membership' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) . ' T', $group['ends'] ) ) ) . '</p></article>';
+  }
+  if ( count( $groups ) > 20 ) {
+   /* translators: %1$d: number of current plans displayed; %2$d: total number of verified current plans. */
+   $html .= '<p>' . esc_html( sprintf( __( 'Showing %1$d of %2$d current memberships. All original sources remain in your history.', 'paid-membership' ), 20, count( $groups ) ) ) . '</p>';
+  }
+  $html .= '<details><summary><i class="info circle icon" aria-hidden="true"></i>' . esc_html__( 'Paid access and future funding', 'paid-membership' ) . '</summary><p>' . esc_html__( 'This summary uses currently verified paid terms. An expired original order does not cancel a separate current wallet term. Future wallet funding may be stopped or held while its already paid term remains active. Check wallet renewal controls below for future funding status. Content visibility, release dates and approval rules still apply; independent purchases stay separate.', 'paid-membership' ) . '</p><p>' . esc_html__( 'Overlapping sources are shown through their latest current expiry, without adding days together or changing any source.', 'paid-membership' ) . '</p></details></section>';
+  return array( 'active' => true, 'html' => $html );
+ }
  public static function history() {
   Content_Workspace::private_headers(); if ( ! Membership_Woo::actor() ) { return '<p>' . esc_html__( 'Sign in to see your site memberships.', 'paid-membership' ) . '</p>'; }
-  $records = Membership_Woo::records(); if ( is_wp_error( $records ) ) { return '<p>' . esc_html( $records->get_error_message() ) . '</p>' . Wallet_Membership_UI::panel(); }
+  $current = self::current_status(); $records = Membership_Woo::records();
   // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Bounded read-only current-user history pagination.
   $raw = isset( $_GET['vwpm_membership_page'] ) && is_string( $_GET['vwpm_membership_page'] ) ? sanitize_text_field( wp_unslash( $_GET['vwpm_membership_page'] ) ) : '1'; $page = preg_match( '/^[1-9][0-9]?$/D', $raw ) ? min( 25, (int) $raw ) : 1;
-  $labels = array( 'active' => __( 'Active', 'paid-membership' ), 'paused' => __( 'Paused by order or refund status', 'paid-membership' ), 'expired' => __( 'Expired', 'paid-membership' ), 'review' => __( 'Source needs review', 'paid-membership' ) ); $html = self::open( 'vwpm-my-memberships' ) . '<h2><i class="history icon" aria-hidden="true"></i>' . esc_html__( 'My site memberships', 'paid-membership' ) . '</h2>';
+  $labels = array( 'active' => __( 'Active', 'paid-membership' ), 'paused' => __( 'Paused by order or refund status', 'paid-membership' ), 'expired' => __( 'Expired', 'paid-membership' ), 'review' => __( 'Source needs review', 'paid-membership' ) ); $html = self::open( 'vwpm-my-memberships' ) . '<h2><i class="history icon" aria-hidden="true"></i>' . esc_html__( 'My site memberships', 'paid-membership' ) . '</h2>' . $current['html'] . '<details class="vwpm-membership-source-history"' . ( ! $current['active'] || $page > 1 ? ' open' : '' ) . '><summary><i class="history icon" aria-hidden="true"></i>' . esc_html__( 'Original order history', 'paid-membership' ) . '</summary><p>' . esc_html__( 'These statuses describe each original order term. Your current membership status above also checks independently verified wallet-funded terms.', 'paid-membership' ) . '</p>';
+  if ( is_wp_error( $records ) ) { return $html . '<p>' . esc_html( $records->get_error_message() ) . '</p></details></section>' . Wallet_Membership_UI::panel(); }
   if ( ! $records ) { $html .= '<p>' . esc_html__( 'No captured site membership purchases yet. Your existing wallet memberships and item purchases keep their separate history.', 'paid-membership' ) . '</p>'; }
   foreach ( array_slice( array_reverse( $records, true ), ( $page - 1 ) * 20, 20 ) as $r ) {
    if ( ! is_array( $r ) ) { continue; } $status = Membership_Woo::status( $r, get_current_user_id() ); $html .= '<article class="ui segment"><h3><i class="id card outline icon" aria-hidden="true"></i>' . esc_html( is_string( $r['label'] ?? null ) ? $r['label'] : '' ) . '</h3><p>' . esc_html( $labels[ $status ] ) . '</p>';
@@ -105,6 +133,6 @@ final class Membership_UI {
   }
   if ( $page > 1 ) { $html .= '<a class="ui button" href="' . esc_url( add_query_arg( 'vwpm_membership_page', $page - 1 ) ) . '">' . esc_html__( 'Previous page', 'paid-membership' ) . '</a>'; }
   if ( $page * 20 < count( $records ) ) { $html .= '<a class="ui button" href="' . esc_url( add_query_arg( 'vwpm_membership_page', $page + 1 ) ) . '">' . esc_html__( 'Next page', 'paid-membership' ) . '</a>'; }
-  return $html . '</section>' . Wallet_Membership_UI::panel();
+  return $html . '</details></section>' . Wallet_Membership_UI::panel();
  }
 }

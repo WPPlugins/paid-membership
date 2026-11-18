@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: 4.28.0
+Stable tag: 4.29.0
 
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
@@ -89,7 +89,7 @@ Native administrators can separately enable **Renewal health > Wallet credits**,
 
 Choose eligible public-profile roles separately from publishing permissions. Opted-in profiles can show an introduction, biography, creative focus, website, approved promotional cover/avatar, collections, native content and current offers. Initials remain the default avatar. Following is free and grants neither paid access nor an email subscription.
 
-Separate buyer views explain recorded purchases, completed WooCommerce orders and supported content currently included with creator subscriptions. Private membership history shows each source's original term and own order link. The optional FansPaysite theme supports live light/dark/system presentation; other compatible themes remain usable.
+Separate buyer views explain recorded purchases, completed WooCommerce orders and supported content currently included with creator subscriptions. Private membership status shows verified current order or wallet terms first, with original order history and future wallet funding kept separate. The optional FansPaysite theme supports live light/dark/system presentation; other compatible themes remain usable.
 
 Public previews use separately approved promotional media. Full content keeps its native audience, approval, channel, purchase and delivery checks. A hidden page does not make an ordinary public file URL private; configure protected delivery at the storage origin when needed.
 
@@ -426,7 +426,7 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 10. A site-plan offer presents its product cover, fixed term and expandable purchase/release help.
 11. Administrator plan review shows product details and publishing guidance before applying changes.
 12. Optional elapsed-day membership release with explicit save, expiry guidance and expandable help.
-13. Private fan membership history retains the original term and own order link in dark mode.
+13. Current verified fan membership status appears above expandable original order history, with paid access separate from future wallet funding. FansPaysite dark mode; fictional local demo data.
 14. Quick setup previews capture, publication and layout choices before saving.
 15. Native fans paysite catalog with presentation presets. Fictional demo content, artwork and ratings.
 16. Exact administrator review of new-draft member releases; saving rules does not publish or approve the drafts.
@@ -436,7 +436,7 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 20. Native administrator reconciliation compares a retained intent, native ledger candidate and signed paid term without changing payments or access. Fictional local qualification data.
 21. Proposal-only financial review shows the exact original transaction and paid period before an explicit native save. Recording a proposal performs no financial or access operation. Fictional local qualification data.
 
-22. Separate native wallet credit preview shows the original debit, cumulative budget and retained paid dates before explicit confirmation. Fictional isolated qualification data; no external payment.
+22. Native wallet credit review shows its expiry, partial amount, cumulative budget and retained paid dates, with a separate audit-check and fresh-review action. Fictional isolated qualification data; no external payment.
 
 23. Read-only held-credit investigation compares a retained operation, original debit, bounded transaction candidates and cumulative budget without retrying credit or releasing a hold. Fictional local qualification data.
 
@@ -444,6 +444,12 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 25. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
 
 == Changelog ==
+
+= 4.29.0 =
+* Recover authenticated expired credit reviews through an explicit audit check and fresh native preview. Confirmation is never carried forward; committed, held, used or unverifiable operations cannot be retried through recovery.
+* Show review expiry, a local expiry indicator and distinct warning, error and committed notices without changing the financial transaction path.
+* Present verified current membership terms before original order history, including independent wallet-funded terms after an initial order expires. Stopping future funding retains paid access.
+* Clarify original-debit proposal ceilings separately from partial credit amounts. Preserve source history, cumulative limits, purchases, approvals and originals.
 
 = 4.28.0 =
 * Explain the ten-minute wallet funding review window and provide a native fresh-review action for authenticated expired submissions, retaining explicit consent and all payment guards.

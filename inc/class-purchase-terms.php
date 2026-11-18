@@ -16,7 +16,7 @@ final class Purchase_Terms {
  public static function assets() {
   if ( function_exists( 'is_product' ) && ( is_product() || is_checkout() ) ) {
    \VWpaidMembership::enqueueUI();
-   wp_enqueue_style( 'vwpm-purchase-terms', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.15.0' );
+   wp_enqueue_style( 'vwpm-purchase-terms', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.29.0' );
   }
  }
  public static function defaults() { return array( 'brief' => 'Review the price, access period and purchase policy before confirming.', 'expanded' => 'Access follows the offer you choose and the current payment or membership status. Contact the site about billing, cancellations or refunds.', 'site_page' => 0, 'purchase_page' => 0 ); }

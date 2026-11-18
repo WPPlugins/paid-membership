@@ -122,10 +122,53 @@ final class Wallet_Credit_V1 {
   $d['context'] = hash( 'sha256', wp_json_encode( $c ) ); $payload = base64_encode( wp_json_encode( $d ) );
   return array( 'data' => $d, 'context' => $c, 'payload' => $payload, 'signature' => hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) . ':wallet-credit-preview-v1' ) );
  }
- public static function apply( $uid, $payload, $signature, $nonce, $confirm ) {
-  if ( ! self::allowed( $uid ) || '1' !== $confirm || ! is_string( $nonce ) || ! wp_verify_nonce( $nonce, 'vwpm_wallet_credit_' . $uid ) || ! is_string( $payload ) || strlen( $payload ) > 12000 || ! is_string( $signature ) || ! hash_equals( hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) . ':wallet-credit-preview-v1' ), $signature ) ) { return self::error(); }
+ /** Authenticate a review before disclosing expiry or offering a new, nonfinancial preview. */
+ private static function reviewed_payload( $uid, $payload, $signature, $nonce ) {
+  if ( ! self::allowed( $uid ) || ! is_string( $nonce ) || ! wp_verify_nonce( $nonce, 'vwpm_wallet_credit_' . $uid ) || ! is_string( $payload ) || strlen( $payload ) > 12000 || ! is_string( $signature ) || ! hash_equals( hash_hmac( 'sha256', $payload, wp_salt( 'auth' ) . ':wallet-credit-preview-v1' ), $signature ) ) { return self::error(); }
   $p = json_decode( base64_decode( $payload, true ) ?: '', true, 16 );
-  if ( ! is_array( $p ) || 13 !== count( $p ) || 1 !== ( $p['schema'] ?? null ) || get_current_blog_id() !== ( $p['site'] ?? null ) || home_url( '/' ) !== ( $p['home'] ?? null ) || $uid !== ( $p['user'] ?? null ) || get_current_user_id() !== ( $p['actor'] ?? null ) || ! is_string( $p['session'] ?? null ) || ! hash_equals( hash( 'sha256', wp_get_session_token() ), $p['session'] ) || ! is_int( $p['expires'] ?? null ) || $p['expires'] < time() || $p['expires'] > time() + 600 || ! Site_Memberships::uuid( $p['operation'] ?? null ) || ! Site_Memberships::uuid( $p['reference'] ?? null ) || ! Site_Memberships::uuid( $p['proposal'] ?? null ) || ! is_int( $p['amount'] ?? null ) || $p['amount'] < 1 || ! is_string( $p['note'] ?? null ) || strlen( $p['note'] ) > 1000 || ! is_string( $p['context'] ?? null ) ) { return self::error(); }
+  if ( ! is_array( $p ) || 13 !== count( $p ) || 1 !== ( $p['schema'] ?? null ) || get_current_blog_id() !== ( $p['site'] ?? null ) || home_url( '/' ) !== ( $p['home'] ?? null ) || $uid !== ( $p['user'] ?? null ) || get_current_user_id() !== ( $p['actor'] ?? null ) || ! is_string( $p['session'] ?? null ) || ! hash_equals( hash( 'sha256', wp_get_session_token() ), $p['session'] ) || ! is_int( $p['expires'] ?? null ) || $p['expires'] < 1 || $p['expires'] > time() + 600 || ! Site_Memberships::uuid( $p['operation'] ?? null ) || ! Site_Memberships::uuid( $p['reference'] ?? null ) || ! Site_Memberships::uuid( $p['proposal'] ?? null ) || ! is_int( $p['amount'] ?? null ) || $p['amount'] < 1 || ! is_string( $p['note'] ?? null ) || strlen( $p['note'] ) > 1000 || ! is_string( $p['context'] ?? null ) ) { return self::error(); }
+  return $p;
+ }
+ /** Read only: a missing receipt alone never establishes that another credit can be offered. */
+ private static function recovery_state( $uid, $p ) {
+  global $wpdb; $errors = $wpdb->suppress_errors( true );
+  try {
+   if ( ! self::ready() ) { return 'unavailable'; }
+   // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Exact authenticated account/review operation, prepared fixed audit table, two-row corruption check; no writes.
+   $rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE operation=%s LIMIT 2', self::table(), $p['operation'] ), ARRAY_A );
+   if ( $wpdb->last_error || ! is_array( $rows ) || count( $rows ) > 1 ) { return 'unavailable'; }
+   if ( $rows ) {
+    $d = self::decode( $rows[0] );
+    if ( ! $d || $uid !== $d['user'] || $p['reference'] !== $d['reference'] || $p['proposal'] !== $d['proposal'] || $p['amount'] !== $d['amount'] ) { return 'unavailable'; }
+    if ( 'held' === $d['status'] ) { return 'held'; }
+    $ledger = self::ledger( $d['transaction'] );
+    return $ledger && hash_equals( $d['ledger_hash'], hash( 'sha256', wp_json_encode( $ledger ) ) ) ? 'committed' : 'unavailable';
+   }
+   $c = self::context( $uid, $p['reference'], $p['proposal'] );
+   return ! is_wp_error( $c ) && $c['config']['enabled'] && ! $c['held'] && ! $c['used'] && $p['amount'] <= $c['remaining'] ? 'available' : 'unavailable';
+  } catch ( \Throwable $error ) { return 'unavailable'; } finally { $wpdb->suppress_errors( $errors ); }
+ }
+ private static function expired_review( $uid, $p ) {
+  $state = self::recovery_state( $uid, $p );
+  $messages = array(
+   'available' => __( 'This credit review has expired. The audit currently lists no operation for this review. Check the audit and review the current credit again; a fresh review requires a new confirmation.', 'paid-membership' ),
+   'committed' => __( 'This credit review has expired, but its operation is already committed. Inspect the recorded outcome; do not apply another credit.', 'paid-membership' ),
+   'held' => __( 'This credit review has expired and its operation is held for investigation. Keep the hold; no retry is available.', 'paid-membership' ),
+   'unavailable' => __( 'This credit review has expired. Current evidence or credit availability could not be verified. Read the audit and prepare a new proposal if needed; no automatic retry is available.', 'paid-membership' ),
+  );
+  return new \WP_Error( 'vwpm_wallet_credit_review_expired', $messages[ $state ], array( 'recoverable' => 'available' === $state, 'outcome' => $state, 'reference' => $p['reference'], 'operation' => $p['operation'] ) );
+ }
+ /** Explicit fresh review only. Never applies credit, clears a hold or reuses confirmation. */
+ public static function recover_review( $uid, $reference, $payload, $signature, $nonce ) {
+  $p = self::reviewed_payload( $uid, $payload, $signature, $nonce );
+  if ( is_wp_error( $p ) || ! is_string( $reference ) || $reference !== $p['reference'] || 'available' !== self::recovery_state( $uid, $p ) ) { return self::error(); }
+  return self::preview( $uid, $reference, $p['proposal'], self::decimal( $p['amount'] ), $p['note'] );
+ }
+ public static function apply( $uid, $payload, $signature, $nonce, $confirm ) {
+  if ( '1' !== $confirm ) { return self::error(); }
+  $p = self::reviewed_payload( $uid, $payload, $signature, $nonce );
+  if ( is_wp_error( $p ) ) { return $p; }
+  if ( $p['expires'] < time() ) { return self::expired_review( $uid, $p ); }
   global $wpdb; $errors = $wpdb->suppress_errors( true ); $retries = $wpdb->reconnect_retries; $wpdb->reconnect_retries = 0; $locks = array(); $started = false; $committed = false;
   try {
    if ( ! self::ready() || ! self::idle() ) { return self::error(); }

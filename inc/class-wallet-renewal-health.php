@@ -26,7 +26,7 @@ final class Wallet_Renewal_Health {
   add_action( 'admin_bar_menu', array( __CLASS__, 'toolbar' ), 142 );
  }
  public static function menu() { $hook = add_submenu_page( 'paid-membership', __( 'Renewal health', 'paid-membership' ), __( 'Renewal health', 'paid-membership' ), 'manage_options', 'vwpm-renewal-health', array( __CLASS__, 'screen' ) ); if ( $hook ) { add_action( 'load-' . $hook, array( __CLASS__, 'authorize_admin' ) ); } }
- public static function admin_assets( $hook ) { if ( is_string( $hook ) && str_ends_with( $hook, '_page_vwpm-renewal-health' ) ) { wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.27.0' ); } }
+ public static function admin_assets( $hook ) { if ( is_string( $hook ) && str_ends_with( $hook, '_page_vwpm-renewal-health' ) ) { wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.29.0' ); } }
  public static function authorize_admin() {
   Content_Workspace::private_headers();
   if ( ! current_user_can( 'manage_options' ) || ! Wallet_Memberships_V1::native() ) { wp_die( esc_html__( 'Use a native administrator session to inspect renewal health.', 'paid-membership' ), '', array( 'response' => 403 ) ); }
@@ -47,8 +47,8 @@ final class Wallet_Renewal_Health {
  }
  private static function assets() {
   Content_Catalog::navigation_assets();
-  wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.17.0' );
-  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.27.0' );
+  wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.29.0' );
+  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.29.0' );
  }
  private static function error() { return new \WP_Error( 'vwpm_health', __( 'This renewal report is unavailable. Sign in to your own account or ask an authorized administrator to inspect it. Existing paid access is unchanged.', 'paid-membership' ) ); }
  /** Same-origin native order navigation only; never expose order keys or payment URLs. */
@@ -113,7 +113,7 @@ final class Wallet_Renewal_Health {
  }
  private static function render( $uid ) {
   $report = self::snapshot( $uid ); if ( is_wp_error( $report ) ) { return '<p class="ui warning message">' . esc_html( $report->get_error_message() ) . '</p>'; }
-  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.27.0' );
+  wp_enqueue_style( 'vwpm-renewal-health', plugins_url( 'interface/renewal-health.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.29.0' );
   $html = '<div class="vwpm-renewal-health"><h3><i class="heartbeat icon" aria-hidden="true"></i>' . esc_html__( 'Renewal health', 'paid-membership' ) . '</h3><p>' . esc_html__( 'A read-only view of wallet funding and recent token orders. Opening or refreshing this report does not take payment, process packages, retry held attempts or change access.', 'paid-membership' ) . '</p>';
   /* translators: %s: local date and time when the report was read. */
   $html .= '<p class="vwpm-health-meta"><i class="clock outline icon" aria-hidden="true"></i>' . esc_html( sprintf( __( 'Read now: %s. This is not a payment-worker receipt.', 'paid-membership' ), self::date( $report['checked_at'] ) ) ) . '</p>';
@@ -167,7 +167,7 @@ final class Wallet_Renewal_Health {
  }
  public static function panel() {
   Content_Workspace::private_headers(); if ( ! Wallet_Memberships_V1::actor( get_current_user_id() ) ) { return '<p>' . esc_html__( 'Sign in to see your own renewal health and token orders.', 'paid-membership' ) . '</p>'; }
-  Content_Catalog::navigation_assets(); wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.17.0' );
+  Content_Catalog::navigation_assets(); wp_enqueue_style( 'vwpm-accounts', plugins_url( 'interface/frontend-accounts.css', dirname( __DIR__ ) . '/paid-membership.php' ), array( 'semantic' ), '4.29.0' );
   $managed = function_exists( 'fanspaysite_get_current_theme_mode' ); $mode = $managed ? fanspaysite_get_current_theme_mode() : ( \VWpaidMembership::getOptions()['themeMode'] ?? '' ); $mode = in_array( $mode, array( 'light', 'dark', 'auto' ), true ) ? $mode : '';
   return '<section class="vwpm-account vwpm-health-account" data-theme-mode="' . esc_attr( $mode ) . '" data-theme-managed="' . ( $managed ? '1' : '0' ) . '">' . self::render( get_current_user_id() ) . '</section>';
  }
@@ -186,10 +186,10 @@ final class Wallet_Renewal_Health {
   echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Financial status views', 'paid-membership' ) . '">';
   foreach ( array( 'health' => __( 'Renewal health', 'paid-membership' ), 'evidence' => __( 'Reconciliation evidence', 'paid-membership' ), 'review' => __( 'Review timeline', 'paid-membership' ), 'credits' => __( 'Wallet credits', 'paid-membership' ) ) as $key => $label ) { echo '<a class="nav-tab ' . ( $view === $key ? 'nav-tab-active' : '' ) . '" href="' . esc_url( add_query_arg( array( 'page' => 'vwpm-renewal-health', 'user' => $uid, 'view' => $key, 'evidence_ref' => 'health' === $key ? '' : ( $in['evidence_ref'] ?? '' ) ), admin_url( 'admin.php' ) ) ) . '">' . esc_html( $label ) . '</a>'; } echo '</nav>';
   $allowed = wp_kses_allowed_html( 'post' );
-  $allowed['form'] = array( 'method' => true );
+  $allowed['form'] = array( 'method' => true, 'class' => true );
   $allowed['input'] = array_fill_keys( array( 'type', 'name', 'value', 'maxlength', 'size', 'placeholder', 'checked', 'required', 'inputmode' ), true );
   $allowed['textarea'] = array_fill_keys( array( 'name', 'rows', 'maxlength' ), true );
-  $allowed['button'] = array( 'class' => true, 'type' => true, 'disabled' => true );
+  $allowed['button'] = array( 'class' => true, 'type' => true, 'disabled' => true, 'data-vwpm-credit-apply' => true );
   $allowed['label'] = array();
   $allowed['select'] = array( 'name' => true, 'required' => true );
   $allowed['option'] = array( 'value' => true, 'selected' => true );

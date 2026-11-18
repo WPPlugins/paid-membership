@@ -119,8 +119,8 @@ final class Financial_Review_V1 {
    $html .= '<p>' . esc_html( sprintf( __( 'Original paid period: %1$s to %2$s. These dates are retained.', 'paid-membership' ), wp_date( 'Y-m-d H:i', $f['starts'] ), wp_date( 'Y-m-d H:i', $f['ends'] ) ) ) . '</p>';
   }
   if ( $e['credit_minor'] ) {
-   /* translators: %s: proposed native wallet credit amount and unit. */
-   $html .= '<p><strong>' . esc_html( sprintf( __( 'Proposed wallet credit for review: +%s. No credit is applied.', 'paid-membership' ), Wallet_Memberships_V1::amount( $e['credit_minor'] ) . ' ' . $f['currency'] ) ) . '</strong></p><p>' . esc_html__( 'Refund, access and retention policy must be settled before a separately implemented financial operation can be considered.', 'paid-membership' ) . '</p>';
+   /* translators: %s: original debit amount and wallet unit, before cumulative credit limits. */
+   $html .= '<p><strong>' . esc_html( sprintf( __( 'Original debit ceiling: %s. This proposal applies no credit.', 'paid-membership' ), Wallet_Memberships_V1::amount( $e['credit_minor'] ) . ' ' . $f['currency'] ) ) . '</strong></p><p>' . esc_html__( 'Use the separate wallet credit review to choose all or part of the remaining debit. Its current cumulative limits, policy and explicit confirmation are checked before any credit.', 'paid-membership' ) . '</p>';
   }
   return $html . '<p>' . esc_html( $f['structured'] ? __( 'A structured native renewal receipt was verified for this proposal.', 'paid-membership' ) : __( 'No verified structured receipt supports this investigation. Legacy text matches are not upgraded into financial proof.', 'paid-membership' ) ) . '</p>';
  }

@@ -46,3 +46,5 @@ section.vwpm-account .ui.form input:user-invalid:not([type=checkbox]):not([type=
 .vwpm-availability-help{display:inline-block;position:relative;cursor:help}
 .vwpm-availability-help:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .vwpm-availability-help:focus::after{content:attr(title);display:block;position:absolute;z-index:20;inset-block-start:1.6em;inset-inline-end:0;width:min(17rem,70vw);padding:.7em;background:var(--background-color,#fff);color:var(--text-color,#242730);border:1px solid #8888;border-radius:.3rem;box-shadow:0 3px 12px #0002}
+
+.vwpm-my-memberships .vwpm-current-term h4{color:inherit;margin-block:0 .6em}.vwpm-my-memberships .vwpm-current-term{border-inline-start:4px solid #218c5b}.vwpm-my-memberships .vwpm-current-memberships{margin-block-end:1.5em}.vwpm-my-memberships .vwpm-membership-source-history>summary{font-weight:600;cursor:pointer}.vwpm-my-memberships .vwpm-current-memberships details{margin-block:1em}.vwpm-my-memberships .vwpm-current-memberships summary{cursor:pointer}
