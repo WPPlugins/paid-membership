@@ -476,12 +476,8 @@ List/mange subscriptions of client.
 		<br>category: If not define a dropdown is listed.
 		<br>owner: User is default owner. Only admins with edit_users capability can use different.
 
-	   <h4>[videowhisper_download_import path="" collection="" category="" owner=""]</h4>
-		Displays interface to import downloads.
-		<br>path: Path where to import from.
-		<br>collection: If not defined owner name is used as collection for regular users. Admins with edit_users capability can write any collection name. Multiple collections can be provided as comma separated values.
-		<br>category: If not define a dropdown is listed.
-		<br>owner: User is default owner. Only admins with edit_users capability can use different.
+		<h4>[videowhisper_download_import collection="" category="" owner=""]</h4>
+		<?php esc_html_e( 'This legacy shortcode displays the same upload form as the download upload shortcode.', 'paid-membership' ); ?>
 
 		<h4>[videowhisper_download download="0" player="" width=""]</h4>
 		Displays video player. Video post ID is required.

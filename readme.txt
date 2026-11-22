@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: 4.29.0
+Stable tag: 4.29.2
 
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
@@ -275,7 +275,7 @@ Content and file tools:
 * `[videowhisper_content_upload]` - permitted-user content upload with available media integrations.
 * `[videowhisper_content_upload_guest]` - optional guest submission form; configure its owner, terms and submission policy first.
 * `[videowhisper_downloads]`, `[videowhisper_download]`, `[videowhisper_download_preview]` - downloadable-file listing, item and preview tools when Downloads are enabled.
-* `[videowhisper_download_upload]`, `[videowhisper_download_import]` - permitted file upload/import workflows.
+* `[videowhisper_download_upload]` renders the permission-checked upload form. The legacy `[videowhisper_download_import]` shortcode also opens this form.
 * `[videowhisper_creator_stats]` - creator statistics.
 * `[videowhisper_donate]`, `[videowhisper_donate_progress]` - configured donations and goal/progress displays.
 
@@ -444,6 +444,13 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 25. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
 
 == Changelog ==
+
+= 4.29.2 =
+* Fix legacy download shortcodes that could stop a page from rendering. Existing upload and collection links open the supported upload form.
+
+= 4.29.1 =
+* Keep an uncertain reminder handoff held when a mail provider throws, while continuing the native renewal batch for other fans. Do not repeat a reminder whose delivery outcome is unknown.
+* Qualify multiple native wallet cycles, insufficient funds, token replenishment, late funding, per-cycle reminders and cancellation with retained purchases, paid terms, approvals and originals. Genuine hosted multi-cycle acceptance remains a separate dated canary.
 
 = 4.29.0 =
 * Recover authenticated expired credit reviews through an explicit audit check and fresh native preview. Confirmation is never carried forward; committed, held, used or unverifiable operations cannot be retried through recovery.

@@ -431,117 +431,8 @@ HTMLCODE;
 		}
 
 		static function videowhisper_download_import( $atts ) {
-
-			if ( ! is_user_logged_in() ) {
-				return esc_html__( 'Login is required to import downloads!', 'paid-membership' );
-			}
-
-			$current_user = wp_get_current_user();
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
-			if ( ! $options['downloads'] ) {
-				return esc_html__( 'Downloads are disabled from plugin settings!', 'paid-membership' );
-			}
-
-			if ( ! self::hasPriviledge( $options['shareList'] ) ) {
-				return esc_html__( 'You do not have permissions to share downloads!', 'paid-membership' );
-			}
-
-			$atts = shortcode_atts(
-				array(
-					'category'    => '',
-					'collection'  => '',
-					'owner'       => '',
-					'path'        => '',
-					'prefix'      => '',
-					'tag'         => '',
-					'picture'     => '',
-					'description' => '',
-				),
-				$atts,
-				'videowhisper_download_import'
-			);
-			$atts = array_map('esc_attr', $atts);
-
-			if ( ! $atts['path'] ) {
-				return 'videowhisper_download_import: Path required!';
-			}
-
-			if ( ! file_exists( $atts['path'] ) ) {
-				return 'videowhisper_download_import: Path not found!';
-			}
-
-			if ( $atts['category'] ) {
-				$categories = '<input type="hidden" name="category" id="category" value="' . esc_attr( $atts['category'] ) . '"/>';
-			} else {
-				$categories = '<label for="category">' . esc_html__( 'Category', 'paid-membership' ) . ': </label><div class="">' . wp_dropdown_categories( 'show_count=0&echo=0&name=category&hide_empty=0&class=ui+dropdown' ) . '</div>';
-			}
-
-			if ( $atts['collection'] ) {
-				$collections = '<br><label for="collection">' . esc_html__( 'collection', 'paid-membership' ) . ': </label>' . $atts['collection'] . '<input type="hidden" name="collection" id="collection" value="' . esc_attr( $atts['collection'] ) . '"/>';
-			} elseif ( current_user_can( 'edit_posts' ) ) {
-				$collections = '<br><label for="collection">collection(s): </label> <br> <input size="48" maxlength="64" type="text" name="collection" id="collection" value="' . esc_attr( $username ) . '"/> ' . esc_html__( '(comma separated)', 'paid-membership' );
-			} else {
-				$collections = '<br><label for="collection">' . esc_html__( 'collection', 'paid-membership' ) . ': </label> ' . $username . ' <input type="hidden" name="collection" id="collection" value="' . esc_attr( $username ) . '"/> ';
-			}
-
-			if ( $atts['owner'] ) {
-				$owners = '<input type="hidden" name="owner" id="owner" value="' . esc_attr( $atts['owner'] ) . '"/>';
-			} else {
-				$owners = '<input type="hidden" name="owner" id="owner" value="' . esc_attr( $current_user->ID ) . '"/>';
-			}
-
-			if ( $atts['tag'] != '_none' ) {
-				if ( $atts['tag'] ) {
-					$tags = '<br><label for="collection">' . esc_html__( 'Tags', 'paid-membership' ) . ': </label>' . esc_html( $atts['tag'] ) . '<input type="hidden" name="tag" id="tag" value="' . esc_attr( $atts['tag'] ) . '"/>';
-				} else {
-					$tags = '<br><label for="tag">' . esc_html__( 'Tag(s)', 'paid-membership' ) . ': </label> <br> <input size="48" maxlength="64" type="text" name="tag" id="tag" value=""/> (comma separated)';
-				}
-			}
-
-			if ( $atts['picture'] != '_none' ) {
-				if ( $atts['picture'] ) {
-					$pictures = '<input type="hidden" name="picture" id="picture" value="' . esc_attr( $atts['picture'] ) . '"/>';
-				} else {
-					$pictures = '<div class="field><label for="picture">' . esc_html__( 'Picture', 'paid-membership' ) . ' </label> ' . self::pictureDropdown( $current_user->ID, 0 ) . '</div>';
-				}
-			} else {
-				$pictures = '<input type="hidden" name="picture" id="picture" value="0"/>';
-			}
-
-			if ( $atts['description'] != '_none' ) {
-				if ( $atts['description'] ) {
-					$descriptions = '<br><label for="description">' . esc_html__( 'Description', 'paid-membership' ) . ': </label>' . esc_html( $atts['description'] ) . '<input type="hidden" name="description" id="description" value="' . esc_attr( $atts['description'] ) . '"/>';
-				} else {
-					$descriptions = '<br><label for="description">' . esc_html__( 'Description', 'paid-membership' ) . ': </label> <br> <input size="48" maxlength="256" type="text" name="description" id="description" value=""/>';
-				}
-			}
-
-						$url = get_permalink();
-
-					$htmlCode .= '<h3>' . esc_html__( 'Import downloads', 'paid-membership' ) . '</h3>' . esc_html( $atts['path'] . $atts['prefix'] ) ;
-
-				$htmlCode .= '<form action="' . esc_url( $url ) . '" method="post">';
-
-				$htmlCode .= $categories;
-				$htmlCode .= $collections;
-				$htmlCode .= $tags;
-				$htmlCode .= $pictures;
-				$htmlCode .= $descriptions;
-				$htmlCode .= $owners;
-
-				$htmlCode .= '<br>' . wp_kses_post ( self::importFilesSelect( $atts['prefix'], self::extensions_download(), $atts['path'] ) ) ;
-
-				$htmlCode .= '<INPUT class="button button-primary" TYPE="submit" name="import" id="import" value="Import">';
-
-				$htmlCode .= '<INPUT class="button button-primary" TYPE="submit" name="delete" id="delete" value="Delete">';
-
-				$htmlCode .= '</form>';
-
-			// $htmlCode .= html_entity_decode(stripslashes($options['customCSS']));
-
-				return $htmlCode;
+			// Keep published shortcode pages working through the supported upload form.
+			return self::videowhisper_download_upload( $atts );
 		}
 
 
@@ -879,124 +770,49 @@ EOHTML;
 
 
 		static function videowhisper_postdownloads( $atts ) {
-
-			$options = get_option( 'VWpaidMembershipOptions' );
-
 			$atts = shortcode_atts(
 				array(
 					'post'    => '',
 					'perpage' => '8',
-					'path'    => '',
 				),
 				$atts,
 				'videowhisper_postdownloads'
 			);
-			$atts = array_map('esc_attr', $atts);
-
-			if ( ! $atts['post'] ) {
-				return 'No post id was specified, to manage post associated downloads.';
+			$post_id = absint( $atts['post'] );
+			$channel = $post_id ? get_post( $post_id ) : null;
+			if ( ! $channel ) {
+				return '';
 			}
 
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This only toggles frontend display state.
-			if ( ! empty( $_GET['collection_upload'] ) ) {
-				$htmlCode .= '<A class="ui button" href="' . esc_url( remove_query_arg( 'collection_upload' ) ) . '">Done Uploading Downloads</A>';
+			$collection = $channel->post_name;
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Selects display only. The uploader verifies permissions and its own form nonce.
+			$upload_view = ! empty( $_GET['collection_upload'] ) || ! empty( $_GET['collection_import'] );
+			if ( $upload_view ) {
+				$done = remove_query_arg( array( 'collection_upload', 'collection_import' ) );
+				$htmlCode = '<a class="ui button" href="' . esc_url( $done ) . '">' . esc_html__( 'Done Uploading Downloads', 'paid-membership' ) . '</a>';
 			} else {
-				$htmlCode .= '<div class="w-actionbox color_alternate"><h3>Manage Downloads</h3>';
-
-				$channel = get_post( $atts['post'] );
-
-				if ( $atts['path'] ) {
-					$htmlCode .= '<p>Available ' . esc_html( $channel->post_title ) . ' downloads: ' . self::importFilesCount( sanitize_text_field( $channel->post_title ), self::extensions_download(), $atts['path'] ) . '</p>';
-				}
-
-				$link  = add_query_arg( array( 'collection_import' => sanitize_text_field( $channel->post_title ) ), get_permalink() );
-				$link2 = add_query_arg( array( 'collection_upload' => sanitize_text_field( $channel->post_title ) ), get_permalink() );
-
-				if ( $atts['path'] ) {
-					$htmlCode .= ' <a class="ui button" href="' . esc_url($link) . '">Import</a> ';
-				}
-				$htmlCode .= ' <a class="ui button" href="' . esc_url($link2) . '">Upload</a> ';
-
-				$htmlCode .= '</div>';
+				$link = add_query_arg( 'collection_upload', $collection, get_permalink() );
+				$htmlCode = '<div class="w-actionbox color_alternate"><h3>' . esc_html__( 'Manage Downloads', 'paid-membership' ) . '</h3>';
+				$htmlCode .= '<a class="ui button" href="' . esc_url( $link ) . '">' . esc_html__( 'Upload', 'paid-membership' ) . '</a></div>';
 			}
 
-			$htmlCode .= '<h4>Downloads</h4>';
-
-			$htmlCode .= do_shortcode( '[videowhisper_downloads perpage="' . esc_attr( $atts['perpage'] ) . '" collection="' . esc_attr( $channel->post_name ) . '"]' );
-
+			$htmlCode .= '<h4>' . esc_html__( 'Downloads', 'paid-membership' ) . '</h4>';
+			$htmlCode .= do_shortcode( '[videowhisper_downloads perpage="' . esc_attr( $atts['perpage'] ) . '" collection="' . esc_attr( $collection ) . '"]' );
 			return $htmlCode;
 		}
 
 
 		static function videowhisper_postdownloads_process( $atts ) {
-
-			$atts = shortcode_atts(
-				array(
-					'post'      => '',
-					'post_type' => '',
-					'path'      => '',
-				),
-				$atts,
-				'videowhisper_postdownloads_process'
-			);
-			$atts = array_map('esc_attr', $atts);
-
-			self::importFilesClean();
-
-			$htmlCode = '';
-
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This only selects which upload form to render.
-			if ( $channel_upload = isset( $_GET['collection_upload'] ) ? sanitize_file_name( wp_unslash( $_GET['collection_upload'] ) ) : '' ) {
-				$htmlCode .= do_shortcode( '[videowhisper_download_upload collection="' . esc_attr( $channel_upload ). '"]' );
+			// Both current and saved legacy links open the same permission-gated uploader.
+			$collection = '';
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only form selection.
+			if ( isset( $_GET['collection_upload'] ) && is_string( $_GET['collection_upload'] ) ) {
+				$collection = sanitize_file_name( wp_unslash( $_GET['collection_upload'] ) );
+			} elseif ( ! isset( $_GET['collection_upload'] ) && isset( $_GET['collection_import'] ) && is_string( $_GET['collection_import'] ) ) {
+				$collection = sanitize_file_name( wp_unslash( $_GET['collection_import'] ) );
 			}
-
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This only selects which import form to render.
-			if ( $channel_name = isset( $_GET['collection_import'] ) ? sanitize_file_name( wp_unslash( $_GET['collection_import'] ) ) : '' ) {
-				$options = get_option( 'VWpaidMembershipOptions' );
-
-				$url = add_query_arg( array( 'collection_import' => $channel_name ), get_permalink() );
-
-				$htmlCode .= '<form id="videowhisperImport" name="videowhisperImport" action="' . esc_url( $url ) . '" method="post">';
-
-				$htmlCode .= '<h3>Import <b>' . esc_html( $channel_name ) . '</b> Downloads to Collection</h3>';
-
-				$htmlCode .= self::importFilesSelect( $channel_name, self::extensions_download(), $atts['path'] );
-
-				$htmlCode .= '<input type="hidden" name="collection" id="collection" value="' . esc_attr( $channel_name ) . '">';
-
-				// same category as post
-					if ( $atts['post'] ) {
-						$postID = $atts['post'];
-					} else { // search by name
-						$post_ids = get_posts(
-							array(
-								'name'           => $channel_name,
-								'post_type'      => $atts['post_type'] ? $atts['post_type'] : 'any',
-								'post_status'    => 'any',
-								'posts_per_page' => 1,
-								'fields'         => 'ids',
-								'no_found_rows'  => true,
-							)
-						);
-						$postID = ! empty( $post_ids ) ? absint( $post_ids[0] ) : 0;
-					}
-
-				if ( $postID ) {
-					$cats = wp_get_post_categories( $postID );
-					if ( count( $cats ) ) {
-						$category = array_pop( $cats );
-					}
-					$htmlCode .= '<input type="hidden" name="category" id="category" value="' . esc_attr( $category ) . '">';
-				}
-
-				$htmlCode .= '<INPUT class="ui g-btn type_primary button button-primary" TYPE="submit" name="import" id="import" value="Import">';
-
-				$htmlCode .= ' <INPUT class="ui g-btn type_primary button button-primary" TYPE="submit" name="delete" id="delete" value="Delete">';
-
-				$htmlCode .= '</form>';
-			}
-
-			return $htmlCode;
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+			return $collection ? self::videowhisper_download_upload( array( 'collection' => $collection ) ) : '';
 		}
 
 		// download shortcodes: end

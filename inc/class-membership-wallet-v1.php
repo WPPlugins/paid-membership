@@ -406,7 +406,12 @@ final class Wallet_Memberships_V1 {
    $next = $old; $receipt = array( 'cycle' => $a['due'], 'state' => 'sending', 'attempts' => ( ( $r['cycle'] ?? null ) === $a['due'] ? (int) ( $r['attempts'] ?? 0 ) : 0 ) + 1, 'at' => time() ); $next['agreements'][ $plan ]['reminder'] = $receipt;
    if ( ! self::put( $uid, $next, $old ) ) { return; } $claimed = self::state( $uid );
    $values = self::message_values( $a, $uid, $balance );
-   $sent = wp_mail( get_userdata( $uid )->user_email, sanitize_text_field( strtr( self::template( 'subject', $c ), $values ) ), strtr( self::template( 'message', $c ), $values ), array( 'Content-Type: text/plain; charset=UTF-8' ) );
+   try {
+    $sent = wp_mail( get_userdata( $uid )->user_email, sanitize_text_field( strtr( self::template( 'subject', $c ), $values ) ), strtr( self::template( 'message', $c ), $values ), array( 'Content-Type: text/plain; charset=UTF-8' ) );
+   } catch ( \Throwable $error ) {
+    // A provider may throw after handing off mail. Retain the uncertain claim, without aborting other recipients or retrying it.
+    return;
+   }
    $next = $claimed; $next['agreements'][ $plan ]['reminder']['state'] = $sent ? 'sent' : 'failed'; self::put( $uid, $next, $claimed );
   } finally { \VWpaidMembership::financial_unlock( $lock ); }
  }
