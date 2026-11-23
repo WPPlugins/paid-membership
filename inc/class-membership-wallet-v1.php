@@ -8,6 +8,7 @@ final class Wallet_Memberships_V1 {
  const KEY = '_vwpm_wallet_membership_key_v1';
  const TICK = 'vwpm_wallet_membership_tick_v1';
  const BATCH = 'vwpm_wallet_membership_batch_v1';
+ const DUE = 'vwpm_wallet_membership_due_v1';
  const TYPE = 'site_membership_wallet_v1';
  private static $ledger_cache = array();
 
@@ -15,6 +16,8 @@ final class Wallet_Memberships_V1 {
   add_action( 'init', array( __CLASS__, 'schedule' ) );
   add_action( self::TICK, array( __CLASS__, 'tick' ) );
   add_action( self::BATCH, array( __CLASS__, 'batch' ) );
+  add_action( self::DUE, array( __CLASS__, 'due' ) );
+  add_action( 'deleted_user', array( __CLASS__, 'clear_due' ) );
   add_filter( 'wp_privacy_personal_data_exporters', array( __CLASS__, 'exporters' ) );
   add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'erasers' ) );
   register_deactivation_hook( dirname( __DIR__ ) . '/paid-membership.php', array( __CLASS__, 'deactivate' ) );
@@ -126,7 +129,7 @@ final class Wallet_Memberships_V1 {
    }
    $rows[] = array( 'plan' => $plan, 'label' => $a['label'], 'price' => $a['price'], 'currency' => $a['currency'], 'days' => $a['days'], 'status' => $status, 'due' => $due, 'captured_due' => $a['due'], 'paid_through' => $seed['ends'] ?? 0, 'shortfall' => false === $balance ? null : max( 0, $a['price'] - $balance ), 'reminder' => $mail, 'reference' => $held ? $a['event'] : '' );
   }
-  return array( 'schema' => 1, 'checked_at' => $now, 'service_enabled' => self::enabled( $c ), 'next_check' => wp_next_scheduled( self::TICK ) ?: 0, 'balance' => false === $balance ? null : $balance, 'currency' => self::unit() ?: '', 'agreements' => $rows );
+  return array( 'schema' => 1, 'checked_at' => $now, 'service_enabled' => self::enabled( $c ), 'next_check' => wp_next_scheduled( self::TICK ) ?: 0, 'next_due_check' => wp_next_scheduled( self::DUE, array( $uid ) ) ?: 0, 'balance' => false === $balance ? null : $balance, 'currency' => self::unit() ?: '', 'agreements' => $rows );
  }
  private static function put( $uid, $next, $old ) {
   $next['revision'] = $old['revision'] + 1;
@@ -245,13 +248,13 @@ final class Wallet_Memberships_V1 {
    $old = self::state( $uid ); $next = $old; $o = $d['offer'];
    $next['agreements'][ $plan ] = array( 'id' => wp_generate_uuid4(), 'price' => $o['price'], 'days' => $o['days'], 'label' => $o['label'], 'currency' => $o['currency'], 'policy' => $o['policy'], 'due' => $d['seed']['ends'], 'seed' => $d['seed'], 'consented' => time(), 'emails' => $d['emails'], 'status' => 'enabled', 'event' => '', 'reminder' => array() );
    return self::put( $uid, $next, $old ) ? true : self::error();
-  } finally { \VWpaidMembership::financial_unlock( $lock ); }
+  } finally { \VWpaidMembership::financial_unlock( $lock ); self::sync_due( $uid ); }
  }
  public static function cancel( $plan, $nonce ) {
   if ( ! self::native() || ! Site_Memberships::uuid( $plan ) || ! is_string( $nonce ) || ! wp_verify_nonce( $nonce, 'vwpm_wallet_' . $plan ) ) { return self::error(); }
   $uid = get_current_user_id(); $lock = \VWpaidMembership::financial_lock( 'wallet-memberships:' . $uid ); if ( ! $lock ) { return self::error(); }
   try { wp_cache_delete( $uid, 'user_meta' ); $old = self::state( $uid ); if ( is_wp_error( $old ) || ! isset( $old['agreements'][ $plan ] ) ) { return self::error(); } if ( 'cancelled' === $old['agreements'][ $plan ]['status'] ) { return true; } $next = $old; $next['agreements'][ $plan ]['status'] = 'cancelled'; $next['agreements'][ $plan ]['emails'] = false; return self::put( $uid, $next, $old ) ? true : self::error(); }
-  finally { \VWpaidMembership::financial_unlock( $lock ); }
+  finally { \VWpaidMembership::financial_unlock( $lock ); self::sync_due( $uid ); }
  }
  public static function set_email( $plan, $nonce, $enabled ) {
   if ( ! self::native() || ! Site_Memberships::uuid( $plan ) || ! is_bool( $enabled ) || ! is_string( $nonce ) || ! wp_verify_nonce( $nonce, 'vwpm_wallet_' . $plan ) ) { return self::error(); }
@@ -262,7 +265,7 @@ final class Wallet_Memberships_V1 {
    if ( $old['agreements'][ $plan ]['emails'] === $enabled ) { return true; }
    $next = $old; $next['agreements'][ $plan ]['emails'] = $enabled;
    return self::put( $uid, $next, $old ) ? true : self::error();
-  } finally { \VWpaidMembership::financial_unlock( $lock ); }
+  } finally { \VWpaidMembership::financial_unlock( $lock ); self::sync_due( $uid ); }
  }
  public static function settings_preview( $input ) {
   if ( ! self::native() || ! current_user_can( 'manage_options' ) || ! is_array( $input ) ) { return self::error(); }
@@ -298,7 +301,7 @@ final class Wallet_Memberships_V1 {
    if ( false === get_option( self::KEY, false ) ) { add_option( self::KEY, bin2hex( random_bytes( 32 ) ), '', false ); }
    if ( ! self::secret() ) { return self::error(); }
    if ( get_option( self::OPTION, false ) !== $p['config'] && ! update_option( self::OPTION, $p['config'], false ) ) { return self::error(); }
-   if ( ! $p['config']['enabled'] ) { wp_unschedule_hook( self::TICK ); wp_unschedule_hook( self::BATCH ); } else { self::schedule(); }
+   if ( ! $p['config']['enabled'] ) { wp_unschedule_hook( self::TICK ); wp_unschedule_hook( self::BATCH ); wp_unschedule_hook( self::DUE ); } else { self::schedule(); }
    return true;
   } finally { $wpdb->reconnect_retries = $retries; $wpdb->suppress_errors( $errors ); \VWpaidMembership::financial_unlock( $lock ); }
  }
@@ -374,7 +377,8 @@ final class Wallet_Memberships_V1 {
  }
  public static function check_due( $plan, $nonce ) {
   if ( ! self::native() || ! Site_Memberships::uuid( $plan ) || ! is_string( $nonce ) || ! wp_verify_nonce( $nonce, 'vwpm_wallet_' . $plan ) ) { return self::error(); }
-  return self::process( get_current_user_id(), $plan );
+  $uid = get_current_user_id();
+  try { return self::process( $uid, $plan ); } finally { self::sync_due( $uid ); }
  }
  public static function page_url( $kind ) {
   $c = self::config(); $id = is_wp_error( $c ) ? 0 : ( $c[ $kind . '_page' ] ?? 0 );
@@ -415,19 +419,56 @@ final class Wallet_Memberships_V1 {
    $next = $claimed; $next['agreements'][ $plan ]['reminder']['state'] = $sent ? 'sent' : 'failed'; self::put( $uid, $next, $claimed );
   } finally { \VWpaidMembership::financial_unlock( $lock ); }
  }
- public static function schedule() { $c = self::config(); if ( self::enabled( $c ) ) { if ( ! wp_next_scheduled( self::TICK ) ) { wp_schedule_event( time() + 60, 'hourly', self::TICK ); } } elseif ( wp_next_scheduled( self::TICK ) ) { wp_unschedule_hook( self::TICK ); wp_unschedule_hook( self::BATCH ); } }
+ /** Queue metadata never authorizes a payment. The unchanged worker rechecks every native gate. */
+ public static function due( $uid ) {
+  if ( ! is_int( $uid ) || ! self::actor( $uid ) || ! self::enabled() ) { return; }
+  $s = self::state( $uid ); if ( is_wp_error( $s ) ) { self::clear_due( $uid ); return; }
+  try { foreach ( array_keys( $s['agreements'] ) as $plan ) { self::process( $uid, $plan ); self::remind( $uid, $plan ); } }
+  finally { self::sync_due( $uid ); }
+ }
+ /** Remove only this site's operational task; never delete consent, receipts or paid terms. */
+ public static function clear_due( $uid ) {
+  if ( is_int( $uid ) && $uid > 0 ) { wp_clear_scheduled_hook( self::DUE, array( $uid ) ); }
+ }
+ /** One future task per account, repaired by the existing bounded hourly sweep. */
+ private static function sync_due( $uid ) {
+  if ( ! is_int( $uid ) || $uid < 1 ) { return; }
+  $lock = \VWpaidMembership::financial_lock( 'wallet-due-jobs:' . $uid ); if ( ! $lock ) { return; }
+  try {
+   wp_cache_delete( $uid, 'user_meta' ); $s = self::state( $uid ); $c = self::config(); $now = time(); $next = 0;
+   if ( self::actor( $uid ) && ! is_wp_error( $s ) && self::enabled( $c ) ) {
+    foreach ( $s['agreements'] as $plan => $a ) {
+     if ( ! in_array( $a['status'], array( 'enabled', 'low_balance' ), true ) || '' !== $a['event'] || ! self::matches( $a, self::offer( $plan ) ) ) { continue; }
+     $at = $a['due'];
+     $warning = $at - $c['lead'] * DAY_IN_SECONDS;
+     if ( $c['email'] && $a['emails'] && $warning > $now ) { $at = $warning; }
+     // Past-due failures use the hourly recovery sweep, never a tight automatic retry loop.
+     if ( $at > $now && ( ! $next || $at < $next ) ) { $next = $at; }
+    }
+   }
+   $old = wp_next_scheduled( self::DUE, array( $uid ) );
+   if ( $next !== (int) $old ) {
+    if ( $old && false === wp_clear_scheduled_hook( self::DUE, array( $uid ) ) ) { return; }
+    if ( $next ) { wp_schedule_single_event( $next, self::DUE, array( $uid ) ); }
+   }
+  } catch ( \Throwable $error ) {
+   // Scheduling failure cannot undo consent/payment or trigger an uncertain payment retry.
+   return;
+  } finally { \VWpaidMembership::financial_unlock( $lock ); }
+ }
+ public static function schedule() { $c = self::config(); if ( self::enabled( $c ) ) { if ( ! wp_next_scheduled( self::TICK ) ) { wp_schedule_event( time() + 60, 'hourly', self::TICK ); } } else { wp_unschedule_hook( self::TICK ); wp_unschedule_hook( self::BATCH ); wp_unschedule_hook( self::DUE ); } }
  public static function tick() { self::batch( 0 ); }
  public static function batch( $offset = 0 ) {
   $c = self::config(); if ( ! self::enabled( $c ) || ! is_int( $offset ) || $offset < 0 || $offset > 1000000 ) { return; }
   // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Bounded site-local consent inventory; never enumerate all users in a frontend request.
   $users = get_users( array( 'meta_key' => self::key(), 'fields' => 'ID', 'number' => 25, 'offset' => $offset, 'orderby' => 'ID', 'order' => 'ASC' ) );
-  foreach ( $users as $uid ) { $uid = (int) $uid; $s = self::state( $uid ); if ( is_wp_error( $s ) ) { continue; } foreach ( array_keys( $s['agreements'] ) as $plan ) { self::process( $uid, $plan ); self::remind( $uid, $plan ); } }
+  foreach ( $users as $uid ) { self::due( (int) $uid ); }
   if ( 25 === count( $users ) && ! wp_next_scheduled( self::BATCH, array( $offset + 25 ) ) ) { wp_schedule_single_event( time() + 30, self::BATCH, array( $offset + 25 ) ); }
  }
  public static function deactivate( $network_wide = false ) {
   if ( $network_wide && is_multisite() ) { update_site_option( 'vwpm_wallet_membership_network_epoch_v1', wp_generate_uuid4() ); }
   $c = self::config(); if ( ! is_wp_error( $c ) ) { $c['enabled'] = false; update_option( self::OPTION, $c, false ); }
-  wp_unschedule_hook( self::TICK ); wp_unschedule_hook( self::BATCH );
+  wp_unschedule_hook( self::TICK ); wp_unschedule_hook( self::BATCH ); wp_unschedule_hook( self::DUE );
  }
  public static function exporters( $v ) { $v['vwpm-wallet-memberships'] = array( 'exporter_friendly_name' => __( 'Wallet membership funding', 'paid-membership' ), 'callback' => array( __CLASS__, 'export' ) ); return $v; }
  public static function erasers( $v ) { $v['vwpm-wallet-memberships'] = array( 'eraser_friendly_name' => __( 'Wallet membership funding', 'paid-membership' ), 'callback' => array( __CLASS__, 'erase' ) ); return $v; }
@@ -441,7 +482,7 @@ final class Wallet_Memberships_V1 {
   $out = array( 'items_removed' => false, 'items_retained' => false, 'messages' => array(), 'done' => true ); $u = get_user_by( 'email', $email ); if ( ! $u || ! self::actor( $u->ID ) || (int) $page > 1 ) { return $out; }
   $lock = \VWpaidMembership::financial_lock( 'wallet-memberships:' . $u->ID ); if ( ! $lock ) { $out['done'] = false; return $out; }
   try { wp_cache_delete( $u->ID, 'user_meta' ); $old = self::state( $u->ID ); if ( is_wp_error( $old ) ) { $out['items_retained'] = true; $out['messages'][] = __( 'Wallet records need administrator review. Automatic funding is blocked; retained paid records were not erased.', 'paid-membership' ); return $out; } $next = $old; foreach ( $next['agreements'] as &$a ) { $a['status'] = 'cancelled'; $a['emails'] = false; } unset( $a ); if ( $next !== $old && ! self::put( $u->ID, $next, $old ) ) { $out['done'] = false; return $out; } $out['items_retained'] = (bool) ( $old['sources'] || $old['agreements'] ); if ( $out['items_retained'] ) { $out['messages'][] = __( 'Future wallet funding and reminders were stopped. Minimal consent, payment and paid-access records are retained for financial review; existing paid access is unchanged.', 'paid-membership' ); } return $out; }
-  finally { \VWpaidMembership::financial_unlock( $lock ); }
+  finally { \VWpaidMembership::financial_unlock( $lock ); self::sync_due( $u->ID ); }
  }
 }
 Wallet_Memberships_V1::boot();

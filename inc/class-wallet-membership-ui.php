@@ -36,7 +36,7 @@ final class Wallet_Membership_UI {
   if ( ! is_wp_error( $result ) && ! headers_sent() && get_queried_object_id() ) { set_transient( 'vwpm_wallet_flash_' . get_current_user_id(), $message, 60 ); wp_safe_redirect( get_permalink( get_queried_object_id() ) . '#vwpm-wallet-renewals' ); exit; }
  }
  public static function panel() {
-  Content_Workspace::private_headers(); if ( ! Wallet_Memberships_V1::actor( get_current_user_id() ) ) { return '<p>' . esc_html__( 'Sign in to manage your own wallet membership funding.', 'paid-membership' ) . '</p>'; }
+  Content_Workspace::private_headers(); if ( ! Wallet_Memberships_V1::actor( get_current_user_id() ) ) { return '<p>' . esc_html__( 'Sign in to manage your own wallet membership funding.', 'paid-membership' ) . '</p>' . Membership_UI::sign_in(); }
   $s = Wallet_Memberships_V1::own(); $c = Wallet_Memberships_V1::config(); if ( is_wp_error( $s ) ) { return '<p class="ui warning message">' . esc_html__( 'Wallet funding records need administrator review. No automatic retry is made; existing independently verified paid access is retained.', 'paid-membership' ) . '</p>'; }
   $config_error = is_wp_error( $c ); if ( $config_error ) { $c = Wallet_Memberships_V1::defaults(); }
   $plans = Site_Memberships::config(); $has_offer = false; if ( ! is_wp_error( $plans ) ) { foreach ( $plans['plans'] as $id => $p ) { if ( Wallet_Memberships_V1::can_enroll( $id ) ) { $has_offer = true; break; } } }
@@ -65,6 +65,7 @@ final class Wallet_Membership_UI {
   foreach ( $s['agreements'] as $plan => $a ) {
    if ( is_array( self::$review ) && $plan === self::$review['data']['offer']['plan'] ) { continue; }
    $label = $status[ $a['status'] ]; if ( in_array( $a['status'], array( 'enabled', 'low_balance' ), true ) && ! Wallet_Memberships_V1::own_offer_matches( $plan, $a ) ) { $label = __( 'Paused by the current offer or wallet settings', 'paid-membership' ); }
+   if ( 'low_balance' === $a['status'] && Wallet_Memberships_V1::own_offer_matches( $plan, $a ) && false !== $balance && $balance >= $a['price'] ) { $label = __( 'Wallet funds available; awaiting a funding check', 'paid-membership' ); }
    $html .= '<article class="ui segment"><h3><i class="id card outline icon" aria-hidden="true"></i>' . esc_html( $a['label'] ) . '</h3><p><strong>' . esc_html( $label ) . '</strong></p><p>' . esc_html( self::terms( $a['price'], $a['currency'], $a['days'] ) ) . '</p>';
    /* translators: %s: the local due date and time for wallet funding. */
    $html .= '<p><i class="calendar alternate outline icon" aria-hidden="true"></i>' . esc_html( sprintf( __( 'Funding due: %s', 'paid-membership' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $a['due'] ) ) ) . '</p>';

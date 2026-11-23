@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: 4.29.2
+Stable tag: 4.30.0
 
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
@@ -76,11 +76,6 @@ Existing completed WooCommerce token-package purchases can fund the native walle
 
 Wallet renewal settings include separate on-page warning and email toggles, a lead of 0–30 days (default 7), public funding/account pages and plain-text warning, subject and message templates. Allowlisted placeholders show the plan, due date, price, balance, shortfall and links. Email requires the fan's separate opt-in; the fan can change this preference without stopping wallet funding. One reminder is handed to WordPress mail per due cycle, with bounded retries for known failures; acceptance does not prove delivery. Warnings use the balance when checked and do not reserve funds. Use the existing token-package funding page and reliable server cron in production; visit-driven WP-Cron cannot guarantee timing.
 
-= Wallet renewal operation and retention =
-
-The first wallet adapter requires the native MicroPayments primary wallet, core wpdb, InnoDB users/usermeta/options/native ledger tables and no persistent object-cache drop-in. It refuses an unsupported configuration without changing paid access. The debit, native ledger and signed paid term commit together. Interrupted or uncertain attempts stop for administrator review without automatic recharging. Inspect native transactions before reconciliation; do not delete consent records to retry. Deactivation pauses future funding and retains paid history; review settings to resume. Back up the database, including its private wallet signing option. Keep account pages outside full-page caching.
-
-
 = Reviewed wallet credits with access retained =
 
 Native administrators can separately enable **Renewal health > Wallet credits**, select a current saved proposal, preview a partial or full credit and explicitly confirm it. Cumulative limits and retained uncertain attempts protect the original debit's budget. Credit adds wallet units; original paid dates, access, consent, purchases, approvals and files remain. It is not a card/bank refund. Execution starts off and needs a site-reviewed retention notice, compatible InnoDB storage and request-local caching. See the wallet-credit FAQ for qualification and failure handling.
@@ -88,6 +83,8 @@ Native administrators can separately enable **Renewal health > Wallet credits**,
 = Creator profiles and content presentation =
 
 Choose eligible public-profile roles separately from publishing permissions. Opted-in profiles can show an introduction, biography, creative focus, website, approved promotional cover/avatar, collections, native content and current offers. Initials remain the default avatar. Following is free and grants neither paid access nor an email subscription.
+
+Under MicroPayments > Creator pages, administrators can offer an optional public location and up to three labelled public links. Creators choose which fields to fill. Readable creator addresses are an optional multi-creator presentation setting below the configured creator home; stable numeric identities keep identical public handles distinct. Single-creator homes and existing query links remain available. Opt-out, role eligibility and privacy erasure continue to control public profiles; changing presentation does not change purchases, publishing approval or content access.
 
 Separate buyer views explain recorded purchases, completed WooCommerce orders and supported content currently included with creator subscriptions. Private membership status shows verified current order or wallet terms first, with original order history and future wallet funding kept separate. The optional FansPaysite theme supports live light/dark/system presentation; other compatible themes remain usable.
 
@@ -148,6 +145,14 @@ Community shortcodes: `[videowhisper_follow_creator creator="123"]` and `[videow
 
 == Frequently Asked Questions ==
 
+= How are wallet funding checks scheduled and retained? =
+
+Upcoming funding checks and separately requested reminder windows use a site-local scheduled task for each account. The hourly recovery sweep repairs missing future tasks and checks past-due agreements after replenishment. Cancellation removes the account's future task when no other agreement needs it. A scheduled time is not a payment or delivery receipt; execution still depends on the host scheduler. Read-only renewal health shows the account task separately from the recovery sweep. Funding settings and each fan's consent remain required.
+
+The first wallet adapter requires the native MicroPayments primary wallet, core wpdb, InnoDB users/usermeta/options/native ledger tables and no persistent object-cache drop-in. It refuses an unsupported configuration without changing paid access. The debit, native ledger and signed paid term commit together. Interrupted or uncertain attempts stop for administrator review without automatic recharging. Inspect native transactions before reconciliation; do not delete consent records to retry. Deactivation pauses future funding and retains paid history; review settings to resume. Back up the database, including its private wallet signing option. Keep account pages outside full-page caching.
+
+
+
 = How can administrators review renewal evidence? =
 
 Fans inspect their own `[videowhisper_renewal_health]`; native administrators inspect permitted site accounts under **MicroPayments > Renewal health**. Read-only reports examine at most twenty relevant orders and one hundred lines each, link native records and never process packages, retry payment or change access. A pending purchase is not available balance; package credit is not membership renewal.
@@ -182,12 +187,9 @@ No. Optional Site Manager integration provides permission-scoped readiness repor
 
 = How do I prepare my first publication? =
 
-Open **MicroPayments > Publication readiness**, or **First publication** in the creator studio. Follow setup, upload/capture, draft review, separate public promotion, native publication and a separate fan-view check. Administrators see the next configuration review linked to its existing settings.
+Open **MicroPayments > Publication readiness**, **First publication** in the studio, or `[videowhisper_publication_readiness]` on a private creator page. Follow setup, upload/capture, draft review, separate public promotion, native publication and a fan-view check.
 
-The private release-readiness timeline shows up to 12 recent editable items per page, native publication state, recent shared preparation, selected site-plan labels and calendar/paid-start conditions. It links native editors and highlights current configured term mismatches. It does not certify playback or fan entitlement, change restrictive rules, publish, approve previews, retry jobs or alter purchases/originals. Creators see their own currently editable items; administrator status still requires native object permission.
-
-Use `[videowhisper_publication_readiness]` on a private creator workflow page when needed. The report uses the current account, sends no new external-service data and creates no progress or payment records.
-
+The read-only timeline links native editors for 12 recent editable items per page, showing publication, shared preparation, site-plan labels, release conditions and configured term mismatches. Creators see their own editable items; administrators still need object permission. It does not certify playback/access, publish, approve previews, retry jobs or change purchases/originals. No external data or progress/payment records are created.
 
 = Can I customize purchase terms and help fans find their plans? =
 
@@ -376,13 +378,11 @@ WooCommerce/gateways own credentials, taxes, coupons and payment/refund executio
 
 = Opt-in creator storefronts =
 
-Creators can publish a site-specific introduction from their studio or **Public profile** screen. Select a published item with an approved, independent public library poster for the cover; withdrawing poster approval also removes it from the storefront. Public profiles show existing membership offers and link to the native subscription confirmation flow. Browsing never processes a purchase or renewal.
+Creators publish a site-local introduction from their studio or **Public profile**. Covers and avatars require separately approved public library posters; withdrawing approval removes them. Optional readable addresses, location and links follow **Creator pages** settings. Profile opt-out hides the page and directory entry while retaining draft fields, content and purchases.
 
-Profile preferences are stored in user metadata separately for each WordPress site. Uncheck the public-profile option to hide the profile and remove its directory listing; this retains your saved draft fields and existing content. This feature adds no external service, telemetry or account registration.
+The creator home supports one pinned creator or an opted-in directory. Directory pages inspect 12 profiles and 8 recent public candidates per profile, so fully hidden recent candidates can omit a creator. The cover picker includes 50 recent published items and the retained selection.
 
-The existing creator home supports a pinned single creator or an opt-in creator directory with mixed content. Single-creator sites retain the basic creator name and catalog before profile opt-in. Directory pages examine up to 12 indexed profiles and the latest 8 public candidates per profile; a creator whose recent candidates are all hidden may be omitted. The cover picker includes the latest 50 published items and the retained selection. Existing content, page assignments, wallet balances and access grants are unchanged.
-
-Shortcodes: `[videowhisper_creator_storefront creator="123"]`, `[videowhisper_creators]`, `[videowhisper_creator_storefront_edit]`. The existing `[videowhisper_creator_home]` and navigation shortcodes remain supported. Optional FansPaysite mobile navigation uses a versioned read-only navigation contract; other themes work independently.
+Use `[videowhisper_creator_storefront creator="123"]`, `[videowhisper_creators]` or `[videowhisper_creator_storefront_edit]`. Existing home/navigation shortcodes remain supported. Membership offers lead to separate native confirmation; browsing never purchases or renews. Other themes work independently.
 
 = Reviewed native-wallet bundles =
 
@@ -419,7 +419,7 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 3. Guided first publication links setup, intake, draft review, separate public promotion and a fan check.
 4. Private read-only timeline separates native publication, calendar releases and delays after membership payment.
 5. Owner-scoped creator studio with listing options, filters and a First publication link.
-6. A public creator page combines an introduction, creative focus, follow control and membership offers.
+6. A public creator page combines an introduction, optional location and links, follow control, section navigation and membership offers.
 7. Dedicated fan registration explains account use and native email password setup.
 8. Separate creator registration introduces publishing tools while retaining account and content review.
 9. A fan’s Following feed keeps selected creators’ recent content separate from paid access.
@@ -433,17 +433,16 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 17. Read-only editorial proposals: compare suggestions, then review separately in the native editor. Fictional demo content.
 18. Optional wallet continuation: fans review wallet units, price, term, first eligible payment and ten-minute confirmation validity before authorizing future funding. Fictional local demo data; no immediate payment.
 19. Read-only renewal health separates low funds, upcoming funding, held attempts and native token-order credit status. Fictional local qualification data; no live payment.
-20. Native administrator reconciliation compares a retained intent, native ledger candidate and signed paid term without changing payments or access. Fictional local qualification data.
-21. Proposal-only financial review shows the exact original transaction and paid period before an explicit native save. Recording a proposal performs no financial or access operation. Fictional local qualification data.
-
-22. Native wallet credit review shows its expiry, partial amount, cumulative budget and retained paid dates, with a separate audit-check and fresh-review action. Fictional isolated qualification data; no external payment.
-
-23. Read-only held-credit investigation compares a retained operation, original debit, bounded transaction candidates and cumulative budget without retrying credit or releasing a hold. Fictional local qualification data.
-
-24. Standalone Free native administrator review freezes exact bundle items, seller, full price and duration before separate approval. Fictional isolated demo content.
-25. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
+20. Standalone Free native administrator review freezes exact bundle items, seller, full price and duration before separate approval. Fictional isolated demo content.
+21. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
 
 == Changelog ==
+
+= 4.30.0 =
+* Add opt-in readable multi-creator addresses, optional public location and three labelled public links, retaining profile roles, public opt-in, privacy and native purchase/access rules.
+* Keep the selected creator while changing catalog layout or filters; add clear profile section icons and a direct setup link to creator-page settings.
+* Schedule an account check at an authorized wallet renewal or reminder window, with the bounded hourly recovery sweep retained. Host cron still controls actual execution time.
+* Clarify funds-available status after replenishment and provide configured sign-in links on private membership/funding views. Financial processing, original receipts and paid terms are retained.
 
 = 4.29.2 =
 * Fix legacy download shortcodes that could stop a page from rendering. Existing upload and collection links open the supported upload form.
@@ -764,6 +763,9 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 * Original release
 
 == Upgrade Notice ==
+
+= 4.30.0 =
+Adds optional creator-page presentation and due-time wallet checks with hourly recovery. Existing purchases, approvals, paid terms and originals are retained.
 
 = 4.16.0 =
 Optional calendar release presentation preserves native access and retained originals. Review new-content scheduling before use.

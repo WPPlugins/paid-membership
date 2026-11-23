@@ -100,13 +100,32 @@ final class Creator_Storefront {
 		return is_array( $p ) && 1 === ( $p['schema'] ?? null ) ? $p : array();
 	}
 
+ /** Public profile visibility remains independent from selling, publishing and paid content access. */
+ public static function public_profile( $id ) { $p = self::profile( $id ); return self::eligible( $id ) && 1 === ( $p['public'] ?? null ); }
+ public static function public_slug( $id ) { $p = self::profile( $id ); return is_string( $p['slug'] ?? null ) && preg_match( '/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/D', $p['slug'] ) ? $p['slug'] : 'creator'; }
+ private static function public_links( $value ) {
+  if ( ! is_array( $value ) || ! array_is_list( $value ) || count( $value ) > 3 ) { return false; }
+  $out = array();
+  foreach ( $value as $link ) {
+   if ( ! is_array( $link ) || 2 !== count( $link ) || ! is_string( $link['label'] ?? null ) || ! is_string( $link['url'] ?? null ) || mb_strlen( $link['label'] ) > 60 || strlen( $link['url'] ) > 500 ) { return false; }
+   if ( '' === $link['label'] && '' === $link['url'] ) { continue; }
+   $parts = wp_parse_url( $link['url'] );
+   if ( ! trim( $link['label'] ) || ! is_array( $parts ) || ! in_array( $parts['scheme'] ?? '', array( 'https', 'http' ), true ) || empty( $parts['host'] ) || isset( $parts['user'] ) || isset( $parts['pass'] ) || preg_match( '/[\x00-\x20]/', $link['url'] ) ) { return false; }
+   $label = sanitize_text_field( $link['label'] ); $url = esc_url_raw( $link['url'], array( 'https', 'http' ) );
+   if ( '' === $label || '' === $url ) { return false; }
+   $out[] = array( 'label' => $label, 'url' => $url );
+  }
+  return $out;
+ }
+
 	/** Plain personal-data projection; never includes original media or commercial grants. */
 	public static function privacy_data( $id ) {
 		$p = self::profile( $id ); if ( ! $p ) { return array(); }
 		$out = array();
-		foreach ( array( 'tagline' => __( 'Creator introduction', 'paid-membership' ), 'bio' => __( 'Creator biography', 'paid-membership' ), 'specialty' => __( 'Creative focus', 'paid-membership' ), 'website' => __( 'Creator website', 'paid-membership' ) ) as $key => $label ) {
+		foreach ( array( 'tagline' => __( 'Creator introduction', 'paid-membership' ), 'bio' => __( 'Creator biography', 'paid-membership' ), 'specialty' => __( 'Creative focus', 'paid-membership' ), 'website' => __( 'Creator website', 'paid-membership' ), 'location' => __( 'Public creator location', 'paid-membership' ), 'slug' => __( 'Public profile handle', 'paid-membership' ) ) as $key => $label ) {
 			if ( is_string( $p[ $key ] ?? null ) && '' !== $p[ $key ] ) { $out[] = array( 'name' => $label, 'value' => sanitize_textarea_field( mb_substr( $p[ $key ], 0, 2000 ) ) ); }
 		}
+  $links = self::public_links( $p['public_links'] ?? array() ); if ( $links ) { $out[] = array( 'name' => __( 'Additional public links', 'paid-membership' ), 'value' => wp_json_encode( $links ) ); }
 		if ( is_int( $p['avatar_post'] ?? null ) && $p['avatar_post'] > 0 ) { $out[] = array( 'name' => __( 'Public profile image item', 'paid-membership' ), 'value' => (string) $p['avatar_post'] ); }
 		return $out;
 	}
@@ -126,7 +145,7 @@ final class Creator_Storefront {
 		$config = Creator_Setup::config(); $base = self::page_url( $config['home_id'] ?? 0 );
 		if ( ! $base ) { return ''; }
 		if ( 'single' === ( $config['mode'] ?? '' ) ) { return ( ! $id || (int) $config['creator'] === (int) $id ) ? $base : ''; }
-		return $id ? add_query_arg( 'vwpm_creator', (int) $id, $base ) : $base;
+		return $id ? ( Creator_Profile_Pages_V2::url( (int) $id ) ?: add_query_arg( 'vwpm_creator', (int) $id, $base ) ) : $base;
 	}
 
 	public static function profile_url( $id ) {
@@ -170,7 +189,7 @@ final class Creator_Storefront {
 	public static function assets() {
 		Frontend_Accounts::assets();
 		Content_Catalog::navigation_assets();
-		wp_enqueue_style( 'vwpm-storefront', plugins_url( 'interface/creator-storefront.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.17.0' );
+		wp_enqueue_style( 'vwpm-storefront', plugins_url( 'interface/creator-storefront.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.30.0' );
 	}
 
 	/** Optional local profile image, independently approved as a public library poster. */
@@ -202,6 +221,9 @@ final class Creator_Storefront {
 		if ( $cover && (int) $cover->post_author === $id && Content_Cards::public_summary( $cover, self::options() ) ) { $d['cover'] = Library_Poster::resolve( $cover->ID ); }
 		$d['specialty'] = is_string( $p['specialty'] ?? null ) ? sanitize_text_field( mb_substr( $p['specialty'], 0, 100 ) ) : '';
 		$d['website'] = is_string( $p['website'] ?? null ) ? esc_url_raw( $p['website'], array( 'https', 'http' ) ) : '';
+		 $fields = Creator_Profile_Pages_V2::config();
+  $d['location'] = $fields['location'] && is_string( $p['location'] ?? null ) ? sanitize_text_field( mb_substr( $p['location'], 0, 100 ) ) : '';
+  $d['public_links'] = $fields['links'] ? ( self::public_links( $p['public_links'] ?? array() ) ?: array() ) : array();
 		$d['offers'] = self::offers( $id );
 		return $d;
 	}
@@ -227,6 +249,7 @@ final class Creator_Storefront {
 		$html .= Creator_Community::button( $d['creator_id'] );
 		if ( ! empty( $d['specialty'] ) ) { $html .= '<p class="vwpm-storefront-specialty">' . esc_html( $d['specialty'] ) . '</p>'; }
 		if ( ! empty( $d['website'] ) ) { $html .= '<p><a rel="nofollow ugc" href="' . esc_url( $d['website'] ) . '">' . esc_html__( 'Creator website', 'paid-membership' ) . '</a></p>'; }
+  if ( ! empty( $d['location'] ) ) { $html .= '<p class="vwpm-storefront-location"><i class="map marker alternate icon" aria-hidden="true"></i>' . esc_html( $d['location'] ) . '</p>'; }
 		$html .= '</div>';
 		if ( ! empty( $d['cover']['url'] ) ) { $html .= '<img class="vwpm-storefront-cover" src="' . esc_url( $d['cover']['url'] ) . '" width="' . esc_attr( $d['cover']['width'] ) . '" height="' . esc_attr( $d['cover']['height'] ) . '" alt="" decoding="async">'; }
 		return $html . '</header>';
@@ -261,7 +284,7 @@ final class Creator_Storefront {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public navigation.
 		if ( isset( $_GET['vwpm_series_edit'] ) ) { return Series::editor(); } // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing; editor validates permissions and IDs.
 		if ( 'edit' === self::query( 'vwpm_profile' ) ) { return self::editor(); }
-		$id = 'single' === $config['mode'] ? (int) $config['creator'] : 0;
+		$id = 'single' === $config['mode'] ? (int) $config['creator'] : Creator_Profile_Pages_V2::selected();
 		// A single-creator home is pinned; URL parameters cannot select a different seller.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public navigation.
 		if ( ! $id && isset( $_GET['vwpm_creator'] ) ) { $id = self::id( self::query( 'vwpm_creator' ) ); if ( ! $id ) { return self::unavailable(); } }
@@ -276,9 +299,12 @@ final class Creator_Storefront {
  public static function presentation( $d, $config ) {
   $prefix = 'vwpm-creator-' . $d['creator_id'];
   $html = self::hero( $d ) . self::navigation() . '<nav class="vwpm-profile-links" aria-label="' . esc_attr__( 'Creator page sections', 'paid-membership' ) . '">';
-  foreach ( array( 'content' => __( 'Content', 'paid-membership' ), 'offers' => __( 'Membership options', 'paid-membership' ), 'series' => __( 'Collections', 'paid-membership' ), 'about' => __( 'About', 'paid-membership' ) ) as $key => $label ) { $html .= '<a class="ui tiny button" href="#' . esc_attr( $prefix . '-' . $key ) . '">' . esc_html( $label ) . '</a>'; }
+  $sections = array( 'content' => array( __( 'Content', 'paid-membership' ), 'images outline' ), 'series' => array( __( 'Collections', 'paid-membership' ), 'layer group' ), 'about' => array( __( 'About', 'paid-membership' ), 'id card outline' ) );
+  if ( $d['offers'] ) { $sections = array_slice( $sections, 0, 1, true ) + array( 'offers' => array( __( 'Membership options', 'paid-membership' ), 'star outline' ) ) + array_slice( $sections, 1, null, true ); }
+  foreach ( $sections as $key => $section ) { $html .= '<a class="ui tiny button" href="#' . esc_attr( $prefix . '-' . $key ) . '" title="' . esc_attr( $section[0] ) . '"><i class="' . esc_attr( $section[1] ) . ' icon" aria-hidden="true"></i>' . esc_html( $section[0] ) . '</a>'; }
   $html .= '</nav><div id="' . esc_attr( $prefix . '-offers' ) . '">' . self::offer_cards( $d['offers'] ) . '</div><div id="' . esc_attr( $prefix . '-content' ) . '">' . self::catalog( $d['creator_id'], $config ) . '</div><div id="' . esc_attr( $prefix . '-series' ) . '">' . Series::directory( $d['creator_id'] ) . '</div><section id="' . esc_attr( $prefix . '-about' ) . '"><h3>' . esc_html__( 'About this creator', 'paid-membership' ) . '</h3>';
   if ( $d['bio'] ) { $html .= '<p>' . nl2br( esc_html( self::translated_field( $d['bio'], 'bio', $d['creator_id'] ) ) ) . '</p>'; }
+  if ( ! empty( $d['public_links'] ) ) { $html .= '<ul class="vwpm-profile-public-links">'; foreach ( $d['public_links'] as $link ) { $html .= '<li><a href="' . esc_url( $link['url'] ) . '" rel="nofollow ugc noopener"><i class="external alternate icon" aria-hidden="true"></i>' . esc_html( $link['label'] ) . '</a></li>'; } $html .= '</ul>'; }
   return $html . '</section>';
  }
 
@@ -349,6 +375,16 @@ final class Creator_Storefront {
 			if ( 'website' === $field && $value ) { $parts = wp_parse_url( $value ); if ( ! is_array( $parts ) || ! in_array( $parts['scheme'] ?? '', array( 'https', 'http' ), true ) || empty( $parts['host'] ) || isset( $parts['user'] ) || isset( $parts['pass'] ) ) { return new \WP_Error( 'vwpm_storefront_input', __( 'Use a complete public website URL without login credentials.', 'paid-membership' ) ); } }
 			$p[ $field ] = 'website' === $field ? esc_url_raw( $value, array( 'https', 'http' ) ) : sanitize_text_field( $value );
 		}
+  $fields = Creator_Profile_Pages_V2::config(); $previous = is_array( $before ) ? $before : array();
+  $slug = $input['profile_slug'] ?? ( is_array( $before ) ? ( $before['slug'] ?? '' ) : '' );
+  if ( ! is_string( $slug ) || ( '' !== $slug && ! preg_match( '/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/D', $slug ) ) ) { return new \WP_Error( 'vwpm_profile_slug', __( 'Use up to 64 lowercase letters, numbers or hyphens for the public handle, or leave it empty.', 'paid-membership' ) ); }
+  $p['slug'] = $slug;
+  $location = $fields['location'] ? ( $input['public_location'] ?? ( $previous['location'] ?? '' ) ) : ( $previous['location'] ?? '' );
+  if ( ! is_string( $location ) || mb_strlen( $location ) > 100 ) { return new \WP_Error( 'vwpm_profile_location', __( 'Review the optional public location.', 'paid-membership' ) ); }
+  $p['location'] = sanitize_text_field( $location );
+  $links = self::public_links( $fields['links'] ? ( $input['public_links'] ?? ( $previous['public_links'] ?? array() ) ) : ( $previous['public_links'] ?? array() ) );
+  if ( false === $links ) { return new \WP_Error( 'vwpm_profile_links', __( 'Use up to three public links with a label and a complete HTTP or HTTPS address without login credentials.', 'paid-membership' ) ); }
+  $p['public_links'] = $links;
 		if ( $language ) { $p['source_locale'] = $language; }
 		if ( $before !== $p && ! update_user_meta( $id, self::key(), wp_slash( $p ), $before ) ) { return new \WP_Error( 'vwpm_storefront_save', __( 'The profile could not be saved. Reload it and try again.', 'paid-membership' ) ); }
 		if ( $p['public'] ) { update_user_meta( $id, self::index_key(), 1 ); } else { delete_user_meta( $id, self::index_key() ); }
@@ -374,6 +410,14 @@ final class Creator_Storefront {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Informational notice; no saved state is trusted from this flag.
 		if ( '1' === self::query( 'vwpm_saved' ) ) { $html .= '<p role="status">' . esc_html__( 'Profile saved. Review the public page to check its presentation.', 'paid-membership' ) . '</p>'; }
 		$html .= '<form class="ui form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="vwpm_storefront_profile">' . wp_nonce_field( 'vwpm_storefront_' . get_current_blog_id() . '_' . $id, '_wpnonce', true, false ) . '<input type="hidden" name="revision" value="' . esc_attr( self::fingerprint( $id ) ) . '">';
+  $fields = Creator_Profile_Pages_V2::config();
+  $html .= '<h3><i class="id card outline icon" aria-hidden="true"></i>' . esc_html__( 'Public details', 'paid-membership' ) . '</h3><p><label for="vwpm-profile-slug">' . esc_html__( 'Public profile handle', 'paid-membership' ) . '</label><input id="vwpm-profile-slug" name="profile_slug" maxlength="64" pattern="[a-z0-9]([a-z0-9-]{0,62}[a-z0-9])?" value="' . esc_attr( is_string( $p['slug'] ?? null ) ? $p['slug'] : '' ) . '"></p><p>' . esc_html__( 'Optional lowercase letters, numbers and hyphens. Your numeric creator identity keeps the address distinct from other creators. Readable links depend on the site settings; your account login is not changed.', 'paid-membership' ) . '</p>';
+  if ( $fields['location'] ) { $html .= '<p><label for="vwpm-profile-location">' . esc_html__( 'Location (public, optional)', 'paid-membership' ) . '</label><input id="vwpm-profile-location" name="public_location" maxlength="100" value="' . esc_attr( is_string( $p['location'] ?? null ) ? $p['location'] : '' ) . '"></p><p>' . esc_html__( 'A broad location is sufficient. Leave this empty if you prefer not to share it.', 'paid-membership' ) . '</p>'; }
+  if ( $fields['links'] ) {
+   $html .= '<details class="vwpm-profile-links-editor"><summary><i class="linkify icon" aria-hidden="true"></i>' . esc_html__( 'Additional public links', 'paid-membership' ) . '</summary><p>' . esc_html__( 'These labels and links appear in About when you publish your profile. Leave both fields empty to remove a link.', 'paid-membership' ) . '</p>';
+   for ( $i = 0; $i < 3; ++$i ) { $link = $p['public_links'][ $i ] ?? array(); $html .= '<fieldset><legend>' . esc_html__( 'Public link', 'paid-membership' ) . '</legend><p><label>' . esc_html__( 'Link label', 'paid-membership' ) . '<input name="public_links[' . esc_attr( $i ) . '][label]" maxlength="60" value="' . esc_attr( is_string( $link['label'] ?? null ) ? $link['label'] : '' ) . '"></label></p><p><label>' . esc_html__( 'Public URL', 'paid-membership' ) . '<input type="url" name="public_links[' . esc_attr( $i ) . '][url]" maxlength="500" value="' . esc_attr( is_string( $link['url'] ?? null ) ? $link['url'] : '' ) . '"></label></p></fieldset>'; }
+   $html .= '</details>';
+  }
 		$html .= '<p><label>' . esc_html__( 'Specialty or creative focus (public)', 'paid-membership' ) . '<input type="text" name="specialty" maxlength="100" value="' . esc_attr( $p['specialty'] ?? '' ) . '"></label></p><p><label>' . esc_html__( 'Website (public)', 'paid-membership' ) . '<input type="url" name="website" maxlength="500" value="' . esc_attr( $p['website'] ?? '' ) . '"></label></p>';
 		$html .= '<p><label><input type="checkbox" name="public" value="1" ' . checked( 1, $p['public'] ?? 0, false ) . '> ' . esc_html__( 'Publish my creator profile and list it in the creator directory', 'paid-membership' ) . '</label></p>';
 		$html .= self::language_editor( $p );
@@ -390,7 +434,7 @@ final class Creator_Storefront {
 		if ( $avatar_post && (int) $avatar_post->post_author === $id && ! in_array( $avatar_post->ID, wp_list_pluck( $posts, 'ID' ), true ) ) { array_unshift( $posts, $avatar_post ); }
 		foreach ( $posts as $post ) { if ( Content_Cards::public_summary( $post, self::options() ) && Library_Poster::resolve( $post->ID ) ) { $html .= '<option value="' . esc_attr( $post->ID ) . '" ' . selected( $post->ID, $p['avatar_post'] ?? 0, false ) . '>' . esc_html( get_the_title( $post ) ) . '</option>'; } }
 		$html .= '</select></p><details><summary>' . esc_html__( 'Choose safe public imagery', 'paid-membership' ) . '</summary><p>' . esc_html__( 'Profile images and covers use independently approved public posters. They do not publish a private video, picture or download original. To add a new image, create an item, choose an independent featured image and approve its public library poster in the native editor.', 'paid-membership' ) . '</p></details>';
-		$html .= '</select></p><p>' . esc_html__( 'Covers use approved public library posters from your latest 50 published items. Approve a poster in the native content editor before choosing it here.', 'paid-membership' ) . '</p><button type="submit" class="ui primary button">' . esc_html__( 'Save public profile', 'paid-membership' ) . '</button></form>';
+		$html .= '<p>' . esc_html__( 'Covers use approved public library posters from your latest 50 published items. Approve a poster in the native content editor before choosing it here.', 'paid-membership' ) . '</p><button type="submit" class="ui primary button">' . esc_html__( 'Save public profile', 'paid-membership' ) . '</button></form>';
 		if ( self::url( $id ) ) { $html .= '<p><a href="' . esc_url( self::url( $id ) ) . '">' . esc_html__( 'View creator page', 'paid-membership' ) . '</a></p>'; }
 		return $html . '</section>';
 	}

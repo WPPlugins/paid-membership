@@ -123,6 +123,10 @@ final class Wallet_Renewal_Health {
    else { /* translators: %s: local date of the next scheduled background check, not a completion receipt. */ $html .= '<p>' . esc_html( sprintf( __( 'Next scheduled background check: %s. Actual execution depends on the site scheduler.', 'paid-membership' ), self::date( $report['next_check'] ) ) ) . '</p>'; }
   }
   else { $html .= '<p>' . esc_html__( 'No background check is currently scheduled. Ask an administrator to review scheduling; this report has not created a job.', 'paid-membership' ) . '</p>'; }
+  if ( $report['service_enabled'] && $report['next_due_check'] ) {
+   /* translators: %s: scheduled account funding/reminder check time, not confirmation of execution. */
+   $html .= '<p><i class="calendar check outline icon" aria-hidden="true"></i>' . esc_html( sprintf( __( 'Account due-time check scheduled for %s. This is not a payment or delivery receipt; actual execution depends on the site scheduler.', 'paid-membership' ), self::date( $report['next_due_check'] ) ) ) . '</p>';
+  }
   if ( ! $report['agreements'] ) { $html .= '<p>' . esc_html__( 'No wallet continuation agreements are recorded for this account on this site.', 'paid-membership' ) . '</p>'; }
   $labels = self::statuses(); $html .= '<div class="vwpm-health-grid">';
   foreach ( $report['agreements'] as $a ) {

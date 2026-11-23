@@ -116,8 +116,14 @@ final class Membership_UI {
   $html .= '<details><summary><i class="info circle icon" aria-hidden="true"></i>' . esc_html__( 'Paid access and future funding', 'paid-membership' ) . '</summary><p>' . esc_html__( 'This summary uses currently verified paid terms. An expired original order does not cancel a separate current wallet term. Future wallet funding may be stopped or held while its already paid term remains active. Check wallet renewal controls below for future funding status. Content visibility, release dates and approval rules still apply; independent purchases stay separate.', 'paid-membership' ) . '</p><p>' . esc_html__( 'Overlapping sources are shown through their latest current expiry, without adding days together or changing any source.', 'paid-membership' ) . '</p></details></section>';
   return array( 'active' => true, 'html' => $html );
  }
+ /** Use the configured native login route, including optional frontend/authentication filters. */
+ public static function sign_in() {
+  Content_Catalog::navigation_assets();
+  $page = get_queried_object(); $return = $page instanceof \WP_Post ? get_permalink( $page ) : home_url( '/' );
+  return '<p><a class="ui small primary button" href="' . esc_url( wp_login_url( $return ) ) . '"><i class="sign in alternate icon" aria-hidden="true"></i>' . esc_html__( 'Sign in', 'paid-membership' ) . '</a></p>';
+ }
  public static function history() {
-  Content_Workspace::private_headers(); if ( ! Membership_Woo::actor() ) { return '<p>' . esc_html__( 'Sign in to see your site memberships.', 'paid-membership' ) . '</p>'; }
+  Content_Workspace::private_headers(); if ( ! Membership_Woo::actor() ) { return '<p>' . esc_html__( 'Sign in to see your site memberships.', 'paid-membership' ) . '</p>' . self::sign_in(); }
   $current = self::current_status(); $records = Membership_Woo::records();
   // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Bounded read-only current-user history pagination.
   $raw = isset( $_GET['vwpm_membership_page'] ) && is_string( $_GET['vwpm_membership_page'] ) ? sanitize_text_field( wp_unslash( $_GET['vwpm_membership_page'] ) ) : '1'; $page = preg_match( '/^[1-9][0-9]?$/D', $raw ) ? min( 25, (int) $raw ) : 1;

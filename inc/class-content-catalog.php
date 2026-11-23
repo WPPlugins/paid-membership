@@ -96,6 +96,9 @@ final class Content_Catalog {
 	private static function page_url( $value = '' ) {
 		global $wp;
 		$fallback = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( '/' . ( $wp->request ?? '' ) );
+		// Keep a creator selected by the optional pretty route when generating native listing controls.
+		$profile = class_exists( __NAMESPACE__ . '\\Creator_Profile_Pages_V2' ) ? Creator_Profile_Pages_V2::selected() : 0;
+		if ( $profile ) { $fallback = Creator_Profile_Pages_V2::url( $profile ) ?: $fallback; }
 		$routing = array( 'page_id', 'p', 'lang', 's', 'post_type', 'author', 'author_name', 'cat', 'category_name', 'tag', 'tag_id', 'taxonomy', 'term', 'year', 'monthnum', 'day', 'm', 'w', 'paged', 'vwpm_creator' );
 		if ( '' === self::scalar( $value ) && ! wp_doing_ajax() ) {
 			$route = array();
