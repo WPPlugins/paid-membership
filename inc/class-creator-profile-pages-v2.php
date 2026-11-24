@@ -35,20 +35,124 @@ final class Creator_Profile_Pages_V2 {
  private static function id( $value ) { return ( is_string( $value ) || is_int( $value ) ) && preg_match( '/^[1-9][0-9]{0,9}$/D', (string) $value ) ? (int) $value : 0; }
  /** A reserved path below the configured home, with a stable numeric identity and an optional public handle. */
  public static function base() {
-  $c = Creator_Setup::config(); $home = (int) ( $c['home_id'] ?? 0 );
-  if ( ! self::config()['readable'] || 'multi' !== ( $c['mode'] ?? '' ) || ! get_option( 'permalink_structure' ) || ! $home || ! Creator_Storefront::page_url( $home ) ) { return null; }
-  $p = get_post( $home ); global $wp_rewrite;
-  if ( $wp_rewrite->using_index_permalinks() ) { return null; }
-  if ( ! $p || \VWpaidMembership::post_is_restricted( $home ) || ! has_shortcode( $p->post_content, 'videowhisper_creator_home' ) ) { return null; }
+  $setup = Creator_Setup::config();
+  if ( ! self::config()['readable'] || 'multi' !== ( $setup['mode'] ?? '' ) || ! get_option( 'permalink_structure' ) ) {
+   return null;
+  }
+  $home = (int) ( $setup['home_id'] ?? 0 );
+  $permalink = Creator_Storefront::page_url( $home );
+  if ( ! $permalink || 'ready' !== self::home_status( $home ) ) {
+   return null;
+  }
+  $route = self::route_base( $home, $permalink );
+  return is_array( $route ) ? $route : null;
+ }
+
+ private static function home_status( $home ) {
+  if ( ! $home ) {
+   return 'unassigned';
+  }
+  $page = get_post( $home );
+  if ( ! $page || 'page' !== $page->post_type || 'trash' === $page->post_status ) {
+   return 'missing';
+  }
+  if ( 'publish' !== $page->post_status || '' !== $page->post_password || \VWpaidMembership::post_is_restricted( $home ) ) {
+   return 'visibility';
+  }
+  return has_shortcode( $page->post_content, 'videowhisper_creator_home' ) ? 'ready' : 'shortcode';
+ }
+
+ /** Return the exact route used by the frontend or the first unavailable prerequisite. */
+ private static function route_base( $home, $permalink ) {
+  global $wp_rewrite;
+  if ( ! get_option( 'permalink_structure' ) || $wp_rewrite->using_index_permalinks() ) {
+   return 'permalinks';
+  }
   $uri = (int) get_option( 'page_on_front' ) === $home && 'page' === get_option( 'show_on_front' ) ? '' : get_page_uri( $home );
-  if ( ! is_string( $uri ) || strlen( $uri ) > 1000 ) { return null; }
-  $public_home = wp_parse_url( Creator_Storefront::page_url( $home ) ); $native_home = wp_parse_url( home_url( $uri ? '/' . trim( $uri, '/' ) . '/' : '/' ) );
-  if ( ! is_array( $public_home ) || ! is_array( $native_home ) || isset( $public_home['query'] ) || array_intersect_key( $public_home, array_flip( array( 'scheme', 'host', 'port' ) ) ) !== array_intersect_key( $native_home, array_flip( array( 'scheme', 'host', 'port' ) ) ) || trim( $public_home['path'] ?? '', '/' ) !== trim( $native_home['path'] ?? '', '/' ) ) { return null; }
+  if ( ! $permalink || ! is_string( $uri ) || strlen( $uri ) > 1000 ) { return 'address'; }
+  $public_home = wp_parse_url( $permalink ); $native_home = wp_parse_url( home_url( $uri ? '/' . trim( $uri, '/' ) . '/' : '/' ) );
+  if ( ! is_array( $public_home ) || ! is_array( $native_home ) || isset( $public_home['query'] ) || array_intersect_key( $public_home, array_flip( array( 'scheme', 'host', 'port' ) ) ) !== array_intersect_key( $native_home, array_flip( array( 'scheme', 'host', 'port' ) ) ) || trim( $public_home['path'] ?? '', '/' ) !== trim( $native_home['path'] ?? '', '/' ) ) { return 'address'; }
   $path = ( $uri ? trim( $uri, '/' ) . '/' : '' ) . 'vw-creator';
   // Existing pages own their paths. Never shadow a native child page with the creator endpoint.
-  if ( get_page_by_path( $path, OBJECT, 'page' ) ) { return null; }
-  foreach ( array_merge( get_post_types( array( 'public' => true ), 'objects' ), get_taxonomies( array( 'public' => true ), 'objects' ) ) as $type ) { $slug = is_array( $type->rewrite ) ? trim( $type->rewrite['slug'] ?? '', '/' ) : ''; if ( $slug && ( $slug === $path || str_starts_with( $slug, $path . '/' ) ) ) { return null; } }
+  if ( get_page_by_path( $path, OBJECT, 'page' ) ) { return 'conflict'; }
+  foreach ( array_merge( get_post_types( array( 'public' => true ), 'objects' ), get_taxonomies( array( 'public' => true ), 'objects' ) ) as $type ) {
+   $slug = is_array( $type->rewrite ) ? trim( $type->rewrite['slug'] ?? '', '/' ) : '';
+   if ( $slug && ( $slug === $path || str_starts_with( $slug, $path . '/' ) ) ) {
+    return 'conflict';
+   }
+  }
   return array( 'home' => $home, 'path' => $path, 'url' => home_url( '/' . $path . '/' ) );
+ }
+
+ /** Describe saved settings for an administrator without applying setup. */
+ public static function render_readiness( $on_setup = false ) {
+  if ( ! current_user_can( 'manage_options' ) ) {
+   return;
+  }
+  $setup = Creator_Setup::config();
+  $home = (int) ( $setup['home_id'] ?? 0 );
+  $mode = $setup['mode'] ?? '';
+  $status = $mode ? self::home_status( $home ) : 'unassigned';
+  echo '<section class="card" style="max-width:900px" aria-labelledby="vwpm-creator-home-readiness"><h2 id="vwpm-creator-home-readiness"><span class="dashicons dashicons-admin-home" aria-hidden="true"></span> ' . esc_html__( 'Creator home readiness', 'paid-membership' ) . '</h2>';
+  if ( $mode ) {
+   $page = $home ? get_post( $home ) : null;
+   echo '<p><strong>' . esc_html( 'single' === $mode ? __( 'Single creator', 'paid-membership' ) : __( 'Multiple creators', 'paid-membership' ) ) . '</strong>';
+   if ( $page && 'page' === $page->post_type ) {
+    echo ' · ' . esc_html( get_the_title( $page ) );
+   }
+   echo '</p>';
+  }
+
+  $message = match ( $status ) {
+   'unassigned' => __( 'No creator home is assigned. Choose a creator model and preview setup with the option to create missing pages selected.', 'paid-membership' ),
+   'missing' => __( 'The saved creator home is unavailable. Check Pages and Trash for the original page. If the latest setup assigned it, review the undo option in Creator setup.', 'paid-membership' ),
+   'visibility' => __( 'The saved page is unpublished, password protected or restricted by MicroPayments. Review its visibility and access rules before using it as a public creator home.', 'paid-membership' ),
+   'shortcode' => __( 'The saved page needs the Creator home shortcode. Add it in a Shortcode block and update the page.', 'paid-membership' ),
+   default => __( 'The saved creator home is published, contains the shortcode and has no native MicroPayments restriction.', 'paid-membership' ),
+  };
+  echo '<p>' . esc_html( $message ) . '</p>';
+  if ( 'shortcode' === $status ) {
+   echo '<p><code>[videowhisper_creator_home]</code></p>';
+  }
+  if ( in_array( $status, array( 'missing', 'visibility', 'shortcode' ), true ) ) {
+   $edit_link = 'missing' !== $status ? get_edit_post_link( $home, 'raw' ) : '';
+   echo '<p><a class="button" href="' . esc_url( $edit_link ?: admin_url( 'edit.php?post_type=page' ) ) . '">' . esc_html( $edit_link ? __( 'Edit creator home', 'paid-membership' ) : __( 'Review WordPress Pages', 'paid-membership' ) ) . '</a></p>';
+  }
+  if ( in_array( $status, array( 'unassigned', 'missing' ), true ) ) {
+   echo '<p><a class="button" href="' . esc_url( Creator_Setup::url() . '#vwpm-creator-model' ) . '">' . esc_html__( 'Choose creator presentation', 'paid-membership' ) . '</a></p>';
+  }
+  if ( 'ready' === $status ) {
+   $permalink = Creator_Storefront::page_url( $home );
+   if ( $permalink ) {
+    echo '<p><a class="button" href="' . esc_url( $permalink ) . '">' . esc_html__( 'Open creator home', 'paid-membership' ) . '</a></p>';
+   }
+   if ( 'single' === $mode ) {
+    echo '<p>' . esc_html__( 'The selected creator uses the creator home address. Open it as a signed-out visitor to check the introduction and catalog.', 'paid-membership' ) . '</p>';
+   } else {
+    self::render_route_readiness( self::route_base( $home, $permalink ), $on_setup );
+   }
+  }
+  echo '</section>';
+ }
+
+ private static function render_route_readiness( $route, $on_setup ) {
+  $readable = self::config()['readable'];
+  $message = match ( $route ) {
+   'permalinks' => __( 'Readable creator addresses need standard pretty permalinks. Plain and index.php permalinks use query links for creator profiles. Review the site-wide implications before changing permalinks.', 'paid-membership' ),
+   'address' => __( 'The creator home link differs from the standard WordPress page address. Review custom permalink or language settings for that page. Existing creator links use query parameters.', 'paid-membership' ),
+   'conflict' => __( 'A page or content type already uses the reserved vw-creator path. Review the path before making changes. Existing creator links use query parameters.', 'paid-membership' ),
+   default => $readable
+    ? __( 'Readable addresses are enabled for eligible creators who publish their profiles. Check one profile in a signed-out browser before sharing its link.', 'paid-membership' )
+    : __( 'The saved home supports readable creator addresses. Enable them in Creator pages to use them for opted-in profiles.', 'paid-membership' ),
+  };
+  echo '<h3>' . esc_html__( 'Readable creator addresses', 'paid-membership' ) . '</h3><p>' . esc_html( $message ) . '</p>';
+  if ( 'permalinks' === $route ) {
+   echo '<p><a class="button" href="' . esc_url( admin_url( 'options-permalink.php' ) ) . '">' . esc_html__( 'Review permalink settings', 'paid-membership' ) . '</a></p>';
+  } elseif ( 'conflict' === $route ) {
+   echo '<p><a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=page' ) ) . '">' . esc_html__( 'Review WordPress Pages', 'paid-membership' ) . '</a></p>';
+  } elseif ( ! $readable && is_array( $route ) && $on_setup ) {
+   echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=vwpm-creator-pages' ) ) . '">' . esc_html__( 'Open creator page settings', 'paid-membership' ) . '</a></p>';
+  }
  }
  public static function url( $id ) {
   $b = self::base();
@@ -132,7 +236,9 @@ final class Creator_Profile_Pages_V2 {
   echo '<div class="wrap"><h1><span class="dashicons dashicons-id-alt" aria-hidden="true"></span> ' . esc_html__( 'Creator page settings', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Configure presentation for existing opted-in creator profiles. Profile eligibility, following, memberships and publishing permissions keep their separate settings.', 'paid-membership' ) . '</p>';
   // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing -- save() verifies administrator capability, nonce, exact revision and allowlisted option shapes before writing.
   if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) { $r = self::save( wp_unslash( $_POST ) ); echo '<div class="notice ' . ( is_wp_error( $r ) ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( is_wp_error( $r ) ? $r->get_error_message() : __( 'MicroPayments: Creator page settings saved. Existing profiles and access are retained.', 'paid-membership' ) ) . '</p></div>'; }
-  $c = self::config(); if ( $c['readable'] && ! self::base() ) { echo '<p class="notice notice-info">' . esc_html__( 'MicroPayments: Readable addresses are unavailable for the current home or permalink configuration. Existing query links remain in use. Review creator setup and permalink settings below.', 'paid-membership' ) . '</p>'; } echo '<form method="post">'; wp_nonce_field( 'vwpm_creator_pages_v2' ); echo '<input type="hidden" name="revision" value="' . esc_attr( self::revision() ) . '">';
+  $c = self::config();
+  self::render_readiness();
+  echo '<form method="post">'; wp_nonce_field( 'vwpm_creator_pages_v2' ); echo '<input type="hidden" name="revision" value="' . esc_attr( self::revision() ) . '">';
   foreach ( array( 'readable' => __( 'Use readable creator addresses on multi-creator sites', 'paid-membership' ), 'location' => __( 'Offer an optional public location field', 'paid-membership' ), 'links' => __( 'Offer up to three additional public links', 'paid-membership' ) ) as $key => $label ) { echo '<p><label><input type="hidden" name="' . esc_attr( $key ) . '" value="0"><input type="checkbox" name="' . esc_attr( $key ) . '" value="1" ' . checked( $c[ $key ], true, false ) . '> ' . esc_html( $label ) . '</label></p>'; }
   echo '<p>' . esc_html__( 'Readable addresses require standard pretty permalinks, an unrestricted creator home and an available vw-creator path below that home. Numeric creator identities prevent handle collisions. Single-creator sites retain their configured home address. Existing filtered links keep working.', 'paid-membership' ) . '</p><p><button class="button button-primary">' . esc_html__( 'Save creator page settings', 'paid-membership' ) . '</button></p></form><details><summary>' . esc_html__( 'How profiles, privacy and integrations work', 'paid-membership' ) . '</summary><p>' . esc_html__( 'Creators choose whether to publish their profile and which optional fields to fill. Disabled fields are retained privately in profile settings. Removing role eligibility or public opt-in removes the public page; existing purchases and creator content remain. Profile images still require separately approved public posters. Public links navigate to their destinations without sending profile data to an external service.', 'paid-membership' ) . '</p><p><a href="' . esc_url( Creator_Setup::url() ) . '">' . esc_html__( 'Single-creator or multi-creator setup', 'paid-membership' ) . '</a> · <a href="' . esc_url( admin_url( 'admin.php?page=vwpm-accounts' ) ) . '">' . esc_html__( 'Profile roles, account pages and following', 'paid-membership' ) . '</a> · <a href="' . esc_url( admin_url( 'options-permalink.php' ) ) . '">' . esc_html__( 'Permalink settings', 'paid-membership' ) . '</a></p></details></div>';
  }

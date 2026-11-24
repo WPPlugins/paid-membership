@@ -251,11 +251,12 @@ final class Creator_Setup {
 		echo '<div class="wrap">'; Role_Registration::navigation( 'model' ); echo '<h1>' . esc_html__( 'Creator site setup', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Choose a creator presentation, review the exact changes, then apply them. You can leave and resume the preview.', 'paid-membership' ) . '</p>';
 		if ( null !== $result ) { echo '<div class="notice ' . ( is_wp_error( $result ) ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( is_wp_error( $result ) ? $result->get_error_message() : __( 'The setup action is complete. Review the resulting pages and prerequisites below.', 'paid-membership' ) ) . '</p></div>'; }
 		if ( $plan ) { self::preview( $plan ); }
+		Creator_Profile_Pages_V2::render_readiness( true );
 		Creator_Onboarding::section();
 		self::form( $choices ); self::next_steps(); echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=vwpm-accounts' ) ) . '">' . esc_html__( 'Accounts, profile roles and following', 'paid-membership' ) . '</a></p></div>';
 	}
 	private static function form( $choices ) {
-		echo '<form method="post" class="card" style="max-width:900px"><h2>' . esc_html__( 'Choose presentation', 'paid-membership' ) . '</h2>'; wp_nonce_field( 'vwpm_creator_setup_preview' );
+		echo '<form id="vwpm-creator-model" method="post" class="card" style="max-width:900px"><h2>' . esc_html__( 'Choose presentation', 'paid-membership' ) . '</h2>'; wp_nonce_field( 'vwpm_creator_setup_preview' );
 		echo '<input type="hidden" name="setup_action" value="preview">';
 		foreach ( self::field_definitions() as $key => $field ) {
 			echo '<p><label for="vwpm-setup-' . esc_attr( $key ) . '"><strong>' . esc_html( $field[0] ) . '</strong></label><br><select id="vwpm-setup-' . esc_attr( $key ) . '" name="choices[' . esc_attr( $key ) . ']">';

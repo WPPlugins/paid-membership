@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: 4.30.0
+Stable tag: 4.30.1
 
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
@@ -438,6 +438,11 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 
 == Changelog ==
 
+= 4.30.1 =
+
+* Creator setup and Creator pages explain the saved home, required shortcode, visibility and readable address prerequisites, with links to the relevant settings.
+
+
 = 4.30.0 =
 * Add opt-in readable multi-creator addresses, optional public location and three labelled public links, retaining profile roles, public opt-in, privacy and native purchase/access rules.
 * Keep the selected creator while changing catalog layout or filters; add clear profile section icons and a direct setup link to creator-page settings.
@@ -763,6 +768,11 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 * Original release
 
 == Upgrade Notice ==
+
+= 4.30.1 =
+
+Creator home guidance explains which settings to review before sharing profiles.
+
 
 = 4.30.0 =
 Adds optional creator-page presentation and due-time wallet checks with hourly recovery. Existing purchases, approvals, paid terms and originals are retained.

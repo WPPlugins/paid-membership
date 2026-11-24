@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.0\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T17:28:01+00:00\n"
+"POT-Creation-Date: 2026-11-24T01:39:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -1615,86 +1615,169 @@ msgstr ""
 msgid "Listing controls"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:106
-msgid "This creator page is unavailable."
+#: inc/class-creator-profile-pages-v2.php:96
+msgid "Creator home readiness"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:120
-#: inc/class-creator-profile-pages-v2.php:132
-#: inc/class-creator-setup.php:286
-msgid "Creator page settings"
+#: inc/class-creator-profile-pages-v2.php:99
+#: inc/class-creator-setup.php:205
+msgid "Single creator"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:120
-#: inc/class-creator-profile-pages-v2.php:121
-msgid "Creator pages"
+#: inc/class-creator-profile-pages-v2.php:99
+#: inc/class-creator-setup.php:205
+msgid "Multiple creators"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:123
-msgid "MicroPayments: Reload creator page settings with an administrator account."
+#: inc/class-creator-profile-pages-v2.php:107
+msgid "No creator home is assigned. Choose a creator model and preview setup with the option to create missing pages selected."
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:124
-msgid "MicroPayments: These settings changed. Reload them before saving."
+#: inc/class-creator-profile-pages-v2.php:108
+msgid "The saved creator home is unavailable. Check Pages and Trash for the original page. If the latest setup assigned it, review the undo option in Creator setup."
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:126
-msgid "MicroPayments: Review the creator page options before saving."
+#: inc/class-creator-profile-pages-v2.php:109
+msgid "The saved page is unpublished, password protected or restricted by MicroPayments. Review its visibility and access rules before using it as a public creator home."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:110
+msgid "The saved page needs the Creator home shortcode. Add it in a Shortcode block and update the page."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:111
+msgid "The saved creator home is published, contains the shortcode and has no native MicroPayments restriction."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:119
+msgid "Edit creator home"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:119
+#: inc/class-creator-profile-pages-v2.php:152
+msgid "Review WordPress Pages"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:122
+msgid "Choose creator presentation"
 msgstr ""
 
 #: inc/class-creator-profile-pages-v2.php:127
+msgid "Open creator home"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:130
+msgid "The selected creator uses the creator home address. Open it as a signed-out visitor to check the introduction and catalog."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:141
+msgid "Readable creator addresses need standard pretty permalinks. Plain and index.php permalinks use query links for creator profiles. Review the site-wide implications before changing permalinks."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:142
+msgid "The creator home link differs from the standard WordPress page address. Review custom permalink or language settings for that page. Existing creator links use query parameters."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:143
+msgid "A page or content type already uses the reserved vw-creator path. Review the path before making changes. Existing creator links use query parameters."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:145
+msgid "Readable addresses are enabled for eligible creators who publish their profiles. Check one profile in a signed-out browser before sharing its link."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:146
+msgid "The saved home supports readable creator addresses. Enable them in Creator pages to use them for opted-in profiles."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:148
+msgid "Readable creator addresses"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:150
+msgid "Review permalink settings"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:154
+msgid "Open creator page settings"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:210
+msgid "This creator page is unavailable."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:224
+#: inc/class-creator-profile-pages-v2.php:236
+#: inc/class-creator-setup.php:287
+msgid "Creator page settings"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:224
+#: inc/class-creator-profile-pages-v2.php:225
+msgid "Creator pages"
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:227
+msgid "MicroPayments: Reload creator page settings with an administrator account."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:228
+msgid "MicroPayments: These settings changed. Reload them before saving."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:230
+msgid "MicroPayments: Review the creator page options before saving."
+msgstr ""
+
+#: inc/class-creator-profile-pages-v2.php:231
 msgid "MicroPayments: Creator page settings could not be saved."
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:132
+#: inc/class-creator-profile-pages-v2.php:236
 msgid "Configure presentation for existing opted-in creator profiles. Profile eligibility, following, memberships and publishing permissions keep their separate settings."
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:134
+#: inc/class-creator-profile-pages-v2.php:238
 msgid "MicroPayments: Creator page settings saved. Existing profiles and access are retained."
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:135
-msgid "MicroPayments: Readable addresses are unavailable for the current home or permalink configuration. Existing query links remain in use. Review creator setup and permalink settings below."
-msgstr ""
-
-#: inc/class-creator-profile-pages-v2.php:136
+#: inc/class-creator-profile-pages-v2.php:242
 msgid "Use readable creator addresses on multi-creator sites"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:136
+#: inc/class-creator-profile-pages-v2.php:242
 msgid "Offer an optional public location field"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:136
+#: inc/class-creator-profile-pages-v2.php:242
 msgid "Offer up to three additional public links"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:137
+#: inc/class-creator-profile-pages-v2.php:243
 msgid "Readable addresses require standard pretty permalinks, an unrestricted creator home and an available vw-creator path below that home. Numeric creator identities prevent handle collisions. Single-creator sites retain their configured home address. Existing filtered links keep working."
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:137
+#: inc/class-creator-profile-pages-v2.php:243
 msgid "Save creator page settings"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:137
+#: inc/class-creator-profile-pages-v2.php:243
 msgid "How profiles, privacy and integrations work"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:137
+#: inc/class-creator-profile-pages-v2.php:243
 msgid "Creators choose whether to publish their profile and which optional fields to fill. Disabled fields are retained privately in profile settings. Removing role eligibility or public opt-in removes the public page; existing purchases and creator content remain. Profile images still require separately approved public posters. Public links navigate to their destinations without sending profile data to an external service."
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:137
+#: inc/class-creator-profile-pages-v2.php:243
 msgid "Single-creator or multi-creator setup"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:137
+#: inc/class-creator-profile-pages-v2.php:243
 msgid "Profile roles, account pages and following"
 msgstr ""
 
-#: inc/class-creator-profile-pages-v2.php:137
+#: inc/class-creator-profile-pages-v2.php:243
 msgid "Permalink settings"
 msgstr ""
 
@@ -1807,14 +1890,6 @@ msgstr ""
 msgid "Creator mode"
 msgstr ""
 
-#: inc/class-creator-setup.php:205
-msgid "Single creator"
-msgstr ""
-
-#: inc/class-creator-setup.php:205
-msgid "Multiple creators"
-msgstr ""
-
 #: inc/class-creator-setup.php:206
 msgid "Content emphasis"
 msgstr ""
@@ -1922,132 +1997,132 @@ msgstr ""
 msgid "The setup action is complete. Review the resulting pages and prerequisites below."
 msgstr ""
 
-#: inc/class-creator-setup.php:255
+#: inc/class-creator-setup.php:256
 msgid "Accounts, profile roles and following"
 msgstr ""
 
-#: inc/class-creator-setup.php:258
+#: inc/class-creator-setup.php:259
 msgid "Choose presentation"
 msgstr ""
 
-#: inc/class-creator-setup.php:264
+#: inc/class-creator-setup.php:265
 msgid "Existing creator for single-creator mode"
 msgstr ""
 
-#: inc/class-creator-setup.php:264
+#: inc/class-creator-setup.php:265
 msgid "Select a creator"
 msgstr ""
 
 #. translators: %1$s: public creator name; %2$d: existing user ID.
-#: inc/class-creator-setup.php:270
+#: inc/class-creator-setup.php:271
 #, php-format
 msgid "%1$s (ID %2$d)"
 msgstr ""
 
-#: inc/class-creator-setup.php:273
+#: inc/class-creator-setup.php:274
 msgid "Choose a creator outside this list"
 msgstr ""
 
-#: inc/class-creator-setup.php:273
+#: inc/class-creator-setup.php:274
 msgid "The list shows up to 200 site members and the saved creator. Enter another existing creator ID if needed."
 msgstr ""
 
-#: inc/class-creator-setup.php:273
+#: inc/class-creator-setup.php:274
 msgid "Existing creator ID"
 msgstr ""
 
-#: inc/class-creator-setup.php:274
+#: inc/class-creator-setup.php:275
 msgid "Show layout choices on the creator home"
 msgstr ""
 
-#: inc/class-creator-setup.php:274
+#: inc/class-creator-setup.php:275
 msgid "Create missing pages and publish the listed shortcode pages"
 msgstr ""
 
-#: inc/class-creator-setup.php:275
+#: inc/class-creator-setup.php:276
 msgid "Preview changes"
 msgstr ""
 
-#: inc/class-creator-setup.php:277
+#: inc/class-creator-setup.php:278
 msgid "Skip setup"
 msgstr ""
 
-#: inc/class-creator-setup.php:282
 #: inc/class-creator-setup.php:283
+#: inc/class-creator-setup.php:284
 msgid "Undo latest setup"
 msgstr ""
 
-#: inc/class-creator-setup.php:282
+#: inc/class-creator-setup.php:283
 msgid "Restore previous setup fields. Created pages, later page assignments and page edits are retained. Later edits to a setup field block undo so they can be reviewed."
 msgstr ""
 
-#: inc/class-creator-setup.php:285
+#: inc/class-creator-setup.php:286
 msgid "Complete your creator journey"
 msgstr ""
 
-#: inc/class-creator-setup.php:285
+#: inc/class-creator-setup.php:286
 msgid "Existing publishing and seller approval rules still apply. Review creator permissions, content types, wallet/provider configuration and the initial offer before inviting buyers. Setup does not create prices or enable payments."
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 msgid "Review site membership plans"
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 msgid "Review optional wallet renewals"
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 msgid "Review content and creator settings"
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 msgid "Review pages"
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 msgid "Review wallet setup"
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 #: inc/class-recorder-draft.php:183
 msgid "Review audio formats and download storage"
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 #: inc/class-recorder-draft.php:183
 msgid "Review download-sharing permissions"
 msgstr ""
 
-#: inc/class-creator-setup.php:286
+#: inc/class-creator-setup.php:287
 msgid "Choose the site homepage"
 msgstr ""
 
-#: inc/class-creator-setup.php:288
+#: inc/class-creator-setup.php:289
 msgid "Prepare the first buyer journey"
 msgstr ""
 
-#: inc/class-creator-setup.php:288
+#: inc/class-creator-setup.php:289
 msgid "Publish a public creator profile and choose an approved promotional cover."
 msgstr ""
 
-#: inc/class-creator-setup.php:288
+#: inc/class-creator-setup.php:289
 msgid "Create and review the first content item in the native studio, including its price or membership tier."
 msgstr ""
 
-#: inc/class-creator-setup.php:288
+#: inc/class-creator-setup.php:289
 msgid "Review the membership offer, then use a separate buyer account to verify checkout, access and the purchase library."
 msgstr ""
 
-#: inc/class-creator-setup.php:290
+#: inc/class-creator-setup.php:291
 msgid "Open content studio"
 msgstr ""
 
-#: inc/class-creator-setup.php:290
+#: inc/class-creator-setup.php:291
 msgid "Review membership offers"
 msgstr ""
 
-#: inc/class-creator-setup.php:290
+#: inc/class-creator-setup.php:291
 msgid "Open buyer library"
 msgstr ""
 
