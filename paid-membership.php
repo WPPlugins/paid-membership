@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Build a fans paysite for one or many creators, with digital content sales, memberships, creator subscriptions and frontend workspaces.
-Version: 4.30.1
+Version: 4.30.4
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -18,6 +18,11 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
+
+require_once __DIR__ . '/inc/class-videowhisper-connect.php';
+require_once __DIR__ . '/inc/class-managed-media-cleanup.php';
+require_once __DIR__ . '/inc/fanspaysite-connect.php';
+\VideoWhisper\Connect\MicroPayments\CRM_Connection::boot( __FILE__ );
 
 require_once plugin_dir_path( __FILE__ ) . '/inc/class-private-origin-v1.php';
 require_once __DIR__ . '/inc/class-suite-admin-navigation-v1.php';
@@ -469,6 +474,7 @@ static function bp_after_activity_post_form()
 
 			// downloads
 			add_action( 'before_delete_post', array( 'VWpaidMembership', 'download_delete' ) );
+			add_filter( 'is_protected_meta', array( 'VWpaidMembership', 'protect_managed_download_meta' ), 10, 3 );
 
 			// download post page
 			if ( $options['downloads'] ) {
@@ -605,20 +611,29 @@ CREATE TABLE `$table_transactions` (
 		}
 
 
+		/** Keep managed download fields out of generic post-meta editing. */
+		static function protect_managed_download_meta( $protected, $key, $type ) {
+			return $protected || ( 'post' === $type && is_string( $key ) && in_array( strtolower( $key ), array( 'download-source-file', 'download-thumbnail', '_vwpm_managed_source_file' ), true ) );
+		}
+
 		static function download_delete( $download_id ) {
 			$options = get_option( 'VWpaidMembershipOptions' );
-			if ( get_post_type( $download_id ) != $options['custom_post'] ) {
+			$root    = $options['uploadsPath'] ?? '';
+			if ( get_post_type( $download_id ) !== ( $options['custom_post'] ?? '' ) || ! is_string( $root ) || '' === $root ) {
 				return;
 			}
 
-			// delete source & thumb files
-			$filePath = get_post_meta( $download_id, 'download-source-file', true );
-			if ( file_exists( $filePath ) ) {
-				self::delete_file( $filePath );
+			// An old editable source field alone cannot establish file ownership.
+			$source  = get_post_meta( $download_id, 'download-source-file', true );
+			$managed = get_post_meta( $download_id, '_vwpm_managed_source_file', true );
+			if ( is_string( $managed ) && '' !== $managed && $source === $managed ) {
+				\VideoWhisper\MicroPayments\Managed_Media_Cleanup::delete( $managed, $root );
 			}
-			$filePath = get_post_meta( $download_id, 'download-thumbnail', true );
-			if ( file_exists( $filePath ) ) {
-				self::delete_file( $filePath );
+
+			$thumb = untrailingslashit( wp_normalize_path( $root ) ) . '/' . absint( $download_id ) . '_thumbDownload.jpg';
+			$saved = get_post_meta( $download_id, 'download-thumbnail', true );
+			if ( is_string( $saved ) && wp_normalize_path( $saved ) === $thumb ) {
+				\VideoWhisper\MicroPayments\Managed_Media_Cleanup::delete( $thumb, $root );
 			}
 		}
 
@@ -1374,6 +1389,7 @@ CREATE TABLE `$table_transactions` (
 			$post_id = wp_insert_post( $post );
 			if ( $post_id ) {
 				update_post_meta( $post_id, 'download-source-file', $newPath );
+				add_post_meta( $post_id, '_vwpm_managed_source_file', wp_slash( $newPath ), true );
 
 				wp_set_object_terms( $post_id, $collections, $options['custom_taxonomy'] );
 

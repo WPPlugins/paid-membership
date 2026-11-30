@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.1\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T01:39:38+00:00\n"
+"POT-Creation-Date: 2026-11-24T18:10:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -116,8 +116,8 @@ msgstr ""
 #: inc/shortcodes.php:4106
 #: inc/shortcodes.php:4109
 #: inc/shortcodes.php:4112
-#: paid-membership.php:703
-#: paid-membership.php:1013
+#: paid-membership.php:707
+#: paid-membership.php:1017
 msgid "Title"
 msgstr ""
 
@@ -429,14 +429,14 @@ msgid "This offer needs a fresh review. Reload its terms and current access befo
 msgstr ""
 
 #: inc/class-bundle-offers-v1.php:111
-#: paid-membership.php:2470
-#: paid-membership.php:2513
-#: paid-membership.php:2515
+#: paid-membership.php:2474
 #: paid-membership.php:2517
-#: paid-membership.php:2522
-#: paid-membership.php:3031
-#: paid-membership.php:3037
-#: paid-membership.php:3097
+#: paid-membership.php:2519
+#: paid-membership.php:2521
+#: paid-membership.php:2526
+#: paid-membership.php:3035
+#: paid-membership.php:3041
+#: paid-membership.php:3101
 msgid "Payment could not be confirmed. Contact the site administrator before trying again."
 msgstr ""
 
@@ -803,7 +803,7 @@ msgstr ""
 #: inc/class-content-catalog.php:351
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:268
-#: paid-membership.php:1078
+#: paid-membership.php:1082
 msgid "Previous"
 msgstr ""
 
@@ -812,7 +812,7 @@ msgstr ""
 #: inc/class-content-catalog.php:354
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:273
-#: paid-membership.php:1085
+#: paid-membership.php:1089
 msgid "Next"
 msgstr ""
 
@@ -883,7 +883,7 @@ msgstr ""
 #: inc/class-content-cards.php:163
 #: inc/class-content-catalog.php:417
 #: inc/shortcodes.php:3596
-#: paid-membership.php:2351
+#: paid-membership.php:2355
 msgid "Edit"
 msgstr ""
 
@@ -913,7 +913,7 @@ msgstr ""
 
 #: inc/class-content-catalog.php:264
 #: inc/class-publication-readiness.php:119
-#: paid-membership.php:940
+#: paid-membership.php:944
 msgid "All"
 msgstr ""
 
@@ -926,23 +926,22 @@ msgid "Added Recently"
 msgstr ""
 
 #: inc/class-content-catalog.php:267
-#: paid-membership.php:960
-#: interface/catalog-block.js:30
+#: paid-membership.php:964
 msgid "Random"
 msgstr ""
 
 #: inc/class-content-catalog.php:268
-#: paid-membership.php:955
+#: paid-membership.php:959
 msgid "Rating"
 msgstr ""
 
 #: inc/class-content-catalog.php:268
-#: paid-membership.php:956
+#: paid-membership.php:960
 msgid "Ratings Number"
 msgstr ""
 
 #: inc/class-content-catalog.php:268
-#: paid-membership.php:957
+#: paid-membership.php:961
 msgid "Rate Popularity"
 msgstr ""
 
@@ -971,8 +970,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:304
 #: inc/class-content-catalog.php:306
-#: paid-membership.php:715
-#: paid-membership.php:949
+#: paid-membership.php:719
+#: paid-membership.php:953
 msgid "Order By"
 msgstr ""
 
@@ -985,19 +984,21 @@ msgstr ""
 #: inc/class-content-catalog.php:313
 #: inc/shortcodes.php:538
 #: inc/shortcodes.php:4431
-#: paid-membership.php:969
+#: paid-membership.php:973
 msgid "Tags"
 msgstr ""
 
 #: inc/class-content-catalog.php:313
+#: inc/class-fanspaysite-connect.php:223
+#: inc/class-videowhisper-connect.php:223
 #: inc/shortcodes.php:1814
 #: inc/shortcodes.php:1815
-#: paid-membership.php:974
+#: paid-membership.php:978
 msgid "Name"
 msgstr ""
 
 #: inc/class-content-catalog.php:318
-#: paid-membership.php:983
+#: paid-membership.php:987
 msgid "Search"
 msgstr ""
 
@@ -1020,42 +1021,36 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: interface/catalog-block.js:21
 msgid "Styled tiles"
 msgstr ""
 
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1280
-#: interface/catalog-block.js:21
+#: inc/options.php:1287
 msgid "Cards"
 msgstr ""
 
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1280
+#: inc/options.php:1287
 #: inc/shortcodes.php:4416
 #: inc/shortcodes.php:4420
-#: interface/catalog-block.js:21
 msgid "List"
 msgstr ""
 
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1280
-#: interface/catalog-block.js:16
-#: interface/catalog-block.js:21
+#: inc/options.php:1287
 msgid "Creator feed"
 msgstr ""
 
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1280
-#: interface/catalog-block.js:21
+#: inc/options.php:1287
 msgid "Justified"
 msgstr ""
 
@@ -1112,9 +1107,9 @@ msgstr ""
 #: inc/shortcodes.php:5089
 #: inc/shortcodes.php:5205
 #: inc/shortcodes.php:5328
-#: paid-membership.php:2454
-#: paid-membership.php:2616
-#: paid-membership.php:2682
+#: paid-membership.php:2458
+#: paid-membership.php:2620
+#: paid-membership.php:2686
 msgid "Login"
 msgstr ""
 
@@ -1446,17 +1441,17 @@ msgid "New audio publication"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1281
+#: inc/options.php:1288
 msgid "Public catalog layout"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1281
+#: inc/options.php:1288
 msgid "Buyer and creator workspace layout"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1286
+#: inc/options.php:1293
 msgid "Show frontend layout selector"
 msgstr ""
 
@@ -1940,7 +1935,6 @@ msgid "Featured creator"
 msgstr ""
 
 #: inc/class-creator-setup.php:220
-#: interface/catalog-block.js:25
 msgid "Show layout selector"
 msgstr ""
 
@@ -1953,7 +1947,7 @@ msgid "No"
 msgstr ""
 
 #: inc/class-creator-setup.php:220
-#: paid-membership.php:1081
+#: paid-membership.php:1085
 msgid "Page"
 msgstr ""
 
@@ -2238,7 +2232,7 @@ msgstr ""
 
 #: inc/class-creator-storefront.php:262
 #: inc/shortcodes.php:5113
-#: paid-membership.php:2009
+#: paid-membership.php:2013
 msgid "Lifetime"
 msgstr ""
 
@@ -2279,7 +2273,7 @@ msgid "Content"
 msgstr ""
 
 #: inc/class-creator-storefront.php:302
-#: paid-membership.php:1857
+#: paid-membership.php:1861
 msgid "Collections"
 msgstr ""
 
@@ -2504,6 +2498,425 @@ msgstr ""
 
 #: inc/class-editorial-review-v1.php:39
 msgid "Open WordPress review"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:108
+#: inc/class-videowhisper-connect.php:108
+msgid "Remind me tomorrow"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:109
+#: inc/class-videowhisper-connect.php:109
+msgid "Remind me in a week"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:110
+#: inc/class-videowhisper-connect.php:110
+msgid "Dismiss permanently"
+msgstr ""
+
+#. translators: %1$s: product name.
+#: inc/class-fanspaysite-connect.php:115
+#: inc/class-videowhisper-connect.php:115
+#, php-format
+msgid "%1$s: Connect to prefill support requests."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:116
+#: inc/class-videowhisper-connect.php:116
+msgid "Open Connect"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:205
+#: inc/class-videowhisper-connect.php:205
+msgid "Disconnected locally. The provider could not confirm revocation; its limited site session will expire automatically. Contact support if you need it revoked sooner."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:206
+msgid "Connect to prefill support requests with this site and theme and find your previous conversations."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:207
+#: inc/class-videowhisper-connect.php:207
+msgid "Active trial"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:208
+#: inc/class-videowhisper-connect.php:208
+msgid "Trial deadline approaching"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:209
+#: inc/class-videowhisper-connect.php:209
+msgid "Organization trial ended; base plan applies"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:210
+#: inc/class-videowhisper-connect.php:210
+msgid "Account paused"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:211
+#: inc/class-videowhisper-connect.php:211
+msgid "Verify this website domain"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:212
+#: inc/class-videowhisper-connect.php:212
+msgid "Your plan changed; the previous trial no longer applies"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:213
+#: inc/class-videowhisper-connect.php:213
+msgid "Existing account; no trial restriction"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:214
+#: inc/class-videowhisper-connect.php:214
+msgid "Status needs review"
+msgstr ""
+
+#. translators: %s: a localized date or time.
+#: inc/class-fanspaysite-connect.php:216
+#: inc/class-videowhisper-connect.php:216
+#, php-format
+msgid "Next deadline: %s"
+msgstr ""
+
+#. translators: %s: a localized date or time.
+#: inc/class-fanspaysite-connect.php:218
+#: inc/class-videowhisper-connect.php:218
+#, php-format
+msgid "Status checked: %s"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:219
+#: inc/class-videowhisper-connect.php:219
+msgid "My Accounts"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:220
+#: inc/class-videowhisper-connect.php:220
+msgid "Upgrade"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:221
+#: inc/class-videowhisper-connect.php:221
+msgid "Renew / account details"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:222
+#: inc/class-videowhisper-connect.php:222
+msgid "Contact support"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:224
+#: inc/class-videowhisper-connect.php:224
+msgid "Contact email"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:225
+#: inc/class-videowhisper-connect.php:225
+msgid "Confirmation or login code"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:226
+#: inc/class-videowhisper-connect.php:226
+msgid "Register with VideoWhisper"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:227
+#: inc/class-videowhisper-connect.php:227
+msgid "Email me a login code"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:228
+#: inc/class-videowhisper-connect.php:228
+msgid "Confirm connection"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:229
+msgid "I agree to connect to VideoWhisper CRM and send this site URL, theme identity and my submitted contact details to consult.videowhisper.com. Connecting is optional and does not grant paid services automatically."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:230
+#: inc/class-videowhisper-connect.php:230
+msgid "Save consent and refresh status"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:231
+#: inc/class-videowhisper-connect.php:231
+msgid "Verify domain"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:232
+msgid "Disconnect this theme"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:233
+#: inc/class-videowhisper-connect.php:233
+msgid "The connection action could not be completed. Check the connection details, code or provider configuration, then retry. Existing credentials were retained."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:234
+msgid "Connection can provide support with site and theme details already filled in. Eligible website accounts can review a temporary Pro offer when VideoWhisper has configured one for this product. No paid plugin is installed automatically, and this theme remains usable without connecting."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:235
+#: inc/class-videowhisper-connect.php:235
+msgid "Privacy policy"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:236
+#: inc/class-videowhisper-connect.php:236
+msgid "Terms"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:271
+#: inc/class-videowhisper-connect.php:271
+msgid "Connection proof rejected."
+msgstr ""
+
+#. translators: %1$d: days until the next deadline.
+#: inc/class-fanspaysite-connect.php:328
+#: inc/class-videowhisper-connect.php:328
+#, php-format
+msgid "%1$d day remains until the next deadline."
+msgid_plural "%1$d days remain until the next deadline."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %1$s: product name.
+#: inc/class-fanspaysite-connect.php:420
+#, php-format
+msgid "%1$s: The Updater account changed. Confirm the current account to reconnect this theme."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:426
+#: inc/class-videowhisper-connect.php:426
+msgid "This CRM has not enabled connections for this product. You can still use the support portal."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:427
+#: inc/class-videowhisper-connect.php:427
+msgid "The registration form is unavailable. Try again or open VideoWhisper support."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:428
+#: inc/class-videowhisper-connect.php:428
+msgid "The registration form changed. Load the latest version before continuing."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:433
+#: inc/class-videowhisper-connect.php:433
+msgid "Sign in to support"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:447
+#: inc/class-videowhisper-connect.php:447
+msgid "Use the connected Updater account"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:447
+#: inc/class-videowhisper-connect.php:447
+msgid "VideoWhisper Updater has verified this website. You can use that account without requesting another email code."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:450
+msgid "I use this theme and want to share its identity and this website’s URL with VideoWhisper CRM for support."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:450
+#: inc/class-videowhisper-connect.php:450
+msgid "Connect with Updater"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:451
+#: inc/class-videowhisper-connect.php:451
+msgid "Connect by email instead"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:476
+#: inc/class-videowhisper-connect.php:476
+msgid "Check your email"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:476
+#: inc/class-videowhisper-connect.php:476
+msgid "Enter the most recent code from VideoWhisper. Check your spam folder if it has not arrived. To request another code or use a different address, start again."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:480
+#: inc/class-subscription-library.php:277
+#: inc/class-videowhisper-connect.php:480
+msgid "Start again"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:484
+#: inc/class-videowhisper-connect.php:484
+msgid "Connect an existing VideoWhisper contact"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:490
+#: inc/class-videowhisper-connect.php:490
+msgid "Create a new VideoWhisper contact"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:496
+#: inc/class-videowhisper-connect.php:496
+msgid "Load the registration form from VideoWhisper CRM. This step sends only the product identifier."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:496
+#: inc/class-videowhisper-connect.php:496
+msgid "Reload registration form"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:496
+#: inc/class-videowhisper-connect.php:496
+msgid "Load registration form"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:550
+#: inc/class-videowhisper-connect.php:550
+msgid "Read the registration terms"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:552
+#: inc/class-videowhisper-connect.php:552
+msgid "I accept the registration terms."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:566
+#: inc/class-videowhisper-connect.php:566
+msgid "Select an option"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:602
+#: inc/class-videowhisper-connect.php:602
+msgid "Support and conversations"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:603
+#: inc/class-videowhisper-connect.php:603
+msgid "View previous conversations"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:607
+#: inc/class-videowhisper-connect.php:607
+msgid "Details to share with support"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:607
+msgid "The request starts with this website’s URL and the originating theme. Review your details on VideoWhisper before sending the request."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:608
+#: inc/class-videowhisper-connect.php:608
+msgid "VideoWhisper plugins, versions and activation status"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:609
+#: inc/class-videowhisper-connect.php:609
+msgid "All installed WordPress plugins and the active theme, including versions and activation status"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:610
+#: inc/class-videowhisper-connect.php:610
+msgid "Review support request on VideoWhisper"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:612
+#: inc/class-videowhisper-connect.php:612
+msgid "Sign in and contact support"
+msgstr ""
+
+#. translators: %1$s: current website account plan.
+#: inc/class-fanspaysite-connect.php:624
+#: inc/class-videowhisper-connect.php:624
+#, php-format
+msgid "Website account plan: %1$s"
+msgstr ""
+
+#. translators: %1$s: localized date of the account deadline.
+#: inc/class-fanspaysite-connect.php:627
+#: inc/class-videowhisper-connect.php:627
+#, php-format
+msgid "Account deadline: %1$s"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:635
+#: inc/class-videowhisper-connect.php:635
+#: inc/options.php:1988
+#: inc/shortcodes.php:799
+#: paid-membership.php:1792
+#: paid-membership.php:1806
+#: paid-membership.php:1816
+msgid "Downloads"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:636
+#: inc/class-videowhisper-connect.php:636
+msgid "Sign in to VideoWhisper Downloads to review and download VideoWhisper Updater. Install and connect the Updater on this website to access Pro plugins included with your plan or trial."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:637
+#: inc/class-videowhisper-connect.php:637
+msgid "Open VideoWhisper Downloads"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:640
+#: inc/class-videowhisper-connect.php:640
+msgid "Bonus Pro trial"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:642
+#: inc/class-videowhisper-connect.php:642
+msgid "An offer appears here when this product and website account qualify. Verify your website to check eligibility."
+msgstr ""
+
+#. translators: 1: bonus plan, 2: trial duration in days, 3: current or free registration plan.
+#: inc/class-fanspaysite-connect.php:646
+#: inc/class-videowhisper-connect.php:646
+#, php-format
+msgid "%1$s offers %2$d days of Pro access for this website. The base account plan is %3$s."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:648
+#: inc/class-videowhisper-connect.php:648
+msgid "The bonus is free and does not convert to a paid subscription."
+msgstr ""
+
+#. translators: %1$s: list of plugin names.
+#: inc/class-fanspaysite-connect.php:653
+#: inc/class-videowhisper-connect.php:653
+#, php-format
+msgid "Included downloads: %1$s"
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:657
+#: inc/class-videowhisper-connect.php:657
+msgid "Accepting this offer will create a new free account for this website."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:659
+#: inc/class-videowhisper-connect.php:659
+msgid "At the end of the bonus, the account returns to its base plan and any remaining base trial time resumes."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:659
+#: inc/class-videowhisper-connect.php:659
+msgid "At the end of the bonus, the account pauses."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:662
+#: inc/class-videowhisper-connect.php:662
+msgid "I approve applying this bonus plan to the website account."
+msgstr ""
+
+#: inc/class-fanspaysite-connect.php:662
+#: inc/class-videowhisper-connect.php:662
+msgid "Activate bonus trial"
 msgstr ""
 
 #: inc/class-financial-review-v1.php:14
@@ -4490,7 +4903,6 @@ msgid "Recent editable content, up to 12 items per page. Publishing time and mem
 msgstr ""
 
 #: inc/class-publication-readiness.php:119
-#: interface/catalog-block.js:27
 msgid "Content type"
 msgstr ""
 
@@ -5194,7 +5606,6 @@ msgstr ""
 
 #: inc/class-recorder-recovery.php:165
 #: inc/class-recorder-recovery.php:168
-#: interface/catalog-block.js:28
 msgid "Creator user ID"
 msgstr ""
 
@@ -5966,7 +6377,6 @@ msgid "The content access rule could not be saved. Reload and review its retaine
 msgstr ""
 
 #: inc/class-site-memberships.php:174
-#: interface/catalog-block.js:30
 msgid "Order"
 msgstr ""
 
@@ -6016,10 +6426,6 @@ msgstr ""
 
 #: inc/class-subscription-library.php:276
 msgid "Continue checking"
-msgstr ""
-
-#: inc/class-subscription-library.php:277
-msgid "Start again"
 msgstr ""
 
 #: inc/class-suite-admin-navigation-v1.php:19
@@ -6112,6 +6518,36 @@ msgstr ""
 
 #: inc/class-suite-admin-navigation-v1.php:120
 msgid "Hosting and site health"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:206
+msgid "Connect to prefill support requests with this site and plugin and find your previous conversations."
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:229
+msgid "I agree to connect to VideoWhisper CRM and send this site URL, plugin identity and my submitted contact details to consult.videowhisper.com. Connecting is optional and does not grant paid services automatically."
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:232
+msgid "Disconnect this plugin"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:234
+msgid "Connection can provide support with site and plugin details already filled in. Eligible website accounts can review a temporary Pro offer when VideoWhisper has configured one for this product. No paid plugin is installed automatically, and this plugin remains usable without connecting."
+msgstr ""
+
+#. translators: %1$s: product name.
+#: inc/class-videowhisper-connect.php:420
+#, php-format
+msgid "%1$s: The Updater account changed. Confirm the current account to reconnect this plugin."
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:450
+msgid "I use this plugin and want to share its identity and this website’s URL with VideoWhisper CRM for support."
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:607
+msgid "The request starts with this website’s URL and the originating plugin. Review your details on VideoWhisper before sending the request."
 msgstr ""
 
 #: inc/class-wallet-credit-investigation-v1.php:11
@@ -7345,7 +7781,7 @@ msgid "Manage Assets"
 msgstr ""
 
 #: inc/options.php:308
-#: paid-membership.php:299
+#: paid-membership.php:303
 msgid "Creator Stats"
 msgstr ""
 
@@ -7395,201 +7831,197 @@ msgid "Review legacy commerce data"
 msgstr ""
 
 #: inc/options.php:1190
-#: inc/options.php:2915
-#: inc/options.php:3026
+#: inc/options.php:2922
+#: inc/options.php:3033
 msgid "Invalid nonce!"
 msgstr ""
 
-#: inc/options.php:1280
+#: inc/options.php:1263
+msgid "Connect"
+msgstr ""
+
+#: inc/options.php:1287
 msgid "Styled tiles / classic workspace"
 msgstr ""
 
-#: inc/options.php:1286
+#: inc/options.php:1293
 msgid "Show star ratings in listings"
 msgstr ""
 
-#: inc/options.php:1286
+#: inc/options.php:1293
 msgid "Show likes in listings"
 msgstr ""
 
-#: inc/options.php:1286
+#: inc/options.php:1293
 msgid "Play public video previews on hover"
 msgstr ""
 
-#: inc/options.php:1289
+#: inc/options.php:1296
 msgid "Stars and likes use Rate Star Review when installed and enabled. Video hover previews use separately approved public promotional clips from Video Share VOD; they never use the full video as a fallback."
 msgstr ""
 
-#: inc/options.php:1290
+#: inc/options.php:1297
 msgid "Justified rows preserve image and video proportions. Documents and other content use a consistent preview shape."
 msgstr ""
 
-#: inc/options.php:1291
+#: inc/options.php:1298
 msgid "Cards suit storefronts, Creator feed highlights creator updates, and List suits documents and management. Styled tiles and classic workspaces retain the previous presentation."
 msgstr ""
 
-#: inc/options.php:1292
+#: inc/options.php:1299
 msgid "Override a layout per shortcode with layout=\"grid\", layout=\"list\", layout=\"feed\", layout=\"justified\" or layout=\"legacy\". These options change presentation without changing purchases, access rules or page identities."
 msgstr ""
 
-#: inc/options.php:1321
+#: inc/options.php:1328
 msgid "Default Content Listings Per Page"
 msgstr ""
 
-#: inc/options.php:1438
+#: inc/options.php:1445
 msgid "Reset Options"
 msgstr ""
 
-#: inc/options.php:1449
+#: inc/options.php:1456
 msgid "Security check failed! Invalid nonce."
 msgstr ""
 
-#: inc/options.php:1582
+#: inc/options.php:1589
 msgid "Add Package"
 msgstr ""
 
-#: inc/options.php:1797
+#: inc/options.php:1804
 msgid "Import Options"
 msgstr ""
 
-#: inc/options.php:1847
+#: inc/options.php:1854
 msgid "Setup Pages"
 msgstr ""
 
-#: inc/options.php:1854
+#: inc/options.php:1861
 msgid "Update Pages"
 msgstr ""
 
-#: inc/options.php:1981
-#: inc/shortcodes.php:799
-#: paid-membership.php:1788
-#: paid-membership.php:1802
-#: paid-membership.php:1812
-msgid "Downloads"
-msgstr ""
-
-#: inc/options.php:2059
+#: inc/options.php:2066
 msgid "Full audio player"
 msgstr ""
 
-#: inc/options.php:2061
+#: inc/options.php:2068
 #: inc/shortcodes.php:3100
 #: inc/shortcodes.php:4223
 #: inc/shortcodes.php:4499
 msgid "Disabled"
 msgstr ""
 
-#: inc/options.php:2062
+#: inc/options.php:2069
 msgid "Enable access-checked full audio for signed-in users"
 msgstr ""
 
-#: inc/options.php:2064
+#: inc/options.php:2071
 msgid "Uses the verified local audio download and its existing payment, membership, collection and channel rules. Public samples remain separate. Turning this on does not move files or protect an original URL that your hosting already serves publicly."
 msgstr ""
 
-#: inc/options.php:2065
+#: inc/options.php:2072
 msgid "Uploads Path"
 msgstr ""
 
-#: inc/options.php:2066
+#: inc/options.php:2073
 msgid "Path where video files will be stored. Make sure you use a location outside plugin folder to avoid losing files on updates and plugin uninstallation."
 msgstr ""
 
-#: inc/options.php:2071
+#: inc/options.php:2078
 msgid "Plugin Integrations"
 msgstr ""
 
-#: inc/options.php:2087
+#: inc/options.php:2094
 msgid "Show VideoWhisper Powered by"
 msgstr ""
 
-#: inc/options.php:2094
+#: inc/options.php:2101
 msgid ""
 "Show a mention that items were posted with VideoWhisper plugin.\n"
 ""
 msgstr ""
 
-#: inc/options.php:2107
+#: inc/options.php:2114
 msgid "Download Sharing"
 msgstr ""
 
-#: inc/options.php:2109
+#: inc/options.php:2116
 msgid "Users allowed to upload and share files"
 msgstr ""
 
-#: inc/options.php:2111
+#: inc/options.php:2118
 msgid "Who can share downloads: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2113
+#: inc/options.php:2120
 msgid "Users allowed to directly publish downloads"
 msgstr ""
 
-#: inc/options.php:2115
+#: inc/options.php:2122
 msgid "Users not in this list will add downloads as \"pending\"."
 msgstr ""
 
-#: inc/options.php:2116
+#: inc/options.php:2123
 msgid "Who can publish items: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2119
+#: inc/options.php:2126
 msgid "Default Downloads Per Page"
 msgstr ""
 
-#: inc/options.php:2123
+#: inc/options.php:2130
 msgid "Thumbnail Width"
 msgstr ""
 
-#: inc/options.php:2126
+#: inc/options.php:2133
 msgid "Thumbnail Height"
 msgstr ""
 
-#: inc/options.php:2874
+#: inc/options.php:2881
 msgid "Price:"
 msgstr ""
 
-#: inc/options.php:2874
+#: inc/options.php:2881
 msgid ", Duration:"
 msgstr ""
 
-#: inc/options.php:2874
+#: inc/options.php:2881
 msgid "h"
 msgstr ""
 
-#: inc/options.php:2874
+#: inc/options.php:2881
 msgid "unlimited"
 msgstr ""
 
-#: inc/options.php:2874
+#: inc/options.php:2881
 msgid "recurring."
 msgstr ""
 
-#: inc/options.php:2874
+#: inc/options.php:2881
 msgid "one time fee."
 msgstr ""
 
-#: inc/options.php:2935
+#: inc/options.php:2942
 msgid "Import folder not found on server: "
 msgstr ""
 
-#: inc/options.php:2963
+#: inc/options.php:2970
 msgid "Balance"
 msgstr ""
 
-#: inc/options.php:3035
+#: inc/options.php:3042
 msgid "Adjustment applied: "
 msgstr ""
 
-#: inc/options.php:3048
+#: inc/options.php:3055
 msgid "Apply Adjustment"
 msgstr ""
 
-#: inc/options.php:3055
+#: inc/options.php:3062
 msgid "Transactions For All Users"
 msgstr ""
 
-#: inc/options.php:3059
+#: inc/options.php:3066
 msgid "All User Balances"
 msgstr ""
 
@@ -7607,9 +8039,9 @@ msgstr ""
 #: inc/shortcodes.php:5089
 #: inc/shortcodes.php:5205
 #: inc/shortcodes.php:5328
-#: paid-membership.php:2454
-#: paid-membership.php:2616
-#: paid-membership.php:2682
+#: paid-membership.php:2458
+#: paid-membership.php:2620
+#: paid-membership.php:2686
 msgid "Register"
 msgstr ""
 
@@ -7630,12 +8062,12 @@ msgid "Login is required to add downloads!"
 msgstr ""
 
 #: inc/shortcodes.php:489
-#: paid-membership.php:1114
+#: paid-membership.php:1118
 msgid "Downloads are disabled from plugin settings!"
 msgstr ""
 
 #: inc/shortcodes.php:493
-#: paid-membership.php:1282
+#: paid-membership.php:1286
 msgid "You do not have permissions to share downloads!"
 msgstr ""
 
@@ -7794,7 +8226,7 @@ msgstr ""
 #: inc/shortcodes.php:1464
 #: inc/shortcodes.php:1685
 #: inc/shortcodes.php:1696
-#: paid-membership.php:2410
+#: paid-membership.php:2414
 msgid "tier"
 msgstr ""
 
@@ -7919,7 +8351,7 @@ msgid "Premium content can be accessed by subscription."
 msgstr ""
 
 #: inc/shortcodes.php:1707
-#: paid-membership.php:2270
+#: paid-membership.php:2274
 msgid "Subscribe"
 msgstr ""
 
@@ -7942,16 +8374,16 @@ msgid "Price"
 msgstr ""
 
 #: inc/shortcodes.php:1822
-#: paid-membership.php:2454
-#: paid-membership.php:2491
-#: paid-membership.php:2516
-#: paid-membership.php:2541
-#: paid-membership.php:2549
-#: paid-membership.php:2562
-#: paid-membership.php:2565
-#: paid-membership.php:2567
-#: paid-membership.php:2583
-#: paid-membership.php:2599
+#: paid-membership.php:2458
+#: paid-membership.php:2495
+#: paid-membership.php:2520
+#: paid-membership.php:2545
+#: paid-membership.php:2553
+#: paid-membership.php:2566
+#: paid-membership.php:2569
+#: paid-membership.php:2571
+#: paid-membership.php:2587
+#: paid-membership.php:2603
 msgid "Duration"
 msgstr ""
 
@@ -7960,7 +8392,7 @@ msgstr ""
 #: inc/shortcodes.php:4722
 #: inc/shortcodes.php:4762
 #: inc/shortcodes.php:4889
-#: paid-membership.php:2354
+#: paid-membership.php:2358
 msgid "My Assets"
 msgstr ""
 
@@ -8174,7 +8606,7 @@ msgid "Set 720 for 30 days, 336 for 2 weeks, 168 for 1 week, 24 for 1 day, 0 for
 msgstr ""
 
 #: inc/shortcodes.php:3073
-#: paid-membership.php:2305
+#: paid-membership.php:2309
 msgid "Coauthors"
 msgstr ""
 
@@ -8326,18 +8758,18 @@ msgstr ""
 
 #: inc/shortcodes.php:3657
 #: inc/shortcodes.php:4896
-#: paid-membership.php:211
+#: paid-membership.php:215
 msgid "Share available content to activity feed"
 msgstr ""
 
 #: inc/shortcodes.php:3657
 #: inc/shortcodes.php:4896
-#: paid-membership.php:211
+#: paid-membership.php:215
 msgid "Share Content"
 msgstr ""
 
 #: inc/shortcodes.php:3661
-#: paid-membership.php:207
+#: paid-membership.php:211
 msgid "Upload New Content"
 msgstr ""
 
@@ -8473,8 +8905,8 @@ msgid "Login to manage wallet!"
 msgstr ""
 
 #: inc/shortcodes.php:5208
-#: paid-membership.php:3072
-#: paid-membership.php:3102
+#: paid-membership.php:3076
+#: paid-membership.php:3106
 msgid "This wallet requires administrator review before a payment can be made."
 msgstr ""
 
@@ -8498,661 +8930,513 @@ msgstr ""
 msgid "TeraWallet: Transactions"
 msgstr ""
 
-#: paid-membership.php:341
+#: paid-membership.php:345
 msgid "Author Content"
 msgstr ""
 
-#: paid-membership.php:345
+#: paid-membership.php:349
 msgid "Subscribe to Author"
 msgstr ""
 
-#: paid-membership.php:585
+#: paid-membership.php:589
 msgid "Made a Donation"
 msgstr ""
 
-#: paid-membership.php:591
+#: paid-membership.php:595
 msgid "Added a product"
 msgstr ""
 
-#: paid-membership.php:597
+#: paid-membership.php:601
 msgid "Added content"
 msgstr ""
 
-#: paid-membership.php:603
+#: paid-membership.php:607
 msgid "Subscribed to author "
 msgstr ""
 
-#: paid-membership.php:707
-#: paid-membership.php:1741
+#: paid-membership.php:711
+#: paid-membership.php:1745
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:711
-#: interface/editor-search.js:22
+#: paid-membership.php:715
 msgid "Category ID"
 msgstr ""
 
-#: paid-membership.php:717
+#: paid-membership.php:721
 msgid "Date"
 msgstr ""
 
-#: paid-membership.php:718
-#: paid-membership.php:951
-#: paid-membership.php:1013
+#: paid-membership.php:722
+#: paid-membership.php:955
+#: paid-membership.php:1017
 msgid "Views"
 msgstr ""
 
-#: paid-membership.php:719
+#: paid-membership.php:723
 msgid "Recently Watched"
 msgstr ""
 
-#: paid-membership.php:722
+#: paid-membership.php:726
 msgid "Downloads per Page"
 msgstr ""
 
-#: paid-membership.php:726
+#: paid-membership.php:730
 msgid "Downloads per Row"
 msgstr ""
 
-#: paid-membership.php:730
+#: paid-membership.php:734
 msgid "Category Selector"
 msgstr ""
 
-#: paid-membership.php:736
+#: paid-membership.php:740
 msgid "Tags Selector"
 msgstr ""
 
-#: paid-membership.php:742
+#: paid-membership.php:746
 msgid "Name Selector"
 msgstr ""
 
-#: paid-membership.php:748
+#: paid-membership.php:752
 msgid "Order Selector"
 msgstr ""
 
-#: paid-membership.php:754
+#: paid-membership.php:758
 msgid "Page Selector"
 msgstr ""
 
-#: paid-membership.php:760
+#: paid-membership.php:764
 msgid "Include CSS"
 msgstr ""
 
-#: paid-membership.php:942
+#: paid-membership.php:946
 msgid "Loading category..."
 msgstr ""
 
-#: paid-membership.php:947
+#: paid-membership.php:951
 msgid "Ordering downloads..."
 msgstr ""
 
-#: paid-membership.php:950
+#: paid-membership.php:954
 msgid "Date Added"
 msgstr ""
 
-#: paid-membership.php:952
+#: paid-membership.php:956
 msgid "Viewed Recently"
 msgstr ""
 
-#: paid-membership.php:982
+#: paid-membership.php:986
 msgid "Searching downloads..."
 msgstr ""
 
-#: paid-membership.php:988
+#: paid-membership.php:992
 msgid "Reloading downloads..."
 msgstr ""
 
-#: paid-membership.php:989
+#: paid-membership.php:993
 msgid "Reload"
 msgstr ""
 
-#: paid-membership.php:1013
+#: paid-membership.php:1017
 msgid "Age"
 msgstr ""
 
-#: paid-membership.php:1014
+#: paid-membership.php:1018
 msgid "views"
 msgstr ""
 
-#: paid-membership.php:1039
+#: paid-membership.php:1043
 msgid "EDIT"
 msgstr ""
 
-#: paid-membership.php:1069
+#: paid-membership.php:1073
 msgid "No downloads."
 msgstr ""
 
-#: paid-membership.php:1077
+#: paid-membership.php:1081
 msgid "Loading previous page..."
 msgstr ""
 
-#: paid-membership.php:1084
+#: paid-membership.php:1088
 msgid "Loading next page..."
 msgstr ""
 
-#: paid-membership.php:1212
+#: paid-membership.php:1216
 msgid "The upload could not be written to the configured directory."
 msgstr ""
 
-#: paid-membership.php:1225
+#: paid-membership.php:1229
 msgid "No files were received."
 msgstr ""
 
-#: paid-membership.php:1245
+#: paid-membership.php:1249
 msgid "The uploaded file could not be saved."
 msgstr ""
 
-#: paid-membership.php:1393
+#: paid-membership.php:1397
 msgid "Download was submitted and is pending approval."
 msgstr ""
 
-#: paid-membership.php:1395
+#: paid-membership.php:1399
 msgid "Download was published"
 msgstr ""
 
-#: paid-membership.php:1733
-#: paid-membership.php:1734
+#: paid-membership.php:1737
+#: paid-membership.php:1738
 msgid "Channel"
 msgstr ""
 
-#: paid-membership.php:1737
+#: paid-membership.php:1741
 msgid "Paid Channel Item"
 msgstr ""
 
-#: paid-membership.php:1737
+#: paid-membership.php:1741
 msgid "This video is only accessible after paying for channel"
 msgstr ""
 
-#: paid-membership.php:1751
+#: paid-membership.php:1755
 msgid "Download Views"
 msgstr ""
 
-#: paid-membership.php:1757
+#: paid-membership.php:1761
 msgid "My Review"
 msgstr ""
 
-#: paid-membership.php:1759
+#: paid-membership.php:1763
 msgid "Warning: shortcodes missing. Plugin"
 msgstr ""
 
-#: paid-membership.php:1759
+#: paid-membership.php:1763
 msgid "Rate Star Review"
 msgstr ""
 
-#: paid-membership.php:1759
+#: paid-membership.php:1763
 msgid "should be installed and enabled or feature disabled."
 msgstr ""
 
-#: paid-membership.php:1763
+#: paid-membership.php:1767
 msgid "Reviews"
 msgstr ""
 
-#: paid-membership.php:1786
+#: paid-membership.php:1790
 msgctxt "Post Type General Name"
 msgid "Downloads"
 msgstr ""
 
-#: paid-membership.php:1787
+#: paid-membership.php:1791
 msgctxt "Post Type Singular Name"
 msgid "Download"
 msgstr ""
 
-#: paid-membership.php:1789
+#: paid-membership.php:1793
 msgid "Parent Download:"
 msgstr ""
 
-#: paid-membership.php:1790
+#: paid-membership.php:1794
 msgid "All Downloads"
 msgstr ""
 
-#: paid-membership.php:1791
+#: paid-membership.php:1795
 msgid "View Download"
 msgstr ""
 
-#: paid-membership.php:1792
+#: paid-membership.php:1796
 msgid "Add New Download"
 msgstr ""
 
-#: paid-membership.php:1793
+#: paid-membership.php:1797
 msgid "New Download"
 msgstr ""
 
-#: paid-membership.php:1794
+#: paid-membership.php:1798
 msgid "Edit Download"
 msgstr ""
 
-#: paid-membership.php:1795
+#: paid-membership.php:1799
 msgid "Update Download"
 msgstr ""
 
-#: paid-membership.php:1796
+#: paid-membership.php:1800
 msgid "Search Downloads"
 msgstr ""
 
-#: paid-membership.php:1797
+#: paid-membership.php:1801
 msgid "No Downloads found"
 msgstr ""
 
-#: paid-membership.php:1798
+#: paid-membership.php:1802
 msgid "No Downloads found in Trash"
 msgstr ""
 
-#: paid-membership.php:1801
+#: paid-membership.php:1805
 msgid "New download published"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL.
-#: paid-membership.php:1804
+#: paid-membership.php:1808
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL, 3: Site name.
-#: paid-membership.php:1806
+#: paid-membership.php:1810
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>, on the site %3$s"
 msgstr ""
 
-#: paid-membership.php:1811
+#: paid-membership.php:1815
 msgid "download"
 msgstr ""
 
-#: paid-membership.php:1847
+#: paid-membership.php:1851
 msgctxt "taxonomy general name"
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1848
+#: paid-membership.php:1852
 msgctxt "taxonomy singular name"
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:1849
+#: paid-membership.php:1853
 msgid "Search Collections"
 msgstr ""
 
-#: paid-membership.php:1850
+#: paid-membership.php:1854
 msgid "All Collections"
 msgstr ""
 
-#: paid-membership.php:1851
+#: paid-membership.php:1855
 msgid "Parent Collection"
 msgstr ""
 
-#: paid-membership.php:1852
+#: paid-membership.php:1856
 msgid "Parent Collection:"
 msgstr ""
 
-#: paid-membership.php:1853
+#: paid-membership.php:1857
 msgid "Edit Collection"
 msgstr ""
 
-#: paid-membership.php:1854
+#: paid-membership.php:1858
 msgid "Update Collection"
 msgstr ""
 
-#: paid-membership.php:1855
+#: paid-membership.php:1859
 msgid "Add New Collection"
 msgstr ""
 
-#: paid-membership.php:1856
+#: paid-membership.php:1860
 msgid "New Collection Name"
 msgstr ""
 
-#: paid-membership.php:1989
+#: paid-membership.php:1993
 msgid "One time"
 msgstr ""
 
-#: paid-membership.php:1992
+#: paid-membership.php:1996
 msgid "Weekly"
 msgstr ""
 
-#: paid-membership.php:1995
+#: paid-membership.php:1999
 msgid "Biweekly"
 msgstr ""
 
-#: paid-membership.php:1998
+#: paid-membership.php:2002
 msgid "Monthly"
 msgstr ""
 
-#: paid-membership.php:2001
+#: paid-membership.php:2005
 msgid "Yearly"
 msgstr ""
 
-#: paid-membership.php:2012
+#: paid-membership.php:2016
 msgid "1 Week"
 msgstr ""
 
-#: paid-membership.php:2015
+#: paid-membership.php:2019
 msgid "2 Weeks"
 msgstr ""
 
-#: paid-membership.php:2018
+#: paid-membership.php:2022
 msgid "1 Month"
 msgstr ""
 
-#: paid-membership.php:2021
+#: paid-membership.php:2025
 msgid "1 Year"
 msgstr ""
 
-#: paid-membership.php:2031
+#: paid-membership.php:2035
 msgid "lifetime"
 msgstr ""
 
-#: paid-membership.php:2033
+#: paid-membership.php:2037
 msgid "hours"
 msgstr ""
 
-#: paid-membership.php:2052
+#: paid-membership.php:2056
 msgid "As content owner, you can add unlimited comments."
 msgstr ""
 
-#: paid-membership.php:2069
+#: paid-membership.php:2073
 msgid "You can not add more comments. Comments limit:"
 msgstr ""
 
-#: paid-membership.php:2083
+#: paid-membership.php:2087
 msgid "Comments are shown."
 msgstr ""
 
-#: paid-membership.php:2088
+#: paid-membership.php:2092
 msgid "Comments are also hidden, with content."
 msgstr ""
 
-#: paid-membership.php:2196
-#: paid-membership.php:2567
-#: paid-membership.php:2645
+#: paid-membership.php:2200
+#: paid-membership.php:2571
+#: paid-membership.php:2649
 msgid "Accessing as coauthor."
 msgstr ""
 
-#: paid-membership.php:2196
-#: paid-membership.php:2565
-#: paid-membership.php:2643
+#: paid-membership.php:2200
+#: paid-membership.php:2569
+#: paid-membership.php:2647
 msgid "Accessing as moderator."
 msgstr ""
 
-#: paid-membership.php:2196
+#: paid-membership.php:2200
 msgid "This content is free."
 msgstr ""
 
-#: paid-membership.php:2282
+#: paid-membership.php:2286
 msgid "Author"
 msgstr ""
 
-#: paid-membership.php:2296
+#: paid-membership.php:2300
 msgid "You removed yourself from coauthors."
 msgstr ""
 
-#: paid-membership.php:2328
+#: paid-membership.php:2332
 msgid "Remove me as coauthor"
 msgstr ""
 
-#: paid-membership.php:2359
+#: paid-membership.php:2363
 msgid "You are the owner of this content."
 msgstr ""
 
-#: paid-membership.php:2387
+#: paid-membership.php:2391
 msgid "You have access to this content, by subscription."
 msgstr ""
 
-#: paid-membership.php:2408
+#: paid-membership.php:2412
 msgid "This content is available with author subscription."
 msgstr ""
 
-#: paid-membership.php:2416
+#: paid-membership.php:2420
 msgid "See Subscriptions"
 msgstr ""
 
-#: paid-membership.php:2445
+#: paid-membership.php:2449
 msgid "Your current bundle supplies wallet access to this item. Its own expiry and other viewing requirements still apply."
 msgstr ""
 
-#: paid-membership.php:2454
-#: paid-membership.php:2491
-#: paid-membership.php:2562
-#: paid-membership.php:2565
-#: paid-membership.php:2567
-#: paid-membership.php:2583
-#: paid-membership.php:2599
+#: paid-membership.php:2458
+#: paid-membership.php:2495
+#: paid-membership.php:2566
+#: paid-membership.php:2569
+#: paid-membership.php:2571
+#: paid-membership.php:2587
+#: paid-membership.php:2603
 msgid "Access Price"
 msgstr ""
 
-#: paid-membership.php:2468
+#: paid-membership.php:2472
 msgid "Buyer features are not enabled for your role."
 msgstr ""
 
-#: paid-membership.php:2472
+#: paid-membership.php:2476
 msgid "This offer is being reviewed. Reload before purchasing."
 msgstr ""
 
-#: paid-membership.php:2491
+#: paid-membership.php:2495
 msgid "You already purchased this content."
 msgstr ""
 
-#: paid-membership.php:2499
+#: paid-membership.php:2503
 msgid "Insufficient funds!"
 msgstr ""
 
-#: paid-membership.php:2551
+#: paid-membership.php:2555
 msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
 msgstr ""
 
-#: paid-membership.php:2562
+#: paid-membership.php:2566
 msgid "Accessing as content owner."
 msgstr ""
 
-#: paid-membership.php:2562
-#: paid-membership.php:2565
-#: paid-membership.php:2567
+#: paid-membership.php:2566
+#: paid-membership.php:2569
+#: paid-membership.php:2571
 msgid "Other users can see this content after purchasing access."
 msgstr ""
 
-#: paid-membership.php:2583
+#: paid-membership.php:2587
 msgid "You purchased this content."
 msgstr ""
 
-#: paid-membership.php:2591
+#: paid-membership.php:2595
 msgid "Insufficient Funds"
 msgstr ""
 
-#: paid-membership.php:2593
+#: paid-membership.php:2597
 msgid "Purchase Access"
 msgstr ""
 
-#: paid-membership.php:2616
-#: paid-membership.php:2622
+#: paid-membership.php:2620
+#: paid-membership.php:2626
 msgid "View Product"
 msgstr ""
 
-#: paid-membership.php:2622
+#: paid-membership.php:2626
 msgid "Other users can see your content after purchasing access product."
 msgstr ""
 
-#: paid-membership.php:2630
+#: paid-membership.php:2634
 msgid "You purchased this content product."
 msgstr ""
 
-#: paid-membership.php:2634
+#: paid-membership.php:2638
 msgid "Buy Product"
 msgstr ""
 
-#: paid-membership.php:2643
-#: paid-membership.php:2645
+#: paid-membership.php:2647
+#: paid-membership.php:2649
 msgid "Other users can see this content with subscription."
 msgstr ""
 
-#: paid-membership.php:3020
 #: paid-membership.php:3024
+#: paid-membership.php:3028
 msgid "Transfer to"
 msgstr ""
 
-#: paid-membership.php:3031
+#: paid-membership.php:3035
 msgid "Transferred to active balance."
 msgstr ""
 
-#: paid-membership.php:3037
+#: paid-membership.php:3041
 msgid "Transferred to secondary balance."
 msgstr ""
 
-#: paid-membership.php:3075
+#: paid-membership.php:3079
 msgid "Choose two different wallets for a transfer."
 msgstr ""
 
-#: paid-membership.php:3084
+#: paid-membership.php:3088
 msgid "The transfer balance could not be confirmed."
 msgstr ""
 
-#: paid-membership.php:3086
+#: paid-membership.php:3090
 msgid "Wallet balance transfer"
 msgstr ""
 
 #: template-download.php:54
 msgid "We couldn't find any posts that matched your query. Please try again."
-msgstr ""
-
-#: interface/catalog-block.js:14
-msgid "Catalog page presets"
-msgstr ""
-
-#: interface/catalog-block.js:15
-msgid "Mixed content library"
-msgstr ""
-
-#: interface/catalog-block.js:17
-msgid "Visual gallery"
-msgstr ""
-
-#: interface/catalog-block.js:19
-msgid "Catalog presentation"
-msgstr ""
-
-#: interface/catalog-block.js:20
-msgid "Layout"
-msgstr ""
-
-#: interface/catalog-block.js:21
-msgid "Site default"
-msgstr ""
-
-#: interface/catalog-block.js:23
-msgid "Items per page"
-msgstr ""
-
-#: interface/catalog-block.js:24
-msgid "Columns (zero uses site default)"
-msgstr ""
-
-#: interface/catalog-block.js:26
-msgid "Content filters"
-msgstr ""
-
-#: interface/catalog-block.js:28
-msgid "Leave empty to include all eligible creators."
-msgstr ""
-
-#: interface/catalog-block.js:29
-msgid "Tag slugs"
-msgstr ""
-
-#: interface/catalog-block.js:29
-msgid "Title search"
-msgstr ""
-
-#: interface/catalog-block.js:30
-msgid "Newest first"
-msgstr ""
-
-#: interface/catalog-block.js:30
-msgid "Highest rating"
-msgstr ""
-
-#: interface/catalog-block.js:31
-msgid "Visitor controls"
-msgstr ""
-
-#: interface/catalog-block.js:31
-msgid "Content type filter"
-msgstr ""
-
-#: interface/catalog-block.js:31
-msgid "Access filter"
-msgstr ""
-
-#: interface/catalog-block.js:31
-msgid "Category filter"
-msgstr ""
-
-#: interface/catalog-block.js:31
-msgid "Order filter"
-msgstr ""
-
-#: interface/catalog-block.js:31
-msgid "Title search field"
-msgstr ""
-
-#: interface/catalog-block.js:31
-msgid "Tags search field"
-msgstr ""
-
-#: interface/catalog-block.js:32
-#: interface/catalog-block.js:37
-msgid "Fans paysite catalog"
-msgstr ""
-
-#: interface/catalog-block.js:33
-msgid "Discover published content from one or many creators. Preview uses your current access; open the page to try filters and check a separate fan account."
-msgstr ""
-
-#: interface/catalog-block.js:34
-msgid "About these page presets"
-msgstr ""
-
-#: interface/catalog-block.js:34
-msgid "Presets change presentation and control visibility. Creator, category and access selections are retained; check the page as a separate fan before publishing."
-msgstr ""
-
-#: interface/catalog-block.js:35
-msgid "Preview unavailable. Settings are retained; open the page to check the catalog."
-msgstr ""
-
-#: interface/catalog-block.js:37
-msgid "A searchable creator-content catalog using existing access rules."
-msgstr ""
-
-#: interface/editor-search.js:21
-msgid "All categories"
-msgstr ""
-
-#: interface/editor-search.js:22
-msgid "Find a category"
-msgstr ""
-
-#: interface/editor-search.js:22
-msgid "Searching categories…"
-msgstr ""
-
-#: interface/editor-search.js:22
-msgid "Category search is unavailable. The saved category is retained; use its ID below."
-msgstr ""
-
-#: interface/editor-search.js:22
-msgid "Search categories by name. A saved category stays selected while you search."
-msgstr ""
-
-#: interface/editor-search.js:22
-msgid "Use a category ID"
-msgstr ""
-
-#: interface/editor-search.js:22
-msgid "Leave empty for all categories. Existing shortcode values remain supported."
-msgstr ""
-
-#: interface/catalog-block/block.json
-msgctxt "block title"
-msgid "Fans paysite catalog"
-msgstr ""
-
-#: interface/catalog-block/block.json
-msgctxt "block description"
-msgid "A searchable creator-content catalog using existing access rules."
 msgstr ""

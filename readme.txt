@@ -9,18 +9,15 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: membership, paywall, subscriptions, creator monetization, digital downloads
 Requires at least: 6.9
 Requires PHP: 8.2
-Tested up to: 7.1
-Stable tag: 4.30.1
-
+Tested up to: 7.2
+Stable tag: 4.30.4
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
 
-Build your own fans paysite with WordPress. MicroPayments - Fans Paysite provides the foundation for a complete creator-content business: sell videos, pictures, audio, documents and posts through individual purchases, site memberships and creator subscriptions. Create a dedicated home for one creator or a platform where multiple creators manage their own work and fans discover whom to support.
+Build your own fans paysite with WordPress. Sell access to videos, pictures, audio, documents and posts through individual purchases, site memberships or creator subscriptions. Give one creator a dedicated home or let several creators manage their work in a shared catalog.
 
-Designed for site owners, entrepreneurs and developers, the solution brings the main journeys together: creators publish and offer content, fans join and buy access, and administrators configure accounts, payments and moderation. Connect the optional Video Share VOD and Picture Gallery plugins for dedicated video and picture management; the included catalog, wallets and content workspaces also work independently.
-
-A self-hosted site gives you control of your content, customer data, branding, editorial rules and monetization choices. You operate your own platform rather than depend on a creator platform's revenue-sharing and editorial model. There is no mandatory VideoWhisper revenue share for using this plugin; hosting, payment processing and any commission you configure for your own site remain separate.
+Create your site on your own domain and control its branding, editorial rules and customer data. The catalog, wallet and creator workspaces run in WordPress. Add Video Share VOD or Picture Gallery for dedicated media management. Your chosen hosting and payment processors have their own costs.
 
 = Key features and benefits =
 
@@ -123,6 +120,12 @@ The included catalog and workspaces run on the WordPress site. Media storage and
 = Reviewed fixed bundles =
 
 Sell a fixed collection of up to 200 eligible published items from one seller through the native wallet. Administrators review the item list, price and duration before publishing an immutable offer. Partial owners acknowledge the full price; all-owned checkout stops. Withdrawal stops new sales while retaining purchased scope and expiry. Bundles do not include future items, copy individual receipts or override other viewing rules. See the bundle FAQ for supported content and limits.
+
+= Optional VideoWhisper support connection =
+
+Open **Connect** in the plugin settings to register or sign in with an email code. The optional connection can prefill the site and product in support inquiries and open previous conversations.
+
+VideoWhisper CRM is an optional external service for registration and account-linked support. The Connect screen opens without contacting the CRM before connection. Clicking **Load registration form** sends the product identifier to [VideoWhisper CRM](https://consult.videowhisper.com/) to retrieve the configured form. Submitting the form with consent sends the site URL, product identifier, contact name and email, and the answers you enter. Email code confirmation sends the code to the CRM. Optional support diagnostics are shown for review. An administrator can disconnect in Connect to end future status checks. See the [privacy policy](https://www.videowhisper.com/view.php?p=Privacy+Policy) and [terms of use](https://www.videowhisper.com/view.php?p=Terms+of+Use).
 
 == Installation ==
 
@@ -437,6 +440,19 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 21. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
 
 == Changelog ==
+
+= 4.30.4 =
+* Security: protect internal download paths and confine file cleanup to verified files. Older originals without a verified ownership record are retained when their posts are permanently deleted.
+
+= 4.30.3.1 =
+* Update the reviewed WordPress 7.2 compatibility metadata.
+
+= 4.30.3 =
+* Load the selected VideoWhisper CRM registration form on request in Connect.
+
+= 4.30.2 =
+* Load the shared built-in Connect client for email sign-in, registration and support.
+* Use text links in the Connect reminder.
 
 = 4.30.1 =
 

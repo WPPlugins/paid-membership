@@ -1260,8 +1260,15 @@ z-index: 10;
 		<a href="admin.php?page=paid-membership&tab=share" class="nav-tab <?php echo $active_tab == 'share' ? 'nav-tab-active' : ''; ?>">Downloads Share</a>
 		<a href="admin.php?page=paid-membership&tab=access" class="nav-tab <?php echo $active_tab == 'access' ? 'nav-tab-active' : ''; ?>">Downloads Access</a>
 
+	<a href="<?php echo esc_url( admin_url( 'admin.php?page=paid-membership&tab=connect' ) ); ?>" class="nav-tab <?php echo 'connect' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Connect', 'paid-membership' ); ?></a>
 </nav>
 
+<?php
+if ( 'connect' === $active_tab ) {
+	\VideoWhisper\Connect\MicroPayments\CRM_Connection::render_native();
+	return;
+}
+?>
 <?php if ( 'users' !== $active_tab ) : ?>
 <form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=paid-membership&tab=' . rawurlencode( $active_tab ) ) ); ?>">
 	<?php wp_nonce_field( 'vwpm_save_admin_options', 'vwpm_admin_options_nonce' ); ?>
