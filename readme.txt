@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.6
+Stable tag: 4.30.7
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -65,7 +65,9 @@ Brief purchase wording, expandable details and a selectable complete-terms page 
 
 = Fixed-price live show tickets =
 
-On sites using the native MicroPayments wallet, [Appointment Booking](https://wordpress.org/plugins/videowhisper-appointment-booking/) 0.12.0 and [Broadcast Live Video](https://wordpress.org/plugins/videowhisper-live-streaming-integration/) 8.0.0.5 can sell a fixed-price seat for a protected scheduled show. A purchase charges the buyer’s own wallet once and saves a site-local receipt. Cancel before the show starts for a full wallet refund. Whole-show cancellations use a background job to refund ticket holders. The site receives the ticket proceeds.
+[Appointment Booking](https://wordpress.org/plugins/videowhisper-appointment-booking/) 0.12.0 and [Broadcast Live Video](https://wordpress.org/plugins/videowhisper-live-streaming-integration/) 8.0.0.5 sell protected show seats using the native wallet. The site receives the proceeds. Pre-start and whole-show cancellations refund the buyer’s wallet.
+
+Appointment Booking 0.13.0 adds a configurable 0–100 percent provider share with compatible native MicroPayments. Set the share under **Payments**. Hosts receive wallet credits after the event, including converted earnings on WooCommerce tickets. Refunds adjust earnings. [Setup and examples](https://fanspaysite.com/plugin/appointment-booking/#booking-provider-earnings)
 
 = Optional wallet continuation =
 
@@ -442,8 +444,14 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 19. Read-only renewal health separates low funds, upcoming funding, held attempts and native token-order credit status. Fictional local qualification data; no live payment.
 20. Standalone Free native administrator review freezes exact bundle items, seller, full price and duration before separate approval. Fictional isolated demo content.
 21. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
+22. The Appointment Booking show checkout displays the native MicroPayments wallet price and cancellation terms. Demo funds only.
+23. An attendee sees a returned wallet payment in My Bookings after the organizer cancels a protected show.
 
 == Changelog ==
+
+= 4.30.7 =
+
+* Credit and adjust provider wallet earnings for optional Appointment Booking event tickets.
 
 = 4.30.6 =
 

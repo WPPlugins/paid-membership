@@ -337,6 +337,29 @@ final class Managed_Call_Wallet_V1 {
 		}, $tables, 'event-ticket' );
 	}
 
+	/** @internal Commit a booking earnings entry and its caller's receipt together. */
+	public static function event_ticket_earnings_v1( string $reference, int $provider, int $amount, string $currency, bool $reverse, callable $receipt ): mixed {
+		if ( ! preg_match( '/\A[a-f0-9]{64}\z/', $reference ) || $provider < 1 ||
+			$amount < 1 || $amount > Managed_Call_Terms_V1::MAX_MINOR || '' === $currency || strlen( $currency ) > 20 ) {
+			throw new \DomainException( 'invalid_ticket_earnings' );
+		}
+		$tables = self::ticket_tables();
+		return self::transaction( $reference, array( $provider ), static function ( array $tables, array &$dirty ) use ( $reference, $provider, $amount, $currency, $reverse, $receipt ) {
+			global $wpdb;
+			$result = $receipt();
+			if ( true !== $result ) {
+				return $result;
+			}
+			if ( $currency !== self::configured_currency() ) {
+				throw new \DomainException( 'wallet_currency_changed' );
+			}
+			$verb = $reverse ? 'reversal' : 'earning';
+			self::move( $tables, $provider, self::wallet( $provider, $tables['balance_key'] ), $reverse ? -$amount : $amount,
+				$currency, $verb, $reference, $verb, $provider, $dirty, 'event_ticket', 'event-ticket-v1' );
+			return true;
+		}, $tables, 'event-ticket-earnings' );
+	}
+
 	private static function ticket_tables(): array {
 		global $wpdb;
 		$tables = self::tables();
