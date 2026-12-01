@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Build a fans paysite for one or many creators, with digital content sales, memberships, creator subscriptions and frontend workspaces.
-Version: 4.30.4
+Version: 4.30.6
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -60,6 +60,9 @@ require_once __DIR__ . '/inc/class-membership-wallet-v1.php';
 require_once __DIR__ . '/inc/class-reconciliation-evidence-v1.php';
 require_once __DIR__ . '/inc/class-financial-review-v1.php';
 require_once __DIR__ . '/inc/class-wallet-credit-v1.php';
+require_once __DIR__ . '/inc/class-managed-call-wallet-v1.php';
+add_filter( 'wp_privacy_personal_data_exporters', array( \VideoWhisper\PaidContent\Managed_Call_Wallet_V1::class, 'event_ticket_privacy' ) );
+add_filter( 'wp_privacy_personal_data_erasers', static fn( $callbacks ) => \VideoWhisper\PaidContent\Managed_Call_Wallet_V1::event_ticket_privacy( $callbacks, true ) );
 require_once __DIR__ . '/inc/class-wallet-credit-ui-v1.php';
 require_once __DIR__ . '/inc/class-wallet-credit-investigation-v1.php';
 require_once __DIR__ . '/inc/class-wallet-membership-ui.php';

@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.4
+Stable tag: 4.30.6
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -62,6 +62,10 @@ Optional WooCommerce integration adds product checkout and one-time fixed-term s
 For new member content, optional calendar or elapsed-day availability affects only the site-membership route. It does not schedule WordPress publication, approve content or extend a purchase's expiry. Existing content is not migrated. Review and explicitly save member access before publishing; after publication, release rules can move earlier or be disabled, but cannot become more restrictive. Detailed setup and access cases are in the FAQ.
 
 Brief purchase wording, expandable details and a selectable complete-terms page help buyers understand an offer. Native WooCommerce checkout acceptance remains authoritative. Available gateways, supported countries, fees and merchant eligibility depend on the selected extensions and provider. Qualify your site's checkout before opening sales.
+
+= Fixed-price live show tickets =
+
+On sites using the native MicroPayments wallet, [Appointment Booking](https://wordpress.org/plugins/videowhisper-appointment-booking/) 0.12.0 and [Broadcast Live Video](https://wordpress.org/plugins/videowhisper-live-streaming-integration/) 8.0.0.5 can sell a fixed-price seat for a protected scheduled show. A purchase charges the buyer’s own wallet once and saves a site-local receipt. Cancel before the show starts for a full wallet refund. Whole-show cancellations use a background job to refund ticket holders. The site receives the ticket proceeds.
 
 = Optional wallet continuation =
 
@@ -440,6 +444,13 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 21. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
 
 == Changelog ==
+
+= 4.30.6 =
+
+* Added an optional fixed-price show ticket purchase and refund contract for VideoWhisper Appointment Booking.
+
+= 4.30.5 =
+* Expose the native managed-call wallet for appointment-scoped holds, settlements and receipts.
 
 = 4.30.4 =
 * Security: protect internal download paths and confine file cleanup to verified files. Older originals without a verified ownership record are retained when their posts are permanently deleted.
