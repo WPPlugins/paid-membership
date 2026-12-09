@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.7
+Stable tag: 4.30.8
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -446,8 +446,13 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 21. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
 22. The Appointment Booking show checkout displays the native MicroPayments wallet price and cancellation terms. Demo funds only.
 23. An attendee sees a returned wallet payment in My Bookings after the organizer cancels a protected show.
+24. Playback memory offers separate video and audio switches with explicit save and clear actions. Video playback uses the optional Video Share VOD integration.
 
 == Changelog ==
+
+= 4.30.8 =
+
+* Made the private Playback memory controls easier to use with independent video and audio switches, accessible labels, and distinct save and clear actions.
 
 = 4.30.7 =
 

@@ -94,7 +94,7 @@ final class Series {
 		wp_safe_redirect( self::editor_url( $result['post_id'] ) ); exit;
 	}
 	public static function assets( $edit = false ) {
-		wp_enqueue_style( 'vwpm-reader-series', plugins_url( 'interface/reader-series.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.7.0' );
+		wp_enqueue_style( 'vwpm-reader-series', plugins_url( 'interface/reader-series.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.7.2' );
 		if ( $edit ) {
 			wp_enqueue_script( 'vwpm-series-editor', plugins_url( 'interface/series-editor.js', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.6.0', true );
 			wp_localize_script( 'vwpm-series-editor', 'vwpmSeriesEditor', array( 'up' => __( 'Move up', 'paid-membership' ), 'down' => __( 'Move down', 'paid-membership' ), 'remove' => __( 'Remove', 'paid-membership' ), 'none' => __( 'No cover', 'paid-membership' ) ) );

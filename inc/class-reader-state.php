@@ -147,7 +147,30 @@ final class Reader_State {
 		return self::form_open( 'saved', $id ) . '<input type="hidden" name="saved" value="' . ( $saved ? '0' : '1' ) . '"><button class="ui tiny basic button" type="submit" aria-pressed="' . ( $saved ? 'true' : 'false' ) . '">' . esc_html( $saved ? __( 'Remove from saved', 'paid-membership' ) : __( 'Save for later', 'paid-membership' ) ) . '</button></form>';
 	}
 	public static function preferences() {
-		return '<section class="vwpm-reader-preferences"><h3>' . esc_html__( 'Playback memory', 'paid-membership' ) . '</h3>' . self::form_open( 'preference', 0 ) . '<input type="hidden" name="audio_preference" value="1"><p><label><input type="checkbox" name="enabled" value="1"' . checked( self::enabled(), true, false ) . '> ' . esc_html__( 'Remember my position in full videos', 'paid-membership' ) . '</label></p><p><label><input type="checkbox" name="audio_enabled" value="1"' . checked( self::enabled( 'audio' ), true, false ) . '> ' . esc_html__( 'Remember my position in full audio', 'paid-membership' ) . '</label></p><p>' . esc_html__( 'Optional private memory for supported full videos and audio. Each type requires its own selection. Public samples and hover previews are excluded. Turning a type off stops new saves and resume suggestions; retained positions can be cleared separately.', 'paid-membership' ) . '</p><button class="ui tiny button" type="submit">' . esc_html__( 'Save playback preference', 'paid-membership' ) . '</button></form>' . self::form_open( 'clear_progress', 0 ) . '<button class="ui tiny basic button" type="submit">' . esc_html__( 'Clear saved playback positions', 'paid-membership' ) . '</button></form></section>';
+		$heading = wp_unique_id( 'vwpm-playback-memory-' );
+		$choices = array(
+			'video' => array( 'enabled', 'video', __( 'Remember video playback', 'paid-membership' ) ),
+			'audio' => array( 'audio_enabled', 'headphones', __( 'Remember audio playback', 'paid-membership' ) ),
+		);
+		$html  = '<section class="vwpm-reader-preferences" aria-labelledby="' . esc_attr( $heading ) . '">';
+		$html .= '<h3 id="' . esc_attr( $heading ) . '"><i class="history icon" aria-hidden="true"></i> ' . esc_html__( 'Playback memory', 'paid-membership' ) . '</h3>';
+		$html .= '<p>' . esc_html__( 'Save your place privately on this account. Playback memory applies to supported full videos and audio.', 'paid-membership' ) . '</p>';
+		$html .= self::form_open( 'preference', 0 ) . '<input type="hidden" name="audio_preference" value="1">';
+		$html .= '<div class="ui form"><div class="grouped fields">';
+		foreach ( $choices as $kind => list( $name, $icon, $label ) ) {
+			$id = $heading . '-' . $kind;
+			$html .= '<div class="field"><div class="ui toggle checkbox">';
+			$html .= '<input type="checkbox" role="switch" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1"' . checked( self::enabled( $kind ), true, false ) . '>';
+			$html .= '<label for="' . esc_attr( $id ) . '"><i class="' . esc_attr( $icon ) . ' icon" aria-hidden="true"></i> ' . esc_html( $label ) . '</label>';
+			$html .= '</div></div>';
+		}
+		$html .= '</div></div>';
+		$html .= '<button class="ui small primary labeled icon button" type="submit"><i class="save icon" aria-hidden="true"></i>' . esc_html__( 'Save playback settings', 'paid-membership' ) . '</button></form>';
+		$html .= '<div class="ui divider"></div>';
+		$html .= '<p>' . esc_html__( 'Turning a setting off pauses new saves and resume suggestions for that media type. Clearing saved positions removes them for video and audio together.', 'paid-membership' ) . '</p>';
+		$html .= self::form_open( 'clear_progress', 0 );
+		$html .= '<button class="ui small basic red labeled icon button" type="submit"><i class="trash alternate icon" aria-hidden="true"></i>' . esc_html__( 'Clear saved playback positions', 'paid-membership' ) . '</button></form>';
+		return $html . '</section>';
 	}
 	public static function workspace_links() {
 		$html = ''; foreach ( array( 'saved' => __( 'Saved for later', 'paid-membership' ), 'continue' => __( 'Continue playing', 'paid-membership' ) ) as $kind => $label ) { $url = self::url( $kind ); if ( $url ) { $html .= '<a class="ui tiny button" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>'; } } return $html;
@@ -191,6 +214,7 @@ final class Reader_State {
 	public static function page_assets() { if ( is_singular() ) { $post = get_queried_object(); if ( $post instanceof \WP_Post && ( Content_Access::summary( $post ) || has_shortcode( $post->post_content, 'videowhisper_saved_content' ) || has_shortcode( $post->post_content, 'videowhisper_content' ) || has_shortcode( $post->post_content, 'videowhisper_creator_home' ) ) ) { self::assets(); } } }
 	public static function assets() {
 		Series::assets(); if ( ! Content_Access::actor() ) { return; }
+		wp_enqueue_style( 'semantic', plugins_url( 'interface/semantic/semantic.min.css', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '2.8.8-vw1' );
 		wp_enqueue_script( 'vwpm-reader', plugins_url( 'interface/reader-state.js', dirname( __DIR__ ) . '/paid-membership.php' ), array(), '4.8.0', true );
 		/* translators: %1$s: playback position in hours, minutes and seconds. */
 		$resume = __( 'Resume at %1$s', 'paid-membership' );
