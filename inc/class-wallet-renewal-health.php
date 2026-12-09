@@ -74,12 +74,12 @@ final class Wallet_Renewal_Health {
     $states = array();
     foreach ( array_slice( $items, 0, 100, true ) as $item ) {
      if ( ! $item instanceof \WC_Order_Item_Product ) { continue; }
-     $receipt = $item->get_meta( '_vwpm_package_receipt', true ); $product = $item->get_product();
-     $units = $product ? Wallet_Memberships_V1::minor( $product->get_meta( 'micropayments_tokens', true ) ) : false;
-     if ( ! $receipt && ( ! $product || ! $product->is_type( 'simple' ) || 'publish' !== $product->get_status() || false === $units || $units < 1 ) ) { continue; }
-     $state = 'waiting';
+     $receipt = $item->get_meta( '_vwpm_package_receipt', true );
+     $units = $receipt ? 0.0 : Woo_Token_Packages::units( $item );
+     if ( ! $receipt && ( 0.0 === $units || ( false !== $units && $item->get_quantity() > 0 && (float) $item->get_quantity() === -(float) $order->get_qty_refunded_for_item( $item->get_id() ) ) ) ) { continue; }
+     $state = false === $units ? 'held' : 'waiting';
      if ( $receipt ) {
-      $valid = is_array( $receipt ) && 1 === ( $receipt['version'] ?? null ) && $uid === ( $receipt['customer_id'] ?? null ) && (int) $item->get_product_id() === ( $receipt['product_id'] ?? null ) && is_numeric( $receipt['quantity'] ?? null ) && (float) $receipt['quantity'] === (float) $item->get_quantity() && is_numeric( $receipt['amount'] ?? null ) && is_finite( (float) $receipt['amount'] ) && $receipt['amount'] > 0 && in_array( $receipt['wallet'] ?? null, array( 'MicroPayments', 'WooWallet', 'MyCred' ), true ) && in_array( $receipt['status'] ?? null, array( 'planned', 'provider_unavailable', 'declined', 'processing', 'review', 'credited' ), true );
+      $valid = is_array( $receipt ) && 1 === ( $receipt['version'] ?? null ) && $uid === ( $receipt['customer_id'] ?? null ) && Woo_Token_Packages::product_id( $item ) === ( $receipt['product_id'] ?? null ) && is_numeric( $receipt['quantity'] ?? null ) && (float) $receipt['quantity'] === (float) $item->get_quantity() && is_numeric( $receipt['amount'] ?? null ) && is_finite( (float) $receipt['amount'] ) && $receipt['amount'] > 0 && in_array( $receipt['wallet'] ?? null, array( 'MicroPayments', 'WooWallet', 'MyCred' ), true ) && in_array( $receipt['status'] ?? null, array( 'planned', 'provider_unavailable', 'declined', 'processing', 'review', 'credited' ), true );
       if ( ! $valid || in_array( $receipt['status'] ?? null, array( 'processing', 'review' ), true ) ) { $state = 'held'; }
       elseif ( 'MicroPayments' !== $receipt['wallet'] ) { $state = 'other_wallet'; }
       elseif ( 'credited' === $receipt['status'] ) { $state = 'credited'; }

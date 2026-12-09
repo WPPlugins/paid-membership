@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Build a fans paysite for one or many creators, with digital content sales, memberships, creator subscriptions and frontend workspaces.
-Version: 4.30.9
+Version: 4.30.10
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -56,6 +56,7 @@ require_once __DIR__ . '/inc/class-site-memberships.php';
 require_once __DIR__ . '/inc/class-membership-availability.php';
 require_once __DIR__ . '/inc/class-bulk-member-release.php';
 require_once __DIR__ . '/inc/class-membership-woo.php';
+require_once __DIR__ . '/inc/class-woo-token-packages.php';
 require_once __DIR__ . '/inc/class-membership-wallet-v1.php';
 require_once __DIR__ . '/inc/class-reconciliation-evidence-v1.php';
 require_once __DIR__ . '/inc/class-financial-review-v1.php';
@@ -3314,6 +3315,7 @@ CREATE TABLE `$table_transactions` (
 
 // Actions and Filters
 if ( class_exists( 'VWpaidMembership' ) ) {
+	PaidContent\Woo_Token_Packages::register();
 	PaidContent\Commerce_Context::register();
 	PaidContent\Commerce_Review::register();
 	PaidContent\Library_Poster::register();
@@ -3337,7 +3339,7 @@ if ( class_exists( 'VWpaidMembership' ) ) {
 
 	add_action( 'cron_membership_update', array( 'VWpaidMembership', 'membership_update_all' ) );
 	add_action( 'cron_subscriptions_process', array( 'VWpaidMembership', 'subscriptions_process' ) );
-	add_action( 'cron_packages_process', array( 'VWpaidMembership', 'packages_process' ) );
+	add_action( 'cron_packages_process', array( 'VWpaidMembership', 'packages_process' ), 10, 0 );
 
 	// Register the parent before extension submenus so WordPress derives matching page hooks.
 	add_action( 'admin_menu', static function() { ( new VWpaidMembership() )->admin_menu(); }, 9 );

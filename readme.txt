@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.9
+Stable tag: 4.30.10
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -449,6 +449,11 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 24. The authorized full audio player has a compact Playback memory switch with immediate save, resume and clear controls.
 
 == Changelog ==
+
+= 4.30.10 =
+* Preserve the credits sold per WooCommerce order line, even if the package changes or is removed after checkout.
+* Credit eligible packages when the order reaches Completed. The daily task and My Wallet can retry eligible orders without repeating a confirmed credit.
+* Deduct item quantities refunded before fulfillment. Orders placed before this update without saved terms still use the current package configuration.
 
 = 4.30.9 =
 

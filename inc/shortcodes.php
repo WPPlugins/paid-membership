@@ -964,26 +964,20 @@ static function scriptThemeMode($options)
 	}
 
 
-	static function packages_process( $customer_id = 0, $verbose = 0 ) {
+	static function packages_process( $customer_id = 0, $verbose = 0, $completed_order_id = 0 ) {
 		// Report pages must remain observational, including automatic wallet badges in a theme.
 		if ( Wallet_Renewal_Health::is_report_request() ) { return ''; }
-		if ( ! function_exists( 'wc_get_orders' ) || ! function_exists( 'wc_get_products' ) ) { return ''; }
+		if ( ! function_exists( 'wc_get_orders' ) ) { return ''; }
 		if ( ! is_numeric( $customer_id ) || (float) $customer_id < 0 || (float) $customer_id !== (float) (int) $customer_id ) { return ''; }
 		$customer_id = (int) $customer_id;
 		$options = self::getOptions();
 		$wallet = ! empty( $options['wallet'] ) ? $options['wallet'] : 'MicroPayments';
 		if ( ! Commerce_Context::provider_allowed( $wallet ) ) { return esc_html__( 'Token package processing is waiting for administrator wallet review.', 'paid-membership' ); }
-		$packages = array();
-		foreach ( wc_get_products( array( 'limit' => -1, 'status' => 'publish', 'type' => 'simple', 'meta_key' => 'micropayments_tokens', 'meta_compare' => 'EXISTS' ) ) as $product ) {
-			$units = $product->get_meta( 'micropayments_tokens' );
-			if ( is_numeric( $units ) && is_finite( (float) $units ) && $units > 0 ) { $packages[ $product->get_id() ] = (float) $units; }
-		}
-		$args = array( 'limit' => -1, 'type' => 'shop_order', 'status' => 'completed', 'orderby' => 'ID', 'order' => 'DESC' );
+		$args = array( 'limit' => -1, 'type' => 'shop_order', 'status' => 'completed', 'orderby' => 'ID', 'order' => 'DESC', 'return' => 'ids' );
 		if ( $customer_id ) { $args['customer_id'] = $customer_id; }
+		$order_ids = $completed_order_id ? array( $completed_order_id ) : wc_get_orders( $args );
 		$review = false; $waiting = false;
-		foreach ( wc_get_orders( $args ) as $candidate ) {
-			if ( ! $candidate instanceof \WC_Order ) { continue; }
-			$order_id = $candidate->get_id();
+		foreach ( $order_ids as $order_id ) {
 			$lock = self::financial_lock( 'package-order:' . $order_id );
 			if ( ! $lock ) { continue; }
 			try {
@@ -993,20 +987,25 @@ static function scriptThemeMode($options)
 				$eligible = false; $confirmed = true;
 				foreach ( $order->get_items( 'line_item' ) as $item ) {
 					if ( ! $item instanceof \WC_Order_Item_Product ) { continue; }
-					$product_id = (int) $item->get_product_id();
+					$product_id = Woo_Token_Packages::product_id( $item );
 					$receipt = $item->get_meta( '_vwpm_package_receipt', true );
-					if ( ! $receipt && ! isset( $packages[ $product_id ] ) ) { continue; }
+					$units = $receipt ? 0.0 : Woo_Token_Packages::units( $item );
+					if ( ! $receipt && 0.0 === $units ) { continue; }
 					$eligible = true;
 					$quantity = $item->get_quantity();
-					if ( ! is_numeric( $quantity ) || ! is_finite( (float) $quantity ) || $quantity <= 0 ) { $confirmed = false; $review = true; continue; }
+					if ( false === $units || ! is_numeric( $quantity ) || ! is_finite( (float) $quantity ) || $quantity <= 0 ) { $confirmed = false; $review = true; continue; }
 					if ( ! $receipt ) {
-						$amount = $packages[ $product_id ] * $quantity;
+						$refunded = -(float) $order->get_qty_refunded_for_item( $item->get_id() );
+						if ( ! is_finite( $refunded ) || $refunded < 0 || $refunded > $quantity ) { $confirmed = false; $review = true; continue; }
+						if ( $refunded === (float) $quantity ) { continue; }
+						$amount = $units * ( $quantity - $refunded );
 						if ( ! is_finite( $amount ) || $amount <= 0 ) { $confirmed = false; $review = true; continue; }
-						$receipt = array( 'version' => 1, 'customer_id' => $user_id, 'product_id' => $product_id, 'quantity' => (float) $quantity, 'amount' => $amount, 'wallet' => $wallet, 'status' => 'planned' );
+						$receipt = array( 'version' => 1, 'customer_id' => $user_id, 'product_id' => $product_id, 'quantity' => (float) $quantity, 'refunded_quantity' => $refunded, 'amount' => $amount, 'wallet' => $wallet, 'status' => 'planned' );
 					}
 					if ( ! is_array( $receipt ) || 1 !== ( $receipt['version'] ?? 0 ) || ( $receipt['customer_id'] ?? 0 ) !== $user_id || ( $receipt['product_id'] ?? 0 ) !== $product_id || ! is_numeric( $receipt['quantity'] ?? null ) || (float) $receipt['quantity'] !== (float) $quantity || ! is_numeric( $receipt['amount'] ?? null ) || ! is_finite( (float) $receipt['amount'] ) || $receipt['amount'] <= 0 ) { $confirmed = false; $review = true; continue; }
 					if ( 'credited' === ( $receipt['status'] ?? '' ) ) { continue; }
 					if ( ! in_array( $receipt['status'] ?? '', array( 'planned', 'provider_unavailable', 'declined' ), true ) ) { $confirmed = false; $review = true; continue; }
+					if ( (float) ( $receipt['refunded_quantity'] ?? 0 ) !== -(float) $order->get_qty_refunded_for_item( $item->get_id() ) ) { $confirmed = false; $review = true; continue; }
 					// A never-attempted or definitely-declined leg can follow the operator's active wallet.
 					$receipt['wallet'] = $wallet;
 					$available = 'MicroPayments' === $wallet || ( 'MyCred' === $wallet && function_exists( 'mycred_add' ) ) || ( 'WooWallet' === $wallet && is_callable( array( $GLOBALS['woo_wallet']->wallet ?? null, 'credit' ) ) );
@@ -1019,6 +1018,7 @@ static function scriptThemeMode($options)
 					if ( $item->get_meta( '_vwpm_package_receipt', true ) !== $receipt ) { $confirmed = false; $review = true; continue; }
 					$fresh = wc_get_order( $order_id );
 					if ( ! $fresh instanceof \WC_Order || 'completed' !== $fresh->get_status() || (int) $fresh->get_customer_id() !== $user_id ) { $confirmed = false; $review = true; continue; }
+					if ( (float) ( $receipt['refunded_quantity'] ?? 0 ) !== -(float) $fresh->get_qty_refunded_for_item( $item->get_id() ) ) { $confirmed = false; $review = true; continue; }
 					/* translators: %1$d: completed WooCommerce order identifier. */
 					$entry = sprintf( __( 'Token package for order %1$d', 'paid-membership' ), $order_id );
 					$result = self::transaction( 'micropayments_package_order', $user_id, $receipt['amount'], $entry, $order_id, $product_id, $options );
