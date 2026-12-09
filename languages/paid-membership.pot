@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.8\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T23:39:56+00:00\n"
+"POT-Creation-Date: 2026-12-09T07:41:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -201,7 +201,7 @@ msgstr ""
 msgid "Full audio"
 msgstr ""
 
-#: inc/class-audio-delivery.php:120
+#: inc/class-audio-delivery.php:121
 msgid "This audio is unavailable. Return to the item and check your access."
 msgstr ""
 
@@ -1176,7 +1176,7 @@ msgid "Upload content"
 msgstr ""
 
 #: inc/class-content-workspace.php:102
-#: inc/class-reader-state.php:229
+#: inc/class-reader-state.php:237
 #: inc/shortcodes.php:3665
 #: inc/shortcodes.php:4901
 msgid "Record"
@@ -2207,7 +2207,7 @@ msgstr ""
 #: inc/class-frontend-accounts.php:270
 #: inc/class-frontend-accounts.php:287
 #: inc/class-membership-ui.php:123
-#: inc/class-reader-state.php:180
+#: inc/class-reader-state.php:169
 #: inc/class-role-registration.php:16
 msgid "Sign in"
 msgstr ""
@@ -5112,148 +5112,158 @@ msgstr ""
 msgid "WooCommerce page settings"
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "Sign in and reload this page before changing saved content."
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "Choose a valid saved-content action and item."
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "This item is not currently available for that action."
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "Enable playback memory before saving a position."
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "You have reached the limit of 500 entries for this list. Remove an entry or clear playback positions before adding another."
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "Playback changed or access could not be confirmed. Reload the item before saving a position."
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "Another saved-content change is in progress. Please try again shortly."
 msgstr ""
 
-#: inc/class-reader-state.php:58
+#: inc/class-reader-state.php:50
 msgid "The change could not be saved. Reload this page and try again."
 msgstr ""
 
-#: inc/class-reader-state.php:116
+#: inc/class-reader-state.php:93
 msgid "Use the saved-content controls to make this request."
 msgstr ""
 
-#: inc/class-reader-state.php:124
+#: inc/class-reader-state.php:101
 msgid "Use the saved-content form to make this request."
 msgstr ""
 
-#: inc/class-reader-state.php:147
+#: inc/class-reader-state.php:124
 msgid "Remove from saved"
 msgstr ""
 
-#: inc/class-reader-state.php:147
+#: inc/class-reader-state.php:124
 msgid "Save for later"
 msgstr ""
 
-#: inc/class-reader-state.php:152
+#: inc/class-reader-state.php:129
 msgid "Remember video playback"
 msgstr ""
 
-#: inc/class-reader-state.php:153
-msgid "Remember audio playback"
-msgstr ""
-
-#: inc/class-reader-state.php:156
-msgid "Playback memory"
-msgstr ""
-
-#: inc/class-reader-state.php:157
-msgid "Save your place privately on this account. Playback memory applies to supported full videos and audio."
-msgstr ""
-
-#: inc/class-reader-state.php:168
-msgid "Save playback settings"
-msgstr ""
-
-#: inc/class-reader-state.php:170
-msgid "Turning a setting off pauses new saves and resume suggestions for that media type. Clearing saved positions removes them for video and audio together."
-msgstr ""
-
-#: inc/class-reader-state.php:172
-msgid "Clear saved playback positions"
-msgstr ""
-
-#: inc/class-reader-state.php:176
-#: inc/class-reader-state.php:188
-msgid "Saved for later"
-msgstr ""
-
-#: inc/class-reader-state.php:176
-#: inc/class-reader-state.php:188
-msgid "Continue playing"
-msgstr ""
-
-#: inc/class-reader-state.php:180
-msgid "Sign in to open your saved content."
-msgstr ""
-
-#: inc/class-reader-state.php:194
-msgid "This saved item is currently unavailable."
-msgstr ""
-
-#: inc/class-reader-state.php:197
-msgid "No available items on this page. Explore content or try an earlier page."
-msgstr ""
-
-#: inc/class-reader-state.php:198
-msgid "Saved content pages"
-msgstr ""
-
-#: inc/class-reader-state.php:200
-msgid "Previous saved items"
-msgstr ""
-
-#: inc/class-reader-state.php:201
-msgid "More saved items"
-msgstr ""
-
-#: inc/class-reader-state.php:207
-msgid "Start from the beginning"
+#: inc/class-reader-state.php:130
+#: inc/class-reader-state.php:138
+msgid "Save preference"
 msgstr ""
 
 #. translators: %1$s: playback position in hours, minutes and seconds.
-#: inc/class-reader-state.php:220
+#: inc/class-reader-state.php:136
+#: inc/class-reader-state.php:227
 #, php-format
 msgid "Resume at %1$s"
 msgstr ""
 
-#: inc/class-reader-state.php:221
+#: inc/class-reader-state.php:137
+msgid "Clear position"
+msgstr ""
+
+#: inc/class-reader-state.php:139
+msgid "Audio playback memory is on."
+msgstr ""
+
+#: inc/class-reader-state.php:140
+msgid "Audio playback memory is off."
+msgstr ""
+
+#: inc/class-reader-state.php:141
+msgid "This audio item’s saved position was cleared."
+msgstr ""
+
+#: inc/class-reader-state.php:142
+msgid "Playback memory could not be updated. Reload this audio item and try again."
+msgstr ""
+
+#: inc/class-reader-state.php:162
+msgid "Remember audio playback"
+msgstr ""
+
+#: inc/class-reader-state.php:165
+#: inc/class-reader-state.php:177
+msgid "Saved for later"
+msgstr ""
+
+#: inc/class-reader-state.php:165
+#: inc/class-reader-state.php:177
+msgid "Continue playing"
+msgstr ""
+
+#: inc/class-reader-state.php:169
+msgid "Sign in to open your saved content."
+msgstr ""
+
+#: inc/class-reader-state.php:179
+msgid "Clear all saved playback positions"
+msgstr ""
+
+#: inc/class-reader-state.php:187
+msgid "This saved item is currently unavailable."
+msgstr ""
+
+#: inc/class-reader-state.php:190
+msgid "No available items on this page. Explore content or try an earlier page."
+msgstr ""
+
+#: inc/class-reader-state.php:191
+msgid "Saved content pages"
+msgstr ""
+
+#: inc/class-reader-state.php:193
+msgid "Previous saved items"
+msgstr ""
+
+#: inc/class-reader-state.php:194
+msgid "More saved items"
+msgstr ""
+
+#: inc/class-reader-state.php:204
+msgid "Start from the beginning"
+msgstr ""
+
+#: inc/class-reader-state.php:228
 msgid "Playback memory could not be verified. Reload this item to try again."
 msgstr ""
 
-#: inc/class-reader-state.php:221
+#: inc/class-reader-state.php:228
 msgid "Position saved privately."
 msgstr ""
 
-#: inc/class-reader-state.php:223
-#: inc/class-reader-state.php:224
+#: inc/class-reader-state.php:231
+#: inc/class-reader-state.php:232
 msgid "MicroPayments saved content and playback positions"
 msgstr ""
 
-#: inc/class-reader-state.php:229
+#: inc/class-reader-state.php:237
 msgid "Saved content and playback memory"
 msgstr ""
 
-#: inc/class-reader-state.php:229
+#: inc/class-reader-state.php:237
 msgid "Saved state"
 msgstr ""
 
-#: inc/class-reader-state.php:236
+#: inc/class-reader-state.php:244
 msgid "Some saved-content data could not be removed. Please try again."
 msgstr ""
 

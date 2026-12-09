@@ -84,7 +84,8 @@ final class Audio_Delivery {
 	public static function markup( $html, $post, $options ) {
 		if ( ! is_string( $html ) || ! is_singular() || (int) get_queried_object_id() !== (int) $post->ID || is_feed() || is_embed() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { return $html; }
 		$source = self::source( $post ); if ( ! $source ) { return $html; }
-		return '<section class="vwpm-full-audio" data-reader-player="' . esc_attr( $post->ID ) . '" data-reader-kind="audio" data-reader-marker="' . esc_attr( Reader_State::marker( $post->ID, $source['key'] ) ) . '"><h3>' . esc_html__( 'Listen to the full audio', 'paid-membership' ) . '</h3><audio controls preload="none" src="' . esc_url( self::url( $post, $source ) ) . '" aria-label="' . esc_attr__( 'Full audio', 'paid-membership' ) . '"></audio></section>' . $html;
+		$player = '<section class="vwpm-full-audio"><h3>' . esc_html__( 'Listen to the full audio', 'paid-membership' ) . '</h3><audio controls preload="none" src="' . esc_url( self::url( $post, $source ) ) . '" aria-label="' . esc_attr__( 'Full audio', 'paid-membership' ) . '"></audio></section>';
+		return Reader_State::audio_controls( $post, $player ) . $html;
 	}
 
 	/** No path, original/sample URL or entitlement snapshot is included in reader state. */

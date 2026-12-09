@@ -1,0 +1,25 @@
+.vw-playback-memory-bar {
+	--vw-playback-ink: var(--text-color, #242730);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .35rem .7rem;
+	margin-block: .5rem;
+	padding: .5rem .75rem;
+	border: 1px solid #8886;
+	border-radius: .4rem;
+	color: var(--vw-playback-ink);
+	background: var(--background-color, #fff);
+	text-align: start;
+	font-size: .9rem;
+}
+.vw-playback-memory-bar [hidden] { display: none !important; }
+.vw-playback-memory-bar .ui.toggle.checkbox label { color: inherit !important; }
+.vw-playback-memory-bar .ui.toggle.checkbox input:focus-visible + label {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+	border-radius: .2rem;
+}
+.vw-playback-memory-actions { display: inline-flex; gap: .3rem; flex-wrap: wrap; }
+.vw-playback-memory-bar .button { margin: 0; color: inherit; }
+.vw-playback-memory-feedback:empty { position: absolute; }

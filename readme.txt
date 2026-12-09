@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.8
+Stable tag: 4.30.9
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -212,7 +212,7 @@ Signed-in account and buyer workspaces include separate expandable site-plan dis
 
 In MicroPayments settings, open Downloads and enable the optional full-audio player. Existing verified local audio downloads can then play for signed-in users whose current native purchase, membership, collection and paid-channel checks allow access. Full audio uses an access-checked endpoint; separately approved promotional samples remain public.
 
-Each fan chooses video memory and audio memory separately. Both default off. A prior video-memory choice does not enable audio history. Continue playing links to native item pages; Resume seeks only after the fan presses it and does not autoplay. Clear/reset and WordPress personal-data export/erasure cover private reader state while retaining purchases and other sites' records.
+Each fan can use **Remember audio playback** under the authorized full audio player. It is off by default and the switch saves immediately when JavaScript is available. **Resume at** seeks on request and **Clear position** clears that audio item’s saved position. A supported Video Share VOD player provides its own video preference. Continue playing still links to both kinds of native item pages and offers a separate action to clear all saved positions.
 
 The endpoint supports local files up to the existing audio metadata limit, GET/HEAD and single byte ranges. External storage/player adapters, queues and DRM are not included. Existing files are not relocated: configure private origins on your host before treating an original URL as private. An already public source URL or previously downloaded bytes cannot be revoked by this feature. Detected source changes invalidate old player URLs and positions; refresh audio metadata after replacing a file.
 
@@ -446,9 +446,14 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 21. Native buyer bundle checkout shows fixed terms and explicit full-price partial-ownership acknowledgment. Fictional isolated wallet funds; no external payment.
 22. The Appointment Booking show checkout displays the native MicroPayments wallet price and cancellation terms. Demo funds only.
 23. An attendee sees a returned wallet payment in My Bookings after the organizer cancels a protected show.
-24. Playback memory offers separate video and audio switches with explicit save and clear actions. Video playback uses the optional Video Share VOD integration.
+24. The authorized full audio player has a compact Playback memory switch with immediate save, resume and clear controls.
 
 == Changelog ==
+
+= 4.30.9 =
+
+* Add a compact, instantly saved playback switch to the authorized full audio player.
+* Keep existing bookmarks, playback preferences, positions and the mixed Continue playing library while Video Share VOD manages its own video playback memory.
 
 = 4.30.8 =
 
