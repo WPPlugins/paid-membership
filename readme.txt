@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.10
+Stable tag: 4.30.11
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -126,12 +126,6 @@ The included catalog and workspaces run on the WordPress site. Media storage and
 = Reviewed fixed bundles =
 
 Sell a fixed collection of up to 200 eligible published items from one seller through the native wallet. Administrators review the item list, price and duration before publishing an immutable offer. Partial owners acknowledge the full price; all-owned checkout stops. Withdrawal stops new sales while retaining purchased scope and expiry. Bundles do not include future items, copy individual receipts or override other viewing rules. See the bundle FAQ for supported content and limits.
-
-= Optional VideoWhisper support connection =
-
-Open **Connect** in the plugin settings to register or sign in with an email code. The optional connection can prefill the site and product in support inquiries and open previous conversations.
-
-VideoWhisper CRM is an optional external service for registration and account-linked support. The Connect screen opens without contacting the CRM before connection. Clicking **Load registration form** sends the product identifier to [VideoWhisper CRM](https://consult.videowhisper.com/) to retrieve the configured form. Submitting the form with consent sends the site URL, product identifier, contact name and email, and the answers you enter. Email code confirmation sends the code to the CRM. Optional support diagnostics are shown for review. An administrator can disconnect in Connect to end future status checks. See the [privacy policy](https://www.videowhisper.com/view.php?p=Privacy+Policy) and [terms of use](https://www.videowhisper.com/view.php?p=Terms+of+Use).
 
 == Installation ==
 
@@ -326,13 +320,11 @@ The site checks content in groups and applies the current subscription and conte
 
 Yes. The studio links to the original Classic workflow for existing bulk/pricing/announcement operations. These actions retain their own permissions and checks. Configured upload, recording and subscription pages remain linked when available. A modern layout does not change ownership or grant another user's management access.
 
-= Do I need FansPaysite or a community plugin? =
+= How can I request support quickly from VideoWhisper? =
 
-The public catalog and included workspaces run with compatible WordPress themes. FansPaysite and community plugins are optional. Media conversion, streaming and external payment features retain their own technical requirements.
+Ask in the [WordPress.org support forum](https://wordpress.org/support/plugin/paid-membership/). Share versions and steps without private data.
 
-= Where can I get setup help? =
-
-Start with the Installation section and shortcode FAQ. For plugin questions, use the [WordPress.org support forum](https://wordpress.org/support/plugin/paid-membership/). Include your versions, the workflow and steps to reproduce the problem; keep credentials and private content out of public reports.
+**Connect** in settings can prefill site and product details and show past conversations. Opening Connect sends nothing. Loading registration sends the product ID to [VideoWhisper CRM](https://consult.videowhisper.com/). With consent, registration sends the site URL, product ID, name, email and answers. Email-code sign-in sends the code. Review optional diagnostics before sharing. Admins can disconnect to stop checks. [Privacy](https://www.videowhisper.com/view.php?p=Privacy+Policy) and [terms](https://www.videowhisper.com/view.php?p=Terms+of+Use).
 
 = Where do I report security bugs? =
 
@@ -358,7 +350,7 @@ Existing WordPress community language packs and custom site translations are not
 
 Public VideoWhisper credits are optional and disabled by default on a fresh installation. Existing explicitly saved credit-display choices are retained. A public credit link is not required to use the plugin.
 
-Modern views include their own styles and work without FansPaysite. When that theme is active, version 2.7.10 supplies matching palette tokens and corrected additive RTL styling. Selecting a plugin layout does not change your global theme menus, page templates or archive layout.
+Modern views include their own styles and work with compatible WordPress themes. FansPaysite and community plugins are optional. FansPaysite 2.7.10 supplies matching palette tokens and RTL styling. Media conversion, streaming and payments have their own requirements. Selecting a plugin layout does not change your global theme menus, page templates or archive layout.
 
 = Third-party assets and source =
 
@@ -449,6 +441,9 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 24. The authorized full audio player has a compact Playback memory switch with immediate save, resume and clear controls.
 
 == Changelog ==
+
+= 4.30.11 =
+* Move the optional VideoWhisper support connection details to the FAQ.
 
 = 4.30.10 =
 * Preserve the credits sold per WooCommerce order line, even if the package changes or is removed after checkout.
