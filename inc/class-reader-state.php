@@ -3,7 +3,19 @@
 namespace VideoWhisper\PaidContent;
 use VideoWhisper\Playback\Memory_V1;
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-require_once __DIR__ . '/class-playback-memory-v1.php';
+// Let an older companion plugin load its unconditional declaration first.
+// Activation can load this file after plugins_loaded has already fired.
+if ( did_action( 'plugins_loaded' ) ) {
+	require_once __DIR__ . '/class-playback-memory-v1.php';
+} else {
+	add_action(
+		'plugins_loaded',
+		static function () {
+			require_once __DIR__ . '/class-playback-memory-v1.php';
+		},
+		-100
+	);
+}
 final class Reader_State {
 	const LIMIT = Memory_V1::LIMIT;
 	const AUDIO_ACTION = 'vwpm_audio_memory';

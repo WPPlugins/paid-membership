@@ -2,7 +2,10 @@
 /** Shared storage and controls for independently authorized, private playback. */
 namespace VideoWhisper\Playback;
 
-if ( ! defined( 'ABSPATH' ) || class_exists( Memory_V1::class, false ) ) { return; }
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+// Keep the declaration conditional even when PHP precompiles both plugin files.
+if ( ! class_exists( Memory_V1::class, false ) ) {
 
 final class Memory_V1 {
 	const LIMIT = 500;
@@ -157,4 +160,5 @@ final class Memory_V1 {
 		$html .= '<span class="vw-playback-memory-actions" hidden><button class="ui tiny basic button" type="button" data-memory-seek></button><button class="ui tiny basic button" type="button" data-memory-reset>' . esc_html( $messages['reset'] ) . '</button></span><span class="vw-playback-memory-feedback" role="status" aria-live="polite"></span></form>';
 		return $html;
 	}
+}
 }
