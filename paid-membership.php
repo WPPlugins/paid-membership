@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Build a fans paysite for one or many creators, with digital content sales, memberships, creator subscriptions and frontend workspaces.
-Version: 4.30.12
+Version: 4.30.13
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -2046,6 +2046,24 @@ CREATE TABLE `$table_transactions` (
 				}
 		}
 
+		/** Show only recorded payment data. The active offer can change after checkout. */
+		private static function item_receipt_details( $buyer, $post_id, $until ) {
+			$receipt = get_user_meta( $buyer, 'vwpm_purchase_payment_' . $post_id, true );
+			$details = array();
+			if ( is_array( $receipt ) && 'complete' === ( $receipt['status'] ?? '' )
+				&& is_numeric( $receipt['amount'] ?? null ) && is_finite( (float) $receipt['amount'] ) && $receipt['amount'] > 0 ) {
+				/* translators: %s: original amount paid from the buyer's wallet, formatted for this locale. */
+				$details[] = sprintf( __( 'Wallet payment of %s', 'paid-membership' ), number_format_i18n( (float) $receipt['amount'], 2 ) );
+			}
+			if ( $until > 0 ) {
+				/* translators: %s: local access expiration date, time and time zone. */
+				$details[] = sprintf( __( 'Access until %s', 'paid-membership' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) . ' T', $until ) );
+			} elseif ( -1 === $until ) {
+				$details[] = __( 'Access has no expiry date.', 'paid-membership' );
+			}
+			return $details ? '<div class="vwpm-item-receipt">' . esc_html( implode( ' · ', $details ) ) . '</div>' : '';
+		}
+
 		static function humanHours( $hours ) {
 			if ( ! $hours ) {
 				return esc_html__( 'lifetime', 'paid-membership' );
@@ -2471,7 +2489,7 @@ CREATE TABLE `$table_transactions` (
 					$afterContent .= self::hideComments($postID, $options);
 
 					// visitor gets login button
-					return $preContent . $preContent2 . '<div class="ui inverted segment red"> <i class="shopping cart icon"></i> &nbsp; ' . esc_html($options['paidMessage']) . '<div> ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div><a class="ui button primary qbutton" href="' . esc_url(wp_login_url()) . '">' . esc_html__( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . esc_url(wp_registration_url()) . '">' . esc_html__( 'Register', 'paid-membership' ) . '</a>' . '</div>' . $afterContent . self::poweredBy();
+					return $preContent . $preContent2 . '<div class="ui segment vwpm-item-offer"> <i class="shopping cart icon"></i> &nbsp; ' . esc_html($options['paidMessage']) . '<div> ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div><a class="ui button primary qbutton" href="' . esc_url(wp_login_url()) . '">' . esc_html__( 'Login', 'paid-membership' ) . '</a>  <a class="ui button secondary qbutton" href="' . esc_url(wp_registration_url()) . '">' . esc_html__( 'Register', 'paid-membership' ) . '</a>' . '</div>' . $afterContent . self::poweredBy();
 				}
 
 
@@ -2508,7 +2526,7 @@ CREATE TABLE `$table_transactions` (
 				//already purchased: return
 					if ($clientPurchase) {
 						$afterContent .= self::limitComments($postID, $options); //also hide comments
-						return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"><i class="shopping cart icon"></i>' . esc_html__('You already purchased this content.', 'paid-membership') . ' ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div>' . $afterContent .  self::poweredBy();
+						return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"><i class="shopping cart icon"></i>' . esc_html__('You already purchased this content.', 'paid-membership') . self::item_receipt_details( $current_user->ID, $postID, $clientPurchase ) . '</div>' . $afterContent .  self::poweredBy();
 					}
 
 					//check balance
@@ -2600,7 +2618,7 @@ CREATE TABLE `$table_transactions` (
 				//buyer gets content
 				if ( $clientPurchase ) {
 					$afterContent .= self::limitComments($postID, $options); //also limit comments
-					return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"> <i class="shopping cart icon"></i>' . esc_html__( 'You purchased this content.', 'paid-membership' ) . ' ' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div>' . $afterContent . self::poweredBy();
+					return $preContent . $preContent2 . $content . '<div class="ui ' . esc_attr($options['interfaceClass']) . ' message"> <i class="shopping cart icon"></i>' . esc_html__( 'You purchased this content.', 'paid-membership' ) . self::item_receipt_details( $current_user->ID, $postID, $clientPurchase ) . '</div>' . $afterContent . self::poweredBy();
 				} else {
 
 					//hide comments
@@ -2610,13 +2628,13 @@ CREATE TABLE `$table_transactions` (
 					if ( self::balance( $current_user->ID ) < $mPrice ) {
 						$buttonCode = '<div class="ui label">' . esc_html__( 'Insufficient Funds', 'paid-membership' ) . '</div>';
 					} else {
-									$buttonCode = '<form method="post" action="' . esc_url( get_permalink( $postID ) ) . '"><input type="hidden" name="purchaseID" value="' . esc_attr( $postID ) . '">' . wp_nonce_field( 'purchase' . $postID, 'verifyPurchase', true, false ) . \VideoWhisper\PaidContent\Purchase_Terms::render() . \VideoWhisper\PaidContent\Bundle_Offers_V1::purchase_fields( $postID ) . '<button class="ui button" type="submit"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</button></form>';
+									$buttonCode = '<form method="post" action="' . esc_url( get_permalink( $postID ) ) . '"><input type="hidden" name="purchaseID" value="' . esc_attr( $postID ) . '">' . wp_nonce_field( 'purchase' . $postID, 'verifyPurchase', true, false ) . \VideoWhisper\PaidContent\Purchase_Terms::render() . \VideoWhisper\PaidContent\Bundle_Offers_V1::purchase_fields( $postID ) . '<button class="ui primary button" type="submit"><i class="shopping cart icon"></i>' . esc_html__( 'Purchase Access', 'paid-membership' ) . '</button></form>';
 					}
 					
 					if (! self::rolesUser( $options['rolesBuyer'], $current_user ) ) $buttonCode = 'Buyer features not enabled for your role!';
 
 					//user buy button
-					return $preContent . $preContent2 . '<div class="ui inverted segment red warning"> <i class="shopping cart icon"></i> &nbsp; ' . esc_html($options['paidMessage']) . '<br>' . do_shortcode( '[videowhisper_wallet]' ) . ' ' . $buttonCode . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</div>' . $afterContent . self::poweredBy();
+					return $preContent . $preContent2 . '<div class="ui segment vwpm-item-offer"> <i class="shopping cart icon"></i> &nbsp; ' . esc_html($options['paidMessage']) . '<p><strong>' . esc_html__( 'Access Price', 'paid-membership' ) . ': ' . esc_html($mPrice) . ' ' . esc_html__( 'Duration', 'paid-membership' ) . ': ' . esc_html(self::humanHours( $mDuration )) . '</strong></p>' . do_shortcode( '[videowhisper_wallet]' ) . ' ' . $buttonCode . '</div>' . $afterContent . self::poweredBy();
 				}
 			}
 

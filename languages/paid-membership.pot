@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.9\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T07:41:01+00:00\n"
+"POT-Creation-Date: 2026-12-14T06:15:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -116,8 +116,8 @@ msgstr ""
 #: inc/shortcodes.php:4106
 #: inc/shortcodes.php:4109
 #: inc/shortcodes.php:4112
-#: paid-membership.php:721
-#: paid-membership.php:1031
+#: paid-membership.php:722
+#: paid-membership.php:1032
 msgid "Title"
 msgstr ""
 
@@ -429,14 +429,14 @@ msgid "This offer needs a fresh review. Reload its terms and current access befo
 msgstr ""
 
 #: inc/class-bundle-offers-v1.php:111
-#: paid-membership.php:2489
-#: paid-membership.php:2532
-#: paid-membership.php:2534
-#: paid-membership.php:2536
-#: paid-membership.php:2541
-#: paid-membership.php:3050
-#: paid-membership.php:3056
-#: paid-membership.php:3116
+#: paid-membership.php:2508
+#: paid-membership.php:2551
+#: paid-membership.php:2553
+#: paid-membership.php:2555
+#: paid-membership.php:2560
+#: paid-membership.php:3069
+#: paid-membership.php:3075
+#: paid-membership.php:3135
 msgid "Payment could not be confirmed. Contact the site administrator before trying again."
 msgstr ""
 
@@ -803,7 +803,7 @@ msgstr ""
 #: inc/class-content-catalog.php:351
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:268
-#: paid-membership.php:1096
+#: paid-membership.php:1097
 msgid "Previous"
 msgstr ""
 
@@ -812,7 +812,7 @@ msgstr ""
 #: inc/class-content-catalog.php:354
 #: inc/class-publication-readiness.php:142
 #: inc/class-subscription-library.php:273
-#: paid-membership.php:1103
+#: paid-membership.php:1104
 msgid "Next"
 msgstr ""
 
@@ -883,7 +883,7 @@ msgstr ""
 #: inc/class-content-cards.php:163
 #: inc/class-content-catalog.php:417
 #: inc/shortcodes.php:3596
-#: paid-membership.php:2370
+#: paid-membership.php:2389
 msgid "Edit"
 msgstr ""
 
@@ -913,7 +913,7 @@ msgstr ""
 
 #: inc/class-content-catalog.php:264
 #: inc/class-publication-readiness.php:119
-#: paid-membership.php:958
+#: paid-membership.php:959
 msgid "All"
 msgstr ""
 
@@ -926,23 +926,23 @@ msgid "Added Recently"
 msgstr ""
 
 #: inc/class-content-catalog.php:267
-#: paid-membership.php:978
+#: paid-membership.php:979
 #: interface/catalog-block.js:30
 msgid "Random"
 msgstr ""
 
 #: inc/class-content-catalog.php:268
-#: paid-membership.php:973
+#: paid-membership.php:974
 msgid "Rating"
 msgstr ""
 
 #: inc/class-content-catalog.php:268
-#: paid-membership.php:974
+#: paid-membership.php:975
 msgid "Ratings Number"
 msgstr ""
 
 #: inc/class-content-catalog.php:268
-#: paid-membership.php:975
+#: paid-membership.php:976
 msgid "Rate Popularity"
 msgstr ""
 
@@ -971,8 +971,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:304
 #: inc/class-content-catalog.php:306
-#: paid-membership.php:733
-#: paid-membership.php:967
+#: paid-membership.php:734
+#: paid-membership.php:968
 msgid "Order By"
 msgstr ""
 
@@ -985,7 +985,7 @@ msgstr ""
 #: inc/class-content-catalog.php:313
 #: inc/shortcodes.php:538
 #: inc/shortcodes.php:4431
-#: paid-membership.php:987
+#: paid-membership.php:988
 msgid "Tags"
 msgstr ""
 
@@ -994,12 +994,12 @@ msgstr ""
 #: inc/class-videowhisper-connect.php:223
 #: inc/shortcodes.php:1814
 #: inc/shortcodes.php:1815
-#: paid-membership.php:992
+#: paid-membership.php:993
 msgid "Name"
 msgstr ""
 
 #: inc/class-content-catalog.php:318
-#: paid-membership.php:1001
+#: paid-membership.php:1002
 msgid "Search"
 msgstr ""
 
@@ -1114,9 +1114,9 @@ msgstr ""
 #: inc/shortcodes.php:5089
 #: inc/shortcodes.php:5205
 #: inc/shortcodes.php:5328
-#: paid-membership.php:2473
-#: paid-membership.php:2635
-#: paid-membership.php:2701
+#: paid-membership.php:2492
+#: paid-membership.php:2654
+#: paid-membership.php:2720
 msgid "Login"
 msgstr ""
 
@@ -1176,7 +1176,7 @@ msgid "Upload content"
 msgstr ""
 
 #: inc/class-content-workspace.php:102
-#: inc/class-reader-state.php:237
+#: inc/class-reader-state.php:249
 #: inc/shortcodes.php:3665
 #: inc/shortcodes.php:4901
 msgid "Record"
@@ -1955,7 +1955,7 @@ msgid "No"
 msgstr ""
 
 #: inc/class-creator-setup.php:220
-#: paid-membership.php:1099
+#: paid-membership.php:1100
 msgid "Page"
 msgstr ""
 
@@ -2207,7 +2207,7 @@ msgstr ""
 #: inc/class-frontend-accounts.php:270
 #: inc/class-frontend-accounts.php:287
 #: inc/class-membership-ui.php:123
-#: inc/class-reader-state.php:169
+#: inc/class-reader-state.php:181
 #: inc/class-role-registration.php:16
 msgid "Sign in"
 msgstr ""
@@ -2240,7 +2240,7 @@ msgstr ""
 
 #: inc/class-creator-storefront.php:262
 #: inc/shortcodes.php:5113
-#: paid-membership.php:2028
+#: paid-membership.php:2029
 msgid "Lifetime"
 msgstr ""
 
@@ -2281,7 +2281,7 @@ msgid "Content"
 msgstr ""
 
 #: inc/class-creator-storefront.php:302
-#: paid-membership.php:1876
+#: paid-membership.php:1877
 msgid "Collections"
 msgstr ""
 
@@ -2857,9 +2857,9 @@ msgstr ""
 #: inc/class-videowhisper-connect.php:635
 #: inc/options.php:1988
 #: inc/shortcodes.php:799
-#: paid-membership.php:1807
-#: paid-membership.php:1821
-#: paid-membership.php:1831
+#: paid-membership.php:1808
+#: paid-membership.php:1822
+#: paid-membership.php:1832
 msgid "Downloads"
 msgstr ""
 
@@ -5112,158 +5112,158 @@ msgstr ""
 msgid "WooCommerce page settings"
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "Sign in and reload this page before changing saved content."
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "Choose a valid saved-content action and item."
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "This item is not currently available for that action."
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "Enable playback memory before saving a position."
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "You have reached the limit of 500 entries for this list. Remove an entry or clear playback positions before adding another."
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "Playback changed or access could not be confirmed. Reload the item before saving a position."
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "Another saved-content change is in progress. Please try again shortly."
 msgstr ""
 
-#: inc/class-reader-state.php:50
+#: inc/class-reader-state.php:62
 msgid "The change could not be saved. Reload this page and try again."
 msgstr ""
 
-#: inc/class-reader-state.php:93
+#: inc/class-reader-state.php:105
 msgid "Use the saved-content controls to make this request."
 msgstr ""
 
-#: inc/class-reader-state.php:101
+#: inc/class-reader-state.php:113
 msgid "Use the saved-content form to make this request."
 msgstr ""
 
-#: inc/class-reader-state.php:124
+#: inc/class-reader-state.php:136
 msgid "Remove from saved"
 msgstr ""
 
-#: inc/class-reader-state.php:124
+#: inc/class-reader-state.php:136
 msgid "Save for later"
 msgstr ""
 
-#: inc/class-reader-state.php:129
+#: inc/class-reader-state.php:141
 msgid "Remember video playback"
 msgstr ""
 
-#: inc/class-reader-state.php:130
-#: inc/class-reader-state.php:138
+#: inc/class-reader-state.php:142
+#: inc/class-reader-state.php:150
 msgid "Save preference"
 msgstr ""
 
 #. translators: %1$s: playback position in hours, minutes and seconds.
-#: inc/class-reader-state.php:136
-#: inc/class-reader-state.php:227
+#: inc/class-reader-state.php:148
+#: inc/class-reader-state.php:239
 #, php-format
 msgid "Resume at %1$s"
 msgstr ""
 
-#: inc/class-reader-state.php:137
+#: inc/class-reader-state.php:149
 msgid "Clear position"
 msgstr ""
 
-#: inc/class-reader-state.php:139
+#: inc/class-reader-state.php:151
 msgid "Audio playback memory is on."
 msgstr ""
 
-#: inc/class-reader-state.php:140
+#: inc/class-reader-state.php:152
 msgid "Audio playback memory is off."
 msgstr ""
 
-#: inc/class-reader-state.php:141
+#: inc/class-reader-state.php:153
 msgid "This audio item’s saved position was cleared."
 msgstr ""
 
-#: inc/class-reader-state.php:142
+#: inc/class-reader-state.php:154
 msgid "Playback memory could not be updated. Reload this audio item and try again."
 msgstr ""
 
-#: inc/class-reader-state.php:162
+#: inc/class-reader-state.php:174
 msgid "Remember audio playback"
 msgstr ""
 
-#: inc/class-reader-state.php:165
 #: inc/class-reader-state.php:177
+#: inc/class-reader-state.php:189
 msgid "Saved for later"
 msgstr ""
 
-#: inc/class-reader-state.php:165
 #: inc/class-reader-state.php:177
+#: inc/class-reader-state.php:189
 msgid "Continue playing"
 msgstr ""
 
-#: inc/class-reader-state.php:169
+#: inc/class-reader-state.php:181
 msgid "Sign in to open your saved content."
 msgstr ""
 
-#: inc/class-reader-state.php:179
+#: inc/class-reader-state.php:191
 msgid "Clear all saved playback positions"
 msgstr ""
 
-#: inc/class-reader-state.php:187
+#: inc/class-reader-state.php:199
 msgid "This saved item is currently unavailable."
 msgstr ""
 
-#: inc/class-reader-state.php:190
+#: inc/class-reader-state.php:202
 msgid "No available items on this page. Explore content or try an earlier page."
 msgstr ""
 
-#: inc/class-reader-state.php:191
+#: inc/class-reader-state.php:203
 msgid "Saved content pages"
 msgstr ""
 
-#: inc/class-reader-state.php:193
+#: inc/class-reader-state.php:205
 msgid "Previous saved items"
 msgstr ""
 
-#: inc/class-reader-state.php:194
+#: inc/class-reader-state.php:206
 msgid "More saved items"
 msgstr ""
 
-#: inc/class-reader-state.php:204
+#: inc/class-reader-state.php:216
 msgid "Start from the beginning"
 msgstr ""
 
-#: inc/class-reader-state.php:228
+#: inc/class-reader-state.php:240
 msgid "Playback memory could not be verified. Reload this item to try again."
 msgstr ""
 
-#: inc/class-reader-state.php:228
+#: inc/class-reader-state.php:240
 msgid "Position saved privately."
 msgstr ""
 
-#: inc/class-reader-state.php:231
-#: inc/class-reader-state.php:232
+#: inc/class-reader-state.php:243
+#: inc/class-reader-state.php:244
 msgid "MicroPayments saved content and playback positions"
 msgstr ""
 
-#: inc/class-reader-state.php:237
+#: inc/class-reader-state.php:249
 msgid "Saved content and playback memory"
 msgstr ""
 
-#: inc/class-reader-state.php:237
+#: inc/class-reader-state.php:249
 msgid "Saved state"
 msgstr ""
 
-#: inc/class-reader-state.php:244
+#: inc/class-reader-state.php:256
 msgid "Some saved-content data could not be removed. Please try again."
 msgstr ""
 
@@ -7830,7 +7830,7 @@ msgid "Manage Assets"
 msgstr ""
 
 #: inc/options.php:308
-#: paid-membership.php:307
+#: paid-membership.php:308
 msgid "Creator Stats"
 msgstr ""
 
@@ -8088,9 +8088,9 @@ msgstr ""
 #: inc/shortcodes.php:5089
 #: inc/shortcodes.php:5205
 #: inc/shortcodes.php:5328
-#: paid-membership.php:2473
-#: paid-membership.php:2635
-#: paid-membership.php:2701
+#: paid-membership.php:2492
+#: paid-membership.php:2654
+#: paid-membership.php:2720
 msgid "Register"
 msgstr ""
 
@@ -8111,12 +8111,12 @@ msgid "Login is required to add downloads!"
 msgstr ""
 
 #: inc/shortcodes.php:489
-#: paid-membership.php:1132
+#: paid-membership.php:1133
 msgid "Downloads are disabled from plugin settings!"
 msgstr ""
 
 #: inc/shortcodes.php:493
-#: paid-membership.php:1300
+#: paid-membership.php:1301
 msgid "You do not have permissions to share downloads!"
 msgstr ""
 
@@ -8275,7 +8275,7 @@ msgstr ""
 #: inc/shortcodes.php:1464
 #: inc/shortcodes.php:1685
 #: inc/shortcodes.php:1696
-#: paid-membership.php:2429
+#: paid-membership.php:2448
 msgid "tier"
 msgstr ""
 
@@ -8400,7 +8400,7 @@ msgid "Premium content can be accessed by subscription."
 msgstr ""
 
 #: inc/shortcodes.php:1707
-#: paid-membership.php:2289
+#: paid-membership.php:2308
 msgid "Subscribe"
 msgstr ""
 
@@ -8423,16 +8423,14 @@ msgid "Price"
 msgstr ""
 
 #: inc/shortcodes.php:1822
-#: paid-membership.php:2473
-#: paid-membership.php:2510
-#: paid-membership.php:2535
-#: paid-membership.php:2560
-#: paid-membership.php:2568
-#: paid-membership.php:2581
-#: paid-membership.php:2584
-#: paid-membership.php:2586
-#: paid-membership.php:2602
-#: paid-membership.php:2618
+#: paid-membership.php:2492
+#: paid-membership.php:2554
+#: paid-membership.php:2579
+#: paid-membership.php:2587
+#: paid-membership.php:2600
+#: paid-membership.php:2603
+#: paid-membership.php:2605
+#: paid-membership.php:2637
 msgid "Duration"
 msgstr ""
 
@@ -8441,7 +8439,7 @@ msgstr ""
 #: inc/shortcodes.php:4722
 #: inc/shortcodes.php:4762
 #: inc/shortcodes.php:4889
-#: paid-membership.php:2373
+#: paid-membership.php:2392
 msgid "My Assets"
 msgstr ""
 
@@ -8655,7 +8653,7 @@ msgid "Set 720 for 30 days, 336 for 2 weeks, 168 for 1 week, 24 for 1 day, 0 for
 msgstr ""
 
 #: inc/shortcodes.php:3073
-#: paid-membership.php:2324
+#: paid-membership.php:2343
 msgid "Coauthors"
 msgstr ""
 
@@ -8807,18 +8805,18 @@ msgstr ""
 
 #: inc/shortcodes.php:3657
 #: inc/shortcodes.php:4896
-#: paid-membership.php:219
+#: paid-membership.php:220
 msgid "Share available content to activity feed"
 msgstr ""
 
 #: inc/shortcodes.php:3657
 #: inc/shortcodes.php:4896
-#: paid-membership.php:219
+#: paid-membership.php:220
 msgid "Share Content"
 msgstr ""
 
 #: inc/shortcodes.php:3661
-#: paid-membership.php:215
+#: paid-membership.php:216
 msgid "Upload New Content"
 msgstr ""
 
@@ -8954,8 +8952,8 @@ msgid "Login to manage wallet!"
 msgstr ""
 
 #: inc/shortcodes.php:5208
-#: paid-membership.php:3091
-#: paid-membership.php:3121
+#: paid-membership.php:3110
+#: paid-membership.php:3140
 msgid "This wallet requires administrator review before a payment can be made."
 msgstr ""
 
@@ -8979,511 +8977,525 @@ msgstr ""
 msgid "TeraWallet: Transactions"
 msgstr ""
 
-#: paid-membership.php:349
+#: paid-membership.php:350
 msgid "Author Content"
 msgstr ""
 
-#: paid-membership.php:353
+#: paid-membership.php:354
 msgid "Subscribe to Author"
 msgstr ""
 
-#: paid-membership.php:594
+#: paid-membership.php:595
 msgid "Made a Donation"
 msgstr ""
 
-#: paid-membership.php:600
+#: paid-membership.php:601
 msgid "Added a product"
 msgstr ""
 
-#: paid-membership.php:606
+#: paid-membership.php:607
 msgid "Added content"
 msgstr ""
 
-#: paid-membership.php:612
+#: paid-membership.php:613
 msgid "Subscribed to author "
 msgstr ""
 
-#: paid-membership.php:725
-#: paid-membership.php:1760
+#: paid-membership.php:726
+#: paid-membership.php:1761
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:729
+#: paid-membership.php:730
 #: interface/editor-search.js:22
 msgid "Category ID"
 msgstr ""
 
-#: paid-membership.php:735
+#: paid-membership.php:736
 msgid "Date"
 msgstr ""
 
-#: paid-membership.php:736
-#: paid-membership.php:969
-#: paid-membership.php:1031
+#: paid-membership.php:737
+#: paid-membership.php:970
+#: paid-membership.php:1032
 msgid "Views"
 msgstr ""
 
-#: paid-membership.php:737
+#: paid-membership.php:738
 msgid "Recently Watched"
 msgstr ""
 
-#: paid-membership.php:740
+#: paid-membership.php:741
 msgid "Downloads per Page"
 msgstr ""
 
-#: paid-membership.php:744
+#: paid-membership.php:745
 msgid "Downloads per Row"
 msgstr ""
 
-#: paid-membership.php:748
+#: paid-membership.php:749
 msgid "Category Selector"
 msgstr ""
 
-#: paid-membership.php:754
+#: paid-membership.php:755
 msgid "Tags Selector"
 msgstr ""
 
-#: paid-membership.php:760
+#: paid-membership.php:761
 msgid "Name Selector"
 msgstr ""
 
-#: paid-membership.php:766
+#: paid-membership.php:767
 msgid "Order Selector"
 msgstr ""
 
-#: paid-membership.php:772
+#: paid-membership.php:773
 msgid "Page Selector"
 msgstr ""
 
-#: paid-membership.php:778
+#: paid-membership.php:779
 msgid "Include CSS"
 msgstr ""
 
-#: paid-membership.php:960
+#: paid-membership.php:961
 msgid "Loading category..."
 msgstr ""
 
-#: paid-membership.php:965
+#: paid-membership.php:966
 msgid "Ordering downloads..."
 msgstr ""
 
-#: paid-membership.php:968
+#: paid-membership.php:969
 msgid "Date Added"
 msgstr ""
 
-#: paid-membership.php:970
+#: paid-membership.php:971
 msgid "Viewed Recently"
 msgstr ""
 
-#: paid-membership.php:1000
+#: paid-membership.php:1001
 msgid "Searching downloads..."
 msgstr ""
 
-#: paid-membership.php:1006
+#: paid-membership.php:1007
 msgid "Reloading downloads..."
 msgstr ""
 
-#: paid-membership.php:1007
+#: paid-membership.php:1008
 msgid "Reload"
 msgstr ""
 
-#: paid-membership.php:1031
+#: paid-membership.php:1032
 msgid "Age"
 msgstr ""
 
-#: paid-membership.php:1032
+#: paid-membership.php:1033
 msgid "views"
 msgstr ""
 
-#: paid-membership.php:1057
+#: paid-membership.php:1058
 msgid "EDIT"
 msgstr ""
 
-#: paid-membership.php:1087
+#: paid-membership.php:1088
 msgid "No downloads."
 msgstr ""
 
-#: paid-membership.php:1095
+#: paid-membership.php:1096
 msgid "Loading previous page..."
 msgstr ""
 
-#: paid-membership.php:1102
+#: paid-membership.php:1103
 msgid "Loading next page..."
 msgstr ""
 
-#: paid-membership.php:1230
+#: paid-membership.php:1231
 msgid "The upload could not be written to the configured directory."
 msgstr ""
 
-#: paid-membership.php:1243
+#: paid-membership.php:1244
 msgid "No files were received."
 msgstr ""
 
-#: paid-membership.php:1263
+#: paid-membership.php:1264
 msgid "The uploaded file could not be saved."
 msgstr ""
 
-#: paid-membership.php:1412
+#: paid-membership.php:1413
 msgid "Download was submitted and is pending approval."
 msgstr ""
 
-#: paid-membership.php:1414
+#: paid-membership.php:1415
 msgid "Download was published"
 msgstr ""
 
-#: paid-membership.php:1752
 #: paid-membership.php:1753
+#: paid-membership.php:1754
 msgid "Channel"
 msgstr ""
 
-#: paid-membership.php:1756
+#: paid-membership.php:1757
 msgid "Paid Channel Item"
 msgstr ""
 
-#: paid-membership.php:1756
+#: paid-membership.php:1757
 msgid "This video is only accessible after paying for channel"
 msgstr ""
 
-#: paid-membership.php:1770
+#: paid-membership.php:1771
 msgid "Download Views"
 msgstr ""
 
-#: paid-membership.php:1776
+#: paid-membership.php:1777
 msgid "My Review"
 msgstr ""
 
-#: paid-membership.php:1778
+#: paid-membership.php:1779
 msgid "Warning: shortcodes missing. Plugin"
 msgstr ""
 
-#: paid-membership.php:1778
+#: paid-membership.php:1779
 msgid "Rate Star Review"
 msgstr ""
 
-#: paid-membership.php:1778
+#: paid-membership.php:1779
 msgid "should be installed and enabled or feature disabled."
 msgstr ""
 
-#: paid-membership.php:1782
+#: paid-membership.php:1783
 msgid "Reviews"
 msgstr ""
 
-#: paid-membership.php:1805
+#: paid-membership.php:1806
 msgctxt "Post Type General Name"
 msgid "Downloads"
 msgstr ""
 
-#: paid-membership.php:1806
+#: paid-membership.php:1807
 msgctxt "Post Type Singular Name"
 msgid "Download"
 msgstr ""
 
-#: paid-membership.php:1808
+#: paid-membership.php:1809
 msgid "Parent Download:"
 msgstr ""
 
-#: paid-membership.php:1809
+#: paid-membership.php:1810
 msgid "All Downloads"
 msgstr ""
 
-#: paid-membership.php:1810
+#: paid-membership.php:1811
 msgid "View Download"
 msgstr ""
 
-#: paid-membership.php:1811
+#: paid-membership.php:1812
 msgid "Add New Download"
 msgstr ""
 
-#: paid-membership.php:1812
+#: paid-membership.php:1813
 msgid "New Download"
 msgstr ""
 
-#: paid-membership.php:1813
+#: paid-membership.php:1814
 msgid "Edit Download"
 msgstr ""
 
-#: paid-membership.php:1814
+#: paid-membership.php:1815
 msgid "Update Download"
 msgstr ""
 
-#: paid-membership.php:1815
+#: paid-membership.php:1816
 msgid "Search Downloads"
 msgstr ""
 
-#: paid-membership.php:1816
+#: paid-membership.php:1817
 msgid "No Downloads found"
 msgstr ""
 
-#: paid-membership.php:1817
+#: paid-membership.php:1818
 msgid "No Downloads found in Trash"
 msgstr ""
 
-#: paid-membership.php:1820
+#: paid-membership.php:1821
 msgid "New download published"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL.
-#: paid-membership.php:1823
+#: paid-membership.php:1824
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>"
 msgstr ""
 
 #. translators: 1: Author name, 2: Download URL, 3: Site name.
-#: paid-membership.php:1825
+#: paid-membership.php:1826
 #, php-format
 msgid "%1$s posted a new <a href=\"%2$s\">download</a>, on the site %3$s"
 msgstr ""
 
-#: paid-membership.php:1830
+#: paid-membership.php:1831
 msgid "download"
 msgstr ""
 
-#: paid-membership.php:1866
+#: paid-membership.php:1867
 msgctxt "taxonomy general name"
 msgid "Collections"
 msgstr ""
 
-#: paid-membership.php:1867
+#: paid-membership.php:1868
 msgctxt "taxonomy singular name"
 msgid "Collection"
 msgstr ""
 
-#: paid-membership.php:1868
+#: paid-membership.php:1869
 msgid "Search Collections"
 msgstr ""
 
-#: paid-membership.php:1869
+#: paid-membership.php:1870
 msgid "All Collections"
 msgstr ""
 
-#: paid-membership.php:1870
+#: paid-membership.php:1871
 msgid "Parent Collection"
 msgstr ""
 
-#: paid-membership.php:1871
+#: paid-membership.php:1872
 msgid "Parent Collection:"
 msgstr ""
 
-#: paid-membership.php:1872
+#: paid-membership.php:1873
 msgid "Edit Collection"
 msgstr ""
 
-#: paid-membership.php:1873
+#: paid-membership.php:1874
 msgid "Update Collection"
 msgstr ""
 
-#: paid-membership.php:1874
+#: paid-membership.php:1875
 msgid "Add New Collection"
 msgstr ""
 
-#: paid-membership.php:1875
+#: paid-membership.php:1876
 msgid "New Collection Name"
 msgstr ""
 
-#: paid-membership.php:2008
+#: paid-membership.php:2009
 msgid "One time"
 msgstr ""
 
-#: paid-membership.php:2011
+#: paid-membership.php:2012
 msgid "Weekly"
 msgstr ""
 
-#: paid-membership.php:2014
+#: paid-membership.php:2015
 msgid "Biweekly"
 msgstr ""
 
-#: paid-membership.php:2017
+#: paid-membership.php:2018
 msgid "Monthly"
 msgstr ""
 
-#: paid-membership.php:2020
+#: paid-membership.php:2021
 msgid "Yearly"
 msgstr ""
 
-#: paid-membership.php:2031
+#: paid-membership.php:2032
 msgid "1 Week"
 msgstr ""
 
-#: paid-membership.php:2034
+#: paid-membership.php:2035
 msgid "2 Weeks"
 msgstr ""
 
-#: paid-membership.php:2037
+#: paid-membership.php:2038
 msgid "1 Month"
 msgstr ""
 
-#: paid-membership.php:2040
+#: paid-membership.php:2041
 msgid "1 Year"
 msgstr ""
 
-#: paid-membership.php:2050
+#. translators: %s: original amount paid from the buyer's wallet, formatted for this locale.
+#: paid-membership.php:2056
+#, php-format
+msgid "Wallet payment of %s"
+msgstr ""
+
+#. translators: %s: local access expiration date, time and time zone.
+#: paid-membership.php:2060
+#, php-format
+msgid "Access until %s"
+msgstr ""
+
+#: paid-membership.php:2062
+msgid "Access has no expiry date."
+msgstr ""
+
+#: paid-membership.php:2069
 msgid "lifetime"
 msgstr ""
 
-#: paid-membership.php:2052
+#: paid-membership.php:2071
 msgid "hours"
 msgstr ""
 
-#: paid-membership.php:2071
+#: paid-membership.php:2090
 msgid "As content owner, you can add unlimited comments."
 msgstr ""
 
-#: paid-membership.php:2088
+#: paid-membership.php:2107
 msgid "You can not add more comments. Comments limit:"
 msgstr ""
 
-#: paid-membership.php:2102
+#: paid-membership.php:2121
 msgid "Comments are shown."
 msgstr ""
 
-#: paid-membership.php:2107
+#: paid-membership.php:2126
 msgid "Comments are also hidden, with content."
 msgstr ""
 
-#: paid-membership.php:2215
-#: paid-membership.php:2586
-#: paid-membership.php:2664
+#: paid-membership.php:2234
+#: paid-membership.php:2605
+#: paid-membership.php:2683
 msgid "Accessing as coauthor."
 msgstr ""
 
-#: paid-membership.php:2215
-#: paid-membership.php:2584
-#: paid-membership.php:2662
+#: paid-membership.php:2234
+#: paid-membership.php:2603
+#: paid-membership.php:2681
 msgid "Accessing as moderator."
 msgstr ""
 
-#: paid-membership.php:2215
+#: paid-membership.php:2234
 msgid "This content is free."
 msgstr ""
 
-#: paid-membership.php:2301
+#: paid-membership.php:2320
 msgid "Author"
 msgstr ""
 
-#: paid-membership.php:2315
+#: paid-membership.php:2334
 msgid "You removed yourself from coauthors."
 msgstr ""
 
-#: paid-membership.php:2347
+#: paid-membership.php:2366
 msgid "Remove me as coauthor"
 msgstr ""
 
-#: paid-membership.php:2378
+#: paid-membership.php:2397
 msgid "You are the owner of this content."
 msgstr ""
 
-#: paid-membership.php:2406
+#: paid-membership.php:2425
 msgid "You have access to this content, by subscription."
 msgstr ""
 
-#: paid-membership.php:2427
+#: paid-membership.php:2446
 msgid "This content is available with author subscription."
 msgstr ""
 
-#: paid-membership.php:2435
+#: paid-membership.php:2454
 msgid "See Subscriptions"
 msgstr ""
 
-#: paid-membership.php:2464
+#: paid-membership.php:2483
 msgid "Your current bundle supplies wallet access to this item. Its own expiry and other viewing requirements still apply."
 msgstr ""
 
-#: paid-membership.php:2473
-#: paid-membership.php:2510
-#: paid-membership.php:2581
-#: paid-membership.php:2584
-#: paid-membership.php:2586
-#: paid-membership.php:2602
-#: paid-membership.php:2618
+#: paid-membership.php:2492
+#: paid-membership.php:2600
+#: paid-membership.php:2603
+#: paid-membership.php:2605
+#: paid-membership.php:2637
 msgid "Access Price"
 msgstr ""
 
-#: paid-membership.php:2487
+#: paid-membership.php:2506
 msgid "Buyer features are not enabled for your role."
 msgstr ""
 
-#: paid-membership.php:2491
+#: paid-membership.php:2510
 msgid "This offer is being reviewed. Reload before purchasing."
 msgstr ""
 
-#: paid-membership.php:2510
+#: paid-membership.php:2529
 msgid "You already purchased this content."
 msgstr ""
 
-#: paid-membership.php:2518
+#: paid-membership.php:2537
 msgid "Insufficient funds!"
 msgstr ""
 
-#: paid-membership.php:2570
+#: paid-membership.php:2589
 msgid "Your payment was confirmed. A recipient payment needs administrator review; your access is retained."
 msgstr ""
 
-#: paid-membership.php:2581
+#: paid-membership.php:2600
 msgid "Accessing as content owner."
 msgstr ""
 
-#: paid-membership.php:2581
-#: paid-membership.php:2584
-#: paid-membership.php:2586
+#: paid-membership.php:2600
+#: paid-membership.php:2603
+#: paid-membership.php:2605
 msgid "Other users can see this content after purchasing access."
 msgstr ""
 
-#: paid-membership.php:2602
+#: paid-membership.php:2621
 msgid "You purchased this content."
 msgstr ""
 
-#: paid-membership.php:2610
+#: paid-membership.php:2629
 msgid "Insufficient Funds"
 msgstr ""
 
-#: paid-membership.php:2612
+#: paid-membership.php:2631
 msgid "Purchase Access"
 msgstr ""
 
-#: paid-membership.php:2635
-#: paid-membership.php:2641
+#: paid-membership.php:2654
+#: paid-membership.php:2660
 msgid "View Product"
 msgstr ""
 
-#: paid-membership.php:2641
+#: paid-membership.php:2660
 msgid "Other users can see your content after purchasing access product."
 msgstr ""
 
-#: paid-membership.php:2649
+#: paid-membership.php:2668
 msgid "You purchased this content product."
 msgstr ""
 
-#: paid-membership.php:2653
+#: paid-membership.php:2672
 msgid "Buy Product"
 msgstr ""
 
-#: paid-membership.php:2662
-#: paid-membership.php:2664
+#: paid-membership.php:2681
+#: paid-membership.php:2683
 msgid "Other users can see this content with subscription."
 msgstr ""
 
-#: paid-membership.php:3039
-#: paid-membership.php:3043
+#: paid-membership.php:3058
+#: paid-membership.php:3062
 msgid "Transfer to"
 msgstr ""
 
-#: paid-membership.php:3050
+#: paid-membership.php:3069
 msgid "Transferred to active balance."
 msgstr ""
 
-#: paid-membership.php:3056
+#: paid-membership.php:3075
 msgid "Transferred to secondary balance."
 msgstr ""
 
-#: paid-membership.php:3094
+#: paid-membership.php:3113
 msgid "Choose two different wallets for a transfer."
 msgstr ""
 
-#: paid-membership.php:3103
+#: paid-membership.php:3122
 msgid "The transfer balance could not be confirmed."
 msgstr ""
 
-#: paid-membership.php:3105
+#: paid-membership.php:3124
 msgid "Wallet balance transfer"
 msgstr ""
 
