@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.13
+Stable tag: 4.30.14
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -441,6 +441,9 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 24. The authorized full audio player has a compact Playback memory switch with immediate save, resume and clear controls.
 
 == Changelog ==
+
+= 4.30.14 =
+* Safely display submitted descriptions for downloads, imported assets and Recorder drafts.
 
 = 4.30.13 =
 

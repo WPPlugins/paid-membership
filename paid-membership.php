@@ -3,7 +3,7 @@
 Plugin Name: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet
 Plugin URI: https://fanspaysite.com/
 Description: Build a fans paysite for one or many creators, with digital content sales, memberships, creator subscriptions and frontend workspaces.
-Version: 4.30.13
+Version: 4.30.14
 Requires at least: 6.9
 Requires PHP: 8.2
 Author: VideoWhisper.com
@@ -1383,7 +1383,7 @@ CREATE TABLE `$table_transactions` (
 				'post_type'    => $options['custom_post'],
 				'post_status'  => 'publish',
 				// 'post_date'   => $postdate,
-				'post_content' => $description,
+				'post_content' => str_replace( '[', '&#91;', (string) $description ),
 			);
 
 			if ( ! self::hasPriviledge( $options['publishList'] ) ) {
@@ -2182,6 +2182,20 @@ CREATE TABLE `$table_transactions` (
 		/** Hide content before blocks and shortcodes run outside the purchase page. */
 		static function protect_content_early( $content ) {
 			if ( ( ! is_singular() || is_feed() || get_queried_object_id() !== get_the_ID() || 'product' === get_post_type( get_the_ID() ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) && ! self::can_read_protected_post( get_the_ID() ) ) return '';
+			if ( str_contains( $content, '[' ) ) {
+				$post = get_post();
+				if ( $post && $post->post_type === ( self::getOptions()['custom_post'] ?? 'download' ) &&
+					! user_can( (int) $post->post_author, 'unfiltered_html' ) ) {
+					// Preserve block metadata. Only the rendered fragments can supply a shortcode.
+					$fragments = wp_html_split( $content );
+					foreach ( $fragments as &$fragment ) {
+						if ( ! str_starts_with( $fragment, '<!--' ) ) {
+							$fragment = str_replace( '[', '&#91;', $fragment );
+						}
+					}
+					return implode( '', $fragments );
+				}
+			}
 			return $content;
 		}
 

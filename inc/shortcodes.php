@@ -2823,6 +2823,15 @@ slider1.slider({
 			$comment_status = in_array( $comment_status, array( 'open', 'closed' ), true ) ? $comment_status : $post->comment_status;
 
 			$description = isset( $content_edit_data['description'] ) ? wp_kses_post( $content_edit_data['description'] ) : '';
+			if ( ! current_user_can( 'unfiltered_html' ) && $description !== wp_kses_post( $post->post_content ) && str_contains( $description, '[' ) ) {
+				$fragments = wp_html_split( $description );
+				foreach ( $fragments as &$fragment ) {
+					if ( ! str_starts_with( $fragment, '<!--' ) ) {
+						$fragment = str_replace( '[', '&#91;', $fragment );
+					}
+				}
+				$description = implode( '', $fragments );
+			}
 
 			$category_id = isset( $content_edit_data['category'] ) ? absint( $content_edit_data['category'] ) : 0;
 

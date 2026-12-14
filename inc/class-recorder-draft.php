@@ -98,7 +98,7 @@ final class Recorder_Draft {
 		$meta = array( 'download-source-file' => $destination, '_vwpm_recorder_attachment' => $id, '_vwpm_recorder_claim' => $claim['token'] );
 		if ( ! empty( $review['private'] ) ) { $meta['_vwpm_private_origin_v1'] = array( 'v' => 1, 'site_id' => get_current_blog_id(), 'owner_id' => get_current_user_id(), 'attachment_id' => $id ); }
 		if ( is_array( $creator_context ) ) { $meta['_vw_creator_media_token'] = $creator_context['token']; $meta['_vw_creator_media_attachment'] = $id; $meta['_vw_creator_media_publish_mode'] = $creator_context['publish_mode']; $meta['_vw_creator_media_source'] = $creator_context['source']; }
-		$post_id = wp_insert_post( array( 'post_type' => $options['custom_post'], 'post_status' => 'draft', 'post_title' => $title, 'post_author' => get_current_user_id(), 'post_content' => sanitize_textarea_field( $description ), 'meta_input' => $meta ), true );
+		$post_id = wp_insert_post( array( 'post_type' => $options['custom_post'], 'post_status' => 'draft', 'post_title' => $title, 'post_author' => get_current_user_id(), 'post_content' => str_replace( '[', '&#91;', sanitize_textarea_field( $description ) ), 'meta_input' => $meta ), true );
 		if ( is_wp_error( $post_id ) || ! $post_id ) {
 			$claim['state'] = 'interrupted'; update_option( $review['receipt_key'], $claim, false );
 			return self::error( __( 'The draft could not be confirmed. The original and attempt receipt are retained for administrator review.', 'paid-membership' ) );
