@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.15
+Stable tag: 4.30.16
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -127,11 +127,15 @@ The included catalog and workspaces run on the WordPress site. Media storage and
 
 Sell a fixed collection of up to 200 eligible published items from one seller through the native wallet. Administrators review the item list, price and duration before publishing an immutable offer. Partial owners acknowledge the full price; all-owned checkout stops. Withdrawal stops new sales while retaining purchased scope and expiry. Bundles do not include future items, copy individual receipts or override other viewing rules. See the bundle FAQ for supported content and limits.
 
-= Is a VideoWhisper account required? =
-
-Connecting to VideoWhisper is optional and free. It does not unlock plugin features. To resend a code, the site stores the request type and registration name locally for up to 15 minutes. The pending email stays until you confirm or start again. Only an administrator who requested the code can resend it. No registration answers are resubmitted. Streaming and multi-site relay hosting have separate limits and terms. Premium WordPress tools are separate products.
-
 == Installation ==
+
+= How do I use the optional Connect tab? =
+
+This plugin works without a VideoWhisper account. Choose Email or use an existing verified Updater connection with your approval. After connecting, open Support to review an inquiry, Account to check the linked site and disconnect, Bonus to review a separate offer if available, or Downloads for Updater instructions. Connecting does not start a subscription. Optional site inventory is shared only when selected.
+
+An email connection stores a masked contact label until disconnection. To request a code again, the original administrator can use Resend code once per minute for 15 minutes. The temporary retry record includes the address, registration name when needed and request type. The pending email remains until confirmation or restart. The connected Updater can supply its existing local contact and site account labels.
+
+Streaming trials, multi-site relay hosting and premium WordPress products have separate terms and limits.
 
 For optional account pages, open MicroPayments > Accounts and creators. Review the toggles, low-privilege roles and after-login destinations. Create the missing account/feed pages or assign existing published pages. Enabling frontend registration does not change WordPress's registration setting. Keep the account toggles off when a community or membership plugin owns that workflow.
 
@@ -445,6 +449,9 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 24. The authorized full audio player has a compact Playback memory switch with immediate save, resume and clear controls.
 
 == Changelog ==
+
+= 4.30.16 =
+* Choose Email or an already connected Updater. Find support, account details, optional bonuses and downloads in separate tabs. Disconnect this plugin independently.
 
 = 4.30.15 =
 * Explain optional free support and separate services. Add email delivery guidance and a resend button with a one-minute wait.
