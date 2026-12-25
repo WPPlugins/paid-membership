@@ -1,7 +1,7 @@
 <?php
 /**
  * Built-in VideoWhisper CRM connection.
- * Generated from the shared Connect library d1740c6fa9e0.
+ * Generated from the shared Connect library 73103a261799.
  * Source tooling and update instructions are in tools/crm-connect.
  *
  * @package VideoWhisper
@@ -39,7 +39,6 @@ final class CRM_Connection {
 		add_action( 'admin_init', array( __CLASS__, 'maybe_schedule_refresh' ) );
 		add_action( 'admin_init', array( __CLASS__, 'redirect_legacy_page' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'register_legacy_routes' ), 30 );
-		add_action( 'admin_notices', array( __CLASS__, 'reminder' ) );
 		add_action( 'admin_post_' . self::REMINDER, array( __CLASS__, 'save_reminder' ) );
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'post' ) );
 		add_action( 'admin_post_vws_crm_client', array( __CLASS__, 'legacy_post' ), 0 );
@@ -75,9 +74,14 @@ final class CRM_Connection {
 		}
 	}
 
+	private static function request_method(): string {
+		return isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+	}
+
 	public static function redirect_legacy_page(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only local redirect, with an exact slug and capability check.
-		if ( current_user_can( 'manage_options' ) && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && 'vws-crm-' . self::PRODUCT === ( $_GET['page'] ?? '' ) ) {
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( current_user_can( 'manage_options' ) && 'GET' === self::request_method() && 'vws-crm-' . self::PRODUCT === $page ) {
 			self::redirect_to_connect();
 		}
 	}
@@ -92,36 +96,41 @@ final class CRM_Connection {
 		return 'videowhisper_connect_notice_' . self::PRODUCT . '_' . get_current_blog_id();
 	}
 
-	public static function reminder(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen selection.
-		if ( ! current_user_can( 'manage_options' ) || self::SCREEN !== ( $_GET['page'] ?? '' ) || 'connect' === ( $_GET['tab'] ?? '' ) ) {
+	/** Product setup only. No account lookup or optional inventory until consent. */
+	public static function setup_step(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$since = (int) get_option( self::FIRST_USED );
-		$hidden_until = (int) get_user_meta( get_current_user_id(), self::reminder_key(), true );
 		$data = self::data();
-		if ( ! $since || $since > time() - DAY_IN_SECONDS || -1 === $hidden_until || $hidden_until > time() ||
-			! empty( $data['connected_before'] ) || ! empty( $data['connection_token'] ) ) {
+		$hidden_until = (int) get_user_meta( get_current_user_id(), self::reminder_key(), true );
+		if ( -1 === $hidden_until || $hidden_until > time() || ! empty( $data['connected_before'] ) ||
+			! empty( $data['connection_token'] ) || ! empty( $data['revocation_pending'] ) ) {
 			return;
 		}
-		$choices = array(
-			'day' => __( 'Remind me tomorrow', 'paid-membership' ),
-			'week' => __( 'Remind me in a week', 'paid-membership' ),
-			'forever' => __( 'Dismiss permanently', 'paid-membership' ),
-		);
-		echo '<div class="notice notice-info"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="' . esc_attr( self::REMINDER ) . '">';
-		wp_nonce_field( self::REMINDER );
-		/* translators: %1$s: product name. */
-		echo '<p>' . esc_html( sprintf( __( '%1$s: Connect to prefill support requests.', 'paid-membership' ), self::PRODUCT_NAME ) ) .
-			' <a href="' . esc_url( admin_url( self::CONNECT_PAGE ) ) . '">' . esc_html__( 'Open Connect', 'paid-membership' ) . '</a>';
-		foreach ( $choices as $choice => $label ) {
-			echo ' <span aria-hidden="true">·</span> <button type="submit" class="button-link" name="period" value="' . esc_attr( $choice ) . '">' . esc_html( $label ) . '</button>';
+		$pending = ! empty( $data['pending_email'] );
+		$heading = $pending ? __( 'Finish connecting to VideoWhisper (optional)', 'paid-membership' ) : __( 'Optional VideoWhisper support', 'paid-membership' );
+		$benefit = $pending
+			? __( 'Enter the code from your email to finish connecting. You can continue setup without it.', 'paid-membership' )
+			: __( 'Get help with token packages, WooCommerce checkout or member access.', 'paid-membership' );
+		$action = $pending ? __( 'Enter email code', 'paid-membership' ) : __( 'Review connection options', 'paid-membership' );
+
+		echo '<section class="vw-connect-setup" style="padding:0 12px;border:1px solid #dcdcde;background:#fff;margin:12px 0" aria-labelledby="vw-connect-title">';
+		echo '<h2 id="vw-connect-title">' . esc_html( $heading ) . '</h2><p>' . esc_html( $benefit ) . '</p>';
+		if ( ! $pending ) {
+			echo '<p>' . esc_html__( 'This plugin works without an account. Review what you share before connecting for free.', 'paid-membership' ) . '</p>';
 		}
-		echo '</p></form></div>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::REMINDER ) . '">';
+		wp_nonce_field( self::REMINDER );
+		echo '<p style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px">';
+		echo '<a class="button button-secondary" href="' . esc_url( admin_url( self::CONNECT_PAGE ) ) . '">' . esc_html( $action ) . '</a>';
+		echo '<button type="submit" class="button-link" name="period" value="week">' . esc_html__( 'Remind me in a week', 'paid-membership' ) . '</button>';
+		echo '<button type="submit" class="button-link" name="period" value="forever">' . esc_html__( 'Dismiss permanently', 'paid-membership' ) . '</button>';
+		echo '</p></form></section>';
 	}
 
 	public static function save_reminder(): void {
-		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || 'POST' !== self::request_method() ) {
 			wp_die( '', '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::REMINDER );
@@ -144,7 +153,8 @@ final class CRM_Connection {
 	public static function legacy_post(): void {
 		// The delegated handler verifies the method, capability and product nonce.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
-		if ( self::PRODUCT === ( $_POST['plugin'] ?? '' ) ) {
+		$product = isset( $_POST['plugin'] ) && is_string( $_POST['plugin'] ) ? sanitize_key( wp_unslash( $_POST['plugin'] ) ) : '';
+		if ( self::PRODUCT === $product ) {
 			self::post();
 		}
 	}
@@ -203,7 +213,7 @@ final class CRM_Connection {
 	private static function labels(): array {
 		return array(
 		'disconnect_info'       => __( 'Disconnected locally. The provider could not confirm revocation; its limited site session will expire automatically. Contact support if you need it revoked sooner.', 'paid-membership' ),
-		'intro'                 => __( 'Connect to prefill support requests with this site and plugin and find your previous conversations.', 'paid-membership' ),
+		'intro'                 => __( 'This plugin works without an account. Connect for free if you want support with this site. Get help with token packages, WooCommerce checkout or member access.', 'paid-membership' ),
 		'active'                => __( 'Active trial', 'paid-membership' ),
 		'warning'               => __( 'Trial deadline approaching', 'paid-membership' ),
 		'trial_ended'           => __( 'Organization trial ended; base plan applies', 'paid-membership' ),
@@ -415,6 +425,7 @@ final class CRM_Connection {
 		$labels = $a['labels'];
 		echo '<section class="vws-connect">';
 		echo '<p>' . esc_html( $labels['intro'] ) . '</p>';
+		echo '<details><summary>' . esc_html__( 'What does a free connection include?', 'paid-membership' ) . '</summary><p>' . esc_html__( 'Get help with your site and find earlier support requests. Connecting does not unlock plugin features or buy a plan.', 'paid-membership' ) . '</p><p>' . esc_html__( 'Where available, you can separately choose a free streaming trial or free relay hosting for managing multiple sites. Check the service limits and duration before signing up. Premium tools for AI-assisted WordPress management, optimization and security are separate products.', 'paid-membership' ) . '</p></details>';
 		if ( $changed ) {
 			/* translators: %1$s: product name. */
 			echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( __( '%1$s: The Updater account changed. Confirm the current account to reconnect this plugin.', 'paid-membership' ), self::PRODUCT_NAME ) ) . '</p></div>';
@@ -473,11 +484,12 @@ final class CRM_Connection {
 	private static function connection_forms( array $adapter, array $data ): void {
 		$labels = $adapter['labels'];
 		if ( ! empty( $data['pending_email'] ) ) {
-			echo '<h2>' . esc_html__( 'Check your email', 'paid-membership' ) . '</h2><p>' . esc_html__( 'Enter the most recent code from VideoWhisper. Check your spam folder if it has not arrived. To request another code or use a different address, start again.', 'paid-membership' ) . '</p>';
+			echo '<h2>' . esc_html__( 'Check your email', 'paid-membership' ) . '</h2><p>' . esc_html__( 'Allow a minute or two for delivery. Check your spam or junk folder and use the latest code.', 'paid-membership' ) . '</p>';
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- form() escapes dynamic values and creates a native nonce field.
 			echo self::form( $adapter, 'confirm' ) . '<p><label>' . esc_html( $labels['pin'] ) . ' <input name="pin" required autocomplete="one-time-code" maxlength="128"></label></p><button class="button button-primary">' . esc_html( $labels['confirm'] ) . '</button></form>';
+			self::resend_form( $data, $adapter );
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- form() escapes dynamic values and creates a native nonce field.
-			echo self::form( $adapter, 'restart' ) . '<p><button class="button-link">' . esc_html__( 'Start again', 'paid-membership' ) . '</button></p></form>';
+			echo self::form( $adapter, 'restart' ) . '<p><button class="button-link">' . esc_html__( 'Start again or change email', 'paid-membership' ) . '</button></p></form>';
 			return;
 		}
 
@@ -604,7 +616,8 @@ final class CRM_Connection {
 		if ( true === ( $status['support_intake'] ?? false ) ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Native nonce and escaped HTML from form().
 			echo self::form( $adapter, 'support' );
-			echo '<fieldset><legend>' . esc_html__( 'Details to share with support', 'paid-membership' ) . '</legend><p>' . esc_html__( 'The request starts with this website’s URL and the originating plugin. Review your details on VideoWhisper before sending the request.', 'paid-membership' ) . '</p>';
+			echo '<fieldset><legend>' . esc_html__( 'Details to share with support', 'paid-membership' ) . '</legend><p>' . esc_html__( 'Review the assigned department, its fields and the details you selected before sending the request in VideoWhisper.', 'paid-membership' ) . '</p>';
+			echo '<p><label for="vws-paid_membership-support-message">' . esc_html__( 'Message', 'paid-membership' ) . '</label><br><textarea id="vws-paid_membership-support-message" name="message" class="large-text" rows="6" maxlength="10000"></textarea></p>';
 			echo '<p><label><input type="checkbox" name="videowhisper_plugins" value="1" checked> ' . esc_html__( 'VideoWhisper plugins, versions and activation status', 'paid-membership' ) . '</label></p>';
 			echo '<p><label><input type="checkbox" name="all_plugins" value="1"> ' . esc_html__( 'All installed WordPress plugins and the active theme, including versions and activation status', 'paid-membership' ) . '</label></p></fieldset>';
 			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Review support request on VideoWhisper', 'paid-membership' ) . '</button></p></form>';
@@ -662,8 +675,94 @@ final class CRM_Connection {
 		echo '<input type="hidden" name="offer" value="' . esc_attr( $key ) . '"><p><label><input type="checkbox" name="approve_bonus" value="1" required> ' . esc_html__( 'I approve applying this bonus plan to the website account.', 'paid-membership' ) . '</label></p><button type="submit" class="button button-primary">' . esc_html__( 'Activate bonus trial', 'paid-membership' ) . '</button></form>';
 	}
 
+	/** Scope the short-lived retry to the consenting admin, site, product and pending request. */
+	private static function retry_key(): string {
+		return 'vw_code_paid-membership_' . get_current_blog_id() . '_' . get_current_user_id();
+	}
+
+	private static function remember_request( string $operation, array $body, array &$pending ): void {
+		$pending['request_id'] = wp_generate_uuid4();
+		set_transient(
+			self::retry_key(),
+			array(
+				'id'     => $pending['request_id'],
+				'email'  => $body['email'],
+				'route'  => $operation,
+				'name'   => 'register' === $operation ? $body['name'] : '',
+				'last'   => time(),
+				'until'  => time() + 15 * MINUTE_IN_SECONDS,
+			),
+			15 * MINUTE_IN_SECONDS
+		);
+	}
+
+	private static function pending_request( array $pending ): array {
+		$retry = get_transient( self::retry_key() );
+		if ( empty( $pending['consent'] ) || empty( $pending['request_id'] ) || ! is_array( $retry ) ||
+			$pending['request_id'] !== ( $retry['id'] ?? '' ) || empty( $retry['email'] ) ||
+			$retry['email'] !== ( $pending['pending_email'] ?? '' ) || ! is_email( $retry['email'] ) ||
+			! in_array( $retry['route'] ?? '', array( 'register', 'login' ), true ) || ( $retry['until'] ?? 0 ) <= time() ) {
+			return array();
+		}
+		return $retry;
+	}
+
+	private static function resend_code( array $pending, array $input ): void {
+		$retry = self::pending_request( $pending );
+		if ( ! $retry || $retry['id'] !== ( $input['request_id'] ?? '' ) ) {
+			return;
+		}
+		if ( $retry['last'] + MINUTE_IN_SECONDS > time() ) {
+			$retry['result'] = 'wait';
+		} else {
+			$retry['last'] = time();
+			$retry['result'] = 'failed';
+			if ( ! set_transient( self::retry_key(), $retry, $retry['until'] - time() ) ) {
+				return;
+			}
+			$body = array( 'email' => $retry['email'] );
+			if ( 'register' === $retry['route'] ) {
+				$body['name'] = $retry['name'];
+			}
+			try {
+				self::require_contact_only_support( self::PRODUCT );
+				$body['client_site_url'] = home_url( '/' );
+				$body['client_plugin']   = self::PRODUCT;
+				$body['connection_only'] = 1;
+				self::request( 'remote/' . $retry['route'], $body );
+				$retry['result'] = 'sent';
+			} catch ( \Throwable $error ) {
+				// Leave the code form usable and never display provider errors containing contact details.
+				return;
+			}
+		}
+		set_transient( self::retry_key(), $retry, max( 1, $retry['until'] - time() ) );
+	}
+
+	private static function resend_form( array $pending, array $adapter = array() ): void {
+		$retry = self::pending_request( $pending );
+		if ( ! $retry ) {
+			echo '<p>' . esc_html__( 'To request a new email, start again with your address.', 'paid-membership' ) . '</p>';
+			return;
+		}
+		$messages = array(
+			'wait'   => __( 'Please wait a full minute between requests, then try again.', 'paid-membership' ),
+			'failed' => __( 'We could not confirm delivery. Check your inbox or try again in a minute.', 'paid-membership' ),
+			'sent'   => __( 'Another email was requested. Use the code from the latest message.', 'paid-membership' ),
+		);
+		if ( isset( $retry['result'] ) ) {
+			echo '<p role="status">' . esc_html( $messages[ $retry['result'] ] ) . '</p>';
+			unset( $retry['result'] );
+			set_transient( self::retry_key(), $retry, max( 1, $retry['until'] - time() ) );
+		}
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- form() escapes fields and adds a nonce.
+		echo self::form( $adapter, 'resend' );
+		echo '<input type="hidden" name="request_id" value="' . esc_attr( $retry['id'] ) . '">';
+		echo '<p><button class="button button-secondary" type="submit">' . esc_html__( 'Resend code', 'paid-membership' ) . '</button> ' . esc_html__( 'Available once a minute for 15 minutes.', 'paid-membership' ) . '</p></form>';
+	}
+
 	public static function post(): void {
-		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || 'POST' !== self::request_method() ) {
 			wp_die( '', '', array( 'response' => 403 ) );
 		}
 		$input = wp_unslash( $_POST );
@@ -695,7 +794,13 @@ final class CRM_Connection {
 		$token = $data['connection_token'] ?? '';
 		$connected = self::valid_token( $token );
 
+		if ( 'resend' === $operation && ! $connected ) {
+			self::resend_code( $data, $input );
+			return;
+		}
 		if ( 'restart' === $operation && ! $connected ) {
+			delete_transient( self::retry_key() );
+			unset( $data['request_id'] );
 			unset( $data['pending_email'], $data['consent'], $data['status'] );
 			return;
 		}
@@ -738,7 +843,14 @@ final class CRM_Connection {
 				if ( empty( $data['consent'] ) || true !== ( $data['status']['support_intake'] ?? false ) ) {
 					throw new RuntimeException( 'support_connection' );
 				}
-				self::redirect_to_support( $body + self::diagnostics( $input ) );
+				$message = $input['message'] ?? '';
+				if ( ! is_string( $message ) || strlen( $message ) > 10000 ) {
+					throw new RuntimeException( 'support_message' );
+				}
+				self::redirect_to_support( $body + self::diagnostics( $input ) + array(
+					'main_app' => 1,
+					'message' => sanitize_textarea_field( $message ),
+				) );
 				return;
 
 			case 'bonus':
@@ -799,6 +911,7 @@ final class CRM_Connection {
 			self::request( 'remote/' . $operation, $body );
 			delete_transient( self::registration_key() );
 			$data['pending_email'] = $email;
+			self::remember_request( $operation, $body, $data );
 			$data['consent'] = time();
 			unset( $data['revocation_pending'] );
 			return;
@@ -846,7 +959,8 @@ final class CRM_Connection {
 			throw new RuntimeException( 'scope' );
 		}
 
-		unset( $data['pending_email'], $data['status'], $data['proof_key'], $data['proof_binding'], $data['revocation_pending'], $data['attempted'] );
+		delete_transient( self::retry_key() );
+		unset( $data['request_id'], $data['pending_email'], $data['status'], $data['proof_key'], $data['proof_binding'], $data['revocation_pending'], $data['attempted'] );
 		if ( 'use_updater' === $operation ) {
 			$data['updater_binding'] = $binding;
 		}
@@ -896,7 +1010,15 @@ final class CRM_Connection {
 
 	private static function redirect_to_support( array $body ): void {
 		$result = self::request( 'connection/support', $body );
-		$url = self::inquiry_url( $result['inquiry_url'] ?? null );
+		if ( isset( $result['review_url'] ) ) {
+			$url = $result['review_url'];
+			$prefix = self::provider() . '/?vws_support_review=1#vws-draft=';
+			if ( ! is_string( $url ) || ! str_starts_with( $url, $prefix ) || ! preg_match( '/\A[a-f0-9]{64}\z/', substr( $url, strlen( $prefix ) ) ) ) {
+				throw new RuntimeException( 'support_link' );
+			}
+		} else {
+			$url = self::inquiry_url( $result['inquiry_url'] ?? null );
+		}
 		nocache_headers();
 		header( 'Referrer-Policy: no-referrer' );
 		$provider_host = wp_parse_url( self::provider(), PHP_URL_HOST );

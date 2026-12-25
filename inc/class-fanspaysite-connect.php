@@ -1,7 +1,7 @@
 <?php
 /**
  * Built-in VideoWhisper CRM connection.
- * Generated from the shared Connect library d1740c6fa9e0.
+ * Generated from the shared Connect library e10976272f5b.
  * Source tooling and update instructions are in tools/crm-connect.
  *
  * @package VideoWhisper
@@ -75,9 +75,14 @@ final class CRM_Connection {
 		}
 	}
 
+	private static function request_method(): string {
+		return isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+	}
+
 	public static function redirect_legacy_page(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only local redirect, with an exact slug and capability check.
-		if ( current_user_can( 'manage_options' ) && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && 'vws-crm-' . self::PRODUCT === ( $_GET['page'] ?? '' ) ) {
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( current_user_can( 'manage_options' ) && 'GET' === self::request_method() && 'vws-crm-' . self::PRODUCT === $page ) {
 			self::redirect_to_connect();
 		}
 	}
@@ -94,7 +99,10 @@ final class CRM_Connection {
 
 	public static function reminder(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen selection.
-		if ( ! current_user_can( 'manage_options' ) || self::SCREEN !== ( $_GET['page'] ?? '' ) || 'connect' === ( $_GET['tab'] ?? '' ) ) {
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen selection.
+		$tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		if ( ! current_user_can( 'manage_options' ) || self::SCREEN !== $page || 'connect' === $tab ) {
 			return;
 		}
 		$since = (int) get_option( self::FIRST_USED );
@@ -121,7 +129,7 @@ final class CRM_Connection {
 	}
 
 	public static function save_reminder(): void {
-		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || 'POST' !== self::request_method() ) {
 			wp_die( '', '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( self::REMINDER );
@@ -144,7 +152,8 @@ final class CRM_Connection {
 	public static function legacy_post(): void {
 		// The delegated handler verifies the method, capability and product nonce.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
-		if ( self::PRODUCT === ( $_POST['plugin'] ?? '' ) ) {
+		$product = isset( $_POST['plugin'] ) && is_string( $_POST['plugin'] ) ? sanitize_key( wp_unslash( $_POST['plugin'] ) ) : '';
+		if ( self::PRODUCT === $product ) {
 			self::post();
 		}
 	}
@@ -604,7 +613,8 @@ final class CRM_Connection {
 		if ( true === ( $status['support_intake'] ?? false ) ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Native nonce and escaped HTML from form().
 			echo self::form( $adapter, 'support' );
-			echo '<fieldset><legend>' . esc_html__( 'Details to share with support', 'paid-membership' ) . '</legend><p>' . esc_html__( 'The request starts with this website’s URL and the originating theme. Review your details on VideoWhisper before sending the request.', 'paid-membership' ) . '</p>';
+			echo '<fieldset><legend>' . esc_html__( 'Details to share with support', 'paid-membership' ) . '</legend><p>' . esc_html__( 'Review the assigned department, its fields and the details you selected before sending the request in VideoWhisper.', 'paid-membership' ) . '</p>';
+			echo '<p><label for="vws-fanspaysite-support-message">' . esc_html__( 'Message', 'paid-membership' ) . '</label><br><textarea id="vws-fanspaysite-support-message" name="message" class="large-text" rows="6" maxlength="10000"></textarea></p>';
 			echo '<p><label><input type="checkbox" name="videowhisper_plugins" value="1" checked> ' . esc_html__( 'VideoWhisper plugins, versions and activation status', 'paid-membership' ) . '</label></p>';
 			echo '<p><label><input type="checkbox" name="all_plugins" value="1"> ' . esc_html__( 'All installed WordPress plugins and the active theme, including versions and activation status', 'paid-membership' ) . '</label></p></fieldset>';
 			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Review support request on VideoWhisper', 'paid-membership' ) . '</button></p></form>';
@@ -663,7 +673,7 @@ final class CRM_Connection {
 	}
 
 	public static function post(): void {
-		if ( ! current_user_can( 'manage_options' ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || 'POST' !== self::request_method() ) {
 			wp_die( '', '', array( 'response' => 403 ) );
 		}
 		$input = wp_unslash( $_POST );
@@ -738,7 +748,14 @@ final class CRM_Connection {
 				if ( empty( $data['consent'] ) || true !== ( $data['status']['support_intake'] ?? false ) ) {
 					throw new RuntimeException( 'support_connection' );
 				}
-				self::redirect_to_support( $body + self::diagnostics( $input ) );
+				$message = $input['message'] ?? '';
+				if ( ! is_string( $message ) || strlen( $message ) > 10000 ) {
+					throw new RuntimeException( 'support_message' );
+				}
+				self::redirect_to_support( $body + self::diagnostics( $input ) + array(
+					'main_app' => 1,
+					'message' => sanitize_textarea_field( $message ),
+				) );
 				return;
 
 			case 'bonus':
@@ -896,7 +913,15 @@ final class CRM_Connection {
 
 	private static function redirect_to_support( array $body ): void {
 		$result = self::request( 'connection/support', $body );
-		$url = self::inquiry_url( $result['inquiry_url'] ?? null );
+		if ( isset( $result['review_url'] ) ) {
+			$url = $result['review_url'];
+			$prefix = self::provider() . '/?vws_support_review=1#vws-draft=';
+			if ( ! is_string( $url ) || ! str_starts_with( $url, $prefix ) || ! preg_match( '/\A[a-f0-9]{64}\z/', substr( $url, strlen( $prefix ) ) ) ) {
+				throw new RuntimeException( 'support_link' );
+			}
+		} else {
+			$url = self::inquiry_url( $result['inquiry_url'] ?? null );
+		}
 		nocache_headers();
 		header( 'Referrer-Policy: no-referrer' );
 		$provider_host = wp_parse_url( self::provider(), PHP_URL_HOST );

@@ -249,6 +249,9 @@ final class Creator_Setup {
 			if ( null !== $result && ! is_wp_error( $result ) ) { delete_user_meta( get_current_user_id(), $key ); $choices = array_merge( $choices, self::config() ); }
 		}
 		echo '<div class="wrap">'; Role_Registration::navigation( 'model' ); echo '<h1>' . esc_html__( 'Creator site setup', 'paid-membership' ) . '</h1><p>' . esc_html__( 'Choose a creator presentation, review the exact changes, then apply them. You can leave and resume the preview.', 'paid-membership' ) . '</p>';
+		if ( null === $result && ! $plan ) {
+			\VideoWhisper\Connect\MicroPayments\CRM_Connection::setup_step();
+		}
 		if ( null !== $result ) { echo '<div class="notice ' . ( is_wp_error( $result ) ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( is_wp_error( $result ) ? $result->get_error_message() : __( 'The setup action is complete. Review the resulting pages and prerequisites below.', 'paid-membership' ) ) . '</p></div>'; }
 		if ( $plan ) { self::preview( $plan ); }
 		Creator_Profile_Pages_V2::render_readiness( true );

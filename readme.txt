@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.14
+Stable tag: 4.30.15
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -126,6 +126,10 @@ The included catalog and workspaces run on the WordPress site. Media storage and
 = Reviewed fixed bundles =
 
 Sell a fixed collection of up to 200 eligible published items from one seller through the native wallet. Administrators review the item list, price and duration before publishing an immutable offer. Partial owners acknowledge the full price; all-owned checkout stops. Withdrawal stops new sales while retaining purchased scope and expiry. Bundles do not include future items, copy individual receipts or override other viewing rules. See the bundle FAQ for supported content and limits.
+
+= Is a VideoWhisper account required? =
+
+Connecting to VideoWhisper is optional and free. It does not unlock plugin features. To resend a code, the site stores the request type and registration name locally for up to 15 minutes. The pending email stays until you confirm or start again. Only an administrator who requested the code can resend it. No registration answers are resubmitted. Streaming and multi-site relay hosting have separate limits and terms. Premium WordPress tools are separate products.
 
 == Installation ==
 
@@ -441,6 +445,10 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 24. The authorized full audio player has a compact Playback memory switch with immediate save, resume and clear controls.
 
 == Changelog ==
+
+= 4.30.15 =
+* Explain optional free support and separate services. Add email delivery guidance and a resend button with a one-minute wait.
+* Replace the delayed reminder with a dismissible support option on this plugin’s setup screens.
 
 = 4.30.14 =
 * Safely display submitted descriptions for downloads, imported assets and Recorder drafts.

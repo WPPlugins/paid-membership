@@ -1268,6 +1268,9 @@ if ( 'connect' === $active_tab ) {
 	\VideoWhisper\Connect\MicroPayments\CRM_Connection::render_native();
 	return;
 }
+if ( 'overview' === $active_tab ) {
+	\VideoWhisper\Connect\MicroPayments\CRM_Connection::setup_step();
+}
 ?>
 <?php if ( 'users' !== $active_tab ) : ?>
 <form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=paid-membership&tab=' . rawurlencode( $active_tab ) ) ); ?>">
