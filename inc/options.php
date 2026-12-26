@@ -9,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // ini_set('display_errors', 1); //debug only
 
+require_once __DIR__ . '/class-admin-navigation.php';
+Admin_Navigation::boot();
+
 trait Options {
 
 	// ! Admin Side
@@ -1225,43 +1228,7 @@ z-index: 10;
 <h2>MicroPayments - Paid Membership, Content, Downloads by VideoWhisper</h2>
 </div>
 
-<nav class="nav-tab-wrapper wp-clearfix" aria-label="Secondary menu">
-	<a href="admin.php?page=paid-membership&tab=overview" class="nav-tab <?php echo $active_tab == 'overview' ? 'nav-tab-active' : ''; ?>">Overview</a>
-	<a href="admin.php?page=paid-membership&tab=integration" class="nav-tab <?php echo $active_tab == 'integration' ? 'nav-tab-active' : ''; ?>">Content Integration</a>
-
-	<a href="admin.php?page=paid-membership&tab=pages" class="nav-tab <?php echo $active_tab == 'pages' ? 'nav-tab-active' : ''; ?>">Setup Pages</a>
-
-	<a href="admin.php?page=paid-membership&tab=appearance" class="nav-tab <?php echo $active_tab == 'appearance' ? 'nav-tab-active' : ''; ?>">Appearance</a>
-
-	
-	<a href="admin.php?page=paid-membership&tab=billing" class="nav-tab <?php echo $active_tab == 'billing' ? 'nav-tab-active' : ''; ?>">Billing Wallets</a>
-	<a href="admin.php?page=paid-membership&tab=packages" class="nav-tab <?php echo $active_tab == 'packages' ? 'nav-tab-active' : ''; ?>">Token Packages</a>
-
-
-	<a href="admin.php?page=paid-membership&tab=content" class="nav-tab <?php echo $active_tab == 'content' ? 'nav-tab-active' : ''; ?>">Paid Content</a>
-	<a href="admin.php?page=paid-membership&tab=listings" class="nav-tab <?php echo $active_tab == 'listings' ? 'nav-tab-active' : ''; ?>">Listings</a>
-
-	<a href="admin.php?page=paid-membership&tab=guest" class="nav-tab <?php echo $active_tab == 'guest' ? 'nav-tab-active' : ''; ?>">Guest Upload</a>
-
-	<a href="admin.php?page=paid-membership&tab=donations" class="nav-tab <?php echo $active_tab == 'donations' ? 'nav-tab-active' : ''; ?>">Donations & CrowdFunding</a>
-	<a href="admin.php?page=paid-membership&tab=subscriptions" class="nav-tab <?php echo $active_tab == 'subscriptions' ? 'nav-tab-active' : ''; ?>">Author Subscriptions</a>
-
-	
-	<a href="admin.php?page=paid-membership&tab=content-membership" class="nav-tab <?php echo $active_tab == 'content-membership' ? 'nav-tab-active' : ''; ?>">Content by Membership</a>	
-	
-	<a href="admin.php?page=paid-membership&tab=import" class="nav-tab <?php echo $active_tab == 'import' ? 'nav-tab-active' : ''; ?>">Import/Export Options</a>
-	<a href="admin.php?page=paid-membership&tab=reset" class="nav-tab <?php echo $active_tab == 'reset' ? 'nav-tab-active' : ''; ?>">Reset Options</a>
-
-	<a href="admin.php?page=paid-membership&tab=settings" class="nav-tab <?php echo $active_tab == 'settings' ? 'nav-tab-active' : ''; ?>">Site Membership Settings</a>
-	<a href="admin.php?page=paid-membership&tab=membership" class="nav-tab <?php echo $active_tab == 'membership' ? 'nav-tab-active' : ''; ?>">Site Membership Levels</a>
-	<a href="admin.php?page=paid-membership&tab=users" class="nav-tab <?php echo $active_tab == 'users' ? 'nav-tab-active' : ''; ?>">Site Membership Users</a>
-
-		<a href="admin.php?page=paid-membership&tab=downloads" class="nav-tab <?php echo $active_tab == 'downloads' ? 'nav-tab-active' : ''; ?>">Downloads</a>
-		<a href="admin.php?page=paid-membership&tab=share" class="nav-tab <?php echo $active_tab == 'share' ? 'nav-tab-active' : ''; ?>">Downloads Share</a>
-		<a href="admin.php?page=paid-membership&tab=access" class="nav-tab <?php echo $active_tab == 'access' ? 'nav-tab-active' : ''; ?>">Downloads Access</a>
-
-	<a href="<?php echo esc_url( admin_url( 'admin.php?page=paid-membership&tab=connect' ) ); ?>" class="nav-tab <?php echo 'connect' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Connect', 'paid-membership' ); ?></a>
-</nav>
+<?php Admin_Navigation::render( 'tab:' . $active_tab ); ?>
 
 <?php
 if ( 'connect' === $active_tab ) {
@@ -1278,9 +1245,11 @@ if ( 'overview' === $active_tab ) {
 		'vw-media-workflow' => __( 'Check which media types need approval', 'paid-membership' ),
 	);
 	foreach ( $steps as $destination => $title ) {
+		if ( ! Admin_Navigation::visible( $destination ) ) { continue; }
 		echo '<li><a href="' . esc_url( admin_url( 'admin.php?page=' . $destination ) ) . '">' . esc_html( $title ) . '</a></li>';
 	}
 	echo '</ol></section>';
+	Admin_Navigation::preferences();
 	\VideoWhisper\Connect\MicroPayments\CRM_Connection::setup_step();
 }
 ?>
@@ -2915,14 +2884,10 @@ Enable content (posts) that require purchase with micropayments for access. <a h
 
 	static function adminUpload() {
 		?>
-		<div class="wrap>
-'		Upload Documents / MicroPayments - Paid Membership/Content/Downloads by VideoWhisper.com'<h2>
-		<?php
-			echo do_shortcode( '[videowhisper_download_upload]' );
-		?>
-		Use this page to upload one or multiple downloads to server. Configure category, collections and then choose files or drag and drop files to upload area.
-		<br>Collection(s): Assign downloads to multiple collections, as comma separated values. Ex: subscriber, premium
-
+		<div class="wrap">
+			<h2><?php esc_html_e( 'Upload documents', 'paid-membership' ); ?></h2>
+			<p><?php esc_html_e( 'Choose a category and collections, then select one or more files. Separate collection names with commas.', 'paid-membership' ); ?></p>
+			<?php echo do_shortcode( '[videowhisper_download_upload]' ); ?>
 		</div>
 		<?php
 	}

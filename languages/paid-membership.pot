@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.17\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.18\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T08:35:31+00:00\n"
+"POT-Creation-Date: 2026-12-26T11:37:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -37,6 +37,168 @@ msgstr ""
 #. Author URI of the plugin
 #: paid-membership.php:10
 msgid "https://videowhisper.com/"
+msgstr ""
+
+#: inc/class-admin-navigation.php:20
+#: inc/class-membership-ui.php:74
+#: inc/class-site-memberships.php:170
+#: inc/class-site-memberships.php:171
+#: inc/class-site-memberships.php:174
+msgid "Site memberships"
+msgstr ""
+
+#: inc/class-admin-navigation.php:21
+msgid "Creator subscriptions"
+msgstr ""
+
+#: inc/class-admin-navigation.php:22
+msgid "Donations and crowdfunding"
+msgstr ""
+
+#: inc/class-admin-navigation.php:23
+msgid "Bundles"
+msgstr ""
+
+#: inc/class-admin-navigation.php:24
+#: inc/class-admin-navigation.php:85
+#: inc/options.php:340
+#: inc/shortcodes.php:4753
+msgid "Documents"
+msgstr ""
+
+#: inc/class-admin-navigation.php:50
+msgid "Show in navigation"
+msgstr ""
+
+#: inc/class-admin-navigation.php:51
+msgid "Choose which tools administrators see in the menus. Hiding a link keeps its direct URL, payments, renewals and customer access working. Return here to show it again."
+msgstr ""
+
+#: inc/class-admin-navigation.php:57
+msgid "Save navigation"
+msgstr ""
+
+#: inc/class-admin-navigation.php:63
+msgid "You cannot change navigation."
+msgstr ""
+
+#: inc/class-admin-navigation.php:83
+#: inc/class-admin-navigation.php:102
+msgid "Overview"
+msgstr ""
+
+#: inc/class-admin-navigation.php:84
+msgid "Creators"
+msgstr ""
+
+#: inc/class-admin-navigation.php:86
+#: inc/shortcodes.php:3042
+#: inc/shortcodes.php:3587
+#: inc/shortcodes.php:4197
+#: inc/shortcodes.php:4473
+msgid "Monetization"
+msgstr ""
+
+#: inc/class-admin-navigation.php:87
+msgid "Memberships"
+msgstr ""
+
+#: inc/class-admin-navigation.php:88
+msgid "Operations"
+msgstr ""
+
+#: inc/class-admin-navigation.php:89
+#: inc/class-admin-navigation.php:122
+msgid "Connect"
+msgstr ""
+
+#: inc/class-admin-navigation.php:103
+msgid "Content Integration"
+msgstr ""
+
+#: inc/class-admin-navigation.php:104
+#: inc/options.php:1838
+msgid "Setup Pages"
+msgstr ""
+
+#: inc/class-admin-navigation.php:105
+msgid "Appearance"
+msgstr ""
+
+#: inc/class-admin-navigation.php:106
+#: inc/options.php:146
+msgid "Billing Wallets"
+msgstr ""
+
+#: inc/class-admin-navigation.php:107
+#: inc/options.php:164
+#: inc/shortcodes.php:5262
+msgid "Token Packages"
+msgstr ""
+
+#: inc/class-admin-navigation.php:108
+#: inc/options.php:155
+msgid "Paid Content"
+msgstr ""
+
+#: inc/class-admin-navigation.php:109
+msgid "Listings"
+msgstr ""
+
+#: inc/class-admin-navigation.php:110
+msgid "Guest Upload"
+msgstr ""
+
+#: inc/class-admin-navigation.php:111
+msgid "Donations & CrowdFunding"
+msgstr ""
+
+#: inc/class-admin-navigation.php:112
+#: inc/options.php:173
+msgid "Author Subscriptions"
+msgstr ""
+
+#: inc/class-admin-navigation.php:113
+msgid "Content by Membership"
+msgstr ""
+
+#: inc/class-admin-navigation.php:114
+msgid "Import/Export Options"
+msgstr ""
+
+#: inc/class-admin-navigation.php:115
+#: inc/options.php:1429
+msgid "Reset Options"
+msgstr ""
+
+#: inc/class-admin-navigation.php:116
+msgid "Site Membership Settings"
+msgstr ""
+
+#: inc/class-admin-navigation.php:117
+msgid "Site Membership Levels"
+msgstr ""
+
+#: inc/class-admin-navigation.php:118
+msgid "Site Membership Users"
+msgstr ""
+
+#: inc/class-admin-navigation.php:119
+msgid "Document settings"
+msgstr ""
+
+#: inc/class-admin-navigation.php:120
+msgid "Sharing"
+msgstr ""
+
+#: inc/class-admin-navigation.php:121
+#: inc/class-content-catalog.php:286
+#: inc/class-content-catalog.php:306
+msgid "Access"
+msgstr ""
+
+#: inc/class-admin-navigation.php:189
+msgid "Section tools"
 msgstr ""
 
 #: inc/class-agent-assistance-v1.php:15
@@ -583,7 +745,7 @@ msgid "The configured wallet needs a network administrator to review its account
 msgstr ""
 
 #: inc/class-commerce-context.php:182
-#: inc/options.php:1184
+#: inc/options.php:1187
 msgid "Review shared wallets"
 msgstr ""
 
@@ -956,11 +1118,6 @@ msgstr ""
 msgid "Content types"
 msgstr ""
 
-#: inc/class-content-catalog.php:286
-#: inc/class-content-catalog.php:306
-msgid "Access"
-msgstr ""
-
 #: inc/class-content-catalog.php:298
 msgid "Current content"
 msgstr ""
@@ -1030,7 +1187,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1302
+#: inc/options.php:1271
 #: interface/catalog-block.js:21
 msgid "Cards"
 msgstr ""
@@ -1038,7 +1195,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1302
+#: inc/options.php:1271
 #: inc/shortcodes.php:4425
 #: inc/shortcodes.php:4429
 #: interface/catalog-block.js:21
@@ -1048,7 +1205,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1302
+#: inc/options.php:1271
 #: interface/catalog-block.js:16
 #: interface/catalog-block.js:21
 msgid "Creator feed"
@@ -1057,7 +1214,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1302
+#: inc/options.php:1271
 #: interface/catalog-block.js:21
 msgid "Justified"
 msgstr ""
@@ -1185,7 +1342,7 @@ msgstr ""
 
 #: inc/class-content-workspace.php:103
 #: inc/class-creator-setup.php:60
-#: inc/options.php:294
+#: inc/options.php:297
 #: inc/shortcodes.php:3055
 #: inc/shortcodes.php:3185
 #: inc/shortcodes.php:3678
@@ -1450,17 +1607,17 @@ msgid "New audio publication"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1303
+#: inc/options.php:1272
 msgid "Public catalog layout"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1303
+#: inc/options.php:1272
 msgid "Buyer and creator workspace layout"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1308
+#: inc/options.php:1277
 msgid "Show frontend layout selector"
 msgstr ""
 
@@ -1787,14 +1944,14 @@ msgstr ""
 
 #: inc/class-creator-setup.php:12
 #: inc/class-creator-setup.php:251
-#: inc/options.php:1181
+#: inc/options.php:1184
 msgid "Creator site setup"
 msgstr ""
 
 #: inc/class-creator-setup.php:12
 #: inc/class-suite-admin-navigation-v1.php:18
 #: inc/class-suite-admin-navigation-v1.php:27
-#: inc/options.php:381
+#: inc/options.php:384
 msgid "Creator setup"
 msgstr ""
 
@@ -1824,7 +1981,7 @@ msgid "Edit Content"
 msgstr ""
 
 #: inc/class-creator-setup.php:58
-#: inc/options.php:263
+#: inc/options.php:266
 msgid "My Wallet"
 msgstr ""
 
@@ -2853,7 +3010,7 @@ msgstr ""
 #: inc/class-fanspaysite-connect.php:645
 #: inc/class-videowhisper-connect.php:588
 #: inc/class-videowhisper-connect.php:893
-#: inc/options.php:2003
+#: inc/options.php:1972
 #: inc/shortcodes.php:799
 #: paid-membership.php:1808
 #: paid-membership.php:1822
@@ -2872,7 +3029,7 @@ msgid "Open VideoWhisper Downloads"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:650
-#: inc/class-videowhisper-connect.php:901
+#: inc/class-videowhisper-connect.php:930
 msgid "Bonus Pro trial"
 msgstr ""
 
@@ -2882,45 +3039,45 @@ msgstr ""
 
 #. translators: 1: bonus plan, 2: trial duration in days, 3: current or free registration plan.
 #: inc/class-fanspaysite-connect.php:656
-#: inc/class-videowhisper-connect.php:907
+#: inc/class-videowhisper-connect.php:936
 #, php-format
 msgid "%1$s offers %2$d days of Pro access for this website. The base account plan is %3$s."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:658
-#: inc/class-videowhisper-connect.php:909
+#: inc/class-videowhisper-connect.php:944
 msgid "The bonus is free and does not convert to a paid subscription."
 msgstr ""
 
 #. translators: %1$s: list of plugin names.
 #: inc/class-fanspaysite-connect.php:663
-#: inc/class-videowhisper-connect.php:914
+#: inc/class-videowhisper-connect.php:949
 #, php-format
 msgid "Included downloads: %1$s"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:667
-#: inc/class-videowhisper-connect.php:918
+#: inc/class-videowhisper-connect.php:953
 msgid "Accepting this offer will create a new free account for this website."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:669
-#: inc/class-videowhisper-connect.php:920
+#: inc/class-videowhisper-connect.php:955
 msgid "At the end of the bonus, the account returns to its base plan and any remaining base trial time resumes."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:669
-#: inc/class-videowhisper-connect.php:920
+#: inc/class-videowhisper-connect.php:955
 msgid "At the end of the bonus, the account pauses."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:672
-#: inc/class-videowhisper-connect.php:923
+#: inc/class-videowhisper-connect.php:967
 msgid "I approve applying this bonus plan to the website account."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:672
-#: inc/class-videowhisper-connect.php:923
+#: inc/class-videowhisper-connect.php:967
 msgid "Activate bonus trial"
 msgstr ""
 
@@ -4534,13 +4691,6 @@ msgstr ""
 
 #: inc/class-membership-ui.php:73
 msgid "Site memberships are currently unavailable."
-msgstr ""
-
-#: inc/class-membership-ui.php:74
-#: inc/class-site-memberships.php:170
-#: inc/class-site-memberships.php:171
-#: inc/class-site-memberships.php:174
-msgid "Site memberships"
 msgstr ""
 
 #: inc/class-membership-ui.php:79
@@ -6743,7 +6893,7 @@ msgid "VideoWhisper Updater"
 msgstr ""
 
 #: inc/class-videowhisper-connect.php:668
-#: inc/options.php:105
+#: inc/options.php:108
 msgid "Contact"
 msgstr ""
 
@@ -6815,31 +6965,41 @@ msgstr ""
 msgid "Select at least one option."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:903
+#: inc/class-videowhisper-connect.php:932
 msgid "No bonus is available for this connection right now. Check the Account tab for site verification and plan status."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:993
+#. translators: 1: bonus plan, 2: trial duration in days.
+#: inc/class-videowhisper-connect.php:939
+#, php-format
+msgid "%1$s offers %2$d days of Pro access for one eligible account on this website."
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:959
+msgid "Choose the account to upgrade"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:1037
 msgid "To request a new email, start again with your address."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:997
+#: inc/class-videowhisper-connect.php:1041
 msgid "Please wait a full minute between requests, then try again."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:998
+#: inc/class-videowhisper-connect.php:1042
 msgid "We could not confirm delivery. Check your inbox or try again in a minute."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:999
+#: inc/class-videowhisper-connect.php:1043
 msgid "Another email was requested. Use the code from the latest message."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:1009
+#: inc/class-videowhisper-connect.php:1053
 msgid "Resend code"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:1009
+#: inc/class-videowhisper-connect.php:1053
 msgid "Available once a minute for 15 minutes."
 msgstr ""
 
@@ -8008,333 +8168,307 @@ msgstr ""
 msgid "This screen reports native MicroPayments wallet continuation and WooCommerce package receipts. It does not run payments or repair records. Use native order, transaction and membership history to investigate a held payment; source-specific reconciliation remains a separate reviewed workflow."
 msgstr ""
 
-#: inc/options.php:96
+#: inc/options.php:99
 msgid "Add Plugins"
 msgstr ""
 
-#: inc/options.php:116
+#: inc/options.php:119
 msgid "MicroPayments"
 msgstr ""
 
-#: inc/options.php:125
+#: inc/options.php:128
 msgid "Transactions"
 msgstr ""
 
-#: inc/options.php:134
+#: inc/options.php:137
 msgid "Frontend Pages"
 msgstr ""
 
-#: inc/options.php:143
-msgid "Billing Wallets"
-msgstr ""
-
-#: inc/options.php:152
-msgid "Paid Content"
-msgstr ""
-
-#: inc/options.php:161
-#: inc/shortcodes.php:5262
-msgid "Token Packages"
-msgstr ""
-
-#: inc/options.php:170
-msgid "Author Subscriptions"
-msgstr ""
-
-#: inc/options.php:179
+#: inc/options.php:182
 msgid "Donations Funding"
 msgstr ""
 
-#: inc/options.php:188
+#: inc/options.php:191
 msgid "Documentation"
 msgstr ""
 
-#: inc/options.php:198
+#: inc/options.php:201
 msgid "Discuss WP Plugin"
 msgstr ""
 
-#: inc/options.php:207
+#: inc/options.php:210
 msgid "Review WP Plugin"
 msgstr ""
 
-#: inc/options.php:216
+#: inc/options.php:219
 msgid "Start Video Site"
 msgstr ""
 
-#: inc/options.php:225
+#: inc/options.php:228
 msgid "Start Live Streaming Site"
 msgstr ""
 
-#: inc/options.php:280
+#: inc/options.php:283
 msgid "Manage Assets"
 msgstr ""
 
-#: inc/options.php:308
+#: inc/options.php:311
 #: paid-membership.php:308
 msgid "Creator Stats"
 msgstr ""
 
-#: inc/options.php:322
+#: inc/options.php:325
 msgid "Upload Document"
 msgstr ""
 
-#: inc/options.php:337
-#: inc/shortcodes.php:4753
-msgid "Documents"
-msgstr ""
-
-#: inc/options.php:353
+#: inc/options.php:356
 msgid "My Subscriptions"
 msgstr ""
 
-#: inc/options.php:365
+#: inc/options.php:368
 msgid "My Content"
 msgstr ""
 
-#: inc/options.php:382
+#: inc/options.php:385
 msgid "Settings"
 msgstr ""
 
-#: inc/options.php:394
+#: inc/options.php:397
 msgid "MicroPayments Plugin Homepage"
 msgstr ""
 
-#: inc/options.php:395
+#: inc/options.php:398
 msgid "Plugin Setup & Settings"
 msgstr ""
 
-#: inc/options.php:397
+#: inc/options.php:400
 msgid "If you find this plugin idea useful or interesting, <a href=\"https://profiles.wordpress.org/videowhisper/#content-plugins\">leave a review</a> to help us drive more resources into further development and improvements."
 msgstr ""
 
-#: inc/options.php:399
+#: inc/options.php:402
 msgid "For implementation help or additional features, <a href=\"https://consult.videowhisper.com/\">contact us</a>. Public attribution is optional in plugin settings."
 msgstr ""
 
-#: inc/options.php:480
+#: inc/options.php:483
 msgid "This legacy shortcode displays the same upload form as the download upload shortcode."
 msgstr ""
 
-#: inc/options.php:1184
+#: inc/options.php:1187
 msgid "Review legacy commerce data"
 msgstr ""
 
-#: inc/options.php:1190
-#: inc/options.php:2937
-#: inc/options.php:3048
+#: inc/options.php:1193
+#: inc/options.php:2902
+#: inc/options.php:3013
 msgid "Invalid nonce!"
 msgstr ""
 
-#: inc/options.php:1263
-msgid "Connect"
-msgstr ""
-
-#: inc/options.php:1272
+#: inc/options.php:1239
 msgid "Set up your creator site"
 msgstr ""
 
-#: inc/options.php:1274
+#: inc/options.php:1241
 msgid "Choose a single creator or a community of creators"
 msgstr ""
 
-#: inc/options.php:1275
+#: inc/options.php:1242
 msgid "Set up creator pages and check who can publish"
 msgstr ""
 
-#: inc/options.php:1276
+#: inc/options.php:1243
 msgid "Configure payments and wallet funding"
 msgstr ""
 
-#: inc/options.php:1277
+#: inc/options.php:1244
 msgid "Optional — review site membership plans"
 msgstr ""
 
-#: inc/options.php:1278
+#: inc/options.php:1245
 msgid "Check which media types need approval"
 msgstr ""
 
-#: inc/options.php:1302
+#: inc/options.php:1271
 msgid "Styled tiles / classic workspace"
 msgstr ""
 
-#: inc/options.php:1308
+#: inc/options.php:1277
 msgid "Show star ratings in listings"
 msgstr ""
 
-#: inc/options.php:1308
+#: inc/options.php:1277
 msgid "Show likes in listings"
 msgstr ""
 
-#: inc/options.php:1308
+#: inc/options.php:1277
 msgid "Play public video previews on hover"
 msgstr ""
 
-#: inc/options.php:1311
+#: inc/options.php:1280
 msgid "Stars and likes use Rate Star Review when installed and enabled. Video hover previews use separately approved public promotional clips from Video Share VOD; they never use the full video as a fallback."
 msgstr ""
 
-#: inc/options.php:1312
+#: inc/options.php:1281
 msgid "Justified rows preserve image and video proportions. Documents and other content use a consistent preview shape."
 msgstr ""
 
-#: inc/options.php:1313
+#: inc/options.php:1282
 msgid "Cards suit storefronts, Creator feed highlights creator updates, and List suits documents and management. Styled tiles and classic workspaces retain the previous presentation."
 msgstr ""
 
-#: inc/options.php:1314
+#: inc/options.php:1283
 msgid "Override a layout per shortcode with layout=\"grid\", layout=\"list\", layout=\"feed\", layout=\"justified\" or layout=\"legacy\". These options change presentation without changing purchases, access rules or page identities."
 msgstr ""
 
-#: inc/options.php:1343
+#: inc/options.php:1312
 msgid "Default Content Listings Per Page"
 msgstr ""
 
-#: inc/options.php:1460
-msgid "Reset Options"
-msgstr ""
-
-#: inc/options.php:1471
+#: inc/options.php:1440
 msgid "Security check failed! Invalid nonce."
 msgstr ""
 
-#: inc/options.php:1604
+#: inc/options.php:1573
 msgid "Add Package"
 msgstr ""
 
-#: inc/options.php:1819
+#: inc/options.php:1788
 msgid "Import Options"
 msgstr ""
 
-#: inc/options.php:1869
-msgid "Setup Pages"
-msgstr ""
-
-#: inc/options.php:1876
+#: inc/options.php:1845
 msgid "Update Pages"
 msgstr ""
 
-#: inc/options.php:2081
+#: inc/options.php:2050
 msgid "Full audio player"
 msgstr ""
 
-#: inc/options.php:2083
+#: inc/options.php:2052
 #: inc/shortcodes.php:3109
 #: inc/shortcodes.php:4232
 #: inc/shortcodes.php:4508
 msgid "Disabled"
 msgstr ""
 
-#: inc/options.php:2084
+#: inc/options.php:2053
 msgid "Enable access-checked full audio for signed-in users"
 msgstr ""
 
-#: inc/options.php:2086
+#: inc/options.php:2055
 msgid "Uses the verified local audio download and its existing payment, membership, collection and channel rules. Public samples remain separate. Turning this on does not move files or protect an original URL that your hosting already serves publicly."
 msgstr ""
 
-#: inc/options.php:2087
+#: inc/options.php:2056
 msgid "Uploads Path"
 msgstr ""
 
-#: inc/options.php:2088
+#: inc/options.php:2057
 msgid "Path where video files will be stored. Make sure you use a location outside plugin folder to avoid losing files on updates and plugin uninstallation."
 msgstr ""
 
-#: inc/options.php:2093
+#: inc/options.php:2062
 msgid "Plugin Integrations"
 msgstr ""
 
-#: inc/options.php:2109
+#: inc/options.php:2078
 msgid "Show VideoWhisper Powered by"
 msgstr ""
 
-#: inc/options.php:2116
+#: inc/options.php:2085
 msgid ""
 "Show a mention that items were posted with VideoWhisper plugin.\n"
 ""
 msgstr ""
 
-#: inc/options.php:2129
+#: inc/options.php:2098
 msgid "Download Sharing"
 msgstr ""
 
-#: inc/options.php:2131
+#: inc/options.php:2100
 msgid "Users allowed to upload and share files"
 msgstr ""
 
-#: inc/options.php:2133
+#: inc/options.php:2102
 msgid "Who can share downloads: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2135
+#: inc/options.php:2104
 msgid "Users allowed to directly publish downloads"
 msgstr ""
 
-#: inc/options.php:2137
+#: inc/options.php:2106
 msgid "Users not in this list will add downloads as \"pending\"."
 msgstr ""
 
-#: inc/options.php:2138
+#: inc/options.php:2107
 msgid "Who can publish items: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2141
+#: inc/options.php:2110
 msgid "Default Downloads Per Page"
 msgstr ""
 
-#: inc/options.php:2145
+#: inc/options.php:2114
 msgid "Thumbnail Width"
 msgstr ""
 
-#: inc/options.php:2148
+#: inc/options.php:2117
 msgid "Thumbnail Height"
 msgstr ""
 
-#: inc/options.php:2896
+#: inc/options.php:2865
 msgid "Price:"
 msgstr ""
 
-#: inc/options.php:2896
+#: inc/options.php:2865
 msgid ", Duration:"
 msgstr ""
 
-#: inc/options.php:2896
+#: inc/options.php:2865
 msgid "h"
 msgstr ""
 
-#: inc/options.php:2896
+#: inc/options.php:2865
 msgid "unlimited"
 msgstr ""
 
-#: inc/options.php:2896
+#: inc/options.php:2865
 msgid "recurring."
 msgstr ""
 
-#: inc/options.php:2896
+#: inc/options.php:2865
 msgid "one time fee."
 msgstr ""
 
-#: inc/options.php:2957
+#: inc/options.php:2888
+msgid "Upload documents"
+msgstr ""
+
+#: inc/options.php:2889
+msgid "Choose a category and collections, then select one or more files. Separate collection names with commas."
+msgstr ""
+
+#: inc/options.php:2922
 msgid "Import folder not found on server: "
 msgstr ""
 
-#: inc/options.php:2985
+#: inc/options.php:2950
 msgid "Balance"
 msgstr ""
 
-#: inc/options.php:3057
+#: inc/options.php:3022
 msgid "Adjustment applied: "
 msgstr ""
 
-#: inc/options.php:3070
+#: inc/options.php:3035
 msgid "Apply Adjustment"
 msgstr ""
 
-#: inc/options.php:3077
+#: inc/options.php:3042
 msgid "Transactions For All Users"
 msgstr ""
 
-#: inc/options.php:3081
+#: inc/options.php:3046
 msgid "All User Balances"
 msgstr ""
 
@@ -8871,13 +9005,6 @@ msgstr ""
 
 #: inc/shortcodes.php:3038
 msgid "Move item to Trash for removal. Trash can be permanently removed by admins."
-msgstr ""
-
-#: inc/shortcodes.php:3042
-#: inc/shortcodes.php:3587
-#: inc/shortcodes.php:4197
-#: inc/shortcodes.php:4473
-msgid "Monetization"
 msgstr ""
 
 #: inc/shortcodes.php:3046
