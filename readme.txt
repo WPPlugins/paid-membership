@@ -10,7 +10,7 @@ Tags: membership, paywall, subscriptions, creator monetization, digital download
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 4.30.16
+Stable tag: 4.30.17
 Build your own fans paysite for one or many creators, with digital content sales, memberships and creator subscriptions.
 
 == Description ==
@@ -449,6 +449,11 @@ Screenshots show authentic plugin interfaces with fictional demo content. Genera
 24. The authorized full audio player has a compact Playback memory switch with immediate save, resume and clear controls.
 
 == Changelog ==
+
+= 4.30.17 =
+* Start with a new contact or a connected Updater. Request an email code or enter an existing code in separate tabs.
+* Move Media workflow into the active plugin menu and show registered post types instead of a site-wide reminder.
+* Add a creator setup checklist to Overview.
 
 = 4.30.16 =
 * Choose Email or an already connected Updater. Find support, account details, optional bonuses and downloads in separate tabs. Disconnect this plugin independently.

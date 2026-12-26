@@ -8,19 +8,28 @@ final class Media_Workflow_Admin {
  public static function boot() {
   if ( ! Approval::ui( 'paid-membership' ) ) { return; }
   Media_Privacy_Admin::boot();
-  add_action( 'admin_menu', static function() { add_options_page( __( 'Media workflow', 'paid-membership' ), __( 'Media workflow', 'paid-membership' ), 'manage_options', 'vw-media-workflow', array( __CLASS__, 'page' ) ); } );
+  add_action( 'admin_menu', static function() {
+   $parent = class_exists( 'VWpaidMembership' ) ? 'paid-membership' : ( class_exists( 'VWvideoShare' ) ? 'video-share' : 'recorder' );
+   add_submenu_page( $parent, __( 'Media workflow', 'paid-membership' ), __( 'Media workflow', 'paid-membership' ), 'manage_options', 'vw-media-workflow', array( __CLASS__, 'page' ) );
+  }, 99 );
   add_action( 'add_meta_boxes', array( __CLASS__, 'boxes' ) );
   add_action( 'admin_post_vw_media_approve_v1', array( __CLASS__, 'approve' ) );
   add_action( 'admin_post_vw_media_job_retry_v1', array( __CLASS__, 'retry' ) );
   add_action( 'show_user_profile', array( __CLASS__, 'profile' ) ); add_action( 'edit_user_profile', array( __CLASS__, 'profile' ) );
   add_action( 'personal_options_update', array( __CLASS__, 'save_profile' ) ); add_action( 'edit_user_profile_update', array( __CLASS__, 'save_profile' ) );
-  add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
  }
- public static function url() { return admin_url( 'options-general.php?page=vw-media-workflow' ); }
- public static function notice() {
-  // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only navigation, no setting is changed here.
-  $page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-  if ( current_user_can( 'manage_options' ) && in_array( $page, array( 'paid-membership', 'video-share', 'video-share-creator', 'recorder' ), true ) ) { echo '<div class="notice notice-info"><p><a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Review publishing approval modes and background preparation', 'paid-membership' ) . '</a></p></div>'; }
+ public static function url() { return admin_url( 'admin.php?page=vw-media-workflow' ); }
+ private static function destinations() {
+  echo '<h2>' . esc_html__( 'Destinations on this site', 'paid-membership' ) . '</h2><ul>';
+  foreach ( Approval::providers() as $id => $provider ) {
+   $object = get_post_type_object( $provider['type'] );
+   $name = $object ? $object->labels->name : $provider['type'];
+   echo '<li><strong>' . esc_html( $name ) . '</strong> <code>' . esc_html( $provider['type'] ) . '</code> · ' . esc_html( $id );
+   if ( 'wordpress-media' === $id ) echo ' ' . esc_html__( '(only posts from the creator workspace)', 'paid-membership' );
+   if ( ! $object ) echo ' ' . esc_html__( '(post type currently unavailable)', 'paid-membership' );
+   echo '</li>';
+  }
+  echo '</ul>';
  }
  private static function labels() { return array( 'native' => __( 'Keep each plugin’s current review setting', 'paid-membership' ), 'roles' => __( 'Automatically approve selected roles and approved users', 'paid-membership' ), 'moderated' => __( 'Review everyone except administrators and approved users', 'paid-membership' ), 'none' => __( 'No moderation: testing or trusted sites', 'paid-membership' ) ); }
  private static function values( $p ) {
@@ -43,6 +52,7 @@ final class Media_Workflow_Admin {
   if ( Media_Privacy_Admin::posted() ) { $section = 'privacy'; }
   $tabs = array( 'approval' => __( 'Publishing approval', 'paid-membership' ), 'jobs' => __( 'Preparation jobs', 'paid-membership' ), 'privacy' => __( 'Privacy and retention', 'paid-membership' ) );
   echo '<nav class="nav-tab-wrapper">'; foreach ( $tabs as $key => $label ) { echo '<a class="nav-tab' . ( $section === $key ? ' nav-tab-active' : '' ) . '" href="' . esc_url( add_query_arg( 'section', $key, self::url() ) ) . '">' . esc_html( $label ) . '</a>'; } echo '</nav>';
+  self::destinations();
   if ( 'privacy' === $section ) { Media_Privacy_Admin::section(); echo '</div>'; return; }
   if ( 'jobs' === $section ) { self::jobs_section(); echo '</div>'; return; }
   echo '<section id="vw-review"><h2>' . esc_html__( 'Publishing approval', 'paid-membership' ) . '</h2><p>' . esc_html__( 'These settings cover registered video and audio destinations and posts made by the shared creator workspace. Native upload, publishing, ownership and audience permissions still apply. Picture Gallery and other destinations keep their own review settings.', 'paid-membership' ) . '</p><h3>' . esc_html__( 'Current setting', 'paid-membership' ) . '</h3>';

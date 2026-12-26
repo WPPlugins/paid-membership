@@ -1269,6 +1269,18 @@ if ( 'connect' === $active_tab ) {
 	return;
 }
 if ( 'overview' === $active_tab ) {
+	echo '<section class="card" style="max-width:60rem"><h2>' . esc_html__( 'Set up your creator site', 'paid-membership' ) . '</h2><ol>';
+	$steps = array(
+		'vwpm-creator-setup' => __( 'Choose a single creator or a community of creators', 'paid-membership' ),
+		'vwpm-creator-pages' => __( 'Set up creator pages and check who can publish', 'paid-membership' ),
+		'paid-membership&tab=billing' => __( 'Configure payments and wallet funding', 'paid-membership' ),
+		'vwpm-site-memberships' => __( 'Optional — review site membership plans', 'paid-membership' ),
+		'vw-media-workflow' => __( 'Check which media types need approval', 'paid-membership' ),
+	);
+	foreach ( $steps as $destination => $title ) {
+		echo '<li><a href="' . esc_url( admin_url( 'admin.php?page=' . $destination ) ) . '">' . esc_html( $title ) . '</a></li>';
+	}
+	echo '</ol></section>';
 	\VideoWhisper\Connect\MicroPayments\CRM_Connection::setup_step();
 }
 ?>

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.16\n"
+"Project-Id-Version: MicroPayments - Fans Paysite: Paid Creator Subscriptions, Digital Assets, Wallet 4.30.17\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/paid-membership\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T10:15:31+00:00\n"
+"POT-Creation-Date: 2026-12-26T08:35:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: paid-membership\n"
@@ -991,8 +991,8 @@ msgstr ""
 
 #: inc/class-content-catalog.php:313
 #: inc/class-fanspaysite-connect.php:232
-#: inc/class-videowhisper-connect.php:105
-#: inc/class-videowhisper-connect.php:405
+#: inc/class-videowhisper-connect.php:126
+#: inc/class-videowhisper-connect.php:426
 #: inc/shortcodes.php:1814
 #: inc/shortcodes.php:1815
 #: paid-membership.php:993
@@ -1030,7 +1030,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1290
+#: inc/options.php:1302
 #: interface/catalog-block.js:21
 msgid "Cards"
 msgstr ""
@@ -1038,7 +1038,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1290
+#: inc/options.php:1302
 #: inc/shortcodes.php:4425
 #: inc/shortcodes.php:4429
 #: interface/catalog-block.js:21
@@ -1048,7 +1048,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1290
+#: inc/options.php:1302
 #: interface/catalog-block.js:16
 #: interface/catalog-block.js:21
 msgid "Creator feed"
@@ -1057,7 +1057,7 @@ msgstr ""
 #: inc/class-content-catalog.php:338
 #: inc/class-creator-onboarding.php:127
 #: inc/class-creator-setup.php:207
-#: inc/options.php:1290
+#: inc/options.php:1302
 #: interface/catalog-block.js:21
 msgid "Justified"
 msgstr ""
@@ -1209,8 +1209,7 @@ msgstr ""
 #: inc/class-creator-storefront.php:174
 #: inc/class-frontend-accounts.php:270
 #: inc/class-frontend-accounts.php:287
-#: inc/class-videowhisper-connect.php:92
-#: inc/class-videowhisper-connect.php:565
+#: inc/class-videowhisper-connect.php:586
 msgid "Account"
 msgstr ""
 
@@ -1451,17 +1450,17 @@ msgid "New audio publication"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1291
+#: inc/options.php:1303
 msgid "Public catalog layout"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1291
+#: inc/options.php:1303
 msgid "Buyer and creator workspace layout"
 msgstr ""
 
 #: inc/class-creator-onboarding.php:124
-#: inc/options.php:1296
+#: inc/options.php:1308
 msgid "Show frontend layout selector"
 msgstr ""
 
@@ -2516,12 +2515,12 @@ msgid "Remind me tomorrow"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:117
-#: inc/class-videowhisper-connect.php:297
+#: inc/class-videowhisper-connect.php:318
 msgid "Remind me in a week"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:118
-#: inc/class-videowhisper-connect.php:298
+#: inc/class-videowhisper-connect.php:319
 msgid "Dismiss permanently"
 msgstr ""
 
@@ -2536,7 +2535,7 @@ msgid "Open Connect"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:214
-#: inc/class-videowhisper-connect.php:387
+#: inc/class-videowhisper-connect.php:408
 msgid "Disconnected locally. The provider could not confirm revocation; its limited site session will expire automatically. Contact support if you need it revoked sooner."
 msgstr ""
 
@@ -2545,102 +2544,102 @@ msgid "Connect to prefill support requests with this site and theme and find you
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:216
-#: inc/class-videowhisper-connect.php:389
+#: inc/class-videowhisper-connect.php:410
 msgid "Active trial"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:217
-#: inc/class-videowhisper-connect.php:390
+#: inc/class-videowhisper-connect.php:411
 msgid "Trial deadline approaching"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:218
-#: inc/class-videowhisper-connect.php:391
+#: inc/class-videowhisper-connect.php:412
 msgid "Organization trial ended; base plan applies"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:219
-#: inc/class-videowhisper-connect.php:392
+#: inc/class-videowhisper-connect.php:413
 msgid "Account paused"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:220
-#: inc/class-videowhisper-connect.php:393
+#: inc/class-videowhisper-connect.php:414
 msgid "Verify this website domain"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:221
-#: inc/class-videowhisper-connect.php:394
+#: inc/class-videowhisper-connect.php:415
 msgid "Your plan changed; the previous trial no longer applies"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:222
-#: inc/class-videowhisper-connect.php:395
+#: inc/class-videowhisper-connect.php:416
 msgid "Existing account; no trial restriction"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:223
-#: inc/class-videowhisper-connect.php:396
+#: inc/class-videowhisper-connect.php:417
 msgid "Status needs review"
 msgstr ""
 
 #. translators: %s: a localized date or time.
 #: inc/class-fanspaysite-connect.php:225
-#: inc/class-videowhisper-connect.php:398
+#: inc/class-videowhisper-connect.php:419
 #, php-format
 msgid "Next deadline: %s"
 msgstr ""
 
 #. translators: %s: a localized date or time.
 #: inc/class-fanspaysite-connect.php:227
-#: inc/class-videowhisper-connect.php:400
+#: inc/class-videowhisper-connect.php:421
 #, php-format
 msgid "Status checked: %s"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:228
-#: inc/class-videowhisper-connect.php:401
+#: inc/class-videowhisper-connect.php:422
 msgid "My Accounts"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:229
-#: inc/class-videowhisper-connect.php:402
+#: inc/class-videowhisper-connect.php:423
 msgid "Upgrade"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:230
-#: inc/class-videowhisper-connect.php:403
+#: inc/class-videowhisper-connect.php:424
 msgid "Renew / account details"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:231
-#: inc/class-videowhisper-connect.php:113
-#: inc/class-videowhisper-connect.php:404
+#: inc/class-videowhisper-connect.php:134
+#: inc/class-videowhisper-connect.php:425
 msgid "Contact support"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:233
-#: inc/class-videowhisper-connect.php:406
+#: inc/class-videowhisper-connect.php:427
 msgid "Contact email"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:234
-#: inc/class-videowhisper-connect.php:407
+#: inc/class-videowhisper-connect.php:428
 msgid "Confirmation or login code"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:235
-#: inc/class-videowhisper-connect.php:408
+#: inc/class-videowhisper-connect.php:429
 msgid "Register with VideoWhisper"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:236
-#: inc/class-videowhisper-connect.php:410
+#: inc/class-videowhisper-connect.php:431
 msgid "Email me a login code"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:237
-#: inc/class-videowhisper-connect.php:411
+#: inc/class-videowhisper-connect.php:432
 msgid "Confirm connection"
 msgstr ""
 
@@ -2649,12 +2648,12 @@ msgid "I agree to connect to VideoWhisper CRM and send this site URL, theme iden
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:239
-#: inc/class-videowhisper-connect.php:413
+#: inc/class-videowhisper-connect.php:434
 msgid "Save consent and refresh status"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:240
-#: inc/class-videowhisper-connect.php:414
+#: inc/class-videowhisper-connect.php:435
 msgid "Verify domain"
 msgstr ""
 
@@ -2663,7 +2662,7 @@ msgid "Disconnect this theme"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:242
-#: inc/class-videowhisper-connect.php:416
+#: inc/class-videowhisper-connect.php:437
 msgid "The connection action could not be completed. Check the connection details, code or provider configuration, then retry. Existing credentials were retained."
 msgstr ""
 
@@ -2672,23 +2671,23 @@ msgid "Connection can provide support with site and theme details already filled
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:244
-#: inc/class-videowhisper-connect.php:418
+#: inc/class-videowhisper-connect.php:439
 msgid "Privacy policy"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:245
-#: inc/class-videowhisper-connect.php:419
+#: inc/class-videowhisper-connect.php:440
 msgid "Terms"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:280
-#: inc/class-videowhisper-connect.php:440
+#: inc/class-videowhisper-connect.php:461
 msgid "Connection proof rejected."
 msgstr ""
 
 #. translators: %1$d: days until the next deadline.
 #: inc/class-fanspaysite-connect.php:337
-#: inc/class-videowhisper-connect.php:497
+#: inc/class-videowhisper-connect.php:518
 #, php-format
 msgid "%1$d day remains until the next deadline."
 msgid_plural "%1$d days remain until the next deadline."
@@ -2702,27 +2701,27 @@ msgid "%1$s: The Updater account changed. Confirm the current account to reconne
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:435
-#: inc/class-videowhisper-connect.php:547
+#: inc/class-videowhisper-connect.php:568
 msgid "This CRM has not enabled connections for this product. You can still use the support portal."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:436
-#: inc/class-videowhisper-connect.php:548
+#: inc/class-videowhisper-connect.php:569
 msgid "The registration form is unavailable. Try again or open VideoWhisper support."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:437
-#: inc/class-videowhisper-connect.php:549
+#: inc/class-videowhisper-connect.php:570
 msgid "The registration form changed. Load the latest version before continuing."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:442
-#: inc/class-videowhisper-connect.php:554
+#: inc/class-videowhisper-connect.php:575
 msgid "Sign in to support"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:456
-#: inc/class-videowhisper-connect.php:683
+#: inc/class-videowhisper-connect.php:695
 msgid "Use the connected Updater account"
 msgstr ""
 
@@ -2735,7 +2734,7 @@ msgid "I use this theme and want to share its identity and this website’s URL 
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:459
-#: inc/class-videowhisper-connect.php:690
+#: inc/class-videowhisper-connect.php:702
 msgid "Connect with Updater"
 msgstr ""
 
@@ -2744,7 +2743,7 @@ msgid "Connect by email instead"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:485
-#: inc/class-videowhisper-connect.php:707
+#: inc/class-videowhisper-connect.php:719
 msgid "Check your email"
 msgstr ""
 
@@ -2766,42 +2765,42 @@ msgid "Create a new VideoWhisper contact"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:505
-#: inc/class-videowhisper-connect.php:735
+#: inc/class-videowhisper-connect.php:745
 msgid "Load the registration form from VideoWhisper CRM. This step sends only the product identifier."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:505
-#: inc/class-videowhisper-connect.php:735
+#: inc/class-videowhisper-connect.php:745
 msgid "Reload registration form"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:505
-#: inc/class-videowhisper-connect.php:735
+#: inc/class-videowhisper-connect.php:745
 msgid "Load registration form"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:559
-#: inc/class-videowhisper-connect.php:795
+#: inc/class-videowhisper-connect.php:807
 msgid "Read the registration terms"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:561
-#: inc/class-videowhisper-connect.php:797
+#: inc/class-videowhisper-connect.php:809
 msgid "I accept the registration terms."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:575
-#: inc/class-videowhisper-connect.php:819
+#: inc/class-videowhisper-connect.php:831
 msgid "Select an option"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:611
-#: inc/class-videowhisper-connect.php:853
+#: inc/class-videowhisper-connect.php:865
 msgid "Support and conversations"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:612
-#: inc/class-videowhisper-connect.php:854
+#: inc/class-videowhisper-connect.php:866
 msgid "View previous conversations"
 msgstr ""
 
@@ -2810,32 +2809,32 @@ msgid "Details to share with support"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:616
-#: inc/class-videowhisper-connect.php:118
+#: inc/class-videowhisper-connect.php:139
 msgid "Review the assigned department, its fields and the details you selected before sending the request in VideoWhisper."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:617
-#: inc/class-videowhisper-connect.php:119
+#: inc/class-videowhisper-connect.php:140
 msgid "Message"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:618
-#: inc/class-videowhisper-connect.php:121
+#: inc/class-videowhisper-connect.php:142
 msgid "VideoWhisper plugins, versions and activation status"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:619
-#: inc/class-videowhisper-connect.php:122
+#: inc/class-videowhisper-connect.php:143
 msgid "All installed WordPress plugins and the active theme, including versions and activation status"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:620
-#: inc/class-videowhisper-connect.php:124
+#: inc/class-videowhisper-connect.php:145
 msgid "Review support request on VideoWhisper"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:622
-#: inc/class-videowhisper-connect.php:860
+#: inc/class-videowhisper-connect.php:872
 msgid "Sign in and contact support"
 msgstr ""
 
@@ -2852,9 +2851,9 @@ msgid "Account deadline: %1$s"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:645
-#: inc/class-videowhisper-connect.php:567
-#: inc/class-videowhisper-connect.php:881
-#: inc/options.php:1991
+#: inc/class-videowhisper-connect.php:588
+#: inc/class-videowhisper-connect.php:893
+#: inc/options.php:2003
 #: inc/shortcodes.php:799
 #: paid-membership.php:1808
 #: paid-membership.php:1822
@@ -2863,17 +2862,17 @@ msgid "Downloads"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:646
-#: inc/class-videowhisper-connect.php:882
+#: inc/class-videowhisper-connect.php:894
 msgid "Sign in to VideoWhisper Downloads to review and download VideoWhisper Updater. Install and connect the Updater on this website to access Pro plugins included with your plan or trial."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:647
-#: inc/class-videowhisper-connect.php:883
+#: inc/class-videowhisper-connect.php:895
 msgid "Open VideoWhisper Downloads"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:650
-#: inc/class-videowhisper-connect.php:889
+#: inc/class-videowhisper-connect.php:901
 msgid "Bonus Pro trial"
 msgstr ""
 
@@ -2883,45 +2882,45 @@ msgstr ""
 
 #. translators: 1: bonus plan, 2: trial duration in days, 3: current or free registration plan.
 #: inc/class-fanspaysite-connect.php:656
-#: inc/class-videowhisper-connect.php:895
+#: inc/class-videowhisper-connect.php:907
 #, php-format
 msgid "%1$s offers %2$d days of Pro access for this website. The base account plan is %3$s."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:658
-#: inc/class-videowhisper-connect.php:897
+#: inc/class-videowhisper-connect.php:909
 msgid "The bonus is free and does not convert to a paid subscription."
 msgstr ""
 
 #. translators: %1$s: list of plugin names.
 #: inc/class-fanspaysite-connect.php:663
-#: inc/class-videowhisper-connect.php:902
+#: inc/class-videowhisper-connect.php:914
 #, php-format
 msgid "Included downloads: %1$s"
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:667
-#: inc/class-videowhisper-connect.php:906
+#: inc/class-videowhisper-connect.php:918
 msgid "Accepting this offer will create a new free account for this website."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:669
-#: inc/class-videowhisper-connect.php:908
+#: inc/class-videowhisper-connect.php:920
 msgid "At the end of the bonus, the account returns to its base plan and any remaining base trial time resumes."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:669
-#: inc/class-videowhisper-connect.php:908
+#: inc/class-videowhisper-connect.php:920
 msgid "At the end of the bonus, the account pauses."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:672
-#: inc/class-videowhisper-connect.php:911
+#: inc/class-videowhisper-connect.php:923
 msgid "I approve applying this bonus plan to the website account."
 msgstr ""
 
 #: inc/class-fanspaysite-connect.php:672
-#: inc/class-videowhisper-connect.php:911
+#: inc/class-videowhisper-connect.php:923
 msgid "Activate bonus trial"
 msgstr ""
 
@@ -3274,9 +3273,9 @@ msgid "Username or email"
 msgstr ""
 
 #: inc/class-frontend-accounts.php:221
-#: inc/class-videowhisper-connect.php:106
-#: inc/class-videowhisper-connect.php:655
-#: inc/class-videowhisper-connect.php:674
+#: inc/class-videowhisper-connect.php:127
+#: inc/class-videowhisper-connect.php:667
+#: inc/class-videowhisper-connect.php:686
 #: inc/shortcodes.php:4141
 msgid "Email"
 msgstr ""
@@ -3769,7 +3768,7 @@ msgid "Choose a valid retention setting."
 msgstr ""
 
 #: inc/class-media-privacy-admin.php:38
-#: inc/class-media-workflow-admin.php:44
+#: inc/class-media-workflow-admin.php:53
 #: inc/class-suite-admin-navigation-v1.php:37
 #: inc/class-suite-admin-navigation-v1.php:118
 msgid "Privacy and retention"
@@ -3792,7 +3791,7 @@ msgid "Privacy policy guide"
 msgstr ""
 
 #: inc/class-media-privacy-admin.php:41
-#: inc/class-media-workflow-admin.php:48
+#: inc/class-media-workflow-admin.php:58
 msgid "Current setting"
 msgstr ""
 
@@ -3801,7 +3800,7 @@ msgid "Minimization keeps originals, prepared files, saved content, prices and a
 msgstr ""
 
 #: inc/class-media-privacy-admin.php:43
-#: inc/class-media-workflow-admin.php:51
+#: inc/class-media-workflow-admin.php:61
 msgid "Proposed setting"
 msgstr ""
 
@@ -3814,7 +3813,7 @@ msgid "Apply reviewed retention"
 msgstr ""
 
 #: inc/class-media-privacy-admin.php:43
-#: inc/class-media-workflow-admin.php:52
+#: inc/class-media-workflow-admin.php:62
 #: inc/class-recorder-draft.php:203
 #: inc/shortcodes.php:1355
 #: inc/shortcodes.php:1683
@@ -3830,103 +3829,111 @@ msgstr ""
 msgid "Review retention change"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:11
-#: inc/class-media-workflow-admin.php:38
+#: inc/class-media-workflow-admin.php:13
+#: inc/class-media-workflow-admin.php:47
 msgid "Media workflow"
 msgstr ""
 
 #: inc/class-media-workflow-admin.php:23
-msgid "Review publishing approval modes and background preparation"
+msgid "Destinations on this site"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:25
+#: inc/class-media-workflow-admin.php:28
+msgid "(only posts from the creator workspace)"
+msgstr ""
+
+#: inc/class-media-workflow-admin.php:29
+msgid "(post type currently unavailable)"
+msgstr ""
+
+#: inc/class-media-workflow-admin.php:34
 msgid "Keep each plugin’s current review setting"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:25
+#: inc/class-media-workflow-admin.php:34
 msgid "Automatically approve selected roles and approved users"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:25
+#: inc/class-media-workflow-admin.php:34
 msgid "Review everyone except administrators and approved users"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:25
+#: inc/class-media-workflow-admin.php:34
 msgid "No moderation: testing or trusted sites"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:27
+#: inc/class-media-workflow-admin.php:36
 msgid "Review required"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:31
+#: inc/class-media-workflow-admin.php:40
 msgid "You do not have permission to manage media approval."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:35
+#: inc/class-media-workflow-admin.php:44
 msgid "Approval settings saved."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:35
+#: inc/class-media-workflow-admin.php:44
 msgid "Settings changed or the preview expired. Review the current settings and try again."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:36
+#: inc/class-media-workflow-admin.php:45
 msgid "Choose a valid approval mode and roles."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:44
-#: inc/class-media-workflow-admin.php:48
-#: inc/class-media-workflow-admin.php:75
+#: inc/class-media-workflow-admin.php:53
+#: inc/class-media-workflow-admin.php:58
+#: inc/class-media-workflow-admin.php:85
 #: inc/class-suite-admin-navigation-v1.php:35
 #: inc/class-suite-admin-navigation-v1.php:118
 msgid "Publishing approval"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:44
-#: inc/class-media-workflow-admin.php:63
+#: inc/class-media-workflow-admin.php:53
+#: inc/class-media-workflow-admin.php:73
 #: inc/class-suite-admin-navigation-v1.php:36
 #: inc/class-suite-admin-navigation-v1.php:118
 msgid "Preparation jobs"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:48
+#: inc/class-media-workflow-admin.php:58
 msgid "These settings cover registered video and audio destinations and posts made by the shared creator workspace. Native upload, publishing, ownership and audience permissions still apply. Picture Gallery and other destinations keep their own review settings."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:52
+#: inc/class-media-workflow-admin.php:62
 msgid "This changes future publishing. Earlier drafts and published items are retained. Individual approvals remain until revoked from the user’s profile."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:52
+#: inc/class-media-workflow-admin.php:62
 msgid "Apply reviewed settings"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:56
+#: inc/class-media-workflow-admin.php:66
 msgid "Automatically approved roles"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:58
+#: inc/class-media-workflow-admin.php:68
 msgid "Administrators and editors are the recommended starting roles. Changing approval never grants a WordPress role or bypasses a plugin’s publishing rules."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:58
+#: inc/class-media-workflow-admin.php:68
 msgid "Review changes"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:63
+#: inc/class-media-workflow-admin.php:73
 msgid "Originals and private preparation results are retained. A completed job does not approve public posters or trailers."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:64
+#: inc/class-media-workflow-admin.php:74
 msgid "Automatic WordPress cron is disabled on this site. Configure a hosting cron task to run due WordPress events so preparation can continue in the background."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:65
+#: inc/class-media-workflow-admin.php:75
 msgid "Item"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:65
+#: inc/class-media-workflow-admin.php:75
 #: inc/class-recorder-recovery.php:168
 #: inc/shortcodes.php:3031
 #: inc/shortcodes.php:3033
@@ -3934,92 +3941,92 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:65
+#: inc/class-media-workflow-admin.php:75
 msgid "Actions"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:68
+#: inc/class-media-workflow-admin.php:78
 msgid "Review item"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:69
+#: inc/class-media-workflow-admin.php:79
 msgid "Preparation stopped. Check hosting tools, destination permissions and the retained source before retrying."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:69
+#: inc/class-media-workflow-admin.php:79
 msgid "Retry preparation"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:74
+#: inc/class-media-workflow-admin.php:84
 msgid "Waiting for preparation"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:74
+#: inc/class-media-workflow-admin.php:84
 msgid "Preparing"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:74
+#: inc/class-media-workflow-admin.php:84
 msgid "Ready for review"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:74
+#: inc/class-media-workflow-admin.php:84
 msgid "Needs attention"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:74
+#: inc/class-media-workflow-admin.php:84
 msgid "Retained record"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:78
-#: inc/class-media-workflow-admin.php:105
+#: inc/class-media-workflow-admin.php:88
+#: inc/class-media-workflow-admin.php:115
 msgid "Review site approval settings"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:79
+#: inc/class-media-workflow-admin.php:89
 msgid "Prepare the retained source before approving publication."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:84
+#: inc/class-media-workflow-admin.php:94
 msgid "Approve and allow future publishing"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:84
+#: inc/class-media-workflow-admin.php:94
 msgid "Approve this item"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:86
+#: inc/class-media-workflow-admin.php:96
 msgid "Future approval can be revoked from the creator’s user profile. Earlier drafts are not published automatically."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:89
+#: inc/class-media-workflow-admin.php:99
 msgid "Use the media review form to continue."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:92
+#: inc/class-media-workflow-admin.php:102
 msgid "Invalid review request."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:94
+#: inc/class-media-workflow-admin.php:104
 msgid "Review the item and creator’s profile before trying again. The item may already be published; no second copy was created."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:100
+#: inc/class-media-workflow-admin.php:110
 msgid "This job changed or cannot be retried by this account. Refresh its status."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:105
+#: inc/class-media-workflow-admin.php:115
 msgid "Media publishing approval"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:105
+#: inc/class-media-workflow-admin.php:115
 msgid "Allow this user’s future media publishing without moderation"
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:105
+#: inc/class-media-workflow-admin.php:115
 msgid "Clear this approval to return the user to the site’s approval mode. Publishing and upload permissions still apply. Earlier drafts and published items are retained."
 msgstr ""
 
-#: inc/class-media-workflow-admin.php:111
+#: inc/class-media-workflow-admin.php:121
 msgid "The approval changed or could not be saved. Reload the user’s profile and review it again."
 msgstr ""
 
@@ -6578,247 +6585,261 @@ msgstr ""
 msgid "POST is required."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:91
-#: inc/class-videowhisper-connect.php:573
-msgid "VideoWhisper connection"
-msgstr ""
-
-#: inc/class-videowhisper-connect.php:92
-#: inc/class-videowhisper-connect.php:564
-msgid "Support"
-msgstr ""
-
-#: inc/class-videowhisper-connect.php:97
+#: inc/class-videowhisper-connect.php:104
 msgid "Contact options"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:98
-msgid "Existing contact"
-msgstr ""
-
-#: inc/class-videowhisper-connect.php:98
+#: inc/class-videowhisper-connect.php:105
 msgid "New contact"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:107
-msgid "PIN or login code"
+#: inc/class-videowhisper-connect.php:105
+msgid "Existing contact"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:112
+msgid "Email verification"
 msgstr ""
 
 #: inc/class-videowhisper-connect.php:113
-msgid "Provider terms"
+msgid "Get Email Code"
 msgstr ""
 
 #: inc/class-videowhisper-connect.php:113
-msgid "Provider privacy policy"
+msgid "Already Have a Code"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:119
+msgid "Already contacted VideoWhisper about a project or created an account? Use the same email address to find your services."
 msgstr ""
 
 #: inc/class-videowhisper-connect.php:120
+msgid "Use existing contact"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:128
+msgid "PIN or login code"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:134
+msgid "Provider terms"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:134
+msgid "Provider privacy policy"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:141
 msgid "Optional site details"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:122
+#: inc/class-videowhisper-connect.php:143
 msgid "All installed plugins, versions and activation status"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:281
+#: inc/class-videowhisper-connect.php:302
 msgid "Finish connecting to VideoWhisper (optional)"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:281
+#: inc/class-videowhisper-connect.php:302
 msgid "Optional VideoWhisper support"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:283
+#: inc/class-videowhisper-connect.php:304
 msgid "Enter the code from your email to finish connecting. You can continue setup without it."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:284
+#: inc/class-videowhisper-connect.php:305
 msgid "Get help with token packages, WooCommerce checkout or member access."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:285
+#: inc/class-videowhisper-connect.php:306
 msgid "Enter email code"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:285
+#: inc/class-videowhisper-connect.php:306
 msgid "Review connection options"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:290
+#: inc/class-videowhisper-connect.php:311
 msgid "This plugin works without an account. Review what you share before connecting for free."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:388
+#: inc/class-videowhisper-connect.php:409
 msgid "This plugin works without an account. Connecting for support is free and optional. Get help with token packages, WooCommerce checkout or member access."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:409
+#: inc/class-videowhisper-connect.php:430
 msgid "Connect with this code"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:412
+#: inc/class-videowhisper-connect.php:433
 msgid "I agree to connect to VideoWhisper CRM and send this site URL, plugin identity and my submitted contact details to consult.videowhisper.com. Connecting is optional and does not grant paid services automatically."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:415
+#: inc/class-videowhisper-connect.php:436
 msgid "Disconnect this plugin"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:417
+#: inc/class-videowhisper-connect.php:438
 msgid "Connection can provide support with site and plugin details already filled in. Eligible website accounts can review a temporary Pro offer when VideoWhisper has configured one for this product. No paid plugin is installed automatically, and this plugin remains usable without connecting."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:537
+#: inc/class-videowhisper-connect.php:558
 msgid "Connect to VideoWhisper"
 msgstr ""
 
 #. translators: %1$s: product name.
-#: inc/class-videowhisper-connect.php:541
+#: inc/class-videowhisper-connect.php:562
 #, php-format
 msgid "%1$s: The Updater account changed. Confirm the current account to reconnect this plugin."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:560
+#: inc/class-videowhisper-connect.php:581
 msgid "What does a free connection include?"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:560
+#: inc/class-videowhisper-connect.php:581
 msgid "Get help with your site and find earlier support requests. Connecting does not unlock plugin features or buy a plan."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:560
+#: inc/class-videowhisper-connect.php:581
 msgid "Where available, you can separately choose a free streaming trial or free relay hosting for managing multiple sites. Check the service limits and duration before signing up. Premium tools for AI-assisted WordPress management, optimization and security are separate products."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:566
+#: inc/class-videowhisper-connect.php:585
+msgid "Support"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:587
 msgid "Bonus"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:578
+#: inc/class-videowhisper-connect.php:594
+msgid "VideoWhisper connection"
+msgstr ""
+
+#: inc/class-videowhisper-connect.php:599
 msgid "Connected account"
 msgstr ""
 
 #. translators: %s: localized date of the account deadline.
-#: inc/class-videowhisper-connect.php:582
+#: inc/class-videowhisper-connect.php:603
 #, php-format
 msgid "Account deadline: %s"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:595
+#: inc/class-videowhisper-connect.php:616
 msgid "Disconnecting stops this plugin from using the connection. Other plugins and the provider account stay in place."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:655
-#: inc/class-videowhisper-connect.php:673
+#: inc/class-videowhisper-connect.php:667
+#: inc/class-videowhisper-connect.php:685
 msgid "Connection method"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:655
+#: inc/class-videowhisper-connect.php:667
 msgid "VideoWhisper Updater"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:656
+#: inc/class-videowhisper-connect.php:668
 #: inc/options.php:105
 msgid "Contact"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:656
+#: inc/class-videowhisper-connect.php:668
 msgid "Contact details unavailable for this connection."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:657
+#: inc/class-videowhisper-connect.php:669
 msgid "Website"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:658
+#: inc/class-videowhisper-connect.php:670
 msgid "Website account"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:658
+#: inc/class-videowhisper-connect.php:670
 msgid "No account name supplied for this site."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:660
+#: inc/class-videowhisper-connect.php:672
 msgid "Website plan"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:663
+#: inc/class-videowhisper-connect.php:675
 msgid "Organization plan"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:675
+#: inc/class-videowhisper-connect.php:687
 msgid "Updater"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:685
+#: inc/class-videowhisper-connect.php:697
 msgid "Use the account already verified for this site without another email code. This replaces any pending email request for this plugin."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:689
+#: inc/class-videowhisper-connect.php:701
 msgid "I agree to share this website URL and plugin identity with VideoWhisper using the connected Updater account."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:692
+#: inc/class-videowhisper-connect.php:704
 msgid "Set up VideoWhisper Updater"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:693
+#: inc/class-videowhisper-connect.php:705
 msgid "You can connect by email without installing anything else. To reuse an account across plugins, download VideoWhisper Updater, install and activate it under Plugins, then open its Connect tab and verify this website. Return here to choose the account."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:695
+#: inc/class-videowhisper-connect.php:707
 msgid "Open Updater settings"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:697
+#: inc/class-videowhisper-connect.php:709
 msgid "Get VideoWhisper Updater"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:707
+#: inc/class-videowhisper-connect.php:719
 msgid "Allow a minute or two for delivery. Check your spam or junk folder and use the latest code."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:712
+#: inc/class-videowhisper-connect.php:724
 msgid "Start again or change email"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:720
-msgid "Existing VideoWhisper contact"
+#: inc/class-videowhisper-connect.php:741
+msgid "Refresh registration questions"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:725
-msgid "Already have a code?"
-msgstr ""
-
-#: inc/class-videowhisper-connect.php:811
+#: inc/class-videowhisper-connect.php:823
 msgid "Select at least one option."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:891
+#: inc/class-videowhisper-connect.php:903
 msgid "No bonus is available for this connection right now. Check the Account tab for site verification and plan status."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:981
+#: inc/class-videowhisper-connect.php:993
 msgid "To request a new email, start again with your address."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:985
+#: inc/class-videowhisper-connect.php:997
 msgid "Please wait a full minute between requests, then try again."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:986
+#: inc/class-videowhisper-connect.php:998
 msgid "We could not confirm delivery. Check your inbox or try again in a minute."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:987
+#: inc/class-videowhisper-connect.php:999
 msgid "Another email was requested. Use the code from the latest message."
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:997
+#: inc/class-videowhisper-connect.php:1009
 msgid "Resend code"
 msgstr ""
 
-#: inc/class-videowhisper-connect.php:997
+#: inc/class-videowhisper-connect.php:1009
 msgid "Available once a minute for 15 minutes."
 msgstr ""
 
@@ -8099,8 +8120,8 @@ msgid "Review legacy commerce data"
 msgstr ""
 
 #: inc/options.php:1190
-#: inc/options.php:2925
-#: inc/options.php:3036
+#: inc/options.php:2937
+#: inc/options.php:3048
 msgid "Invalid nonce!"
 msgstr ""
 
@@ -8108,188 +8129,212 @@ msgstr ""
 msgid "Connect"
 msgstr ""
 
-#: inc/options.php:1290
-msgid "Styled tiles / classic workspace"
+#: inc/options.php:1272
+msgid "Set up your creator site"
 msgstr ""
 
-#: inc/options.php:1296
-msgid "Show star ratings in listings"
+#: inc/options.php:1274
+msgid "Choose a single creator or a community of creators"
 msgstr ""
 
-#: inc/options.php:1296
-msgid "Show likes in listings"
+#: inc/options.php:1275
+msgid "Set up creator pages and check who can publish"
 msgstr ""
 
-#: inc/options.php:1296
-msgid "Play public video previews on hover"
+#: inc/options.php:1276
+msgid "Configure payments and wallet funding"
 msgstr ""
 
-#: inc/options.php:1299
-msgid "Stars and likes use Rate Star Review when installed and enabled. Video hover previews use separately approved public promotional clips from Video Share VOD; they never use the full video as a fallback."
+#: inc/options.php:1277
+msgid "Optional — review site membership plans"
 msgstr ""
 
-#: inc/options.php:1300
-msgid "Justified rows preserve image and video proportions. Documents and other content use a consistent preview shape."
-msgstr ""
-
-#: inc/options.php:1301
-msgid "Cards suit storefronts, Creator feed highlights creator updates, and List suits documents and management. Styled tiles and classic workspaces retain the previous presentation."
+#: inc/options.php:1278
+msgid "Check which media types need approval"
 msgstr ""
 
 #: inc/options.php:1302
+msgid "Styled tiles / classic workspace"
+msgstr ""
+
+#: inc/options.php:1308
+msgid "Show star ratings in listings"
+msgstr ""
+
+#: inc/options.php:1308
+msgid "Show likes in listings"
+msgstr ""
+
+#: inc/options.php:1308
+msgid "Play public video previews on hover"
+msgstr ""
+
+#: inc/options.php:1311
+msgid "Stars and likes use Rate Star Review when installed and enabled. Video hover previews use separately approved public promotional clips from Video Share VOD; they never use the full video as a fallback."
+msgstr ""
+
+#: inc/options.php:1312
+msgid "Justified rows preserve image and video proportions. Documents and other content use a consistent preview shape."
+msgstr ""
+
+#: inc/options.php:1313
+msgid "Cards suit storefronts, Creator feed highlights creator updates, and List suits documents and management. Styled tiles and classic workspaces retain the previous presentation."
+msgstr ""
+
+#: inc/options.php:1314
 msgid "Override a layout per shortcode with layout=\"grid\", layout=\"list\", layout=\"feed\", layout=\"justified\" or layout=\"legacy\". These options change presentation without changing purchases, access rules or page identities."
 msgstr ""
 
-#: inc/options.php:1331
+#: inc/options.php:1343
 msgid "Default Content Listings Per Page"
 msgstr ""
 
-#: inc/options.php:1448
+#: inc/options.php:1460
 msgid "Reset Options"
 msgstr ""
 
-#: inc/options.php:1459
+#: inc/options.php:1471
 msgid "Security check failed! Invalid nonce."
 msgstr ""
 
-#: inc/options.php:1592
+#: inc/options.php:1604
 msgid "Add Package"
 msgstr ""
 
-#: inc/options.php:1807
+#: inc/options.php:1819
 msgid "Import Options"
 msgstr ""
 
-#: inc/options.php:1857
+#: inc/options.php:1869
 msgid "Setup Pages"
 msgstr ""
 
-#: inc/options.php:1864
+#: inc/options.php:1876
 msgid "Update Pages"
 msgstr ""
 
-#: inc/options.php:2069
+#: inc/options.php:2081
 msgid "Full audio player"
 msgstr ""
 
-#: inc/options.php:2071
+#: inc/options.php:2083
 #: inc/shortcodes.php:3109
 #: inc/shortcodes.php:4232
 #: inc/shortcodes.php:4508
 msgid "Disabled"
 msgstr ""
 
-#: inc/options.php:2072
+#: inc/options.php:2084
 msgid "Enable access-checked full audio for signed-in users"
 msgstr ""
 
-#: inc/options.php:2074
+#: inc/options.php:2086
 msgid "Uses the verified local audio download and its existing payment, membership, collection and channel rules. Public samples remain separate. Turning this on does not move files or protect an original URL that your hosting already serves publicly."
 msgstr ""
 
-#: inc/options.php:2075
+#: inc/options.php:2087
 msgid "Uploads Path"
 msgstr ""
 
-#: inc/options.php:2076
+#: inc/options.php:2088
 msgid "Path where video files will be stored. Make sure you use a location outside plugin folder to avoid losing files on updates and plugin uninstallation."
 msgstr ""
 
-#: inc/options.php:2081
+#: inc/options.php:2093
 msgid "Plugin Integrations"
 msgstr ""
 
-#: inc/options.php:2097
+#: inc/options.php:2109
 msgid "Show VideoWhisper Powered by"
 msgstr ""
 
-#: inc/options.php:2104
+#: inc/options.php:2116
 msgid ""
 "Show a mention that items were posted with VideoWhisper plugin.\n"
 ""
 msgstr ""
 
-#: inc/options.php:2117
+#: inc/options.php:2129
 msgid "Download Sharing"
 msgstr ""
 
-#: inc/options.php:2119
+#: inc/options.php:2131
 msgid "Users allowed to upload and share files"
 msgstr ""
 
-#: inc/options.php:2121
+#: inc/options.php:2133
 msgid "Who can share downloads: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2123
+#: inc/options.php:2135
 msgid "Users allowed to directly publish downloads"
 msgstr ""
 
-#: inc/options.php:2125
+#: inc/options.php:2137
 msgid "Users not in this list will add downloads as \"pending\"."
 msgstr ""
 
-#: inc/options.php:2126
+#: inc/options.php:2138
 msgid "Who can publish items: comma separated Roles, user Emails, user ID numbers."
 msgstr ""
 
-#: inc/options.php:2129
+#: inc/options.php:2141
 msgid "Default Downloads Per Page"
 msgstr ""
 
-#: inc/options.php:2133
+#: inc/options.php:2145
 msgid "Thumbnail Width"
 msgstr ""
 
-#: inc/options.php:2136
+#: inc/options.php:2148
 msgid "Thumbnail Height"
 msgstr ""
 
-#: inc/options.php:2884
+#: inc/options.php:2896
 msgid "Price:"
 msgstr ""
 
-#: inc/options.php:2884
+#: inc/options.php:2896
 msgid ", Duration:"
 msgstr ""
 
-#: inc/options.php:2884
+#: inc/options.php:2896
 msgid "h"
 msgstr ""
 
-#: inc/options.php:2884
+#: inc/options.php:2896
 msgid "unlimited"
 msgstr ""
 
-#: inc/options.php:2884
+#: inc/options.php:2896
 msgid "recurring."
 msgstr ""
 
-#: inc/options.php:2884
+#: inc/options.php:2896
 msgid "one time fee."
 msgstr ""
 
-#: inc/options.php:2945
+#: inc/options.php:2957
 msgid "Import folder not found on server: "
 msgstr ""
 
-#: inc/options.php:2973
+#: inc/options.php:2985
 msgid "Balance"
 msgstr ""
 
-#: inc/options.php:3045
+#: inc/options.php:3057
 msgid "Adjustment applied: "
 msgstr ""
 
-#: inc/options.php:3058
+#: inc/options.php:3070
 msgid "Apply Adjustment"
 msgstr ""
 
-#: inc/options.php:3065
+#: inc/options.php:3077
 msgid "Transactions For All Users"
 msgstr ""
 
-#: inc/options.php:3069
+#: inc/options.php:3081
 msgid "All User Balances"
 msgstr ""
 
